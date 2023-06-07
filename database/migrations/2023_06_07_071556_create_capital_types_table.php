@@ -1,5 +1,7 @@
 <?php
 
+use App\Enums\ContributionTypeEnum;
+use App\Models\Profile;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -11,8 +13,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('non_capitals', function (Blueprint $table) {
+        Schema::create('capital_types', function (Blueprint $table) {
             $table->id();
+            $table->string('name')->nullable();
+            $table->enum('type', ContributionTypeEnum::cases());
+            $table->foreignIdFor(Profile::class)->nullable()->constrained();
             $table->timestamps();
         });
     }
@@ -22,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('non_capitals');
+        Schema::dropIfExists('capital_types');
     }
 };

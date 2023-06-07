@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\BudgetPeriodController;
 use App\Http\Controllers\CapitalController;
+use App\Http\Controllers\CapitalTypeController;
 use App\Http\Controllers\CompanydetailController;
 use App\Http\Controllers\ContributionController;
 use App\Http\Controllers\DashboardController;
@@ -62,6 +64,9 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::patch('/detail',[CompanydetailController::class, 'update'])->name('detail.update');
     //Capital
     Route::get('/contribution', [ContributionController::class, 'index'])->name('contribution');
+    Route::post('/contribution', [ContributionController::class, 'store'])->name('contribution.store');
+    Route::resource('budget_period', BudgetPeriodController::class)->only(['store', 'destroy']);
+    Route::resource('capital_type', CapitalTypeController::class)->only(['store', 'destroy']);
 
 });
 
