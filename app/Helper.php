@@ -7,13 +7,16 @@ use Illuminate\Support\Arr;
 if (! function_exists('getcsv')) {
     function getcsv($f)
     {
-        $csv = file($f);
-        $arr = [];
-        foreach ($csv as $line) {
-            $arr[] = str_getcsv($line);
+        $fp = fopen($f, 'r');
+        $lines = [];
+
+        while(!feof($fp) && ($line = fgetcsv($fp)) !== false) {
+            $lines[] = $line;
         }
 
-        return $arr;
+        fclose($fp);
+
+        return $lines;
     }
 }
 ?>
