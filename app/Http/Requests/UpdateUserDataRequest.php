@@ -36,7 +36,8 @@ class UpdateUserdataRequest extends FormRequest
             'total_invest_amount' => 'required',
             'labour_local' => 'required',
             'labour_foreign' => 'required',
-            'investment_period' => 'required'
+            'investment_period' => 'required',
+            'permit_date' => 'required'
         ];
     }
 }

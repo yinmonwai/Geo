@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->text('company_name')->nullable();
             $table->text('permit_no')->nullable();
+            $table->date('permit_date')->nullable();// new add col
             $table->unsignedBigInteger('form_of_invest_id')->nullable();
             $table->foreign('form_of_invest_id')->references('id')->on('form_of_invests');
             $table->text('businesstype_detail')->nullable();

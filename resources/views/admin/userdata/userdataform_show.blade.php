@@ -48,6 +48,10 @@
                                         <td class="pl-24 p-2">{{$userdata->permit_no}}</td>
                                     </tr>
                                     <tr>
+                                        <th class="border-r p-2 border-gray-300 w-64 text-left">Permit Date :</th>
+                                        <td class="pl-24 p-2">{{$userdata->permit_date}}</td>
+                                    </tr>
+                                    <tr>
                                         <th class="border-r p-2 border-gray-300 w-64 text-left">Land Area :</th>
                                         <td class="pl-24 p-2">{{$userdata->land_area}}</td>
                                     </tr>

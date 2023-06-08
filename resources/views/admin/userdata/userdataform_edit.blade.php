@@ -74,6 +74,11 @@
                                         <x-input-error class="mt-1" :messages="$errors->get('permit_no')" />
                                     </div>
                                     <div class="w-full">
+                                        <x-input-label for="permit_date" :value="__('Permit Date')" />
+                                        <x-text-input style="width: 98%;" id="permit_date" name="permit_date" type="date" class="mt-1" id="default_size" :value="old('permit_date', $userdata?->permit_date)" required autofocus autocomplete="permit_date" />
+                                        <x-input-error class="mt-1" :messages="$errors->get('permit_date')" />
+                                    </div>
+                                    <div class="w-full">
                                         <x-input-label for="land_area" :value="__('Land Area')" />
                                         <x-text-input style="width: 98%;" id="land_area" name="land_area" type="text" class="mt-1" id="default_size" :value="old('land_area', $userdata?->land_area)" required autofocus autocomplete="land_area" />
                                         <x-input-error class="mt-1" :messages="$errors->get('land_area')" />

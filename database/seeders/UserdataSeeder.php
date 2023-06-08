@@ -7,6 +7,7 @@ use App\Models\Sector;
 use App\Models\Userdata;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use NumberFormatter;
 
@@ -22,10 +23,21 @@ class UserdataSeeder extends Seeder
         array_shift($all);
         array_shift($all);
         foreach ($all as $key => $data) {
-            if($data[1]!=null){
+            preg_match('/\((.*?)\)/', $data[2], $matches);
+            if (isset($matches[1])) {
+                $permitDate = $matches[1];
+            }
+
+            $permitDate = preg_replace('/[^\x{1040}-\x{1049}]/u', '-', trim($permitDate));
+
+            $expData = collect(explode('-',$permitDate))->map(fn ($v) => (int) $this->convertMyanmarToEnglishNumber($v))->reverse()->join('-');
+            $expData = Date::parse($expData)->format('Y-m-d');
+
+            if($data[1]){
                 $userData = Userdata::create([
                     'company_name' => $data[1],
                     'permit_no' => $data[2],
+                    'permit_date' => $expData,
                     // 'type' => $data[3],//boolen for type
                     'businesstype_detail' => $data[4],
                     'business_location' => $data[5],
@@ -41,7 +53,6 @@ class UserdataSeeder extends Seeder
                     'investor_name' => $data[16],
                 ]);
             }
-            // break;
         }
     }
     public function convertMyanmarToEnglishNumber($myanmarNumber)
