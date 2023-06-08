@@ -13,9 +13,8 @@
         <!-- Styles -->
         <style>
             h1 {
-                color: hsl(0, 0%, 100%);
-                font-family: Brush Script MT;
-                letter-spacing: 5px;
+                color: hsl(0, 0%, 73%);
+                font-family: Arial;
                 cursor: pointer;
             }
 
@@ -63,7 +62,7 @@
             <div class="bodypart max-w-7xl mx-auto p-6 lg:p-8">
                 <div class="flex justify-center">
                     <img src="{{asset('gif/geolocation.gif')}}" style="width: 50px; height: 65px; margin-right: 1%"/>
-                    <h1 class="mt-3 text-4xl font-semibold "><span>Geolocation</span></h1>
+                    <h1 class="mt-3 text-2xl font-semibold "><span>Yangon Investment Geolocation Information System</span></h1>
                 </div>
 
                 <div class="mt-16">
@@ -110,14 +109,14 @@
                     <div class="text-center text-sm text-gray-400 sm:text-left">
                         <div class="flex items-center gap-4">
                             <a href="https://www.myco.dica.gov.mm/" class="group inline-flex items-center hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">
-                                Directorate of Investment and Company Administration (DICA)
+                                Directorate of Investment and Company Administration
                             </a>
                         </div>
                     </div>
                     <div class="text-center text-sm text-gray-400 sm:text-left">
                         <div class="flex items-center gap-4">
                             <a href="https://www.dica.gov.mm/en/link/yangon-region-investment-committee" class="group inline-flex items-center hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">
-                                Yangon Region Investment Committee (YRIC)
+                                Directorate of Investment and Company Administration, Yangon Region Office
                             </a>
                         </div>
                     </div>

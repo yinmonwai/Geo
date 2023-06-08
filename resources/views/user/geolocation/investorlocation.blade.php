@@ -83,7 +83,7 @@
                                         <x-input-error class="mt-1" :messages="$errors->get('land_area')" />
                                     </div>
                                     <div class="w-full md:w-1/2">
-                                        <x-input-label for="geolocation" :value="__('Geolocation')" />
+                                        <x-input-label for="geolocation" :value="__('Geolocation (Latitude, Longitude)')" />
                                         <x-text-input id="geolocation" name="geolocation" type="text" class="mt-1" id="default_size" :value="old('geolocation', $profile?->geolocation)" required autofocus autocomplete="geolocation" />
                                         <x-input-error class="mt-1" :messages="$errors->get('geolocation')" />
                                     </div>

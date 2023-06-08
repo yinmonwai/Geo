@@ -9,4 +9,8 @@ class Sector extends Model
 {
     use HasFactory;
     protected $fillable = ['name', 'name_mm', 'icon'];
+
+    public function profiles(){
+        return $this->hasMany(Profile::class, 'sector_id', 'id');
+    }
 }

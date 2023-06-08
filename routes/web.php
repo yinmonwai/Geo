@@ -76,6 +76,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
         //investorprofile
     Route::get('/investorprofile',[InvestorprofileController::class, 'index'])->name('investorprofile');
     Route::get('/investorprofile-paginate',[InvestorprofileController::class, 'paginate'])->name('investorprofile.paginate');
+    Route::get('/investorprofile/{profile}',[InvestorprofileController::class, 'show'])->name('investorprofile.show');
         //users
     Route::get('/users',[UserController::class, 'index'])->name('users');
     Route::patch('/users/{user}', [UserController::class, 'update'])->name('users.approve');

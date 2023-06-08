@@ -19,7 +19,7 @@
                         {{ __('Geolocation') }}
                     </x-nav-link>
                     <x-nav-link class="font-semibold font-arial" :href="route('detail')" :active="request()->routeIs('detail')">
-                        {{ __('Company Detail') }}
+                        {{ __('Investment Data') }}
                     </x-nav-link>
                     <x-nav-link class="font-semibold font-arial" :href="route('contribution')" :active="request()->routeIs('contribution')">
                         {{ __('Contribution') }}

@@ -23,9 +23,9 @@
                         <td>{{ $user->profile->permit_date }}</td>
                         <td>
                             <div class="inline-flex gap-2">
-                                    <button id="company_view" value="{{$user->profile->id}}" class="font-medium text-blue-500 hover:underline">
+                                    <a href="{{route('investorprofile.show',$user->profile->id)}}" class="font-medium text-blue-500 hover:underline">
                                         View
-                                    </button>
+                                    </a>
                                 </form>
                             </div>
 

@@ -11,7 +11,7 @@ $(document).ready(function(){
 
     $('#environment_plan').change(function(){
         var environment_plan_value = $(this).val();
-        if(environment_plan_value == 1){
+        if(environment_plan_value == 0){
             $('.enplan_date').removeClass('hidden');
             $('#environment_plan_date').prop('required', true);
         }else{

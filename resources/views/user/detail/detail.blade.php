@@ -37,8 +37,13 @@
                         @method('patch')
                         <div class="max-w-full mx-auto">
                             <div class="flex flex-wrap -mx-2">
+                                <div class="w-full md:w-full px-2 mt-5">
+                                    <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                        Environmental Management Plan
+                                    </h4>
+                                </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="environment_plan" :value="__('Plan for no harm to environment (IEE/EMP/EIA)')" />
+                                    <x-input-label for="environment_plan" :value="__('Environmental Management Plan (IEE/EMP/EIA)')" />
                                         <select id="environment_plan" name="environment_plan" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                                             <option value="0"  @if ($profile->environment_plan == 0) selected @endif>No</option>
                                             <option value="1"  @if ($profile->environment_plan == 1) selected @endif>Yes</option>
@@ -46,9 +51,14 @@
                                     <x-input-error class="mt-1" :messages="$errors->get('environment_plan')" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2 hidden enplan_date">
-                                    <x-input-label for="environment_plan_date" :value="__('Last date for Environment No Harm plan')" />
+                                    <x-input-label for="environment_plan_date" :value="__('Last date to create for Environmental Management plan')" />
                                     <x-text-input id="environment_plan_date" name="environment_plan_date" type="date" class="w-full" :value="old('environment_plan_date', $profile?->environment_plan_date)" required autofocus autocomplete="environment_plan_date" />
                                     <x-input-error class="mt-2" :messages="$errors->get('environment_plan_date')" />
+                                </div>
+                                <div class="w-full md:w-full px-2 mt-5">
+                                    <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                        Industry Registration
+                                    </h4>
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="industry_reg" :value="__('Industry Registered')" />
@@ -68,13 +78,23 @@
                                     <x-text-input id="industry_reg_date" name="industry_reg_date" type="date" class="w-full" :value="old('industry_reg_date', $profile?->industry_reg_date)" required autofocus autocomplete="industry_reg_date" />
                                     <x-input-error class="mt-2" :messages="$errors->get('industry_reg_date')" />
                                 </div>
+                                <div class="w-full md:w-full px-2 mt-5">
+                                    <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                        Construction Permit and BCC
+                                    </h4>
+                                </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="construct_BBC" :value="__('Construction Permit with BBC')" />
+                                    <x-input-label for="construct_BBC" :value="__('Construction Permit and BCC')" />
                                         <select id="construct_BBC" name="construct_BBC" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                                             <option value="0"  @if ($profile->construct_BBC == 0) selected @endif>No</option>
                                             <option value="1"  @if ($profile->construct_BBC == 1) selected @endif>Yes</option>
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('construct_BBC')" />
+                                </div>
+                                <div class="w-full md:w-full px-2 mt-5">
+                                    <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                        Fire Insurance
+                                    </h4>
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="fire_insurance" :value="__('Fire Insurance')" />
@@ -89,6 +109,11 @@
                                     <x-text-input id="fire_insurance_com" name="fire_insurance_com" type="text" class="mt-1" :value="old('fire_insurance_com', $profile?->fire_insurance_com)" required autofocus autocomplete="fire_insurance_com" />
                                     <x-input-error class="mt-1" :messages="$errors->get('fire_insurance_com')" />
                                 </div>
+                                <div class="w-full md:w-full px-2 mt-5">
+                                    <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                        Municipal Business License
+                                    </h4>
+                                </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="municipal_business_license" :value="__('Municipal Business License')" />
                                         <select id="municipal_business_license" name="municipal_business_license" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
@@ -97,6 +122,11 @@
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('municipal_business_license')" />
                                 </div>
+                                <div class="w-full md:w-full px-2 mt-5">
+                                    <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                        Export/Import License
+                                    </h4>
+                                </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="export_import_license" :value="__('Export/Import License')" />
                                         <select id="export_import_license" name="export_import_license" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
@@ -104,6 +134,11 @@
                                             <option value="1"  @if ($profile->export_import_license == 1) selected @endif>Yes</option>
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('export_import_license')" />
+                                </div>
+                                <div class="w-full md:w-full px-2 mt-5">
+                                    <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                        Fire Recommandation
+                                    </h4>
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="fire_recommendation" :value="__('Fire-station Recommendation')" />
@@ -147,28 +182,28 @@
                                     <div class="w-full md:w-1/2 px-2 mt-2">
                                         <x-input-label for="business_system_type" :value="__('Business System Type')" />
                                             <select id="business_system_type" name="business_system_type" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
-                                                <option value="0"  @if ($profile->business_system_type == 0) selected @endif>Directly</option>
-                                                <option value="1"  @if ($profile->business_system_type == 1) selected @endif>Intermediate</option>
+                                                <option value="0"  @if ($profile->business_system_type == 0) selected @endif>Direct</option>
+                                                <option value="1"  @if ($profile->business_system_type == 1) selected @endif>Sub-Contract</option>
                                             </select>
                                         <x-input-error class="mt-1" :messages="$errors->get('business_system_type')" />
                                     </div>
                                     <div class="w-full md:w-1/2 px-2 mt-2">
-                                        <x-input-label for="export_type" :value="__('Export Type')" />
+                                        <x-input-label for="export_type" :value="__('Product Type')" />
                                         <x-text-input id="export_type" name="export_type" type="text" class="w-full" :value="old('export_type', $profile?->export_type)" required autofocus autocomplete="export_type" />
                                         <x-input-error class="mt-2" :messages="$errors->get('export_type')" />
                                     </div>
                                     <div class="w-full md:w-1/2 px-2 mt-2">
-                                        <x-input-label for="received_letter_brandname" :value="__('Received Brand Name')" />
+                                        <x-input-label for="received_letter_brandname" :value="__('Brand Name')" />
                                         <x-text-input id="received_letter_brandname" name="received_letter_brandname" type="text" class="w-full" :value="old('received_letter_brandname', $profile?->received_letter_brandname)" required autofocus autocomplete="received_letter_brandname" />
                                         <x-input-error class="mt-2" :messages="$errors->get('received_letter_brandname')" />
                                     </div>
                                     <div class="w-full md:w-1/2 px-2 mt-2">
-                                        <x-input-label for="commercial_company_name" :value="__('Company Name')" />
+                                        <x-input-label for="commercial_company_name" :value="__('Buyer Company Name')" />
                                         <x-text-input id="commercial_company_name" name="commercial_company_name" type="text" class="w-full" :value="old('commercial_company_name', $profile?->commercial_company_name)" required autofocus autocomplete="commercial_company_name" />
                                         <x-input-error class="mt-2" :messages="$errors->get('commercial_company_name')" />
                                     </div>
                                     <div class="w-full md:w-1/2 px-2 mt-2">
-                                        <x-input-label for="commercial_country_id" :value="__('Country Name')" />
+                                        <x-input-label for="commercial_country_id" :value="__('Buyer Country Name')" />
                                             <select id="commercial_country_id" name="commercial_country_id" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                                                 <option value="">Select your Country</option>
                                                 @foreach ($countries as $country)
