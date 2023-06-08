@@ -60,11 +60,18 @@
             @endif
 
             <div class="bodypart max-w-7xl mx-auto p-6 lg:p-8">
-                <div class="flex justify-center">
-                    <img src="{{asset('logos/I.jpg')}}" style="width: 50px; height: 65px; margin-right: 1%"/>
-                    <h1 class="mt-3 text-2xl font-semibold "><span>Yangon Investment Geolocation Information System</span></h1>
-                </div>
+                <div class="flex justify-center items-center">
+                    <style>
+                        @keyframes rotate {
+                            0% { transform: rotateY(0deg); }
+                            100% { transform: rotateY(-360deg); }
+                        }
+                    </style>
 
+                    <img src="{{ asset('img/logos/logo.png') }}" style="width: 6%; height: 6%; margin-right: 1%; border-radius: 50%; border: 2px solid #24d359; animation: rotate 5s linear infinite;">
+
+                    <h1 class="text-2xl font-semibold"><span>Yangon Investment Geolocation Information System</span></h1>
+                </div>
                 <div class="mt-16">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
                         <a href="{{ route('register') }}" class="scale-100 p-6 bg-gray-800/50 bg-gradient-to-bl from-gray-700/50 via-transparent ring-1 ring-inset ring-white/5 rounded-lg shadow-2xl shadow-none flex motion-safe:hover:scale-[1.01] transition-all duration-250 focus:outline focus:outline-2 focus:outline-red-500">
@@ -107,17 +114,19 @@
 
                 <div class="flex justify-center mt-16 px-0 sm:items-center sm:justify-between">
                     <div class="text-center text-sm text-gray-400 sm:text-left">
-                        <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-2">
                             <a href="https://www.myco.dica.gov.mm/" class="group inline-flex items-center hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">
                                 Directorate of Investment and Company Administration
                             </a>
+                            <img src="{{ asset('img/logos/DICA logo.jpg') }}" style="width: 10%; height: 10%; border-radius: 50%; border: 1px solid #24d359;">
                         </div>
                     </div>
                     <div class="text-center text-sm text-gray-400 sm:text-left">
-                        <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-2">
                             <a href="https://www.dica.gov.mm/en/link/yangon-region-investment-committee" class="group inline-flex items-center hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">
-                                Directorate of Investment and Company Administration, Yangon Region Office
+                                Directorate of Investment and Company Administration,Yangon Office
                             </a>
+                            <img src="{{ asset('img/logos/dicayangon.jpg') }}" style="width: 10%; height: 10%; border-radius: 50%; border: 1px solid #24d359;">
                         </div>
                     </div>
                 </div>
