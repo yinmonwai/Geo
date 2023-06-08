@@ -26,7 +26,7 @@ return new class extends Migration
             $table->double('decrease_invest')->nullable();
             $table->text('yric_meeting')->nullable();
             $table->integer('labour_local')->nullable();
-            $table->integer('labour-foreign')->nullable();
+            $table->integer('labour_foreign')->nullable();
             $table->integer('labour_increase_local')->nullable();
             $table->integer('labour_increase_foreign')->nullable();
             $table->integer('investment_period')->nullable();
@@ -34,6 +34,8 @@ return new class extends Migration
             $table->foreign('country_id')->references('id')->on('countries');
             $table->text('remark')->nullable();
             $table->text('contact_information')->nullable();
+            $table->text('contact_person')->nullable(); //new add col
+            $table->text('contact_phone_no')->nullable(); //new add col
             $table->text('company_reg_no')->nullable();
             $table->unsignedBigInteger('sector_id')->nullable();
             $table->foreign('sector_id')->references('id')->on('sectors');

@@ -51,6 +51,33 @@
                                         <x-input-error class="mt-1" :messages="$errors->get('business_location')" />
                                     </div>
                                 </div>
+
+                                {{-- <div class="flex flex-row mt-2">
+                                    <div class="w-full">
+                                        <x-input-label for="business_startdate" :value="__('Business Start Date')" />
+                                        <x-text-input style="width: 98%;" id="business_startdate" name="business_startdate" type="date" class="mt-1" id="default_size" :value="old('business_startdate')" required autofocus autocomplete="business_startdate" />
+                                        <x-input-error class="mt-1" :messages="$errors->get('business_startdate')" />
+                                    </div>
+                                    <div class="w-full">
+                                        <x-input-label for="construction_period" :value="__('Construction Period')" />
+                                        <x-text-input style="width: 98%;" id="construction_period" name="construction_period" type="text" class="mt-1" id="default_size" :value="old('construction_period')" required autofocus autocomplete="construction_period" />
+                                        <x-input-error class="mt-1" :messages="$errors->get('construction_period')" />
+                                    </div>
+                                </div> --}}
+
+                                {{-- <div class="flex flex-row mt-2">
+                                    <div class="w-full">
+                                        <x-input-label for="contact_person" :value="__('Contact Person')" />
+                                        <x-text-input style="width: 98%;" id="contact_person" name="contact_person" type="text" class="mt-1" id="default_size" :value="old('contact_person')" required autofocus autocomplete="contact_person" />
+                                        <x-input-error class="mt-1" :messages="$errors->get('contact_person')" />
+                                    </div>
+                                    <div class="w-full">
+                                        <x-input-label for="contact_phone_no" :value="__('Phone number')" />
+                                        <x-text-input style="width: 98%;" id="contact_phone_no" name="contact_phone_no" type="text" class="mt-1" id="default_size" :value="old('contact_phone_no')" required autofocus autocomplete="contact_phone_no" />
+                                        <x-input-error class="mt-1" :messages="$errors->get('contact_phone_no')" />
+                                    </div>
+                                </div> --}}
+
                                 <div class="flex flex-row mt-2">
                                     <div class="w-full">
                                         <x-input-label for="permit_no" :value="__('Permit No.')" />
@@ -98,6 +125,29 @@
                                             <option value="1">Foreign</option>
                                         </select>
                                         <x-input-error class="mt-1" :messages="$errors->get('type')" />
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-row mt-2">
+                                    <div class="w-full">
+                                        <x-input-label for="total_invest_amount" :value="__('Investment Total Amount(USD in Million)')" />
+                                        <x-text-input style="width: 98%;" id="total_invest_amount" name="total_invest_amount" type="text" class="mt-1" id="default_size" :value="old('total_invest_amount')" required autofocus autocomplete="total_invest_amount" />
+                                        <x-input-error class="mt-1" :messages="$errors->get('total_invest_amount')" />
+                                    </div>
+                                    <div class="w-full">
+                                        <x-input-label for="labour_local" :value="__('Labour(Local)')" />
+                                        <x-text-input style="width: 98%;" id="labour_local" name="labour_local" type="text" class="mt-1" id="default_size" :value="old('labour_local')" required autofocus autocomplete="labour_local" />
+                                        <x-input-error class="mt-1" :messages="$errors->get('labour_local')" />
+                                    </div>
+                                    <div class="w-full">
+                                        <x-input-label for="labour_foreign" :value="__('Labour(Foreign)')" />
+                                        <x-text-input style="width: 98%;" id="labour_foreign" name="labour_foreign" type="text" class="mt-1" id="default_size" :value="old('labour_foreign')" required autofocus autocomplete="labour_foreign" />
+                                        <x-input-error class="mt-1" :messages="$errors->get('labour_foreign')" />
+                                    </div>
+                                    <div class="w-full">
+                                        <x-input-label for="investment_period" :value="__('Investment Period')" />
+                                        <x-text-input style="width: 98%;" id="investment_period" name="investment_period" type="text" class="mt-1" id="default_size" :value="old('investment_period')" required autofocus autocomplete="investment_period" />
+                                        <x-input-error class="mt-1" :messages="$errors->get('investment_period')" />
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2 mt-5">

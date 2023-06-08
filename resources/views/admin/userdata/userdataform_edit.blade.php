@@ -104,7 +104,7 @@
                                 <div class="flex flex-row mt-2">
                                     <div class="w-full">
                                         <x-input-label for="geolocation" :value="__('Geolocation')" />
-                                        <x-text-input style="width: 98%;" id="geolocation" name="geolocation" type="text" class="mt-1" id="default_size" :value="old('geolocation', $userdata?->geolocation)" required autofocus autocomplete="geolocation" />
+                                        <x-text-input style="width: 98%;" id="geolocation" name="geolocation" type="text" class="mt-1" id="default_size" :value="old('geolocation', implode(', ', $userdata?->geolocation))" required autofocus autocomplete="geolocation" />
                                         <x-input-error class="mt-1" :messages="$errors->get('geolocation')" />
                                     </div>
                                     <div class="w-full">
@@ -114,6 +114,28 @@
                                             <option @if ($userdata->type == 1) selected @endif value="1">Foreign</option>
                                         </select>
                                         <x-input-error class="mt-1" :messages="$errors->get('type')" />
+                                    </div>
+                                </div>
+                                <div class="flex flex-row mt-2">
+                                    <div class="w-full">
+                                        <x-input-label for="total_invest_amount" :value="__('Investment Total Amount(USD in Million)')" />
+                                        <x-text-input style="width: 98%;" id="total_invest_amount" name="total_invest_amount" type="text" class="mt-1" id="default_size" :value="old('total_invest_amount',$userdata?->total_invest_amount)" required autofocus autocomplete="total_invest_amount" />
+                                        <x-input-error class="mt-1" :messages="$errors->get('total_invest_amount')" />
+                                    </div>
+                                    <div class="w-full">
+                                        <x-input-label for="labour_local" :value="__('Labour(Local)')" />
+                                        <x-text-input style="width: 98%;" id="labour_local" name="labour_local" type="text" class="mt-1" id="default_size" :value="old('labour_local',$userdata?->labour_local)" required autofocus autocomplete="labour_local" />
+                                        <x-input-error class="mt-1" :messages="$errors->get('labour_local')" />
+                                    </div>
+                                    <div class="w-full">
+                                        <x-input-label for="labour_foreign" :value="__('Labour(Foreign)')" />
+                                        <x-text-input style="width: 98%;" id="labour_foreign" name="labour_foreign" type="text" class="mt-1" id="default_size" :value="old('labour_foreign',$userdata?->labour_foreign)" required autofocus autocomplete="labour_foreign" />
+                                        <x-input-error class="mt-1" :messages="$errors->get('labour_foreign')" />
+                                    </div>
+                                    <div class="w-full">
+                                        <x-input-label for="investment_period" :value="__('Investment Period')" />
+                                        <x-text-input style="width: 98%;" id="investment_period" name="investment_period" type="text" class="mt-1" id="default_size" :value="old('investment_period',$userdata?->investment_period)" required autofocus autocomplete="investment_period" />
+                                        <x-input-error class="mt-1" :messages="$errors->get('investment_period')" />
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2 mt-5">

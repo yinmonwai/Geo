@@ -18,10 +18,10 @@ class UserdataController extends Controller
     public function index(Request $request)
     {
         $search = $request->searchInput;
-        if($request->ajax()){
+        if ($request->ajax()) {
             $userdatas = Userdata::paginate(5);
-            return view('admin.userdata.companydatatable',compact('userdatas'))->render();
-        }else{
+            return view('admin.userdata.companydatatable', compact('userdatas'))->render();
+        } else {
             $userdatas = Userdata::paginate(5);
             return view('admin.userdata.userdata', compact('userdatas'));
         }
@@ -45,7 +45,9 @@ class UserdataController extends Controller
      */
     public function store(UpdateUserdataRequest $request)
     {
-        Userdata::create($request->validated());
+        $val = $request->validated();
+        $val['geolocation'] = array_map('floatval', explode(',', $val['geolocation']));
+        Userdata::create($val);
 
         return redirect()->route('userdata.index')->with('message', 'Data created successfully.');
     }
@@ -75,7 +77,9 @@ class UserdataController extends Controller
      */
     public function update(UpdateUserdataRequest $request, Userdata $userdata)
     {
-        $userdata->update($request->validated());
+        $val = $request->validated();
+        $val['geolocation'] = array_map('floatval', explode(',', $val['geolocation']));
+        $userdata->update($val);
 
         return back()->with('message', 'Data updated successfully');
     }

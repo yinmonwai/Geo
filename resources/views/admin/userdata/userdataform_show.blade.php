@@ -61,7 +61,7 @@
                                     </tr>
                                     <tr>
                                         <th class="border-r p-2 border-gray-300 w-64 text-left">Geolocation :</th>
-                                        <td class="pl-24 p-2">{{$userdata->geolocation}}</td>
+                                        <td class="pl-24 p-2">{{implode(', ',$userdata->geolocation)}}</td>
                                     </tr>
                                     <tr>
                                         <th class="border-r p-2 border-gray-300 w-64 text-left">Investment Type :</th>
@@ -72,6 +72,22 @@
                                                 Foreign
                                             @endif
                                         </td>
+                                    </tr>
+                                    <tr>
+                                        <th class="border-r p-2 border-gray-300 w-64 text-left">Investment Total Amount(USD in Million) :</th>
+                                        <td class="pl-24 p-2">{{$userdata->total_invest_amount}}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="border-r p-2 border-gray-300 w-64 text-left">Labour(Local) :</th>
+                                        <td class="pl-24 p-2">{{$userdata->labour_local}}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="border-r p-2 border-gray-300 w-64 text-left">Labour(Foreign) :</th>
+                                        <td class="pl-24 p-2">{{$userdata->labour_foreign}}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="border-r p-2 border-gray-300 w-64 text-left">Investment Period :</th>
+                                        <td class="pl-24 p-2">{{$userdata->investment_period}}</td>
                                     </tr>
                                 </table>
                                 <div class="w-3/4">

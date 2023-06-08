@@ -27,11 +27,16 @@ class UpdateUserdataRequest extends FormRequest
             'company_reg_no'=>'required',
             'businesstype_detail'=>'required',
             'business_location'=>'required',
-            'geolocation'=>'required|json',
+            'geolocation'=>'required',
             'permit_no'=>'required',
             'land_area'=>'required',
             'country_id'=>'required',
             'sector_id'=>'required',
+            'type' =>'required',
+            'total_invest_amount' => 'required',
+            'labour_local' => 'required',
+            'labour_foreign' => 'required',
+            'investment_period' => 'required'
         ];
     }
 }
