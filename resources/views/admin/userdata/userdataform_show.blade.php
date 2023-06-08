@@ -25,7 +25,7 @@
                                 <table class="w-full text-sm text-gray-700">
                                     <tr>
                                         <th class="border-r p-2 border-gray-300 w-64 text-left">Investor Name :</th>
-                                        <td class="pl-24 p-2">{{$userdata->investor_name}}</td>
+                                        <td class="pl-24 p-2">{{$userdata?->investor_name}}</td>
                                     </tr>
                                     <tr>
                                         <th class="border-r p-2 border-gray-300 w-64 text-left">Company Name :</th>
@@ -33,7 +33,7 @@
                                     </tr>
                                     <tr>
                                         <th class="border-r p-2 border-gray-300 w-64 text-left">Company Registration No :</th>
-                                        <td class="pl-24 p-2">{{$userdata->company_reg_no}}</td>
+                                        <td class="pl-24 p-2">{{$userdata?->company_reg_no}}</td>
                                     </tr>
                                     <tr>
                                         <th class="border-r p-2 border-gray-300 w-64 text-left">Business Type :</th>
@@ -53,11 +53,11 @@
                                     </tr>
                                     <tr>
                                         <th class="border-r p-2 border-gray-300 w-64 text-left">Countries :</th>
-                                        <td class="pl-24 p-2">{{$userdata->country->name}}</td>
+                                        <td class="pl-24 p-2">{{$userdata->country?->name}}</td>
                                     </tr>
                                     <tr>
                                         <th class="border-r p-2 border-gray-300 w-64 text-left">Sectors :</th>
-                                        <td class="pl-24 p-2">{{$userdata->sector->name}}</td>
+                                        <td class="pl-24 p-2">{{$userdata->sector?->name}}</td>
                                     </tr>
                                     <tr>
                                         <th class="border-r p-2 border-gray-300 w-64 text-left">Geolocation :</th>

@@ -98,11 +98,14 @@ $('#userdatadel-close').click(function(){
 //confirmation modal
 $(document).on('click', '#userdata-delete', function(e){
     e.preventDefault();
+    var deleteId = $(this).attr("data-id");
+    $('#deleteId').val(deleteId);
     $('#reject_modal').show();
 });
 
 $('#yes1_btn').click(function(){
-    $('#userdata-deleteform').submit();
+    var deleteId = $('#deleteId').val();
+    $('#userdata-deleteform'+deleteId).submit();
     $('#reject_modal').hide();
 });
 
