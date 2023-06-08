@@ -39,32 +39,32 @@ class RegionSeeder extends Seeder
                 if (! $region_name) {
                     continue;
                 }
-                $region = Region::firstOrCreate(
-                    ['name' => $t($region_name)],
+                $region = Region::updateOrCreate(
                     ['name_mm' => $region_name],
+                    ['name' => $t($region_name, 'regions')],
                 );
 
                 foreach ($keyed_zones?->$region_name ?? [] as $zone) {
-                    $region->business_zones()->firstOrCreate(
-                        ['name' => $zone->name],
+                    $region->business_zones()->updateOrCreate(
                         ['name_mm' => $zone->nameMM],
+                        ['name' => $zone->name],
                     );
                 }
 
                 if (! $district_name) {
                     continue;
                 }
-                $district = $region->districts()->firstOrCreate(
-                    ['name' => $t($district_name, 'district')],
+                $district = $region->districts()->updateOrCreate(
                     ['name_mm' => $district_name],
+                    ['name' => $t($district_name, 'districts')],
                 );
 
                 if (! $township_name) {
                     continue;
                 }
-                $township = $district->townships()->firstOrCreate(
-                    ['name' => $t($township_name, 'township')],
+                $township = $district->townships()->updateOrCreate(
                     ['name_mm' => $township_name],
+                    ['name' => $t($township_name, 'townships')],
                 );
             }
         });
