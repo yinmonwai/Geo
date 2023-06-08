@@ -43,15 +43,29 @@
                                     </h4>
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="environment_plan" :value="__('Environmental Management Plan (IEE/EMP/EIA)')" />
+                                    <x-input-label for="environment_management_plan" :value="__('Environment Management Plan')" />
+                                        <select id="environment_management_plan" name="environment_management_plan" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
+                                            <option value="IEE"  @if ($profile->environment_management_plan == 'IEE') selected @endif>IEE</option>
+                                            <option value="EMP"  @if ($profile->environment_management_plan == 'EMP') selected @endif>EMP</option>
+                                            <option value="EIA"  @if ($profile->environment_management_plan == 'EIA') selected @endif>EIA</option>
+                                        </select>
+                                    <x-input-error class="mt-1" :messages="$errors->get('environment_management_plan')" />
+                                </div>
+                                <div class="w-full md:w-1/2 px-2 mt-2">
+                                    <x-input-label for="environment_plan" :value="__('Completion')" />
                                         <select id="environment_plan" name="environment_plan" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                                             <option value="0"  @if ($profile->environment_plan == 0) selected @endif>No</option>
                                             <option value="1"  @if ($profile->environment_plan == 1) selected @endif>Yes</option>
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('environment_plan')" />
                                 </div>
+                                <div class="w-full md:w-1/2 px-2 mt-2 hidden enplan_letterno">
+                                    <x-input-label for="environment_letterNo" :value="__('Letter No')" />
+                                    <x-text-input id="environment_letterNo" name="environment_letterNo" type="text" class="w-full" :value="old('environment_letterNo', $profile?->environment_letterNo)" required autofocus autocomplete="environment_letterNo" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('environment_letterNo')" />
+                                </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2 hidden enplan_date">
-                                    <x-input-label for="environment_plan_date" :value="__('Last date to create for Environmental Management plan')" />
+                                    <x-input-label for="environment_plan_date" :value="__('Environmental Management plan date')" />
                                     <x-text-input id="environment_plan_date" name="environment_plan_date" type="date" class="w-full" :value="old('environment_plan_date', $profile?->environment_plan_date)" required autofocus autocomplete="environment_plan_date" />
                                     <x-input-error class="mt-2" :messages="$errors->get('environment_plan_date')" />
                                 </div>

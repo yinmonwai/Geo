@@ -24,6 +24,7 @@ class DetailUpdateRequest extends FormRequest
     {
         $profile = Profile::where('user_id', auth()->id())->first();
         return [
+            'environment_management_plan' => 'required',
             'environment_plan' => 'required',
             'environment_plan_date' => 'required_if:environment_plan,1',
             'industry_reg' => 'required',
