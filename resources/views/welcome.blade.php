@@ -61,7 +61,7 @@
 
             <div class="bodypart max-w-7xl mx-auto p-6 lg:p-8">
                 <div class="flex justify-center">
-                    <img src="{{asset('gif/geolocation.gif')}}" style="width: 50px; height: 65px; margin-right: 1%"/>
+                    <img src="{{asset('logos/I.jpg')}}" style="width: 50px; height: 65px; margin-right: 1%"/>
                     <h1 class="mt-3 text-2xl font-semibold "><span>Yangon Investment Geolocation Information System</span></h1>
                 </div>
 
