@@ -59,7 +59,9 @@ return new class extends Migration
             $table->string('cover')->nullable();
             $table->boolean('type')->default(false);
             //companydetail
+            $table->text('environment_management_plan')->nullable();
             $table->boolean('environment_plan')->default(false);
+            $table->text('environment_letterNo')->nullable();
             $table->date('environment_plan_date')->nullable();
             $table->boolean('industry_reg')->default(false);
             $table->text('industry_reg_no')->nullable();

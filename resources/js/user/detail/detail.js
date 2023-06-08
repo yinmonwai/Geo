@@ -11,13 +11,18 @@ $(document).ready(function(){
 
     $('#environment_plan').change(function(){
         var environment_plan_value = $(this).val();
-        if(environment_plan_value == 0){
+        if(environment_plan_value == 1){
             $('.enplan_date').removeClass('hidden');
+            $('.enplan_letterno').removeClass('hidden');
             $('#environment_plan_date').prop('required', true);
+            $('#environment_letterNo').prop('required', true);
         }else{
             $('#environment_plan_date').prop('required', false);
+            $('#environment_letterNo').prop('required', false);
             $('#environment_plan_date').val('');
+            $('#environment_letterNo').val('');
             $('.enplan_date').addClass('hidden');
+            $('.enplan_letterno').addClass('hidden');
         }
     }).change();
 
