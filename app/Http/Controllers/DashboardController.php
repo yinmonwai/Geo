@@ -69,7 +69,7 @@ class DashboardController extends Controller
     }
 
     public function director_paginate(Request $request){
-        $directors = Director::with('nationality')->paginate(5);
+        $directors = Director::with('nationality')->where('profile_id', auth()->user()->profile->id)->paginate(5);
         return view('user.dashboard.director_table', compact('directors'))->render();
     }
 
@@ -84,7 +84,7 @@ class DashboardController extends Controller
 
     //shareholder
     public function shareholder_fetch(){
-        $shareholders = Shareholder::with('nationality')->paginate(5);
+        $shareholders = Shareholder::with('nationality')->where('profile_id', auth()->user()->profile->id)->paginate(5);
         return view('user.dashboard.shareholder_table', compact('shareholders'))->render();
     }
 

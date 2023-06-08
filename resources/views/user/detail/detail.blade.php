@@ -26,10 +26,10 @@
                 <section>
                     <header>
                         <h2 class="text-lg font-semibold font-arial text-gray-700 mb-1">
-                            {{ __('Company Detail') }}
+                            {{ __('Investment Data') }}
                         </h2>
                         <p class="mb-4 font-arial font-semibold text-sm text-greenprimary">
-                            {{ __("Fill your detail informations") }}
+                            {{ __("Fill your Investment Data") }}
                         </p>
                     </header>
                     <form method="post" action="{{ route('detail.update') }}">
