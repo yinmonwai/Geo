@@ -70,8 +70,8 @@
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="type" :value="__('Investment Type')" />
                                         <select name="type" id="type" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
-                                            <option selected value="0">Local</option>
-                                            <option value="1">Foreign</option>
+                                            <option value="0" @if($profile->type == 0) selected @endif>Local</option>
+                                            <option value="1" @if($profile->type == 1) selected @endif>Foreign</option>
                                         </select>
                                         <x-input-error class="mt-1" :messages="$errors->get('type')" />
                                     </div>
