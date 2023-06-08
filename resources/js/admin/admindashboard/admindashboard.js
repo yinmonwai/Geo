@@ -127,28 +127,16 @@ option && myChart.setOption(option);
 permitTypeOption && myChart2.setOption(permitTypeOption);
 
 //sector
+var sectorInfo = JSON.parse(document.getElementById('sector_info').textContent);
 var chartDomSector = document.getElementById('sectorChart');
 var myChartSector = echarts.init(chartDomSector);
 var sectorOption;
-
+var sector_name = [];
 sectorOption = {
     dataset: [
         {
             dimensions: ['sectors', 'companies'],
-            source: [
-                ['Sector 1', 41],
-                ['Sector 2', 20],
-                ['Sector 3', 52],
-                ['Sector 4', 37],
-                ['Sector 5', 25],
-                ['Sector 6', 19],
-                ['Sector 7', 71],
-                ['Sector 8', 36],
-                ['Sector 9', 67],
-                ['Sector 10', 67],
-                ['Sector 11', 67],
-                ['Sector 12', 67]
-            ]
+            source: sectorInfo,
         },
         {
             transform: {
@@ -180,7 +168,9 @@ sectorOption = {
             textStyle: {
                 fontFamily: 'Arial'
             }
-        }
+        },
+        minInterval: 1,
+        max: Math.max(...sectorInfo.map((v) => v[1] + 1)),
     },
     tooltip: {
         textStyle: {
@@ -298,3 +288,80 @@ lineChartOption = {
 };
 
 lineChartOption && myChartLine.setOption(lineChartOption);
+
+//foreign country
+var chartDomCountry = document.getElementById('foreignChart');
+var myChartCountry = echarts.init(chartDomCountry);
+var CountryOption;
+
+CountryOption = {
+    dataset: [
+        {
+            dimensions: ['countries', 'companies'],
+            source: [
+                ['Country 1', 41],
+                ['Country 2', 20],
+                ['Country 3', 52],
+                ['Country 4', 37],
+                ['Country 5', 25],
+                ['Country 6', 19],
+                ['Country 7', 71],
+                ['Country 8', 36],
+                ['Country 9', 67],
+                ['Country 10', 67],
+                ['Country 11', 67],
+                ['Country 12', 67]
+            ]
+        },
+        {
+            transform: {
+                type: 'sort',
+                config: { dimension: 'companies', order: 'asc' }
+            }
+        }
+    ],
+    yAxis: {
+        type: 'category',
+        axisLabel: {
+            interval: 0,
+            textStyle: {
+                fontFamily: 'Arial'
+            }
+        },
+        name: 'Country',
+        nameTextStyle: {
+            fontFamily: 'Arial'
+        }
+    },
+    xAxis: {
+        name: 'Companies',
+        nameTextStyle: {
+            fontFamily: 'Arial'
+        },
+        axisLabel: {
+            textStyle: {
+                fontFamily: 'Arial'
+            }
+        }
+    },
+    tooltip: {
+        textStyle: {
+            fontFamily: 'Arial'
+        }
+    },
+    series: [
+        {
+            type: 'bar',
+            encode: { y: 'countries', x: 'companies' },
+            datasetIndex: 0,
+            itemStyle: {
+                color: function (params) {
+                    var colors = ['#6610f2', '#ffbf00', '#f6e84e', '#E91E63', '#f5460c', '#6610f3', '#ffbf05', '#f6e84f', '#E91E66', '#f5460d', '#E91E68', '#f5460e'];
+                    return colors[params.dataIndex % colors.length];
+                }
+            }
+        }
+    ]
+};
+
+CountryOption && myChartCountry.setOption(CountryOption);

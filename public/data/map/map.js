@@ -76,7 +76,7 @@ var factoryGroup = L.geoJSON({
                 fillOpacity: 0.1
             }
         });
-        feature.properties.searchFactories = feature.properties.name + ', ' + feature.properties.sector + ', ' + feature.properties.type + ', ' + feature.properties.company_reg_no;
+        feature.properties.searchFactories = feature.properties.company_name + ', ' + feature.properties.sector + ', ' + feature.properties.type + ', ' + feature.properties.company_reg_no;
     }
 });
 map.addLayer(factoryGroup);
@@ -457,6 +457,7 @@ $(".searchBtn").click(function () {
     var fsector = $('#sel2').val()
     var fdistrict = $('#sel3').val()
     var ftownship = $('#sel4').val()
+    var fbusinesszone = $('#sel5').val()
     var data = [];
     $.each($(".multiSelect option:selected"), function () {
         data.push($(this).val());
@@ -469,7 +470,7 @@ $(".searchBtn").click(function () {
     $.ajax({
         url: '/filter',
         method: 'GET',
-        data: {"formOfInvest":fformOfInvest, "sector":fsector, "district":fdistrict, "township":ftownship},
+        data: {"formOfInvest":fformOfInvest, "sector":fsector, "district":fdistrict, "township":ftownship, 'businesszone':fbusinesszone},
         success: function (res) {
             // Process the data
             const features = res.map(function (profile) {

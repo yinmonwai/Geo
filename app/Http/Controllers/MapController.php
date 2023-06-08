@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Businesszone;
 use App\Models\District;
 use App\Models\Profile;
 use App\Models\Sector;
@@ -19,7 +20,8 @@ class MapController extends Controller
         $sectors = Sector::all();
         $districts = District::where('region_id', 13)->get();
         $formOfInvests = FormOfInvest::whereIn('id', [1,2,4])->get();
-        return view('admin.map.map', compact('districts', 'sectors', 'formOfInvests'));
+        $businesszones = Businesszone::where('region_id', 13)->get();
+        return view('admin.map.map', compact('districts', 'sectors', 'formOfInvests', 'businesszones'));
     }
 
     public function township(Request $request){
@@ -32,7 +34,8 @@ class MapController extends Controller
         ->when($request->formOfInvest, fn($query, $value) => $query->whereIn('form_of_invest_id', $value))
         ->when($request->sector, fn($query, $value) => $query->whereIn('sector_id', $value))
         ->when($request->district, fn ($query, $value) => $query->whereIn('district_id', $value))
-        ->when($request->township, fn ($query, $value) => $query->whereIn('township_id', $value))->with('permit_type', 'form_of_invest', 'country','region', 'districts', 'townships', 'businesszone', 'landtype', 'sector')
+        ->when($request->township, fn ($query, $value) => $query->whereIn('township_id', $value))
+        ->when($request->businesszone, fn($query, $value) => $query->whereIn('businesszone_id', $value))->with('permit_type', 'form_of_invest', 'country','region', 'districts', 'townships', 'businesszone', 'landtype', 'sector')
         ->get();
     }
 }

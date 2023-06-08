@@ -26,10 +26,9 @@ class RegionSeeder extends Seeder
 
         $all = getcsv(__DIR__.'/regions.csv');
         array_shift($all);
-        $translations = collect(['regions', 'districts', 'townships'])
-            ->flatMap(fn ($n) => getcsv(__DIR__.'/'.$n.'_translation.csv'))
-            ->mapWithKeys(fn ($k) => [$k[0] => $k[1]]);
-        $t = fn ($k, $r = '') => Str::of($translations->get($k))->remove($r, false)->trim();
+        $get = fn ($n) => collect(getcsv(__DIR__.'/'.$n.'_translation.csv'))->mapWithKeys(fn ($v) => [$v[0] => $v[1]]);
+        $translations = collect(['regions', 'districts', 'townships'])->mapWithKeys(fn ($n) => [$n => $get($n)]);
+        $t = fn ($k, $r) => Str::of($translations->get($r)->get($k))->trim() ?? $k;
 
         $keyed_zones = json_decode(file_get_contents(__DIR__.'/business_zones.json'));
 

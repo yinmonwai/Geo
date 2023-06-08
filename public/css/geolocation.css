@@ -68,7 +68,7 @@
     flex-direction: row;
 }
 .selectContainer .multiselect-dropdown{
-    width: 16% !important;
+    width: 12.5% !important;
 }
 .selectContainer{
     position: fixed;

@@ -87,7 +87,7 @@
                                 </div>
                                 <div class="flex flex-row mt-2">
                                     <div class="w-full">
-                                        <x-input-label for="geolocation" :value="__('Geolocation')" />
+                                        <x-input-label for="geolocation" :value="__('Geolocation (Latitude, Longitude)')" />
                                         <x-text-input style="width: 98%;" id="geolocation" name="geolocation" type="text" class="mt-1" id="default_size" :value="old('geolocation')" required autofocus autocomplete="geolocation" />
                                         <x-input-error class="mt-1" :messages="$errors->get('geolocation')" />
                                     </div>

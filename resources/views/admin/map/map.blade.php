@@ -3,7 +3,7 @@
     <div id="map">
         <div class="leaflet-control coordinate font-arial text-red-600"></div>
         <div class="wrapper">
-            <div class="leaflet-control p-7 p-4 sm:p-8 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-4/5 mx-auto hidden">
+            <div class="leaflet-control p-7 p-4 sm:p-8 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-11/12 mx-auto hidden">
                 <div class="selectContainer vertical-center">
                     <label class="mx-1 font-semibold text-sm font-arial text-gray-700" for="">Type</label>
                     <select class="multiSelect block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-300 focus:ring-lime-600 rounded-md shadow-sm" id="sel1" multiple
@@ -21,9 +21,9 @@
                         multiselect-select-all="true"
                         multiselect-max-items="1"
                     >
-                    @foreach ($sectors as $sector)
-                        <option value="{{$sector->id}}">{{$sector->name}}</option>
-                    @endforeach
+                        @foreach ($sectors as $sector)
+                            <option value="{{$sector->id}}">{{$sector->name}}</option>
+                        @endforeach
                     </select>
                     <label class="mx-1 font-semibold text-sm font-arial text-gray-700" for="">District</label>
                     <select class="multiSelect" id="sel3" multiple
@@ -31,9 +31,9 @@
                         multiselect-select-all="true"
                         multiselect-max-items="1"
                     >
-                    @foreach ($districts as $district)
-                        <option value="{{$district->id}}">{{$district->name}}</option>
-                    @endforeach
+                        @foreach ($districts as $district)
+                            <option value="{{$district->id}}">{{$district->name}}</option>
+                        @endforeach
                     </select>
                     <label class="mx-1 font-semibold text-sm font-arial text-gray-700" for="">Township</label>
                     <select class="multiSelect" id="sel4" multiple
@@ -41,6 +41,16 @@
                         multiselect-select-all="true"
                         multiselect-max-items="1"
                     >
+                    </select>
+                    <label class="mx-1 font-semibold text-sm font-arial text-gray-700" for="">Zones</label>
+                    <select class="multiSelect" id="sel5" multiple
+                        multiselect-search="true"
+                        multiselect-select-all="true"
+                        multiselect-max-items="1"
+                    >
+                        @foreach ($businesszones as $businesszone)
+                            <option value="{{$businesszone->id}}">{{$businesszone->name}}</option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="searchContainer vertical-center">
