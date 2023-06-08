@@ -200,7 +200,7 @@ var lineChartOption;
 lineChartOption = {
     dataset: [
         {
-            dimensions: ['Year', 'Income'],
+            dimensions: ['Year', 'Companies'],
             source: [
                 { 'Year': 1950 },
                 { 'Year': 1960 },
@@ -236,7 +236,7 @@ lineChartOption = {
         }
     ],
     title: {
-        text: 'Investor Companies Since 1950',
+        text: 'Investor Companies Since ' + Math.min(...years),
         textStyle: {
             fontFamily: 'Arial'
         }
@@ -250,7 +250,7 @@ lineChartOption = {
     xAxis: {
         type: 'category',
         nameLocation: 'middle',
-        data: ['1950', '1960', '1970', '1980', '1990', '2000', '2010', '2020'],
+        data: years,
         axisLabel: {
             textStyle: {
                 fontFamily: 'Arial'
@@ -261,7 +261,7 @@ lineChartOption = {
         }
     },
     yAxis: {
-        name: 'Income',
+        name: 'Companies',
         axisLabel: {
             textStyle: {
                 fontFamily: 'Arial'
@@ -278,11 +278,11 @@ lineChartOption = {
             showSymbol: false,
             encode: {
                 x: 'Year',
-                y: 'Income',
+                y: 'Companies',
                 itemName: 'Year',
-                tooltip: ['Income']
+                tooltip: ['Companies']
             },
-            data: [100, 200, 800, 770, 500, 600, 700, 1000]
+            data: by_year,
         },
     ]
 };
@@ -298,20 +298,7 @@ CountryOption = {
     dataset: [
         {
             dimensions: ['countries', 'companies'],
-            source: [
-                ['Country 1', 41],
-                ['Country 2', 20],
-                ['Country 3', 52],
-                ['Country 4', 37],
-                ['Country 5', 25],
-                ['Country 6', 19],
-                ['Country 7', 71],
-                ['Country 8', 36],
-                ['Country 9', 67],
-                ['Country 10', 67],
-                ['Country 11', 67],
-                ['Country 12', 67]
-            ]
+            source: by_country,
         },
         {
             transform: {
