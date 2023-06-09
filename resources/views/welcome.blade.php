@@ -105,7 +105,7 @@
                                 <h2 class="mt-6 text-xl font-semibold text-gray-700 text-white">About Geolocation</h2>
 
                                 <p class="mt-4 text-gray-400 text-sm leading-relaxed">
-                                    A geolocation web application is a tool that utilizes latitude and longitude coordinates to display locations on a map. It allows users to input specific coordinates and visualize them for various purposes, such as tracking assets, planning routes, or analyzing geographical data.
+                                    Geolocation is for utilizes latitude and longitude coordinates to display locations on a map. It allows users to input specific coordinates and visualize them for various purposes, such as tracking assets, planning routes, or analyzing geographical data.
                                 </p>
                             </div>
                         </div>
