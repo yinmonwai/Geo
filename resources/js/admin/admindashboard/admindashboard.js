@@ -245,6 +245,21 @@ lineChartOption = {
         trigger: 'axis',
         textStyle: {
             fontFamily: 'Arial'
+        },
+        formatter: function(params) {
+            // params variable contains information about the hovered data points
+            var year = params[0].name; // Year value
+            var companies = params[0].value; // Companies value
+
+            // Customize the tooltip content based on your needs
+            var tooltipContent = `
+            Year: <strong class="arial">${year}</strong><br>
+            Companies: <strong>${companies}</strong><br>
+            Local:<strong></strong><br>
+            Foreign:<strong></strong><br>
+            Joint Venture:<strong></strong>`
+
+            return tooltipContent;
         }
     },
     xAxis: {

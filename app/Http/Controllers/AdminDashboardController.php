@@ -16,8 +16,9 @@ class AdminDashboardController extends Controller
 
         // one time use relation
         Country::resolveRelationUsing('userdatas', fn (Country $self) => $self->hasMany(Userdata::class));
-        $country_data = Country::withCount('userdatas')
-            ->get();
+
+        $country_data = Country::withCount('userdatas')->get();
+
         $by_country = $country_data
             ->filter(fn ($v) => $v->userdatas_count)
             ->sortBy('userdatas_count')
@@ -28,6 +29,7 @@ class AdminDashboardController extends Controller
             ->groupByRaw('permit_year')
             ->orderBy('permit_year')
             ->get();
+
         $min_year = $year_data->min('permit_year');
         $max_year = now()->year; // $year_data->max('permit_year');
         $years = range($min_year, $max_year);
