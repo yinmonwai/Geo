@@ -201,12 +201,12 @@ $(document).ready(function () {
                 </div>
                 `);
                 $('#director_error').html('');
-                $('#director_name').val(response.name);
-                $('#director_passport_nrc').val(response.passport_nrc);
-                $('#director_address').val(response.address);
-                $('#director_phone').val(response.phone);
-                $('#director_email').val(response.email);
-                $('#director_nationality_id').val(response.nationality_id);
+                $('#director_name').val(response.director.name);
+                $('#director_passport_nrc').val(response.director.passport_nrc);
+                $('#director_address').val(response.director.address);
+                $('#director_phone').val(response.director.phone);
+                $('#director_email').val(response.director.email);
+                $('#director_nationality_id').val(response.director.nationality_id);
                 directorRender();
             },
             error: function (jqXHR, textStatus, errorThrown) {
@@ -407,13 +407,13 @@ $(document).ready(function () {
                 </div>
                 `);
                 $('#shareholder_error').html('');
-                $('#shareholder_name').val(response.name);
-                $('#shareholder_designation').val(response.designation);
-                $('#shareholder_passport_nrc').val(response.passport_nrc);
-                $('#shareholder_address').val(response.address);
-                $('#shareholder_phone').val(response.phone);
-                $('#shareholder_email').val(response.email);
-                $('#shareholder_nationality_id').val(response.nationality_id);
+                $('#shareholder_name').val(response.shareholder.name);
+                $('#shareholder_designation').val(response.shareholder.designation);
+                $('#shareholder_passport_nrc').val(response.shareholder.passport_nrc);
+                $('#shareholder_address').val(response.shareholder.address);
+                $('#shareholder_phone').val(response.shareholder.phone);
+                $('#shareholder_email').val(response.shareholder.email);
+                $('#shareholder_nationality_id').val(response.shareholder.nationality_id);
                 shareholderRender();
             },
             error: function (jqXHR, textStatus, errorThrown) {
