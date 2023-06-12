@@ -37,14 +37,24 @@ class DashboardController extends Controller
      */
     public function update(DashboardUpdateRequest $request)
     {
-        $profile = $request->user()->profile();
+        $validatedData = $request->validated();
 
-        $profile->update(array_merge($request->validated(), [ //need to use arrray_merge cuz update only accept one param with array.
+        if ($validatedData['form_of_invest_id'] == 1) {
+            $validatedData['local_invest'] = 100;
+            $validatedData['foreign_invest'] = 0;
+        }else if ($validatedData['form_of_invest_id'] == 2) {
+            $validatedData['local_invest'] = 0;
+            $validatedData['foreign_invest'] = 100;
+        }
+
+        $profile = $request->user()->profile();
+        $profile->update(array_merge($validatedData, [
             'commercial_date' => $request->commercial_date,
         ]));
 
         return redirect()->route('dashboard.update')->with('message', 'Company Information is added successfully!');
     }
+
     //director
     public function director_fetch(){
         $directors = Director::with('nationality')->paginate(5);

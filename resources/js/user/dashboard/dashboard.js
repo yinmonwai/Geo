@@ -1,26 +1,52 @@
-$(document).ready(function() {
-    $('#dash-close').click(function() {
+$(document).ready(function () {
+    $('#dash-close').click(function () {
         $('#dash-msg').slideUp(400);
     });
 
-    $('#form_of_invest_id').change(function(){
+    $('#form_of_invest_id').change(function () {
         var FOI = $(this).val();
-        if(FOI == 1){
-            $('#local_invest').val(100);
+        if (FOI == 1) {
+            $('#local_invest').val(0);
             $('#foreign_invest').val(0);
             $('#local_invest_div, #foreign_invest_div').addClass('hidden');
-        }else if(FOI == 2){
+        } else if (FOI == 2) {
             $('#local_invest').val(0);
-            $('#foreign_invest').val(100);
+            $('#foreign_invest').val(0);
             $('#local_invest_div, #foreign_invest_div').addClass('hidden');
-        }else if (FOI == 4){
+        } else if (FOI == 4) {
             $('#local_invest_div, #foreign_invest_div').removeClass('hidden');
-        }else{
-            $('#local_invest').val('');
-            $('#foreign_invest').val('');
+        } else {
+            $('#local_invest').val(0);
+            $('#foreign_invest').val(0);
             $('#local_invest_div, #foreign_invest_div').addClass('hidden');
         }
     }).change();
+
+    $('#local_invest').on('input', function () {
+        var localInvest = parseInt($(this).val());
+        var maxInvest = 100;
+
+        if (localInvest > maxInvest) {
+            localInvest = maxInvest;
+            $(this).val(localInvest);
+        }
+
+        var foreignInvest = maxInvest - localInvest;
+        $('#foreign_invest').val(foreignInvest);
+    });
+
+    $('#foreign_invest').on('input', function () {
+        var foreignInvest = parseInt($(this).val());
+        var maxInvest = 100;
+
+        if (foreignInvest > maxInvest) {
+            foreignInvest = maxInvest;
+            $(this).val(foreignInvest);
+        }
+
+        var localInvest = maxInvest - foreignInvest;
+        $('#local_invest').val(localInvest);
+    });
 
     $.ajaxSetup({
         headers: {
@@ -28,26 +54,26 @@ $(document).ready(function() {
         }
     });
     //director
-    $('#director-del-close').click(function() {
+    $('#director-del-close').click(function () {
         $('#director-del-msg').slideUp(400);
     });
 
-    $(document).on('click','.director_pagination a', function(e){
+    $(document).on('click', '.director_pagination a', function (e) {
         e.preventDefault();
         let directorpage = $(this).attr('href').split('page=')[1]
         director_record(directorpage)
     });
 
-    function director_record(directorpage){
+    function director_record(directorpage) {
         $.ajax({
             url: "/director-paginate?page=" + directorpage,
-            success:function(res){
+            success: function (res) {
                 $('.director_table_data').html(res);
             }
         });
     }
     //Search
-    $(document).on('click', '#directorSearch', function(e){
+    $(document).on('click', '#directorSearch', function (e) {
         e.preventDefault();
         var input, filter, table, tr, i;
         input = document.getElementById("directorInput");
@@ -78,17 +104,17 @@ $(document).ready(function() {
         }
     });
     //modal close
-    $('#director_close, #director-close-btn').on('click', function(){
+    $('#director_close, #director-close-btn').on('click', function () {
         $('#director-modal').hide();
         $('.director_form')[0].reset();
         $('#director_message, #director_error').html('');
     });
     //add
-    $(document).on('click', '#director_add', function(){
+    $(document).on('click', '#director_add', function () {
         $('#director_save').removeClass('hidden');
         $('#director_update').addClass('hidden');
         $('#director-modal').show();
-        $('#director_save').on('click', function(){
+        $('#director_save').on('click', function () {
             var form = document.getElementById('director_form_id');
             var formData = new FormData(form);
             $.ajax({
@@ -97,7 +123,7 @@ $(document).ready(function() {
                 data: formData,
                 processData: false,
                 contentType: false,
-                success: function(response) {
+                success: function (response) {
                     $('#director_message').html(`
                     <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
                         <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
@@ -111,7 +137,7 @@ $(document).ready(function() {
                     $('.director_form')[0].reset();
                     directorRender();
                 },
-                error: function(jqXHR, textStatus, errorThrown) {
+                error: function (jqXHR, textStatus, errorThrown) {
                     if (jqXHR.status == 422) {
                         var errorResponse = JSON.parse(jqXHR.responseText);
                         $('#director_message').html('');
@@ -133,7 +159,7 @@ $(document).ready(function() {
         });
     });
     //edit
-    $(document).on('click','.director_edit', function(){
+    $(document).on('click', '.director_edit', function () {
         $('#director_update').removeClass('hidden');
         $('#director_save').addClass('hidden');
         var director_id = $(this).val();
@@ -141,7 +167,7 @@ $(document).ready(function() {
         $.ajax({
             method: 'GET',
             url: '/director/' + director_id,
-            success:function(res){ //res is the return value from controller
+            success: function (res) { //res is the return value from controller
                 console.log(res);
                 $('#director_name').val(res.name);
                 $('#director_passport_nrc').val(res.passport_nrc);
@@ -154,17 +180,17 @@ $(document).ready(function() {
             }
         })
     });
-    $('#director_update').on('click', function(){
+    $('#director_update').on('click', function () {
         var director_id = $(this).val();
         var form = document.getElementById('director_form_id');
         var formData = new FormData(form);
         $.ajax({
             method: 'POST',
-            url: '/director-update/'+ director_id,
+            url: '/director-update/' + director_id,
             data: formData,
             processData: false,
             contentType: false,
-            success: function(response) {
+            success: function (response) {
                 $('#director_message').html(`
                 <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
                     <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
@@ -183,7 +209,7 @@ $(document).ready(function() {
                 $('#director_nationality_id').val(response.nationality_id);
                 directorRender();
             },
-            error: function(jqXHR, textStatus, errorThrown) {
+            error: function (jqXHR, textStatus, errorThrown) {
                 if (jqXHR.status == 422) {
                     var errorResponse = JSON.parse(jqXHR.responseText);
                     $('#director_message').html('');
@@ -203,25 +229,25 @@ $(document).ready(function() {
             }
         });
     });
-    function directorRender(){
+    function directorRender() {
         $.ajax({
             method: 'GET',
             url: '/fetch-directors',
-            success: function(res){
+            success: function (res) {
                 $('.director_table_data').html(res);
             }
         });
     };
     //delete
-    $(document).on('click', '#director_delete', function(e){
+    $(document).on('click', '#director_delete', function (e) {
         const d_id = $(this).val();
         e.preventDefault()
         $('#reject_modal').show();
-        $('#yes1_btn').click(function(){
+        $('#yes1_btn').click(function () {
             $.ajax({
                 method: 'DELETE',
-                url: '/director-delete/'+ d_id,
-                success:function(res){
+                url: '/director-delete/' + d_id,
+                success: function (res) {
                     $('#director-del-msg').show();
                     $('.director_del_alert').html(res.message);
                     $('#reject_modal').hide();
@@ -230,31 +256,31 @@ $(document).ready(function() {
             });
         });
 
-        $('#no1_btn, #no1_icon').click(function(){
+        $('#no1_btn, #no1_icon').click(function () {
             $('#reject_modal').hide();
         });
     });
 
     //shareholder
-    $('#shareholder-del-close').click(function() {
+    $('#shareholder-del-close').click(function () {
         $('#shareholder-del-msg').slideUp(400);
     });
 
-    $(document).on('click','.shareholder_pagination a', function(e){
+    $(document).on('click', '.shareholder_pagination a', function (e) {
         e.preventDefault();
         let shareholderpage = $(this).attr('href').split('page=')[1]
         shareholder_record(shareholderpage)
     });
 
-    function shareholder_record(shareholderpage){
+    function shareholder_record(shareholderpage) {
         $.ajax({
             url: "/shareholder-paginate?page=" + shareholderpage,
-            success:function(res){
+            success: function (res) {
                 $('.shareholder_table_data').html(res);
             }
         })
     }
-    $(document).on('click', '#shareholderSearch', function(e){
+    $(document).on('click', '#shareholderSearch', function (e) {
         e.preventDefault();
         var shareholder_input, shareholder_filter, shareholder_table, shareholder_tr, shareholder_i;
         shareholder_input = document.getElementById("shareholderInput");
@@ -283,17 +309,17 @@ $(document).ready(function() {
         }
     });
     //modal close
-    $('#shareholder_close, #shareholder-close-btn').on('click', function(){
+    $('#shareholder_close, #shareholder-close-btn').on('click', function () {
         $('#shareholder-modal').hide();
         $('.shareholder_form')[0].reset();
         $('#shareholder_message, #shareholder_error').html('');
     });
     //add
-    $(document).on('click', '#shareholder_add', function(){
+    $(document).on('click', '#shareholder_add', function () {
         $('#shareholder_save').removeClass('hidden');
         $('#shareholder_update').addClass('hidden');
         $('#shareholder-modal').show();
-        $('#shareholder_save').on('click', function(){
+        $('#shareholder_save').on('click', function () {
             var form = document.getElementById('shareholder_form_id');
             var formData = new FormData(form);
             $.ajax({
@@ -302,7 +328,7 @@ $(document).ready(function() {
                 data: formData,
                 processData: false,
                 contentType: false,
-                success: function(response) {
+                success: function (response) {
                     $('#shareholder_message').html(`
                     <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
                         <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
@@ -316,7 +342,7 @@ $(document).ready(function() {
                     $('.shareholder_form')[0].reset();
                     shareholderRender();
                 },
-                error: function(jqXHR, textStatus, errorThrown) {
+                error: function (jqXHR, textStatus, errorThrown) {
                     if (jqXHR.status == 422) {
                         var errorResponse = JSON.parse(jqXHR.responseText);
                         $('#shareholder_message').html('');
@@ -337,8 +363,8 @@ $(document).ready(function() {
             });
         });
     });
-     //edit
-    $(document).on('click','.shareholder_edit', function(){
+    //edit
+    $(document).on('click', '.shareholder_edit', function () {
         $('#shareholder_update').removeClass('hidden');
         $('#shareholder_save').addClass('hidden');
         var shareholder_id = $(this).val();
@@ -346,7 +372,7 @@ $(document).ready(function() {
         $.ajax({
             method: 'GET',
             url: '/shareholder/' + shareholder_id,
-            success:function(res){ //res is the return value from controller
+            success: function (res) { //res is the return value from controller
                 console.log(res);
                 $('#shareholder_name').val(res.name);
                 $('#shareholder_designation').val(res.designation);
@@ -360,17 +386,17 @@ $(document).ready(function() {
             }
         })
     });
-    $('#shareholder_update').on('click', function(){
+    $('#shareholder_update').on('click', function () {
         var shareholder_id = $(this).val();
         var form = document.getElementById('shareholder_form_id');
         var formData = new FormData(form);
         $.ajax({
             method: 'POST',
-            url: '/shareholder-update/'+ shareholder_id,
+            url: '/shareholder-update/' + shareholder_id,
             data: formData,
             processData: false,
             contentType: false,
-            success: function(response) {
+            success: function (response) {
                 $('#shareholder_message').html(`
                 <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
                     <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
@@ -390,7 +416,7 @@ $(document).ready(function() {
                 $('#shareholder_nationality_id').val(response.nationality_id);
                 shareholderRender();
             },
-            error: function(jqXHR, textStatus, errorThrown) {
+            error: function (jqXHR, textStatus, errorThrown) {
                 if (jqXHR.status == 422) {
                     var errorResponse = JSON.parse(jqXHR.responseText);
                     $('#director_message').html('');
@@ -412,16 +438,16 @@ $(document).ready(function() {
     });
 
     //delete
-    $(document).on('click', '#shareholder_delete', function(e){
+    $(document).on('click', '#shareholder_delete', function (e) {
         const s_id = $(this).val();
         console.log(s_id);
         e.preventDefault()
         $('#reject_modal').show();
-        $('#yes1_btn').click(function(){
+        $('#yes1_btn').click(function () {
             $.ajax({
                 method: 'DELETE',
-                url: '/shareholder-delete/'+ s_id,
-                success:function(res){
+                url: '/shareholder-delete/' + s_id,
+                success: function (res) {
                     $('#reject_modal').hide();
                     $('#shareholder-del-msg').show();
                     $('.shareholder_del_alert').html(res.message);
@@ -431,16 +457,16 @@ $(document).ready(function() {
 
         });
 
-        $('#no1_btn, #no1_icon').click(function(){
+        $('#no1_btn, #no1_icon').click(function () {
             $('#reject_modal').hide();
         });
     });
 
-    function shareholderRender(){
+    function shareholderRender() {
         $.ajax({
             method: 'GET',
             url: '/fetch-shareholders',
-            success: function(res){
+            success: function (res) {
                 $('.shareholder_table_data').html(res);
             }
         });
