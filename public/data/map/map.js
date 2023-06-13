@@ -171,10 +171,40 @@ var coordinate = document.getElementsByClassName('coordinate');
 map.on('mousemove', function (e) {
     coordinate[0].innerHTML = '<strong>' + 'Lattitude: ' + e.latlng.lat + ', ' + 'Longitude: ' + e.latlng.lng + '</strong>';
 });
+
+var selectedColor;
+$('#colorPicker').on('click', function(e){
+    e.stopPropagation();
+    map.doubleClickZoom.disable();
+});
+$(document).on('input', '#colorPicker', function(event) {
+    console.log('this is input');
+    event.stopPropagation();
+    map.doubleClickZoom.disable();
+    selectedColor = $(this).val();
+    console.log('Selected color:', selectedColor);
+    country.setStyle({
+        color: selectedColor,
+        fillColor: selectedColor
+    });
+    stateandregion.setStyle({
+        color: selectedColor,
+        fillColor: selectedColor
+    })
+    district.setStyle({
+        color: selectedColor,
+        fillColor: selectedColor
+    });
+    township.setStyle({
+        color: selectedColor,
+        fillColor: selectedColor
+    })
+});
+
 var country = L.geoJSON(countrylayer, {
     style: {
-        color: "#19fadc",
-        fillColor: "#19fadc",
+        color: selectedColor,
+        fillColor: selectedColor,
     }
 }).bindTooltip('<b>Myanmar</b>');
 
@@ -187,8 +217,8 @@ var district = L.geoJSON(districtlayer, {
     },
     style: {
         stroke: true,
-        color: "#de0218",
-        fillColor: "#de0218",
+        color: selectedColor,
+        fillColor: selectedColor,
     }
 });
 
@@ -201,8 +231,8 @@ var stateandregion = L.geoJSON(stateandregionlayer, {
     },
     style: {
         stroke: true,
-        color: "#9906d4",
-        fillColor: "#9906d4",
+        color: selectedColor,
+        fillColor: selectedColor,
     }
 });
 
@@ -216,8 +246,8 @@ var township = L.geoJSON(townshiplayer, {
         layer.bindTooltip("<b>" + feature.properties.TS + "</b>");
     },
     style: {
-        color: "#02de15",
-        fillColor: "#02de15",
+        color: selectedColor,
+        fillColor: selectedColor,
         stroke: true,
     }
 });

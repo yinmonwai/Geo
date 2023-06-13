@@ -101,10 +101,14 @@
                     <button type="button" id="Township" class="inline-flex items-center px-4 py-2 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-blue-700 border-blue-600 text-white hover:text-white hover:bg-blue-600 focus:ring-blue-500 focus:text-white">
                         Township
                     </button>
+                    <div class="inline-flex items-center px-4 py-2 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-green-600 border-green-500 text-white hover:text-white hover:bg-green-500 focus:ring-green-400 focus:text-white">
+                        <label for="colorPicker" class="mr-2">Color</label>
+                        <input type="color" id="colorPicker" class="w-8 h-8 p-0">
+                    </div>
                     <button type="button" id="Clear" class="inline-flex items-center px-4 py-2 text-sm font-medium border-t border-b rounded-r-md focus:z-10 focus:ring-2 bg-red-700 border-red-600 text-white hover:text-white hover:bg-red-600 focus:ring-blue-500 focus:text-white">
                         Clear
                     </button>
-                  </div>
+                </div>
             </div>
                 @include('admin.map.map_modal')
         </div>
