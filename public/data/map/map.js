@@ -178,7 +178,6 @@ $('#colorPicker').on('click', function(e){
     map.doubleClickZoom.disable();
 });
 $(document).on('input', '#colorPicker', function(event) {
-    console.log('this is input');
     event.stopPropagation();
     map.doubleClickZoom.disable();
     selectedColor = $(this).val();
