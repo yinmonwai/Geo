@@ -87,30 +87,54 @@
                     </button>
                 </div>
             </div>
-            <div class="leaflet-control btn_container">
+            <div id="iconSize" class="flex items-center justify-center space-x-4 leaflet-control bg-gray-900 h-12 w-1/3 mx-auto rounded-3xl shadow-md">
+                <label for="iconSize" class="block text-white text-sm font-semibold font-arail">Icon Size</label>
+                <div class="flex items-center icon_size">
+                    <input type="radio" id="small" name="size" value="[40, 40]" class="sr-only">
+                    <label for="small" class="inline-flex items-center justify-center w-8 h-8 border rounded-full border-greenprimary cursor-pointer hover:bg-green-400 hover:border-green-400 bg-greenprimary transition duration-300">
+                        <span class="text-white text-sm">S</span>
+                    </label>
+                    <span class="text-gray-300 text-xs ml-1 font-arial">Small</span>
+                </div>
+                <div class="flex items-center icon_size">
+                    <input type="radio" id="medium" name="size" value="[50, 50]" class="sr-only" checked>
+                    <label for="medium" class="inline-flex items-center justify-center w-8 h-8 border rounded-full border-greenprimary cursor-pointer hover:bg-green-400 hover:border-green-400 bg-greenprimary transition duration-300">
+                        <span class="text-white text-sm">M</span>
+                    </label>
+                    <span class="text-gray-300 text-xs ml-1 font-arial">Medium</span>
+                </div>
+                <div class="flex items-center icon_size">
+                    <input type="radio" id="large" name="size" value="[60, 60]" class="sr-only">
+                    <label for="large" class="inline-flex items-center justify-center w-8 h-8 border rounded-full border-greenprimary cursor-pointer hover:bg-green-400 hover:border-green-400 bg-greenprimary transition duration-300">
+                        <span class="text-white text-sm">L</span>
+                    </label>
+                    <span class="text-gray-300 text-xs ml-1 font-arial">Large</span>
+                </div>
+            </div>
+            <div class="leaflet-control btn_container mt-2">
                 <div class="inline-flex rounded-md shadow-sm" role="group">
-                    <button type="button" id="Country" class="inline-flex items-center px-4 py-2 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-blue-700 border-blue-600 text-white hover:text-white hover:bg-blue-600 focus:ring-blue-500 focus:text-white rounded-l-lg">
+                    <button type="button" id="Country" class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-blue-700 border-blue-600 text-white hover:text-white hover:bg-blue-600 focus:ring-blue-500 focus:text-white rounded-l-lg">
                         Country
                     </button>
-                    <button type="button" id="State" class="inline-flex items-center px-4 py-2 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-blue-700 border-blue-600 text-white hover:text-white hover:bg-blue-600 focus:ring-blue-500 focus:text-white">
+                    <button type="button" id="State" class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-blue-700 border-blue-600 text-white hover:text-white hover:bg-blue-600 focus:ring-blue-500 focus:text-white">
                         State & Region
                     </button>
-                    <button type="button" id="District" class="inline-flex items-center px-4 py-2 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-blue-700 border-blue-600 text-white hover:text-white hover:bg-blue-600 focus:ring-blue-500 focus:text-white">
+                    <button type="button" id="District" class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-blue-700 border-blue-600 text-white hover:text-white hover:bg-blue-600 focus:ring-blue-500 focus:text-white">
                         District
                     </button>
-                    <button type="button" id="Township" class="inline-flex items-center px-4 py-2 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-blue-700 border-blue-600 text-white hover:text-white hover:bg-blue-600 focus:ring-blue-500 focus:text-white">
+                    <button type="button" id="Township" class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-blue-700 border-blue-600 text-white hover:text-white hover:bg-blue-600 focus:ring-blue-500 focus:text-white">
                         Township
                     </button>
-                    <div class="inline-flex items-center px-4 py-2 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-green-600 border-green-500 text-white hover:text-white hover:bg-green-500 focus:ring-green-400 focus:text-white">
+                    <div class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-green-600 border-green-500 text-white hover:text-white hover:bg-green-500 focus:ring-green-400 focus:text-white" id="colorDiv">
                         <label for="colorPicker" class="mr-2">Color</label>
-                        <input type="color" id="colorPicker" class="w-8 h-8 p-0">
+                        <input type="color" id="colorPicker" class="w-8 h-8 p-0" value="#2436db">
                     </div>
-                    <button type="button" id="Clear" class="inline-flex items-center px-4 py-2 text-sm font-medium border-t border-b rounded-r-md focus:z-10 focus:ring-2 bg-red-700 border-red-600 text-white hover:text-white hover:bg-red-600 focus:ring-blue-500 focus:text-white">
+                    <button type="button" id="Clear" class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b rounded-r-md focus:z-10 focus:ring-2 bg-red-700 border-red-600 text-white hover:text-white hover:bg-red-600 focus:ring-blue-500 focus:text-white">
                         Clear
                     </button>
                 </div>
             </div>
-                @include('admin.map.map_modal')
+            @include('admin.map.map_modal')
         </div>
     </div>
     <script src="/data/geofactory.js"></script>

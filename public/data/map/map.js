@@ -80,6 +80,30 @@ var factoryGroup = L.geoJSON({
     }
 });
 map.addLayer(factoryGroup);
+var selectedSize;
+$('#iconSize').on('click', function(e){
+    e.stopPropagation();
+    map.doubleClickZoom.disable();
+})
+$('input[name="size"]').on('change', function(e) {
+    selectedSize = $('input[name="size"]:checked').val();
+    $('input[name="size"]').each(function() {
+        var label = $(this).next('label');
+        if ($(this).is(':checked')) {
+            label.addClass('bg-blue-400 text-white');
+        } else {
+            label.removeClass('bg-blue-400 text-white');
+        }
+    });
+    factoryGroup.eachLayer(function(layer) {
+        var newIcon = L.icon({
+            iconUrl: '/storage/' + layer.feature.properties.icon_url,
+            iconSize: JSON.parse(selectedSize),
+            iconAnchor: [JSON.parse(selectedSize)[0] / 2, JSON.parse(selectedSize)[1] / 2]
+        });
+        layer.setIcon(newIcon);
+    });
+}).trigger('change');
 // map.on('zoomend', function () { //this is for the error of markercluster library and search library
 //     var currentZoom = map.getZoom();
 
@@ -173,7 +197,7 @@ map.on('mousemove', function (e) {
 });
 
 var selectedColor;
-$('#colorPicker').on('click', function(e){
+$('#colorDiv').on('click', function(e){
     e.stopPropagation();
     map.doubleClickZoom.disable();
 });
@@ -202,8 +226,8 @@ $(document).on('input', '#colorPicker', function(event) {
 
 var country = L.geoJSON(countrylayer, {
     style: {
-        color: selectedColor,
-        fillColor: selectedColor,
+        color: '#2436db',
+        fillColor: '#2436db',
     }
 }).bindTooltip('<b>Myanmar</b>');
 
@@ -216,8 +240,8 @@ var district = L.geoJSON(districtlayer, {
     },
     style: {
         stroke: true,
-        color: selectedColor,
-        fillColor: selectedColor,
+        color: '#2436db',
+        fillColor: '#2436db',
     }
 });
 
@@ -230,8 +254,8 @@ var stateandregion = L.geoJSON(stateandregionlayer, {
     },
     style: {
         stroke: true,
-        color: selectedColor,
-        fillColor: selectedColor,
+        color: '#2436db',
+        fillColor: '#2436db',
     }
 });
 
@@ -245,8 +269,8 @@ var township = L.geoJSON(townshiplayer, {
         layer.bindTooltip("<b>" + feature.properties.TS + "</b>");
     },
     style: {
-        color: selectedColor,
-        fillColor: selectedColor,
+        color: '#2436db',
+        fillColor: '#2436db',
         stroke: true,
     }
 });
@@ -511,8 +535,12 @@ $(".searchBtn").click(function () {
                 } else {
                     type = 'Foreign';
                 }
+                var selectedSize1
+                $('input[name="size"]').on('change', function() {
+                    selectedSize1 = $('input[name="size"]:checked').val();
+                }).trigger('change');
                 var sectorIcon = L.icon({
-                    iconSize: [50, 50],
+                    iconSize: JSON.parse(selectedSize1),
                     iconUrl: '/storage/' + profile.sector.icon,
                     iconAnchor: [25, 25],
                 });
@@ -535,6 +563,7 @@ $(".searchBtn").click(function () {
                         "businesstype": profile.businesstype_detail,
                         "sector": sectorName,
                         "icon": sectorIcon,
+                        "icon_url": profile.sector.icon,
                         'country': profile.country.name,
                         'region': profile.region.name,
                         'district': profile.districts.name,

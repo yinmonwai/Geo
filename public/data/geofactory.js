@@ -15,8 +15,12 @@ function geoajax() {
                 } else {
                     type = 'Foreign';
                 }
+                var selectedSize
+                $('input[name="size"]').on('change', function() {
+                    selectedSize = $('input[name="size"]:checked').val();
+                }).trigger('change');
                 var sectorIcon = L.icon({
-                    iconSize: [50, 50],
+                    iconSize: JSON.parse(selectedSize),
                     iconUrl: '/storage/' + profile.sector.icon,
                     iconAnchor: [25, 25],
                 });
@@ -39,6 +43,7 @@ function geoajax() {
                         "businesstype": profile.businesstype_detail,
                         "sector": sectorName,
                         "icon": sectorIcon,
+                        "icon_url": profile.sector.icon,
                         'country': profile.country.name,
                         'region': profile.region.name,
                         'district': profile.districts.name,

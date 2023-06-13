@@ -149,7 +149,10 @@ sectorOption = {
         type: 'category',
         axisLabel: {
             interval: 0,
-            rotate: 90,
+            rotate: -45,
+            formatter: function (value) {
+                return value.length > 13 ? value.substring(0, 13) + '...' : value;
+            },
             textStyle: {
                 fontFamily: 'Arial'
             }
@@ -198,43 +201,6 @@ var myChartLine = echarts.init(chartDomLine);
 var lineChartOption;
 
 lineChartOption = {
-    dataset: [
-        {
-            dimensions: ['Year', 'Companies'],
-            source: [
-                { 'Year': 1950 },
-                { 'Year': 1960 },
-                { 'Year': 1970 },
-                { 'Year': 1980 },
-                { 'Year': 1990 },
-                { 'Year': 2000 },
-                { 'Year': 2010 },
-                { 'Year': 2020 }
-            ]
-        },
-        {
-            transform: {
-                type: 'filter',
-                config: {
-                    and: [
-                        { dimension: 'Year', gte: 1950 },
-                        { dimension: 'Country', '=': 'Germany' }
-                    ]
-                }
-            }
-        },
-        {
-            transform: {
-                type: 'filter',
-                config: {
-                    and: [
-                        { dimension: 'Year', gte: 1950 },
-                        { dimension: 'Country', '=': 'France' }
-                    ]
-                }
-            }
-        }
-    ],
     title: {
         text: 'Investor Companies Since ' + Math.min(...years),
         textStyle: {
@@ -247,6 +213,7 @@ lineChartOption = {
             fontFamily: 'Arial'
         },
         formatter: function(params) {
+            console.log(params[0]);
             // params variable contains information about the hovered data points
             var year = params[0].name; // Year value
             var companies = params[0].value; // Companies value
@@ -289,7 +256,6 @@ lineChartOption = {
     series: [
         {
             type: 'line',
-            datasetId: 'dataset_since_1950_of_germany',
             showSymbol: false,
             encode: {
                 x: 'Year',
