@@ -91,21 +91,21 @@
                 <label for="iconSize" class="block text-white text-sm font-semibold font-arail">Icon Size</label>
                 <div class="flex items-center icon_size">
                     <input type="radio" id="small" name="size" value="[40, 40]" class="sr-only">
-                    <label for="small" class="inline-flex items-center justify-center w-8 h-8 border rounded-full border-greenprimary cursor-pointer hover:bg-green-400 hover:border-green-400 bg-greenprimary transition duration-300">
+                    <label for="small" class="inline-flex items-center justify-center w-8 h-8 border rounded-full border-greenprimary cursor-pointer hover:bg-green-400 hover:border-green-400 transition duration-300">
                         <span class="text-white text-sm">S</span>
                     </label>
                     <span class="text-gray-300 text-xs ml-1 font-arial">Small</span>
                 </div>
                 <div class="flex items-center icon_size">
                     <input type="radio" id="medium" name="size" value="[50, 50]" class="sr-only" checked>
-                    <label for="medium" class="inline-flex items-center justify-center w-8 h-8 border rounded-full border-greenprimary cursor-pointer hover:bg-green-400 hover:border-green-400 bg-greenprimary transition duration-300">
+                    <label for="medium" class="inline-flex items-center justify-center w-8 h-8 border rounded-full border-greenprimary cursor-pointer hover:bg-green-400 hover:border-green-400 transition duration-300">
                         <span class="text-white text-sm">M</span>
                     </label>
                     <span class="text-gray-300 text-xs ml-1 font-arial">Medium</span>
                 </div>
                 <div class="flex items-center icon_size">
                     <input type="radio" id="large" name="size" value="[60, 60]" class="sr-only">
-                    <label for="large" class="inline-flex items-center justify-center w-8 h-8 border rounded-full border-greenprimary cursor-pointer hover:bg-green-400 hover:border-green-400 bg-greenprimary transition duration-300">
+                    <label for="large" class="inline-flex items-center justify-center w-8 h-8 border rounded-full border-greenprimary cursor-pointer hover:bg-green-400 hover:border-green-400 transition duration-300">
                         <span class="text-white text-sm">L</span>
                     </label>
                     <span class="text-gray-300 text-xs ml-1 font-arial">Large</span>

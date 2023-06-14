@@ -90,9 +90,9 @@ $('input[name="size"]').on('change', function(e) {
     $('input[name="size"]').each(function() {
         var label = $(this).next('label');
         if ($(this).is(':checked')) {
-            label.addClass('bg-blue-400 text-white');
+            label.addClass('bg-greenprimary');
         } else {
-            label.removeClass('bg-blue-400 text-white');
+            label.removeClass('bg-greenprimary');
         }
     });
     factoryGroup.eachLayer(function(layer) {
@@ -258,7 +258,6 @@ var stateandregion = L.geoJSON(stateandregionlayer, {
         fillColor: '#2436db',
     }
 });
-
 var township = L.geoJSON(townshiplayer, {
     filter: function (feature) {
         return feature.properties.ST === "Yangon";
@@ -281,6 +280,39 @@ var clustermarkers = L.markerClusterGroup({
 
 $('#Country').on('click', function (event) {
     country.addTo(map);
+    country.eachLayer(function(layer){
+        let countrypolygon = layer.toGeoJSON();
+        let factoryCount = 0;
+        let localCount = 0;
+        let foreignCount = 0;
+        let jointVentureCount = 0;
+        factoryGroup.eachLayer(function(factoryLayer){
+            factorymarkers = factoryLayer.toGeoJSON();
+            if(turf.booleanPointInPolygon(factorymarkers,countrypolygon)){
+                factoryCount++
+                let property = factoryLayer.feature.properties;
+                if(property.formOfInvest == 1){
+                    localCount++
+                }else if(property.formOfInvest == 2){
+                    foreignCount++
+                }else if(property.formOfInvest == 4){
+                    jointVentureCount++
+                }
+            }
+        });
+        let popupContent = `<div class="font-arial"><b>${layer.feature.properties.Name}</b><br>`
+        if(factoryCount>0){
+            popupContent += `
+            <b>Factories: </b>${factoryCount}<br>
+            <b>Local: </b>${localCount}<br>
+            <b>Foreign: </b>${foreignCount}<br>
+            <b>Joint Venture: </b>${jointVentureCount}<br>`
+        }else{
+            popupContent += `No factories found in this district`;
+        }
+        popupContent += `</div>`;
+        layer.bindPopup(popupContent);
+    });
     map.removeLayer(district);
     map.removeLayer(township);
     map.removeLayer(stateandregion);
@@ -290,6 +322,43 @@ $('#Country').on('click', function (event) {
 
 $('#District').on('click', function (event) {
     district.addTo(map);
+    district.eachLayer(function (layer) {
+        let districtPolygon = layer.toGeoJSON();
+        let factoryCount = 0;
+        let localCount = 0;
+        let foreignCount = 0;
+        let jointVentureCount = 0;
+
+        factoryGroup.eachLayer(function (factoryLayer) {
+            let factoryPoint = factoryLayer.toGeoJSON();
+
+            // Check if the factory point is within the district polygon
+            if (turf.booleanPointInPolygon(factoryPoint, districtPolygon)) {
+                factoryCount++;
+                let property = factoryLayer.feature.properties;
+                if (property.formOfInvest == 1) {
+                    localCount++;
+                } else if (property.formOfInvest == 2) {
+                    foreignCount++;
+                } else if (property.formOfInvest == 4) {
+                    jointVentureCount++;
+                }
+            }
+        });
+
+        let popupContent = `<div class="font-arial"><b>${layer.feature.properties.DT}</b><br>`;
+        if (factoryCount > 0) {
+            popupContent += `<b>Factories:</b> ${factoryCount}<br>`;
+            popupContent += `<b>Local:</b> ${localCount}<br>`;
+            popupContent += `<b>Foreign:</b> ${foreignCount}<br>`;
+            popupContent += `<b>Joint Venture:</b> ${jointVentureCount}<br>`;
+        } else {
+            popupContent += `No factories found in this state`;
+        }
+        popupContent += `</div>`;
+        layer.bindPopup(popupContent);
+    });
+
     map.removeLayer(country);
     map.removeLayer(township);
     map.removeLayer(stateandregion);
@@ -299,6 +368,39 @@ $('#District').on('click', function (event) {
 
 $('#State').on('click', function (event) {
     stateandregion.addTo(map);
+    stateandregion.eachLayer(function(layer){
+        let stateandregionpolygon = layer.toGeoJSON();
+        let factoryCount = 0;
+        let localCount = 0;
+        let foreignCount = 0;
+        let jointVentureCount = 0;
+        factoryGroup.eachLayer(function(factoryLayer){
+            factorymarkers = factoryLayer.toGeoJSON();
+            if(turf.booleanPointInPolygon(factorymarkers,stateandregionpolygon)){
+                factoryCount++
+                let property = factoryLayer.feature.properties;
+                if(property.formOfInvest == 1){
+                    localCount++
+                }else if(property.formOfInvest == 2){
+                    foreignCount++
+                }else if(property.formOfInvest == 4){
+                    jointVentureCount++
+                }
+            }
+        });
+        let popupContent = `<div class="font-arial"><b>${layer.feature.properties.ST}</b><br>`
+        if(factoryCount>0){
+            popupContent += `
+            <b>Factories: </b>${factoryCount}<br>
+            <b>Local: </b>${localCount}<br>
+            <b>Foreign: </b>${foreignCount}<br>
+            <b>Joint Venture: </b>${jointVentureCount}<br>`
+        }else{
+            popupContent += `No factories found in this district`;
+        }
+        popupContent += `</div>`;
+        layer.bindPopup(popupContent);
+    });
     map.removeLayer(district);
     map.removeLayer(township);
     map.removeLayer(country);
@@ -308,6 +410,39 @@ $('#State').on('click', function (event) {
 
 $('#Township').on('click', function (event) {
     township.addTo(map);
+    township.eachLayer(function(layer){
+        let townshippolygon = layer.toGeoJSON();
+        let factoryCount = 0;
+        let localCount = 0;
+        let foreignCount = 0;
+        let jointVentureCount = 0;
+        factoryGroup.eachLayer(function(factoryLayer){
+            factorymarkers = factoryLayer.toGeoJSON();
+            if(turf.booleanPointInPolygon(factorymarkers,townshippolygon)){
+                factoryCount++
+                let property = factoryLayer.feature.properties;
+                if(property.formOfInvest == 1){
+                    localCount++
+                }else if(property.formOfInvest == 2){
+                    foreignCount++
+                }else if(property.formOfInvest == 4){
+                    jointVentureCount++
+                }
+            }
+        });
+        let popupContent = `<div class="font-arial"><b>${layer.feature.properties.TS}</b><br>`
+        if(factoryCount>0){
+            popupContent += `
+            <b>Factories: </b>${factoryCount}<br>
+            <b>Local: </b>${localCount}<br>
+            <b>Foreign: </b>${foreignCount}<br>
+            <b>Joint Venture: </b>${jointVentureCount}<br>`
+        }else{
+            popupContent += `No factories found in this township`;
+        }
+        popupContent += `</div>`;
+        layer.bindPopup(popupContent);
+    });
     map.removeLayer(district);
     map.removeLayer(country);
     map.removeLayer(stateandregion);
