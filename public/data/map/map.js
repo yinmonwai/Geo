@@ -743,14 +743,23 @@ $(".searchBtn").click(function () {
     })
 });
 $(".remove").click(function () {
-    $(".multisearch").fadeOut(500);
+    $(".multisearch").addClass('hidden');
 });
 $(".navbtn").click(function (event) {
     event.stopPropagation();
     map.doubleClickZoom.disable();
-    $(".multisearch").fadeIn(500);
-    $(".multisearch").removeClass('d-none');
+    $(".multisearch").removeClass('hidden');
 });
+
+$(".removesetting").click(function () {
+    $("#iconSize").addClass('hidden');
+});
+$("#Setting").click(function (event) {
+    event.stopPropagation();
+    map.doubleClickZoom.disable();
+    $("#iconSize").removeClass('hidden');
+});
+
 function main(geofactoryjson) {
     factoryGroup.clearLayers();
     clustermarkers.clearLayers();
