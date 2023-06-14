@@ -6,7 +6,7 @@
             <div class="leaflet-control p-7 p-4 sm:p-8 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-11/12 mx-auto hidden">
                 <div class="selectContainer vertical-center">
                     <label class="mx-1 font-semibold text-sm font-arial text-gray-700" for="">Type</label>
-                    <select class="multiSelect block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-300 focus:ring-lime-600 rounded-md shadow-sm" id="sel1" multiple
+                    <select class="multiSelect" id="sel1" multiple
                         multiselect-search="true"
                         multiselect-select-all="true"
                         multiselect-max-items="1"

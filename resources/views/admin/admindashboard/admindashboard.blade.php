@@ -1,13 +1,13 @@
 <x-app-layout>
-    <x-slot name="header">
+    {{-- <x-slot name="header">
+    </x-slot> --}}
+    <div class="mt-3">
         <script>
             const years = @js($years);
             const by_year = @js($by_year);
             const by_country = @js($by_country);
         </script>
         @vite('resources/js/admin/admindashboard/admindashboard.js')
-    </x-slot>
-    <div class="mt-3">
     </div>
     <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
         <div id="user_info" class="hidden">{{ json_encode($users) }}</div>

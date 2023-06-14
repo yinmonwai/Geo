@@ -70,6 +70,12 @@
 .selectContainer .multiselect-dropdown{
     width: 12.5% !important;
 }
+
+.optext{
+    white-space: nowrap !important;
+    width: 80% !important;
+    overflow: hidden;
+}
 .selectContainer{
     position: fixed;
     width: 100%;

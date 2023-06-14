@@ -212,58 +212,27 @@ lineChartOption = {
         textStyle: {
             fontFamily: 'Arial'
         },
-        formatter: function(params) {
-            console.log(params[0]);
-            // params variable contains information about the hovered data points
-            var year = params[0].name; // Year value
-            var companies = params[0].value; // Companies value
-
-            // Customize the tooltip content based on your needs
-            var tooltipContent = `
-            Year: <strong class="arial">${year}</strong><br>
-            Companies: <strong>${companies}</strong><br>
-            Local:<strong></strong><br>
-            Foreign:<strong></strong><br>
-            Joint Venture:<strong></strong>`
-
-            return tooltipContent;
-        }
+    },
+    dataset:{
+        source: by_year,
     },
     xAxis: {
         type: 'category',
-        nameLocation: 'middle',
-        data: years,
-        axisLabel: {
-            textStyle: {
-                fontFamily: 'Arial'
-            }
-        },
-        nameTextStyle: {
-            fontFamily: 'Arial'
-        }
     },
     yAxis: {
-        name: 'Companies',
-        axisLabel: {
-            textStyle: {
-                fontFamily: 'Arial'
-            }
-        },
-        nameTextStyle: {
-            fontFamily: 'Arial'
-        }
     },
     series: [
         {
             type: 'line',
-            showSymbol: false,
-            encode: {
-                x: 'Year',
-                y: 'Companies',
-                itemName: 'Year',
-                tooltip: ['Companies']
-            },
-            data: by_year,
+        },
+        {
+            type: 'line',
+        },
+        {
+            type: 'line',
+        },
+        {
+            type: 'line',
         },
     ]
 };
