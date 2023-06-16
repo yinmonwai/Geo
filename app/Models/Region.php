@@ -16,6 +16,6 @@ class Region extends Model
     }
     public function business_zones()
     {
-        return $this->hasMany(BusinessZone::class);
+        return $this->hasMany(Businesszone::class);
     }
 }

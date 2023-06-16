@@ -67,10 +67,15 @@
     display: flex;
     flex-direction: row;
 }
-.selectContainer .multiselect-dropdown{
-    width: 12.5% !important;
+.multi_div .multiselect-dropdown{
+    width: 24.5% !important;
 }
-
+.multi_div1 .multiselect-dropdown{
+    width: 38.07% !important;
+}
+.multiselect-dropdown-search{
+    padding: 5px;
+}
 .optext{
     white-space: nowrap !important;
     width: 80% !important;

@@ -3,55 +3,59 @@
     <div id="map">
         <div class="leaflet-control coordinate font-arial text-red-600"></div>
         <div class="wrapper">
-            <div class="leaflet-control p-7 p-4 sm:p-8 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-11/12 mx-auto hidden">
+            <div class="leaflet-control p-12 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-11/12 mx-auto hidden">
                 <div class="selectContainer vertical-center">
-                    <label class="mx-1 font-semibold text-sm font-arial text-gray-700" for="">Type</label>
-                    <select class="multiSelect" id="sel1" multiple
-                        multiselect-search="true"
-                        multiselect-select-all="true"
-                        multiselect-max-items="1"
-                    >
-                        @foreach ($formOfInvests as $formOfInvest)
-                            <option value="{{$formOfInvest->id}}">{{$formOfInvest->name}}</option>
-                        @endforeach
-                    </select>
-                    <label class="mx-1 font-semibold text-sm font-arial text-gray-700" for="">Sector</label>
-                    <select class="multiSelect" id="sel2" multiple
-                        multiselect-search="true"
-                        multiselect-select-all="true"
-                        multiselect-max-items="1"
-                    >
-                        @foreach ($sectors as $sector)
-                            <option value="{{$sector->id}}">{{$sector->name}}</option>
-                        @endforeach
-                    </select>
-                    <label class="mx-1 font-semibold text-sm font-arial text-gray-700" for="">District</label>
-                    <select class="multiSelect" id="sel3" multiple
-                        multiselect-search="true"
-                        multiselect-select-all="true"
-                        multiselect-max-items="1"
-                    >
-                        @foreach ($districts as $district)
-                            <option value="{{$district->id}}">{{$district->name}}</option>
-                        @endforeach
-                    </select>
-                    <label class="mx-1 font-semibold text-sm font-arial text-gray-700" for="">Township</label>
-                    <select class="multiSelect" id="sel4" multiple
-                        multiselect-search="true"
-                        multiselect-select-all="true"
-                        multiselect-max-items="1"
-                    >
-                    </select>
-                    <label class="mx-1 font-semibold text-sm font-arial text-gray-700" for="">Zones</label>
-                    <select class="multiSelect" id="sel5" multiple
-                        multiselect-search="true"
-                        multiselect-select-all="true"
-                        multiselect-max-items="1"
-                    >
-                        @foreach ($businesszones as $businesszone)
-                            <option value="{{$businesszone->id}}">{{$businesszone->name}}</option>
-                        @endforeach
-                    </select>
+                    <div class="w-full multi_div">
+                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">Type</label>
+                        <select class="multiSelect" id="sel1" multiple
+                            multiselect-search="true"
+                            multiselect-select-all="true"
+                            multiselect-max-items="1"
+                        >
+                            @foreach ($formOfInvests as $formOfInvest)
+                                <option value="{{$formOfInvest->id}}">{{$formOfInvest->name}}</option>
+                            @endforeach
+                        </select>
+                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">Sector</label>
+                        <select class="multiSelect" id="sel2" multiple
+                            multiselect-search="true"
+                            multiselect-select-all="true"
+                            multiselect-max-items="1"
+                        >
+                            @foreach ($sectors as $sector)
+                                <option value="{{$sector->id}}">{{$sector->name}}</option>
+                            @endforeach
+                        </select>
+                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">District</label>
+                        <select class="multiSelect" id="sel3" multiple
+                            multiselect-search="true"
+                            multiselect-select-all="true"
+                            multiselect-max-items="1"
+                        >
+                            @foreach ($districts as $district)
+                                <option value="{{$district->id}}">{{$district->name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="w-full mt-2 multi_div1">
+                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">Township</label>
+                        <select class="multiSelect" id="sel4" multiple
+                            multiselect-search="true"
+                            multiselect-select-all="true"
+                            multiselect-max-items="1"
+                        >
+                        </select>
+                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">Zones</label>
+                        <select class="multiSelect" id="sel5" multiple
+                            multiselect-search="true"
+                            multiselect-select-all="true"
+                            multiselect-max-items="1"
+                        >
+                            @foreach ($businesszones as $businesszone)
+                                <option value="{{$businesszone->id}}">{{$businesszone->name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
                 <div class="searchContainer vertical-center">
                     <button type="button" class="bg-greenprimary hover:bg-green-700 text-white font-bold py-2 px-3 mx-2 rounded searchBtn">
