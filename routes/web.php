@@ -11,6 +11,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserdataController;
 use App\Http\Controllers\GeolocationController;
 use App\Http\Controllers\InvestorprofileController;
+use App\Http\Controllers\LocalizationController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\SectorController;
 use Illuminate\Support\Facades\Route;
@@ -30,6 +31,7 @@ use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 Route::get('/', function () {
     return view('welcome');
 });
+Route::post('/localization', [LocalizationController::class, 'locale'])->name('localization');
 Route::middleware(['auth', 'user'])->group(function () {
     //Company Profile
     Route::get('/dashboard',[DashboardController::class,'index'])->middleware(['auth', 'verified'])->name('dashboard');

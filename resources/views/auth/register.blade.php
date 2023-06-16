@@ -1,20 +1,23 @@
 <x-guest-layout>
     <div class="min-h-screen bg-gray-900 py-6 flex justify-center sm:py-9"
         style="background-image: url('img/login.jpg'); background-size: cover;">
+        <div class="absolute top-0 left-0 m-4">
+            @include('components.localization')
+        </div>
         <div class="relative px-4 py-10 bg-gray-900 shadow-lg sm:rounded-l-3xl sm:p-10 animated-border border-r-0 border-y-2 border-l-2">
             <img class="w-50 h-40 rounded-lg" src="{{ asset('img/map.png') }}" alt="">
-            <h3 class="text-white text-lg font-arial text-center">Geolocation</h3>
+            <h3 class="text-white text-lg font-arial text-center">{{__('register.geolocation')}}</h3>
         </div>
         <div class="relative px-4 py-10 bg-gray-100 shadow-lg sm:rounded-r-3xl sm:p-10 animated-border border-l-0 border-y-2 border-r-2">
             <a href="/">
-                <h3 class="text-gray-700 text-lg font-arial hover:text-gray-600">Registration Form</h3>
+                <h3 class="text-gray-700 text-lg font-arial hover:text-gray-600">{{__('register.r_form')}}</h3>
             </a>
             <form method="POST" action="{{ route('register') }}" class="mt-3">
                 @csrf
                 <!-- Name -->
                 <div class="mb-4 sm:flex">
                     <div class="mr-1 w-full sm:w-1/2">
-                        <x-input-label for="name" :value="__('Name')" />
+                        <x-input-label for="name" :value="__('register.name')" />
                         <div class="relative">
                             <x-text-input id="name" type="text" name="name" :value="old('name')" required
                                 autofocus autocomplete="name" />
@@ -24,7 +27,7 @@
 
                     <!-- Email Address -->
                     <div class="mt-4 sm:mt-0 sm:ml-2 w-full sm:w-1/2">
-                        <x-input-label for="email" :value="__('Email')" />
+                        <x-input-label for="email" :value="__('register.email')" />
                         <div class="relative">
                             <x-text-input id="email" type="email" name="email" :value="old('email')" required
                                 autocomplete="username" />
@@ -36,7 +39,7 @@
                 {{-- Company Informations --}}
                 <div class="mb-4 sm:flex">
                     <div class="mr-1 w-full sm:w-1/2">
-                        <x-input-label for="company_name" :value="__('Company Name')" />
+                        <x-input-label for="company_name" :value="__('register.c_name')" />
                         <div class="relative">
                             <x-text-input id="company_name" type="text" name="company_name" :value="old('company_name')"
                                 required autocomplete="company" />
@@ -45,7 +48,7 @@
                     </div>
 
                     <div class="mt-4 sm:mt-0 sm:ml-2 w-full sm:w-1/2">
-                        <x-input-label for="company_reg_no" :value="__('Company Registration No.')" />
+                        <x-input-label for="company_reg_no" :value="__('register.c_reg_no')" />
                         <div class="relative">
                             <x-text-input id="company_reg_no" type="text" name="company_reg_no" :value="old('company_reg_no')"
                                 required autocomplete="company" />
@@ -56,7 +59,7 @@
 
                 <div class="mb-4 sm:flex">
                     <div class="mr-1 w-full sm:w-1/2">
-                        <x-input-label for="permit_no" :value="__('Permit No.')" />
+                        <x-input-label for="permit_no" :value="__('register.p_no')" />
                         <div class="relative">
                             <x-text-input id="permit_no" type="text" name="permit_no" :value="old('permit_no')" required
                                 autocomplete="company" />
@@ -65,7 +68,7 @@
                     </div>
 
                     <div class="mt-4 sm:mt-0 sm:ml-2 w-full sm:w-1/2">
-                        <x-input-label for="permit_date" :value="__('Permit Date')" />
+                        <x-input-label for="permit_date" :value="__('register.p_date')" />
                         <div class="relative">
                             <x-text-input id="permit_date" type="date" name="permit_date" :value="old('permit_date')" required
                                 autocomplete="company" />
@@ -75,7 +78,7 @@
                 </div>
                 <div class="mb-4 sm:flex">
                     <div class="w-full">
-                        <x-input-label for="permit_type_id" :value="__('Permit Type')" />
+                        <x-input-label for="permit_type_id" :value="__('register.p_type')" />
                         <select id="permit_type_id" name="permit_type_id"
                             class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm"
                             required>
@@ -92,7 +95,7 @@
                 <!-- Password -->
                 <div class="mb-4 sm:flex">
                     <div class="mr-1 w-full sm:w-1/2">
-                        <x-input-label for="password" :value="__('Password')" />
+                        <x-input-label for="password" :value="__('register.pwd')" />
                         <div class="relative">
                             <x-text-input id="password" type="password" name="password" required
                                 autocomplete="new-password" />
@@ -102,7 +105,7 @@
 
                     <div class="mt-4 sm:mt-0 sm:ml-2 w-full sm:w-1/2">
                         <!-- Confirm Password -->
-                        <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+                        <x-input-label for="password_confirmation" :value="__('register.c_pwd')" />
                         <div class="relative">
                             <x-text-input id="password_confirmation" type="password" name="password_confirmation"
                                 required autocomplete="new-password" />
@@ -114,12 +117,12 @@
                 <div class="flex flex-col sm:flex-row items-center justify-center mt-4">
                     <a class="underline text-sm text-gray-700 hover:text-blue-600 dark:hover:text-blue-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800"
                         href="{{ route('login') }}">
-                        {{ __('Already registered?') }}
+                        {{ __('register.a_reg') }}
                     </a>
 
                     <div class="mt-4 sm:mt-0">
                         <x-primary-button class="ml-0 sm:ml-4">
-                            {{ __('Register') }}
+                            {{ __('register.r_btn') }}
                         </x-primary-button>
                     </div>
                 </div>

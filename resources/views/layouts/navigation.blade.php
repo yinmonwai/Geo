@@ -13,17 +13,20 @@
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
                     <x-nav-link class="font-semibold font-arial" :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Company Profile') }}
+                        {{ __('navigation.c_profile') }}
                     </x-nav-link>
                     <x-nav-link class="font-semibold font-arial" :href="route('geolocation')" :active="request()->routeIs('geolocation')">
-                        {{ __('Geolocation') }}
+                        {{ __('navigation.geolocation') }}
                     </x-nav-link>
                     <x-nav-link class="font-semibold font-arial" :href="route('detail')" :active="request()->routeIs('detail')">
-                        {{ __('Investment Data') }}
+                        {{ __('navigation.invest_data') }}
                     </x-nav-link>
                     <x-nav-link class="font-semibold font-arial" :href="route('contribution')" :active="request()->routeIs('contribution')">
-                        {{ __('Contribution') }}
+                        {{ __('navigation.contribute') }}
                     </x-nav-link>
+                    <div class="m-4">
+                        @include('components.localization')
+                    </div>
                 </div>
             </div>
 
@@ -51,7 +54,7 @@
 
                     <x-slot name="content">
                         <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Profile') }}
+                            {{ __('navigation.profile') }}
                         </x-dropdown-link>
 
                         <!-- Authentication -->
@@ -61,7 +64,7 @@
                             <x-dropdown-link :href="route('logout')"
                                     onclick="event.preventDefault();
                                                 this.closest('form').submit();">
-                                {{ __('Log Out') }}
+                                {{ __('navigation.logout') }}
                             </x-dropdown-link>
                         </form>
                     </x-slot>

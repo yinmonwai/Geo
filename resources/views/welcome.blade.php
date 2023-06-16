@@ -41,6 +41,9 @@
     </head>
     <body class="antialiased">
         <div class="relative sm:flex sm:justify-center sm:items-center min-h-screen bg-dots-darker bg-center bg-dots-lighter bg-gray-900 selection:bg-red-500 selection:text-white">
+            <div class="absolute top-0 left-0 m-4">
+                @include('components.localization')
+            </div>
             @if (Route::has('login'))
                 <div class="sm:fixed sm:top-0 sm:right-0 p-6 text-right">
                     @auth
@@ -50,10 +53,10 @@
                             <a href="{{ url('/dashboard') }}" class="font-semibold text-gray-400 hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Dashboard</a>
                         @endif
                     @else
-                        <a href="{{ route('login') }}" class="font-semibold text-gray-400 hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Login</a>
+                        <a href="{{ route('login') }}" class="font-semibold text-gray-400 hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">{{__('welcome.login')}}</a>
 
                         @if (Route::has('register'))
-                            <a href="{{ route('register') }}" class="ml-4 font-semibold text-gray-400 hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Register</a>
+                            <a href="{{ route('register') }}" class="ml-4 font-semibold text-gray-400 hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">{{__('welcome.reg')}}</a>
                         @endif
                     @endauth
                 </div>
@@ -70,7 +73,7 @@
 
                     <img src="{{ asset('img/logos/logo.png') }}" style="width: 6%; height: 6%; margin-right: 1%; border-radius: 50%; border: 2px solid #24d359; animation: rotate 5s linear infinite;">
 
-                    <h1 class="text-2xl font-semibold"><span>Yangon Investment Geolocation Information System</span></h1>
+                    <h1 class="text-2xl font-semibold"><span>{{__('welcome.yigis')}}</span></h1>
                 </div>
                 <div class="mt-16">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
@@ -82,10 +85,10 @@
                                     </svg>
                                 </div>
 
-                                <h2 class="mt-6 text-xl font-semibold text-gray-700 text-white">Get Started</h2>
+                                <h2 class="mt-6 text-xl font-semibold text-gray-700 text-white">{{__('welcome.g_started')}}</h2>
 
                                 <p class="mt-4 text-gray-400 text-sm leading-relaxed">
-                                    First you need to create an account if you're not already registered. And then login with your account. Fill up all the information and then your location is registered successfully at our map.
+                                    {{__('welcome.get_started')}}
                                 </p>
                             </div>
 
@@ -102,10 +105,10 @@
                                     </svg>
                                 </div>
 
-                                <h2 class="mt-6 text-xl font-semibold text-gray-700 text-white">About Geolocation</h2>
+                                <h2 class="mt-6 text-xl font-semibold text-gray-700 text-white">{{__('welcome.abt_geolocation')}}</h2>
 
                                 <p class="mt-4 text-gray-400 text-sm leading-relaxed">
-                                    Geolocation is for utilizes latitude and longitude coordinates to display locations on a map. It allows users to input specific coordinates and visualize them for various purposes, such as tracking assets, planning routes, or analyzing geographical data.
+                                    {{__('welcome.about_geolocation')}}
                                 </p>
                             </div>
                         </div>
@@ -116,7 +119,7 @@
                     <div class="text-center text-sm text-gray-400 sm:text-left">
                         <div class="flex items-center gap-2">
                             <a href="https://www.myco.dica.gov.mm/" class="group inline-flex items-center hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">
-                                Directorate of Investment and Company Administration
+                                {{__('welcome.dica')}}
                             </a>
                             <img src="{{ asset('img/logos/DICA logo.jpg') }}" style="width: 10%; height: 10%; border-radius: 50%; border: 1px solid #24d359;">
                         </div>
@@ -124,7 +127,7 @@
                     <div class="text-center text-sm text-gray-400 sm:text-left">
                         <div class="flex items-center gap-2">
                             <a href="https://www.dica.gov.mm/en/link/yangon-region-investment-committee" class="group inline-flex items-center hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">
-                                Directorate of Investment and Company Administration,Yangon Office
+                               {{__('welcome.dica_ygn')}}
                             </a>
                             <img src="{{ asset('img/logos/dicayangon.jpg') }}" style="width: 10%; height: 10%; border-radius: 50%; border: 1px solid #24d359;">
                         </div>

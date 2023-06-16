@@ -4,14 +4,14 @@
             <thead
                 class="bg-white text-gray-700 font-semibold border-b-2">
                 <tr>
-                    <td class="py-3 w-16">No.</td>
-                    <td>Name</td>
-                    <td>Passport/NRC</td>
-                    <td>Address</td>
-                    <td>Phone</td>
-                    <td>Email</td>
-                    <td>Nationality</td>
-                    <td class="w-28">Action</td>
+                    <td class="py-3 w-16">{{__('companyprofile.no')}}</td>
+                    <td>{{__('companyprofile.name')}}</td>
+                    <td>{{__('companyprofile.passport')}}</td>
+                    <td>{{__('companyprofile.address')}}</td>
+                    <td>{{__('companyprofile.ph_no')}}</td>
+                    <td>{{__('companyprofile.email')}}</td>
+                    <td>{{__('companyprofile.nation')}}</td>
+                    <td class="w-28">{{__('companyprofile.action')}}</td>
                     <td>
                         <a id="director_add" class="inline-flex font-arial text-semibold uppercase items-center px-2 py-2 text-xs font-medium text-center rounded-lg focus:ring-2 focus:outline-none bg-greenprimary hover:bg-green-500 focus:ring-green-700">
                             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="white" class="bi bi-plus" viewBox="0 0 16 16">
@@ -35,11 +35,11 @@
                         <td>
                             <div class="inline-flex gap-2">
                                 <button value="{{$director->id}}" class="director_edit font-medium text-blue-500 hover:underline">
-                                    Edit
+                                    {{__('companyprofile.edit')}}
                                 </button>
                                 <p>|</p>
                                 <button id="director_delete" value="{{$director->id}}" class="font-medium text-blue-500 hover:underline">
-                                    Delete
+                                    {{__('companyprofile.del')}}
                                 </button>
                             </div>
 
