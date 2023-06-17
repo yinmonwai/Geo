@@ -1,11 +1,11 @@
 <section>
     <header>
         <h2 class="text-lg font-semibold text-gray-700 font-arial">
-            {{ __('Profile Information') }}
+            {{ __('profile.profile_info') }}
         </h2>
 
         <p class="mb-4 font-semibold text-sm text-greenprimary font-arial">
-            {{ __("Update your account's profile information and email address.") }}
+            {{ __("profile.p_info_label") }}
         </p>
     </header>
 
@@ -17,7 +17,7 @@
         @csrf
         @method('patch')
         <div>
-            <label for="name" class="text-gray  -600 font-arial text-sm">Name</label>
+            <label for="name" class="text-gray  -600 font-arial text-sm">{{__('profile.name')}}</label>
             <div class="flex">
                 <span class="inline-flex items-center px-3 mx-1 text-sm border rounded-md bg-gray-900 text-gray-700 border-gray-700 mt-1 block">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="white" class="bi bi-person" viewBox="0 0 16 16">
@@ -30,7 +30,7 @@
         </div>
 
         <div>
-            <label for="email" class="text-gray-600 text-sm font-arial">Email</label>
+            <label for="email" class="text-gray-600 text-sm font-arial">{{__('profile.email')}}</label>
             <div class="flex">
                 <span class="inline-flex items-center px-3 mx-1 text-sm border rounded-md bg-gray-900 text-gray-700 border-gray-700 mt-1 block">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="white" class="bi bi-envelope" viewBox="0 0 16 16">
@@ -61,7 +61,7 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <button type="submit" class="inline-flex items-center text-white px-3 py-2 mt-3 font-arial focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-greenprimary hover:bg-green-700 focus:ring-green-800">Save</button>
+            <button type="submit" class="inline-flex items-center text-white px-3 py-2 mt-3 font-arial focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-greenprimary hover:bg-green-700 focus:ring-green-800">{{__('buttons.save')}}</button>
         </div>
     </form>
 </section>

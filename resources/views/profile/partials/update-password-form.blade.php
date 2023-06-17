@@ -1,11 +1,11 @@
 <section>
     <header>
         <h2 class="text-lg font-semibold text-gray-700 mb-1 font-arial">
-            {{ __('Update Password') }}
+            {{ __('profile.update_pwd') }}
         </h2>
 
         <p class="mb-4 font-semibold text-sm text-greenprimary font-arial">
-            {{ __('Ensure your account is using a long, random password to stay secure.') }}
+            {{ __('profile.update_pwd_label') }}
         </p>
     </header>
 
@@ -14,7 +14,7 @@
         @method('put')
 
         <div>
-            <label for="current_password" class="text-gray-600 font-arial text-sm">Current Password</label>
+            <label for="current_password" class="text-gray-600 font-arial text-sm">{{__('profile.current_pwd')}}</label>
             <div class="flex">
                 <span class="inline-flex items-center px-3 mx-1 text-sm border rounded-md bg-gray-900 text-gray-700 border-gray-700 mt-1 block">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="white" class="bi bi-lock" viewBox="0 0 16 16">
@@ -27,7 +27,7 @@
         </div>
 
         <div>
-            <label for="password" class="text-gray-600 text-sm font-arial">New Password</label>
+            <label for="password" class="text-gray-600 text-sm font-arial">{{__('profile.new_pwd')}}</label>
             <div class="flex">
                 <span class="inline-flex items-center px-3 mx-1 text-sm border rounded-md bg-gray-900 text-gray-700 border-gray-700 mt-1 block">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="white" class="bi bi-person-fill-lock" viewBox="0 0 16 16">
@@ -40,7 +40,7 @@
         </div>
 
         <div>
-            <label for="password_confirmation" class="text-gray-600 text-sm font-arial">Confirm Password</label>
+            <label for="password_confirmation" class="text-gray-600 text-sm font-arial">{{__('profile.confirm_pwd')}}</label>
             <div class="flex">
                 <span class="inline-flex items-center px-3 mx-1 text-sm border rounded-md bg-gray-900 text-gray-700 border-gray-700 mt-1 block">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="white" class="bi bi-person-fill-lock" viewBox="0 0 16 16">
@@ -53,7 +53,7 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <button type="submit" class="inline-flex items-center mt-3 px-3 py-2 focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-greenprimary hover:bg-green-700 focus:ring-green-800 font-arial text-white">Save</button>
+            <button type="submit" class="inline-flex items-center mt-3 px-3 py-2 focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-greenprimary hover:bg-green-700 focus:ring-green-800 font-arial text-white">{{__('buttons.save')}}</button>
         </div>
     </form>
 </section>

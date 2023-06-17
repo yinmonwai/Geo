@@ -1,9 +1,18 @@
 <?php
     return [
+        //user
         'c_profile' => 'Company Profile',
         'geolocation' => 'Geolocation',
         'invest_data' => 'Investment Data',
         'contribute' => 'Contribution',
+        //admin
+        'users' => 'Users',
+        'dash' => 'Dashboard',
+        'map' => 'Map',
+        'userdata' => 'User Data',
+        'sector' => 'Sectors',
+        'inv_profile' => 'Investor Profile',
+        //
         'profile' => 'Profile',
         'logout' => 'Log Out',
     ]

@@ -11,9 +11,9 @@
                 </svg>
                 <h3 class="mb-5 text-lg font-arial text-gray-500">{{$message}}</h3>
                 <button id="yes_btn" type="button" class="text-white font-arial bg-greenprimary hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
-                    Yes, I'm sure
+                    {{__('reject_approvemodal.confirm')}}
                 </button>
-                <button id="no_btn" type="button" class="text-gray-500 font-arial bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-400 text-sm px-5 py-2.5 hover:text-gray-700 focus:z-10">No, cancel</button>
+                <button id="no_btn" type="button" class="text-gray-500 font-arial bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-400 text-sm px-5 py-2.5 hover:text-gray-700 focus:z-10">{{__('reject_approvemodal.cancel')}}</button>
             </div>
         </div>
     </div>

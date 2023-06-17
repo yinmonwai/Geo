@@ -1,0 +1,25 @@
+<?php
+    return [
+        'geo' => 'Geolocation',
+        'fill_info' => 'Fill your information',
+        'preview' => 'Preview',
+        'cv' => 'Cover',
+        'country' => 'Country',
+        'i_type' => 'Investment Type',
+        'l_area' => 'Land Area',
+        'geo_latlng' => 'Geolocation (Latitude, Longitude)',
+        'l_plotno' => 'Land Plot No.',
+        'l_plotmno' => 'Land Plot Measurement No.',
+        's_no' => 'Street No.',
+        's_name' => 'Street Name',
+        'RG' => 'Region',
+        'DT' => 'District',
+        'TS' => 'Township',
+        'BZ' => 'Business Zone',
+        'sec' => 'Sector',
+        'LLCS' => 'Land Lease Contract Stamp (Yes/No)',
+        'LLCR' => 'Land Lease Contract Register (Yes/No)',
+        'l_type' => 'Land Type',
+        'other_l_type' => 'Other Land Type',
+    ]
+?>

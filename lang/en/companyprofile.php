@@ -19,7 +19,6 @@
         'save' => 'Save',
         'update' => 'Update',
         'cancel' => 'Cancel',
-        'search' => 'Search...',
         'dir_info' => 'Director Information',
         'dir_fill_info' => "Fill directors' information",
         'dir' => 'Director',

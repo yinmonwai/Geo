@@ -129,7 +129,7 @@
                                 </div>
                             </div>
                             <div class="flex mt-5">
-                                <x-primary-button>{{ __('companyprofile.save') }}</x-primary-button>
+                                <x-primary-button>{{ __('buttons.save') }}</x-primary-button>
                             </div>
                         </div>
                     </form>
@@ -163,7 +163,7 @@
                     </header>
                     <div class="relative w-72">
                         <form>
-                            <input type="search" name="directorInput" id="directorInput" class="block p-2.5 w-full font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary" placeholder="{{__('companyprofile.search')}}">
+                            <input type="search" name="directorInput" id="directorInput" class="block p-2.5 w-full font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary" placeholder="{{__('buttons.search')}}">
                             <button type="submit" id="directorSearch" class="absolute top-0 right-0 p-2.5 text-sm font-medium rounded-r-lg border focus:ring-1 focus:outline-none bg-greenprimary hover:bg-green-700 focus:ring-green-700">
                                 <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                                 <span class="sr-only">Search</span>
@@ -174,7 +174,7 @@
                     @push('modal')
                         @include('user.dashboard.director_modal')
                         @include('reject-modal', [
-                            'message' => __('rejectmodal.dash_del'),
+                            'message' => __('reject_approvemodal.dash_del'),
                         ]);
                     @endpush
                 </section>
@@ -207,7 +207,7 @@
                     </header>
                     <div class="relative w-72">
                         <form>
-                            <input type="search" name="shareholderInput" id="shareholderInput" class="block p-2.5 w-full font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary" placeholder="{{__('companyprofile.search')}}">
+                            <input type="search" name="shareholderInput" id="shareholderInput" class="block p-2.5 w-full font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary" placeholder="{{__('buttons.search')}}">
                             <button type="submit" id="shareholderSearch" class="absolute top-0 right-0 p-2.5 text-sm font-medium rounded-r-lg border focus:ring-1 focus:outline-none bg-greenprimary hover:bg-green-700 focus:ring-green-700">
                                 <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                                 <span class="sr-only">Search</span>

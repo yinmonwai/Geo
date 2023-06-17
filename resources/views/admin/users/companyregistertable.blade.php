@@ -4,12 +4,12 @@
             <thead
                 class="bg-white text-gray-700 font-semibold border-b-2">
                 <tr>
-                    <td class="py-3 pl-2">No.</td>
-                    <td>Company Name</td>
-                    <td>Company Registration No.</td>
-                    <td>Permit No.</td>
-                    <td>Permit Date</td>
-                    <td>Action</td>
+                    <td class="py-3 pl-2">{{__('users.no')}}</td>
+                    <td>{{__('users.com_name')}}</td>
+                    <td>{{__('users.com_reg_no')}}</td>
+                    <td>{{__('users.permit_no')}}</td>
+                    <td>{{__('users.permit_date')}}</td>
+                    <td>{{__('users.action')}}</td>
                 </tr>
             </thead>
             <tbody>
@@ -28,7 +28,7 @@
                                     @csrf
                                     @method('patch')
                                     <button id="company_approve" class="font-medium text-blue-500 hover:underline">
-                                        Approve
+                                        {{__('buttons.approve')}}
                                         {{-- <svg xmlns="http://www.w3.org/2000/svg" width="16"
                                             height="16" fill="white"
                                             class="bi bi-check" viewBox="0 0 16 16">
@@ -43,7 +43,7 @@
                                     @csrf
                                     @method('delete')
                                     <button id="company_reject" class="font-medium text-blue-500 hover:underline">
-                                        Resubmit
+                                        {{__('buttons.resubmit')}}
                                         {{-- <svg xmlns="http://www.w3.org/2000/svg" width="16"
                                             height="16" fill="white" class="bi bi-x"
                                             viewBox="0 0 16 16">

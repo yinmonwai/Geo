@@ -35,11 +35,11 @@
                         <td>
                             <div class="inline-flex gap-2">
                                 <button value="{{$director->id}}" class="director_edit font-medium text-blue-500 hover:underline">
-                                    {{__('companyprofile.edit')}}
+                                    {{__('buttons.edit')}}
                                 </button>
                                 <p>|</p>
                                 <button id="director_delete" value="{{$director->id}}" class="font-medium text-blue-500 hover:underline">
-                                    {{__('companyprofile.del')}}
+                                    {{__('buttons.del')}}
                                 </button>
                             </div>
 

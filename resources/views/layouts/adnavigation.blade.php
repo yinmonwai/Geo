@@ -13,23 +13,26 @@
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
                     <x-nav-link class="font-semibold font-arial" :href="route('users')" :active="request()->routeIs('users')">
-                        {{ __('Users') }}
+                        {{ __('navigation.users') }}
                     </x-nav-link>
                     <x-nav-link class="font-semibold font-arial" :href="route('admindashboard')" :active="request()->routeIs('admindashboard')">
-                        {{ __('Dashboard') }}
+                        {{ __('navigation.dash') }}
                     </x-nav-link>
                     <x-nav-link class="font-semibold font-arial" :href="route('map')" :active="request()->routeIs('map')">
-                        {{ __('Map') }}
+                        {{ __('navigation.map') }}
                     </x-nav-link>
                     <x-nav-link class="font-semibold font-arial" :href="route('userdata.index')" :active="request()->routeIs('userdata.index')">
-                        {{ __('User Data') }}
+                        {{ __('navigation.userdata') }}
                     </x-nav-link>
                     <x-nav-link class="font-semibold font-arial" :href="route('sector')" :active="request()->routeIs('sector')">
-                        {{ __('Sectors') }}
+                        {{ __('navigation.sector') }}
                     </x-nav-link>
                     <x-nav-link class="font-semibold font-arial" :href="route('investorprofile')" :active="request()->routeIs('investorprofile')">
-                        {{ __('Investor Profile') }}
+                        {{ __('navigation.inv_profile') }}
                     </x-nav-link>
+                    <div class="m-4">
+                        @include('components.localization')
+                    </div>
                 </div>
             </div>
 
@@ -56,7 +59,7 @@
 
                     <x-slot name="content">
                         <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Profile') }}
+                            {{ __('navigation.profile') }}
                         </x-dropdown-link>
 
                         <!-- Authentication -->
@@ -66,7 +69,7 @@
                             <x-dropdown-link :href="route('logout')"
                                     onclick="event.preventDefault();
                                                 this.closest('form').submit();">
-                                {{ __('Log Out') }}
+                                {{ __('navigation.logout') }}
                             </x-dropdown-link>
                         </form>
                     </x-slot>
@@ -88,18 +91,27 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('users')" :active="request()->routeIs('users')">
-                {{ __('Users') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('map')" :active="request()->routeIs('map')">
-                {{ __('Map') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('userdata.index')" :active="request()->routeIs('userdata.index')">
-                {{ __('User Data') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('sector')" :active="request()->routeIs('sector')">
-                {{ __('Sectors') }}
-            </x-responsive-nav-link>
+            <x-nav-link class="font-semibold font-arial" :href="route('users')" :active="request()->routeIs('users')">
+                {{ __('navigation.users') }}
+            </x-nav-link>
+            <x-nav-link class="font-semibold font-arial" :href="route('admindashboard')" :active="request()->routeIs('admindashboard')">
+                {{ __('navigation.dash') }}
+            </x-nav-link>
+            <x-nav-link class="font-semibold font-arial" :href="route('map')" :active="request()->routeIs('map')">
+                {{ __('navigation.map') }}
+            </x-nav-link>
+            <x-nav-link class="font-semibold font-arial" :href="route('userdata.index')" :active="request()->routeIs('userdata.index')">
+                {{ __('navigation.userdata') }}
+            </x-nav-link>
+            <x-nav-link class="font-semibold font-arial" :href="route('sector')" :active="request()->routeIs('sector')">
+                {{ __('navigation.sector') }}
+            </x-nav-link>
+            <x-nav-link class="font-semibold font-arial" :href="route('investorprofile')" :active="request()->routeIs('investorprofile')">
+                {{ __('navigation.inv_profile') }}
+            </x-nav-link>
+            <div class="m-4">
+                @include('components.localization')
+            </div>
         </div>
 
         <!-- Responsive Settings Options -->
@@ -111,7 +123,7 @@
 
             <div class="mt-3 space-y-1">
                 <x-responsive-nav-link :href="route('profile.edit')">
-                    {{ __('Profile') }}
+                    {{ __('navigation.profile') }}
                 </x-responsive-nav-link>
 
                 <!-- Authentication -->
@@ -121,7 +133,7 @@
                     <x-responsive-nav-link :href="route('logout')"
                             onclick="event.preventDefault();
                                         this.closest('form').submit();">
-                        {{ __('Log Out') }}
+                         {{ __('navigation.logout') }}
                     </x-responsive-nav-link>
                 </form>
             </div>
