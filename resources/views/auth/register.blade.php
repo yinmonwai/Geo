@@ -17,7 +17,7 @@
                 <!-- Name -->
                 <div class="mb-4 sm:flex">
                     <div class="mr-1 w-full sm:w-1/2">
-                        <x-input-label for="name" :value="__('register.name')" />
+                        <x-input-label for="name" :value="__('companyprofile.name')" />
                         <div class="relative">
                             <x-text-input id="name" type="text" name="name" :value="old('name')" required
                                 autofocus autocomplete="name" />
@@ -27,7 +27,7 @@
 
                     <!-- Email Address -->
                     <div class="mt-4 sm:mt-0 sm:ml-2 w-full sm:w-1/2">
-                        <x-input-label for="email" :value="__('register.email')" />
+                        <x-input-label for="email" :value="__('companyprofile.email')" />
                         <div class="relative">
                             <x-text-input id="email" type="email" name="email" :value="old('email')" required
                                 autocomplete="username" />
@@ -39,7 +39,7 @@
                 {{-- Company Informations --}}
                 <div class="mb-4 sm:flex">
                     <div class="mr-1 w-full sm:w-1/2">
-                        <x-input-label for="company_name" :value="__('register.c_name')" />
+                        <x-input-label for="company_name" :value="__('companyprofile.c_name')" />
                         <div class="relative">
                             <x-text-input id="company_name" type="text" name="company_name" :value="old('company_name')"
                                 required autocomplete="company" />
@@ -48,7 +48,7 @@
                     </div>
 
                     <div class="mt-4 sm:mt-0 sm:ml-2 w-full sm:w-1/2">
-                        <x-input-label for="company_reg_no" :value="__('register.c_reg_no')" />
+                        <x-input-label for="company_reg_no" :value="__('companyprofile.c_reg_no')" />
                         <div class="relative">
                             <x-text-input id="company_reg_no" type="text" name="company_reg_no" :value="old('company_reg_no')"
                                 required autocomplete="company" />
@@ -59,7 +59,7 @@
 
                 <div class="mb-4 sm:flex">
                     <div class="mr-1 w-full sm:w-1/2">
-                        <x-input-label for="permit_no" :value="__('register.p_no')" />
+                        <x-input-label for="permit_no" :value="__('companyprofile.p_no')" />
                         <div class="relative">
                             <x-text-input id="permit_no" type="text" name="permit_no" :value="old('permit_no')" required
                                 autocomplete="company" />
@@ -68,7 +68,7 @@
                     </div>
 
                     <div class="mt-4 sm:mt-0 sm:ml-2 w-full sm:w-1/2">
-                        <x-input-label for="permit_date" :value="__('register.p_date')" />
+                        <x-input-label for="permit_date" :value="__('companyprofile.p_date')" />
                         <div class="relative">
                             <x-text-input id="permit_date" type="date" name="permit_date" :value="old('permit_date')" required
                                 autocomplete="company" />
@@ -78,7 +78,7 @@
                 </div>
                 <div class="mb-4 sm:flex">
                     <div class="w-full">
-                        <x-input-label for="permit_type_id" :value="__('register.p_type')" />
+                        <x-input-label for="permit_type_id" :value="__('companyprofile.p_type')" />
                         <select id="permit_type_id" name="permit_type_id"
                             class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm"
                             required>

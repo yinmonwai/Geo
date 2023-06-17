@@ -176,7 +176,7 @@ factoryGroup
 
 //layerController
 var layers = {
-    "OSM": osm,
+    "Open Street Map": osm,
     "Streets": googleStreets,
     "Hybrid": googleHybrid,
     "Satellite": googleSat,

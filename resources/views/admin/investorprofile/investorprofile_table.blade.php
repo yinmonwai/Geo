@@ -4,12 +4,12 @@
             <thead
                 class="bg-white text-gray-700 font-semibold border-b-2">
                 <tr>
-                    <td class="py-3 pl-2">No.</td>
-                    <td>Company Name</td>
-                    <td>Company Registration No.</td>
-                    <td>Permit No.</td>
-                    <td>Permit Date</td>
-                    <td>Action</td>
+                    <td class="py-3 pl-2">{{__('companyprofile.no')}}</td>
+                    <td>{{__('companyprofile.c_name')}}</td>
+                    <td>{{__('companyprofile.c_reg_no')}}</td>
+                    <td>{{__('companyprofile.p_no')}}</td>
+                    <td>{{__('companyprofile.p_date')}}</td>
+                    <td>{{__('buttons.action')}}</td>
                 </tr>
             </thead>
             <tbody>
@@ -24,7 +24,7 @@
                         <td>
                             <div class="inline-flex gap-2">
                                     <a href="{{route('investorprofile.show',$user->profile->id)}}" class="font-medium text-blue-500 hover:underline">
-                                        View
+                                        {{__('buttons.view')}}
                                     </a>
                                 </form>
                             </div>

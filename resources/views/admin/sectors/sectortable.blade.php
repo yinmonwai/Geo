@@ -4,10 +4,10 @@
             <thead
                 class="bg-white text-gray-700 font-semibold border-b-2">
                 <tr>
-                    <td class="py-3 pl-2">No.</td>
-                    <td>Icon</td>
-                    <td>Sector Name</td>
-                    <td>Action</td>
+                    <td class="py-3 pl-2">{{__('companyprofile.no')}}</td>
+                    <td>{{__('sector.icon')}}</td>
+                    <td>{{__('sector.sec_name')}}</td>
+                    <td>{{__('buttons.action')}}</td>
                 </tr>
             </thead>
             <tbody>
@@ -22,7 +22,7 @@
                         <td>
                             <div class="inline-flex">
                                 <button value="{{$sector->id}}" class="open-btn font-medium text-blue-500 hover:underline">
-                                    Edit
+                                    {{__('buttons.edit')}}
                                 </button>
                             </div>
                         </td>

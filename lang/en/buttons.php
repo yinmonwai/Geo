@@ -3,10 +3,15 @@
         'save' => 'Save',
         'update' => 'Update',
         'cancel' => 'Cancel',
+        'close' => 'Close',
+        'back' => 'Back',
+        'view' => 'View',
         'edit' => 'Edit',
         'del' => 'Delete',
         'approve' => 'Approve',
         'resubmit' => 'Resubmit',
         'search' => 'Search...',
+        'action' => 'Action',
+        'no' => 'No.',
     ]
 ?>

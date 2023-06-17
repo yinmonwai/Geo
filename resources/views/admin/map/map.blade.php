@@ -6,7 +6,7 @@
             <div class="leaflet-control p-12 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-11/12 mx-auto hidden">
                 <div class="selectContainer vertical-center">
                     <div class="w-full multi_div">
-                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">Type</label>
+                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">{{__('map.type')}}</label>
                         <select class="multiSelect" id="sel1" multiple
                             multiselect-search="true"
                             multiselect-select-all="true"
@@ -16,7 +16,7 @@
                                 <option value="{{$formOfInvest->id}}">{{$formOfInvest->name}}</option>
                             @endforeach
                         </select>
-                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">Sector</label>
+                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">{{__('investorlocation.sec')}}</label>
                         <select class="multiSelect" id="sel2" multiple
                             multiselect-search="true"
                             multiselect-select-all="true"
@@ -26,7 +26,7 @@
                                 <option value="{{$sector->id}}">{{$sector->name}}</option>
                             @endforeach
                         </select>
-                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">District</label>
+                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">{{__('investorlocation.DT')}}</label>
                         <select class="multiSelect" id="sel3" multiple
                             multiselect-search="true"
                             multiselect-select-all="true"
@@ -38,14 +38,14 @@
                         </select>
                     </div>
                     <div class="w-full mt-2 multi_div1">
-                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">Township</label>
+                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">{{__('investorlocation.TS')}}</label>
                         <select class="multiSelect" id="sel4" multiple
                             multiselect-search="true"
                             multiselect-select-all="true"
                             multiselect-max-items="1"
                         >
                         </select>
-                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">Zones</label>
+                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">{{__('investorlocation.BZ')}}</label>
                         <select class="multiSelect" id="sel5" multiple
                             multiselect-search="true"
                             multiselect-select-all="true"
@@ -97,27 +97,27 @@
                 </div>
             </div>
             <div id="iconSize" class="flex items-center justify-center space-x-4 leaflet-control bg-gray-900 h-12 w-1/3 mx-auto rounded-3xl shadow-md hidden">
-                <label for="iconSize" class="block text-white text-sm font-semibold font-arail">Icon Size</label>
+                <label for="iconSize" class="block text-white text-sm font-semibold font-arail">{{__('map.icon_size')}}</label>
                 <div class="flex items-center icon_size">
                     <input type="radio" id="small" name="size" value="[40, 40]" class="sr-only">
                     <label for="small" class="inline-flex items-center justify-center w-8 h-8 border rounded-full border-greenprimary cursor-pointer hover:bg-green-400 hover:border-green-400 transition duration-300">
                         <span class="text-white text-sm">S</span>
                     </label>
-                    <span class="text-gray-300 text-xs ml-1 font-arial">Small</span>
+                    <span class="text-gray-300 text-xs ml-1 font-arial">{{__('map.small')}}</span>
                 </div>
                 <div class="flex items-center icon_size">
                     <input type="radio" id="medium" name="size" value="[50, 50]" class="sr-only" checked>
                     <label for="medium" class="inline-flex items-center justify-center w-8 h-8 border rounded-full border-greenprimary cursor-pointer hover:bg-green-400 hover:border-green-400 transition duration-300">
                         <span class="text-white text-sm">M</span>
                     </label>
-                    <span class="text-gray-300 text-xs ml-1 font-arial">Medium</span>
+                    <span class="text-gray-300 text-xs ml-1 font-arial">{{__('map.medium')}}</span>
                 </div>
                 <div class="flex items-center icon_size">
                     <input type="radio" id="large" name="size" value="[60, 60]" class="sr-only">
                     <label for="large" class="inline-flex items-center justify-center w-8 h-8 border rounded-full border-greenprimary cursor-pointer hover:bg-green-400 hover:border-green-400 transition duration-300">
                         <span class="text-white text-sm">L</span>
                     </label>
-                    <span class="text-gray-300 text-xs ml-1 font-arial">Large</span>
+                    <span class="text-gray-300 text-xs ml-1 font-arial">{{__('map.large')}}</span>
                 </div>
                 <div class="flex items-center">
                     <button type="button" class="removesetting inline-flex items-center justify-center w-6 h-6 border rounded-full text-gray-300 border-gray-900 cursor-pointer hover:bg-gray-700 hover:border-gray-700 transition duration-300">
@@ -130,23 +130,23 @@
             <div class="leaflet-control btn_container mt-2">
                 <div class="inline-flex rounded-md shadow-sm" role="group">
                     <button type="button" id="Country" class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-blue-700 border-blue-600 text-white hover:text-white hover:bg-blue-600 focus:ring-blue-500 focus:text-white rounded-l-lg">
-                        Country
+                        {{__('investorlocation.country')}}
                     </button>
                     <button type="button" id="State" class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-blue-700 border-blue-600 text-white hover:text-white hover:bg-blue-600 focus:ring-blue-500 focus:text-white">
-                        State & Region
+                        {{__('investorlocation.RG')}}
                     </button>
                     <button type="button" id="District" class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-blue-700 border-blue-600 text-white hover:text-white hover:bg-blue-600 focus:ring-blue-500 focus:text-white">
-                        District
+                        {{__('investorlocation.DT')}}
                     </button>
                     <button type="button" id="Township" class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-blue-700 border-blue-600 text-white hover:text-white hover:bg-blue-600 focus:ring-blue-500 focus:text-white">
-                        Township
+                        {{__('investorlocation.TS')}}
                     </button>
                     <div class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-green-600 border-green-500 text-white hover:text-white hover:bg-green-500 focus:ring-green-400 focus:text-white" id="colorDiv">
-                        <label for="colorPicker" class="mr-2">Color</label>
+                        <label for="colorPicker" class="mr-2"> {{__('map.color')}}</label>
                         <input type="color" id="colorPicker" class="w-8 h-8 p-0" value="#2436db">
                     </div>
                     <button type="button" id="Clear" class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b rounded-r-md focus:z-10 focus:ring-2 bg-red-700 border-red-600 text-white hover:text-white hover:bg-red-600 focus:ring-blue-500 focus:text-white">
-                        Clear
+                        {{__('map.clear')}}
                     </button>
                 </div>
             </div>

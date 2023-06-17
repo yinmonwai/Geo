@@ -13,70 +13,70 @@
                                 {{ $profile->company_name }}
                             </h2>
                             <p class="mb-4 font-arial font-semibold text-sm text-greenprimary">
-                                {{ __('Detail information for this company') }}
+                                {{ __('investorprofile.detail_info_com') }}
                             </p>
                         </div>
                         <div>
-                            <a href="{{route('investorprofile')}}" class="text-white font-arial bg-greenprimary hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">Back</a>
+                            <a href="{{route('investorprofile')}}" class="text-white font-arial bg-greenprimary hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">{{__('buttons.back')}}</a>
                         </div>
                     </header>
 
                     <div class="max-w-full mx-auto">
                         <div class="flex flex-wrap -mx-2">
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="company_name" :value="__('Company Name')" />
+                                <x-input-label for="company_name" :value="__('companyprofile.c_name')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('company_name', $profile?->company_name)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="company_reg_no" :value="__('Company Registration No.')" />
+                                <x-input-label for="company_reg_no" :value="__('companyprofile.c_reg_no')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('company_reg_no', $profile?->company_reg_no)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="company_reg_date" :value="__('Company Registration Date')" />
+                                <x-input-label for="company_reg_date" :value="__('companyprofile.c_reg_date')" />
                                 <x-text-input readonly type="date" class="w-full" :value="old('company_reg_date', $profile?->company_reg_date)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="permit_no" :value="__('Permit No.')" />
+                                <x-input-label for="permit_no" :value="__('companyprofile.p_no')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('permit_no', $profile?->permit_no)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="permit_date" :value="__('Permit Date')" />
+                                <x-input-label for="permit_date" :value="__('companyprofile.p_date')" />
                                 <x-text-input readonly type="date" class="w-full" :value="old('permit_date', $profile?->permit_date)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="permit_type_id" :value="__('Permit Type')" />
+                                <x-input-label for="permit_type_id" :value="__('companyprofile.p_type')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('permit_type_id', $profile?->permit_type?->name)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="commercial_date" :value="__('Commercial Date')" />
+                                <x-input-label for="commercial_date" :value="__('companyprofile.commercial')" />
                                 <x-text-input readonly type="date" class="w-full" :value="old('commercial_date', $profile?->commercial_date)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="businesstype_detail" :value="__('Business Detail')" />
+                                <x-input-label for="businesstype_detail" :value="__('companyprofile.business_detail')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('businesstype_detail', $profile?->businesstype_detail)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="investor_name" :value="__('Investor Name')" />
+                                <x-input-label for="investor_name" :value="__('companyprofile.i_name')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('investor_name', $profile?->investor_name)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="investor_phone" :value="__('Phone No.')" />
+                                <x-input-label for="investor_phone" :value="__('companyprofile.ph_no')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('investor_phone', $profile?->investor_phone)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="investor_email" :value="__('Email')" />
+                                <x-input-label for="investor_email" :value="__('companyprofile.email')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('investor_email', $profile?->investor_email)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="hr_name" :value="__('HR Manager Name')" />
+                                <x-input-label for="hr_name" :value="__('companyprofile.hr_name')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('hr_name', $profile?->hr_name)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="hr_phone" :value="__('HR Phone No.')" />
+                                <x-input-label for="hr_phone" :value="__('companyprofile.hr_ph_no')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('hr_phone', $profile?->hr_phone)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="form_of_invest_id" :value="__('Form Of Investment')" />
+                                <x-input-label for="form_of_invest_id" :value="__('companyprofile.foi')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('form_of_invest_id', $profile?->form_of_invest?->name)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">

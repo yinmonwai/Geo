@@ -4,12 +4,12 @@
             <thead
                 class="bg-white text-gray-700 font-semibold border-b-2">
                 <tr>
-                    <td class="py-3 pl-2">{{__('users.no')}}</td>
-                    <td>{{__('users.com_name')}}</td>
-                    <td>{{__('users.com_reg_no')}}</td>
-                    <td>{{__('users.permit_no')}}</td>
-                    <td>{{__('users.permit_date')}}</td>
-                    <td>{{__('users.action')}}</td>
+                    <td class="py-3 pl-2">{{__('buttons.no')}}</td>
+                    <td>{{__('companyprofile.c_name')}}</td>
+                    <td>{{__('companyprofile.c_reg_no')}}</td>
+                    <td>{{__('companyprofile.p_no')}}</td>
+                    <td>{{__('companyprofile.p_date')}}</td>
+                    <td>{{__('buttons.action')}}</td>
                 </tr>
             </thead>
             <tbody>

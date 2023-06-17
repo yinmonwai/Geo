@@ -16,7 +16,7 @@
             <div class="p-2 bg-white border-2 shadow sm:rounded-sm border-neutral-300">
                 <div class="content-center w-full px-2 mt-5">
                     <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                        Investment Type Data Analysis
+                        {{__('admindash.i_data_ana')}}
                     </h4>
                     <div id="chart" style="height: 400px; width: 100%;" class="px-2 mt-3"></div>
                 </div>
@@ -24,7 +24,7 @@
             <div class="p-2 bg-white border-2 shadow sm:rounded-sm border-neutral-300">
                 <div class="content-center w-full px-2 mt-5">
                     <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                        Permit Type Data Analysis
+                        {{__('admindash.p_data_ana')}}
                     </h4>
                     <div id="chart2" style="height: 400px; width: 100%;" class="px-2 mt-3"></div>
                 </div>
@@ -32,7 +32,7 @@
             <div class="p-2 bg-white border-2 shadow sm:rounded-sm border-neutral-300">
                 <div class="content-center w-full px-2 mt-5">
                     <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                        Sectors' Data Analysis
+                        {{__('admindash.sec_data_ana')}}
                     </h4>
                     <div id="sectorChart" style="height:5in;width:100%" class="px-2 mt-3"></div>
                 </div>
@@ -40,7 +40,7 @@
             <div class="p-2 bg-white border-2 shadow sm:rounded-sm border-neutral-300">
                 <div class="content-center w-full px-2 mt-5">
                     <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                        Foreign Country Data Analysis
+                        {{__('admindash.fcountry_data_ana')}}
                     </h4>
                     <div id="foreignChart" style="height:5in;width:100%" class="px-2 mt-3"></div>
                 </div>
@@ -48,7 +48,7 @@
             <div class="col-span-2 p-2 bg-white border-2 shadow sm:rounded-sm border-neutral-300">
                 <div class="content-center w-full px-2 mt-5">
                     <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                        Yearly Data Analysis
+                        {{__('admindash.yearly_data_ana')}}
                     </h4>
                     <div id="lineChart" style="height:4in;width:100%" class="px-2 mt-3"></div>
                 </div>
