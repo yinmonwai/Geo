@@ -3,7 +3,7 @@
         'invest_data' => 'Investment Data',
         'fill_idata' => 'Fill your Investment Data',
         'e_plan' => 'Environmental Management Plan',
-        'e_plan_label' => 'Environmental Management Plan',
+        'e_plan_label' => 'Environmental Management Plan (IEE/EMP/EIA)',
         'completion' => 'Completion',
         'letter_no' => 'Letter No',
         'e_plan_date' => 'Environmental Management plan date',

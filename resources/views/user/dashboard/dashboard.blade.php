@@ -118,12 +118,12 @@
                                     <x-input-error class="mt-2" :messages="$errors->get('form_of_invest_id')" />
                                 </div>
                                 <div id="local_invest_div" class="w-full md:w-1/2 px-2 mt-2 hidden">
-                                    <x-input-label for="local_invest" :value="__('companyprofile.Local Investment')" />
+                                    <x-input-label for="local_invest" :value="__('companyprofile.l_invest')" />
                                     <x-text-input id="local_invest" name="local_invest" type="number" min='0' max='100' class="w-full" :value="old('local_invest', $profile?->local_invest)" required autofocus autocomplete="local_invest" />
                                     <x-input-error class="mt-2" :messages="$errors->get('local_invest')" />
                                 </div>
                                 <div id="foreign_invest_div" class="w-full md:w-1/2 px-2 mt-2 hidden">
-                                    <x-input-label for="foreign_invest" :value="__('companyprofile.Foreign Investment')" />
+                                    <x-input-label for="foreign_invest" :value="__('companyprofile.f_invest')" />
                                     <x-text-input id="foreign_invest" name="foreign_invest" type="number" min='0' max='100' class="w-full" :value="old('foreign_invest', $profile?->foreign_invest)" required autofocus autocomplete="foreign_invest" />
                                     <x-input-error class="mt-2" :messages="$errors->get('foreign_invest')" />
                                 </div>

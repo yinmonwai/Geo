@@ -1,7 +1,7 @@
 <?php
     return [
-        'mm' => 'Myanmar',
-        'en' => "English",
+        'mm' => 'MM',
+        'en' => "EN",
         'switch' => 'Switch',
         'login' => 'Login',
         'reg' => 'Register',

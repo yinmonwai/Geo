@@ -16,6 +16,8 @@
         'hr_name' => 'HR Manager Name',
         'hr_ph_no' => 'HR Phone No.',
         'foi' => 'Form Of Investment',
+        'l_invest' => 'Local Investment',
+        'f_invest' => 'Foreign Investment',
         'save' => 'Save',
         'update' => 'Update',
         'cancel' => 'Cancel',

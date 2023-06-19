@@ -80,11 +80,11 @@
                                 <x-text-input readonly type="text" class="w-full" :value="old('form_of_invest_id', $profile?->form_of_invest?->name)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="local_invest" :value="__('Local Investment')" />
+                                <x-input-label for="local_invest" :value="__('companyprofile.l_invest')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('local_invest', $profile?->local_invest)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="foreign_invest" :value="__('Foreign Investment')" />
+                                <x-input-label for="foreign_invest" :value="__('companyprofile.f_invest')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('foreign_invest', $profile?->foreign_invest)" />
                             </div>
                         </div>
@@ -99,17 +99,17 @@
                 <section>
                     <header>
                         <h2 class="text-lg font-semibold font-arial text-gray-700 mb-1">
-                            {{ __('Director Information') }}
+                            {{ __('companyprofile.dir_info') }}
                         </h2>
                         <p class="mb-4 font-arial font-semibold text-sm text-greenprimary">
-                            {{ __('Detail information of directors') }}
+                            {{ __('investorprofile.dir_detail') }}
                         </p>
                     </header>
                     <div class="relative w-72">
                         <form>
                             <input type="search" name="admindirectorInput" id="admindirectorInput"
                                 class="block p-2.5 w-full font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary"
-                                placeholder="Search...">
+                                placeholder="{{__('buttons.search')}}">
                             <button type="submit" id="admindirectorSearch"
                                 class="absolute top-0 right-0 p-2.5 text-sm font-medium rounded-r-lg border focus:ring-1 focus:outline-none bg-greenprimary hover:bg-green-700 focus:ring-green-700">
                                 <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor"
@@ -157,17 +157,17 @@
                 <section>
                     <header>
                         <h2 class="text-lg font-semibold font-arial text-gray-700 mb-1">
-                            {{ __('Shareholder Information') }}
+                            {{ __('companyprofile.share_info') }}
                         </h2>
                         <p class="mb-4 font-arial font-semibold text-sm text-greenprimary">
-                            {{ __("Fill shareholders' informations") }}
+                            {{ __("investorprofile.share_detail") }}
                         </p>
                     </header>
                     <div class="relative w-72">
                         <form>
                             <input type="search" name="adminshareholderInput" id="adminshareholderInput"
                                 class="block p-2.5 w-full font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary"
-                                placeholder="Search...">
+                                placeholder="{{__('buttons.search')}}">
                             <button type="submit" id="adminshareholderSearch"
                                 class="absolute top-0 right-0 p-2.5 text-sm font-medium rounded-r-lg border focus:ring-1 focus:outline-none bg-greenprimary hover:bg-green-700 focus:ring-green-700">
                                 <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor"
@@ -190,14 +190,14 @@
                 <section>
                     <header>
                         <h2 class="text-lg font-arial font-semibold text-gray-700 mb-1">
-                            {{ __('Geolocation') }}
+                            {{ __('investorlocation.geo') }}
                         </h2>
                         <p class="mb-4 font-arial font-semibold text-sm text-greenprimary">
-                            {{ __('Geolocation detail informatin') }}
+                            {{ __('investorprofile.geo_detail') }}
                         </p>
                     </header>
                     <div class="container mx-auto max-w-full">
-                        <x-input-label for="cover" :value="__('Preview')" />
+                        <x-input-label for="cover" :value="__('investorlocation.preview')" />
                         @if ($profile->cover)
                             <div class="w-40 h-40 rounded-lg shadow-lg mt-3">
                                 <img class="w-40 h-40 rounded-lg preview_cover" src="{{ "/storage/$profile->cover" }}"
@@ -210,78 +210,78 @@
                         @endif
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="country_id" :value="__('Country')" />
+                                <x-input-label for="country_id" :value="__('investorlocation.country')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('country_id', $profile?->country?->name)" />
                             </div>
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="type" :value="__('Investment Type')" />
+                                <x-input-label for="type" :value="__('investorlocation.i_type')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('type', $profile->type == 0 ? 'Local' : 'Foreign')" />
                             </div>
                         </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="land_area" :value="__('Land Area')" />
+                                <x-input-label for="land_area" :value="__('investorlocation.l_area')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('land_area', $profile?->land_area)" />
                             </div>
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="geolocation" :value="__('Geolocation')" />
+                                <x-input-label for="geolocation" :value="__('investorlocation.geo_latlng')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('geolocation', $profile?->geolocation)" />
                             </div>
                         </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="land_plot_no" :value="__('Land Plot No.')" />
+                                <x-input-label for="land_plot_no" :value="__('investorlocation.l_plotno')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('land_plot_no', $profile?->land_plot_no)" />
                             </div>
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="land_measure_no" :value="__('Land Plot Measurement No.')" />
+                                <x-input-label for="land_measure_no" :value="__('investorlocation.l_plotmno')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('land_measure_no', $profile?->land_measure_no)" />
                             </div>
                         </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="street_no" :value="__('Street No.')" />
+                                <x-input-label for="street_no" :value="__('investorlocation.s_no')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('street_no', $profile?->street_no)" />
                             </div>
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="street_name" :value="__('Street Name')" />
+                                <x-input-label for="street_name" :value="__('investorlocation.s_name')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('street_name', $profile?->street_name)" />
                             </div>
                         </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="region_id" :value="__('Region')" />
+                                <x-input-label for="region_id" :value="__('investorlocation.RG')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('region_id', $profile?->region?->name)" />
                             </div>
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="district_id" :value="__('District')" />
+                                <x-input-label for="district_id" :value="__('investorlocation.DT')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('district_id', $profile?->districts?->name)" />
                             </div>
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="township_id" :value="__('Township')" />
+                                <x-input-label for="township_id" :value="__('investorlocation.TS')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('township_id', $profile?->townships?->name)" />
                             </div>
                         </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="businesszone_id" :value="__('Business Zone')" />
+                                <x-input-label for="businesszone_id" :value="__('investorlocation.BZ')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('businesszone_id', $profile?->businesszone?->name)" />
                             </div>
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="sector_id" :value="__('Sector')" />
+                                <x-input-label for="sector_id" :value="__('investorlocation.sec')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('sector_id', $profile?->sector?->name)" />
                             </div>
                         </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="land_lease_contract_stamp" :value="__('Land Lease Contract Stamp (Yes/No)')" />
+                                <x-input-label for="land_lease_contract_stamp" :value="__('investorlocation.LLCS')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old(
                                     'land_lease_contract_stamp',
                                     $profile->land_lease_contract_stamp == 0 ? 'No' : 'Yes',
                                 )" />
                             </div>
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="land_lease_contract_register" :value="__('Land Lease Contract Register (Yes/No)')" />
+                                <x-input-label for="land_lease_contract_register" :value="__('investorlocation.LLCR')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old(
                                     'land_lease_contract_register',
                                     $profile->land_lease_contract_register == 0 ? 'No' : 'Yes',
@@ -290,7 +290,7 @@
                         </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
-                                <x-input-label for="landtype_id" :value="__('Land Type')" />
+                                <x-input-label for="landtype_id" :value="__('investorlocation.l_type')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('landtype_id', $profile?->landtype?->name)" />
                             </div>
                         </div>
@@ -305,57 +305,57 @@
                 <section>
                     <header>
                         <h2 class="text-lg font-semibold font-arial text-gray-700 mb-1">
-                            {{ __('Investment Data') }}
+                            {{ __('detail.invest_data') }}
                         </h2>
                         <p class="mb-4 font-arial font-semibold text-sm text-greenprimary">
-                            {{ __('Fill your investment data') }}
+                            {{ __('investorprofile.i_data_detail') }}
                         </p>
                     </header>
                     <div class="max-w-full mx-auto">
                         <div class="flex flex-wrap -mx-2">
                             <div class="w-full md:w-full px-2 mt-5">
                                 <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                                    Environmental Management Plan
+                                    {{__('detail.e_plan')}}
                                 </h4>
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="environment_plan" :value="__('Environmental Management Plan (IEE/EMP/EIA)')" />
+                                <x-input-label for="environment_plan" :value="__('detail.e_plan_label')" />
                                 <x-text-input readonly readonly type="text" class="mt-1" :value="old(
                                     'environment_plan',
                                     $profile->environment_plan == 0 ? 'No' : 'Yes',
                                 )" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="environment_plan_date" :value="__('Last date to create for Environmental Management plan')" />
+                                <x-input-label for="environment_plan_date" :value="__('detail.e_plan_date')" />
                                 <x-text-input readonly type="date" class="w-full" :value="old('environment_plan_date', $profile?->environment_plan_date)" />
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
                                 <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                                    Industry Registration
+                                    {{__('detail.indus_reg')}}
                                 </h4>
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="industry_reg" :value="__('Industry Registered')" />
+                                <x-input-label for="industry_reg" :value="__('detail.indus_reg_label')" />
                                 <x-text-input readonly readonly type="text" class="mt-1" :value="old(
                                     'industry_reg',
                                     $profile->industry_reg == 0 ? 'No' : 'Yes',
                                 )" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2 ind_reg_no">
-                                <x-input-label for="industry_reg_no" :value="__('Industry Registration No.')" />
+                                <x-input-label for="industry_reg_no" :value="__('detail.indus_reg_no')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('industry_reg_no', $profile?->industry_reg_no)" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2 ind_reg_date">
-                                <x-input-label for="industry_reg_date" :value="__('Industry Registration Date')" />
+                                <x-input-label for="industry_reg_date" :value="__('detail.indus_reg_date')" />
                                 <x-text-input readonly type="date" class="w-full" :value="old('industry_reg_date', $profile?->industry_reg_date)" />
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
                                 <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                                    Construction Permit and BCC
+                                    {{__('detail.cons_permit_bcc')}}
                                 </h4>
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="construct_BBC" :value="__('Construction Permit and BCC')" />
+                                <x-input-label for="construct_BBC" :value="__('detail.cons_permit_bcc_label')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old(
                                     'construct_BBC',
                                     $profile->construct_BBC == 0 ? 'No' : 'Yes',
@@ -363,27 +363,27 @@
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
                                 <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                                    Fire Insurance
+                                    {{__('detail.fire_ins')}}
                                 </h4>
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="fire_insurance" :value="__('Fire Insurance')" />
+                                <x-input-label for="fire_insurance" :value="__('detail.fire_ins_label')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old(
                                     'fire_insurance',
                                     $profile->fire_insurance == 0 ? 'No' : 'Yes',
                                 )" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2 fire_ins">
-                                <x-input-label for="fire_insurance_com" :value="__('Fire Insurance CompanyName')" />
+                                <x-input-label for="fire_insurance_com" :value="__('detail.fire_ins_com')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old('fire_insurance_com', $profile?->fire_insurance_com)" />
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
                                 <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                                    Municipal Business License
+                                   {{__('detail.muni_license')}}
                                 </h4>
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="municipal_business_license" :value="__('Municipal Business License')" />
+                                <x-input-label for="municipal_business_license" :value="__('detail.muni_license_label')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old(
                                     'municipal_business_license',
                                     $profile->municipal_business_license == 0 ? 'No' : 'Yes',
@@ -391,11 +391,11 @@
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
                                 <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                                    Export/Import License
+                                    {{__('detail.ex/im_license')}}
                                 </h4>
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="export_import_license" :value="__('Export/Import License')" />
+                                <x-input-label for="export_import_license" :value="__('detail.ex/im_license_label')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old(
                                     'export_import_license',
                                     $profile->export_import_license == 0 ? 'No' : 'Yes',
@@ -403,11 +403,11 @@
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
                                 <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                                    Fire Recommandation
+                                    {{__('detail.fire_rec')}}
                                 </h4>
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="fire_recommendation" :value="__('Fire-station Recommendation')" />
+                                <x-input-label for="fire_recommendation" :value="__('detail.fire_s_rec')" />
                                 <x-text-input readonly type="text" class="mt-1" :value="old(
                                     'fire_recommendation',
                                     $profile->fire_recommendation == 0 ? 'No' : 'Yes',
@@ -416,71 +416,71 @@
                         </div>
                         @if ($profile->commercial_date)
                             <p class=" mt-4 font-arial font-semibold text-sm text-greenprimary">
-                                {{ __('Information after filling the commercial date.') }}
+                                {{ __('investorprofile.after_c_date') }}
                             </p>
                             <div class="flex flex-wrap -mx-2">
                                 <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="commercial_last_date" :value="__('Last Commercial Date for record')" />
+                                    <x-input-label for="commercial_last_date" :value="__('detail.l_c_date')" />
                                     <x-text-input readonly type="date" class="w-full" :value="old('commercial_last_date', $profile?->commercial_last_date)" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="export_price" :value="__('Export Price')" />
+                                    <x-input-label for="export_price" :value="__('detail.e_price')" />
                                     <x-text-input readonly type="text" class="w-full" :value="old('export_price', $profile?->export_price)" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="import_price" :value="__('Import Price')" />
+                                    <x-input-label for="import_price" :value="__('detail.i_price')" />
                                     <x-text-input readonly type="text" class="w-full" :value="old('import_price', $profile?->import_price)" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="currency_id" :value="__('Currency Type')" />
+                                    <x-input-label for="currency_id" :value="__('detail.currency')" />
                                     <x-text-input readonly type="text" class="mt-1" :value="old(
                                         'currency_id',$profile?->currency?->name)" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="business_system_type" :value="__('Business System Type')" />
+                                    <x-input-label for="business_system_type" :value="__('detail.bs_type')" />
                                     <x-text-input readonly type="text" class="mt-1" :value="old(
                                         'business_system_type',
                                         $profile->business_system_type == 0 ? 'Direct' : 'Sub-Contract',
                                     )" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="export_type" :value="__('Product Type')" />
+                                    <x-input-label for="export_type" :value="__('detail.product_type')" />
                                     <x-text-input readonly type="text" class="w-full" :value="old('export_type', $profile?->export_type)"
                                         required />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="received_letter_brandname" :value="__('Brand Name')" />
+                                    <x-input-label for="received_letter_brandname" :value="__('detail.brand')" />
                                     <x-text-input readonly type="text" class="w-full" :value="old('received_letter_brandname', $profile?->received_letter_brandname)" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="commercial_company_name" :value="__('Buyer Company Name')" />
+                                    <x-input-label for="commercial_company_name" :value="__('detail.buyer_com_name')" />
                                     <x-text-input readonly type="text" class="w-full" :value="old('commercial_company_name', $profile?->commercial_company_name)" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="commercial_country_id" :value="__('Buyer Country Name')" />
+                                    <x-input-label for="commercial_country_id" :value="__('detail.buyer_coun_name')" />
                                     <x-text-input readonly type="text" class="w-full" :value="old('commercial_country_id', $profile?->commercial_country?->name)" />
                                 </div>
                             </div>
                         @endif
                         <p class=" mt-5 font-arial font-semibold text-sm text-greenprimary">
-                            {{ __('Local/Foreign Appointed Labours') }}
+                            {{ __('detail.l_f_labour') }}
                         </p>
                         <div class="flex flex-wrap -mx-2">
                             <div class="w-full md:w-full px-2 mt-2">
                                 <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                                    Local Appointed Labours
+                                    {{__('detail.l_labour')}}
                                 </h4>
                             </div>
                             <div class="w-full md:w-1/3 px-2 mt-1">
-                                <x-input-label for="local_labour_male" :value="__('Male')" />
+                                <x-input-label for="local_labour_male" :value="__('detail.male')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('name', $profile?->local_labour_male)" />
                             </div>
                             <div class="w-full md:w-1/3 px-2 mt-1">
-                                <x-input-label for="local_labour_female" :value="__('Female')" />
+                                <x-input-label for="local_labour_female" :value="__('detail.female')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('local_labour_female', $profile?->local_labour_female)" />
                             </div>
                             <div class="w-full md:w-1/3 px-2 mt-1">
-                                <x-input-label for="local_labour_total" :value="__('Total')" />
+                                <x-input-label for="local_labour_total" :value="__('detail.total')" />
                                 <x-text-input readonly type="text" class="w-full bg-gray-300"
                                     :value="old(
                                         'local_labour_total',
@@ -489,19 +489,19 @@
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
                                 <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                                    Foreign Director Appointed Labours
+                                    {{__('detail.fd_labour')}}
                                 </h4>
                             </div>
                             <div class="w-full md:w-1/3 px-2 mt-1">
-                                <x-input-label for="foreign_director_male" :value="__('Male')" />
+                                <x-input-label for="foreign_director_male" :value="__('detail.male')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('name', $profile?->foreign_director_male)" />
                             </div>
                             <div class="w-full md:w-1/3 px-2 mt-1">
-                                <x-input-label for="foreign_director_female" :value="__('Female')" />
+                                <x-input-label for="foreign_director_female" :value="__('detail.female')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('foreign_director_female', $profile?->foreign_director_female)" />
                             </div>
                             <div class="w-full md:w-1/3 px-2 mt-1">
-                                <x-input-label for="foreign_director_total" :value="__('Total')" />
+                                <x-input-label for="foreign_director_total" :value="__('detail.total')" />
                                 <x-text-input readonly type="text" class="w-full bg-gray-300"
                                     :value="old(
                                         'foreign_director_total',
@@ -510,19 +510,19 @@
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
                                 <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                                    Foreign Technician Appointed Labours
+                                    {{__('detail.ft_labour')}}
                                 </h4>
                             </div>
                             <div class="w-full md:w-1/3 px-2 mt-1">
-                                <x-input-label for="foreign_technician_male" :value="__('Male')" />
+                                <x-input-label for="foreign_technician_male" :value="__('detail.male')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('name', $profile?->foreign_technician_male)" />
                             </div>
                             <div class="w-full md:w-1/3 px-2 mt-1">
-                                <x-input-label for="foreign_technician_female" :value="__('Female')" />
+                                <x-input-label for="foreign_technician_female" :value="__('detail.female')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('foreign_technician_female', $profile?->foreign_technician_female)" required />
                             </div>
                             <div class="w-full md:w-1/3 px-2 mt-1">
-                                <x-input-label for="foreign_technician_total" :value="__('Total')" />
+                                <x-input-label for="foreign_technician_total" :value="__('detail.total')" />
                                 <x-text-input readonly type="text" class="w-full bg-gray-300"
                                     :value="old(
                                         'foreign_technician_total',
@@ -531,19 +531,19 @@
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
                                 <h4 class="text-sm font-semibold text-gray-700 font-arial">
-                                    Foreign Dependent Appointed Labours
+                                    {{__('detail.fde_labour')}}
                                 </h4>
                             </div>
                             <div class="w-full md:w-1/3 px-2 mt-1">
-                                <x-input-label for="foreign_dependent_male" :value="__('Male')" />
+                                <x-input-label for="foreign_dependent_male" :value="__('detail.male')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('name', $profile?->foreign_dependent_male)" />
                             </div>
                             <div class="w-full md:w-1/3 px-2 mt-1">
-                                <x-input-label for="foreign_dependent_female" :value="__('Female')" />
+                                <x-input-label for="foreign_dependent_female" :value="__('detail.female')" />
                                 <x-text-input readonly type="text" class="w-full" :value="old('foreign_dependent_female', $profile?->foreign_dependent_female)" required />
                             </div>
                             <div class="w-full md:w-1/3 px-2 mt-1">
-                                <x-input-label for="foreign_dependent_total" :value="__('Total')" />
+                                <x-input-label for="foreign_dependent_total" :value="__('detail.total')" />
                                 <x-text-input type="text" class="w-full bg-gray-300" :value="old(
                                     'foreign_dependent_total',
                                     $profile?->foreign_dependent_female + $profile?->foreign_dependent_male,

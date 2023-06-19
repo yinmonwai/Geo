@@ -4,13 +4,13 @@
             <thead
                 class="bg-white text-gray-700 font-semibold border-b-2">
                 <tr>
-                    <td class="py-3 w-16">No.</td>
-                    <td>Name</td>
-                    <td>Passport/NRC</td>
-                    <td>Address</td>
-                    <td>Phone</td>
-                    <td>Email</td>
-                    <td>Nationality</td>
+                    <td class="py-3 w-16">{{__('companyprofile.no')}}</td>
+                    <td>{{__('companyprofile.name')}}</td>
+                    <td>{{__('companyprofile.passport')}}</td>
+                    <td>{{__('companyprofile.address')}}</td>
+                    <td>{{__('companyprofile.ph_no')}}</td>
+                    <td>{{__('companyprofile.email')}}</td>
+                    <td>{{__('companyprofile.nation')}}</td>
                 </tr>
             </thead>
             <tbody>
