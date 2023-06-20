@@ -41,6 +41,7 @@
     </head>
     <body class="antialiased">
         <div class="relative sm:flex sm:justify-center sm:items-center min-h-screen bg-dots-darker bg-center bg-dots-lighter bg-gray-900 selection:bg-red-500 selection:text-white">
+            <div class="gradient-animation"></div>
             <div class="absolute top-0 left-0 m-4">
                 @include('components.localization')
             </div>

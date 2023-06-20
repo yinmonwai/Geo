@@ -79,46 +79,45 @@
                                 <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="land_area" :value="__('investorlocation.l_area')" />
-                                        <x-text-input id="land_area" name="land_area" type="text" class="mt-1" id="default_size" :value="old('land_area', $profile?->land_area)" required autofocus autocomplete="land_area" />
+                                        <x-text-input id="land_area" name="land_area" type="text" class="mt-1" id="default_size" :value="old('land_area', $profile->land_area)" required autofocus autocomplete="land_area" />
                                         <x-input-error class="mt-1" :messages="$errors->get('land_area')" />
                                     </div>
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="geolocation" :value="__('investorlocation.geo_latlng')" />
-                                        <x-text-input id="geolocation" name="geolocation" type="text" class="mt-1" id="default_size" :value="old('geolocation', $profile?->geolocation)" required autofocus autocomplete="geolocation" />
+                                        <x-text-input id="geolocation" name="geolocation" type="text" class="mt-1" id="default_size" :value="old('geolocation', implode(',', $profile->geolocation ?? []))" required autofocus autocomplete="geolocation" />
                                         <x-input-error class="mt-1" :messages="$errors->get('geolocation')" />
                                     </div>
                                 </div>
                                 <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="land_plot_no" :value="__('investorlocation.l_plotno')" />
-                                        <x-text-input id="land_plot_no" name="land_plot_no" type="text" class="mt-1" id="default_size" :value="old('land_plot_no', $profile?->land_plot_no)" required autofocus autocomplete="land_plot_no" />
+                                        <x-text-input id="land_plot_no" name="land_plot_no" type="text" class="mt-1" id="default_size" :value="old('land_plot_no', $profile->land_plot_no)" required autofocus autocomplete="land_plot_no" />
                                         <x-input-error class="mt-1" :messages="$errors->get('land_plot_no')" />
                                     </div>
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="land_measure_no" :value="__('investorlocation.l_plotmno')" />
-                                        <x-text-input id="land_measure_no" name="land_measure_no" type="text" class="mt-1" id="default_size" :value="old('land_measure_no', $profile?->land_measure_no)" required autofocus autocomplete="land_measure_no" />
+                                        <x-text-input id="land_measure_no" name="land_measure_no" type="text" class="mt-1" id="default_size" :value="old('land_measure_no', $profile->land_measure_no)" required autofocus autocomplete="land_measure_no" />
                                         <x-input-error class="mt-1" :messages="$errors->get('land_measure_no')" />
                                     </div>
                                 </div>
                                 <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="street_no" :value="__('investorlocation.s_no')" />
-                                        <x-text-input id="street_no" name="street_no" type="text" class="mt-1" id="default_size" :value="old('street_no', $profile?->street_no)" required autofocus autocomplete="street_no" />
+                                        <x-text-input id="street_no" name="street_no" type="text" class="mt-1" id="default_size" :value="old('street_no', $profile->street_no)" required autofocus autocomplete="street_no" />
                                         <x-input-error class="mt-1" :messages="$errors->get('street_no')" />
                                     </div>
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="street_name" :value="__('investorlocation.s_name')" />
-                                        <x-text-input id="street_name" name="street_name" type="text" class="mt-1" id="default_size" :value="old('street_name', $profile?->street_name)" required autofocus autocomplete="street_name" />
+                                        <x-text-input id="street_name" name="street_name" type="text" class="mt-1" id="default_size" :value="old('street_name', $profile->street_name)" required autofocus autocomplete="street_name" />
                                         <x-input-error class="mt-1" :messages="$errors->get('street_name')" />
                                     </div>
                                 </div>
                                 <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="region_id" :value="__('investorlocation.RG')" />
-                                        <select id="region_id" name="region_id" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
-                                            <option value="" @if (!$profile->region_id) selected @endif>Select a Region</option>
+                                        <select id="region_id" name="region_id" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" readonly>
                                             @foreach ($regions as $region)
-                                                <option value="{{$region->id}}" @if ($profile->region_id == $region->id) selected @endif>{{$region->name}}</option>
+                                                <option value="{{$region->id}}" @if ($profile->region_id == $region->id) selected @endif selected>{{$region->name}}</option>
                                             @endforeach
                                         </select>
                                         <x-input-error class="mt-1" :messages="$errors->get('region_id')" />
@@ -188,7 +187,7 @@
                                         <x-input-error class="mt-1" :messages="$errors->get('landtype_id')" />
                                     </div>
                                     <div class="w-full md:w-1/2 hidden" id="otherLandType">
-                                        <x-input-label for="other_land_type" :value="__('other_l_type')" />
+                                        <x-input-label for="other_land_type" :value="__('investorlocation.other_l_type')" />
                                         <x-text-input type="text" class="mt-1 other_land_type" name="other_land_type" id="default_size" autofocus autocomplete="other_land_type" />
                                         <x-input-error class="mt-1" :messages="$errors->get('other_land_type')" />
                                     </div>

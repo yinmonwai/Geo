@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->text('name')->nullable();
             $table->text('name_mm')->nullable();
+            $table->unsignedBigInteger('user_id')->nullable();
+            $table->foreign('user_id')->references('id')->on('users');
             $table->timestamps();
         });
     }

@@ -5,8 +5,10 @@
             @include('components.localization')
         </div>
         <div class="relative px-4 py-10 bg-gray-900 shadow-lg sm:rounded-l-3xl sm:p-10 animated-border border-r-0 border-y-2 border-l-2">
-            <img class="w-50 h-40 rounded-lg" src="{{ asset('img/map.png') }}" alt="">
-            <h3 class="text-white text-lg font-arial text-center">{{__('register.geolocation')}}</h3>
+            <div class="mb-7"></div>
+            <img class="w-50 h-40 rounded-lg m-auto" src="{{ asset('img/logos/logo.png') }}" alt="">
+            <h3 class="text-white text-lg font-arial text-center mt-10 mb-10">{{__('register.geolocation')}}</h3>
+            <img class="w-50 h-40 rounded-full m-auto" src="{{ asset('img/logos/dicayangon.jpg') }}" alt="">
         </div>
         <div class="relative px-4 py-10 bg-gray-100 shadow-lg sm:rounded-r-3xl sm:p-10 animated-border border-l-0 border-y-2 border-r-2">
             <a href="/">

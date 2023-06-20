@@ -11,6 +11,7 @@ use App\Models\Region;
 use App\Models\Sector;
 use App\Models\Landtype;
 use App\Models\Township;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Response;
@@ -22,7 +23,7 @@ class GeolocationController extends Controller
         $profile = Profile::where('user_id', '=', auth()->id())->first();
         $countries = Country::all();
         $sectors = Sector::all();
-        $landtypes = Landtype::all();
+        $landtypes = Landtype::where('user_id', null)->orWhere('user_id', auth()->id())->get();
         // $regions = DB::table('regions')->get();
         $regions = Region::where('id', 13)->get();
         return view('user.geolocation.investorlocation', compact('profile','countries','sectors', 'regions', 'landtypes'));
@@ -31,19 +32,19 @@ class GeolocationController extends Controller
     public function update(InvestorLocationUpdateRequest $request)
     {
         $filterprofile = Profile::where('user_id', '=', auth()->id())->first();
-        $otherlandid = null;
-
-        if ($old_other = Landtype::find(3)) {
-            if ($request->other_land_type) {
+        $landid = $request->landtype_id;
+        if ($request->other_land_type) {
+            if($old_other = Landtype::where('user_id', '=', auth()->id())->first()){
                 $old_other->update(['name' => $request->other_land_type]);
-                $otherlandid = $old_other->id;
-            }
-        } else {
-            if ($request->other_land_type) {
-                $otherland = Landtype::create(['name' => $request->other_land_type]);
-                $otherlandid = $otherland->id;
+                $landid = $old_other->id;
+            }else{
+                $otherland = Landtype::create(['name' => $request->other_land_type, 'user_id' => auth()->id()]);
+                $landid = $otherland->id;
             }
         }
+        $geolocationvalue = $request->geolocation;
+        $geolocationArray = explode(',', $geolocationvalue);
+        $geolocation = array_map('floatval', $geolocationArray);
 
         if ($request->file('cover')) {
             $path = Storage::disk('public')->put(('covers'), $request->file('cover'));
@@ -52,10 +53,14 @@ class GeolocationController extends Controller
             }
             $filterprofile->update(array_merge($request->validated(), [
                 'cover' => $path,
-                'landtype_id' => $otherlandid,
+                'landtype_id' => $landid,
+                'geolocation' => $geolocation,
             ]));
         } else {
-            $filterprofile->update(array_merge($request->validated(), ['landtype_id' => $otherlandid]));
+            $filterprofile->update(array_merge($request->validated(), [
+                'landtype_id' => $landid,
+                'geolocation' => $geolocation,
+            ]));
         }
 
         return redirect()->route('geolocation')->with('message', 'Information is added successfully!');
