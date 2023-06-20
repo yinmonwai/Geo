@@ -9,7 +9,7 @@
         'edit' => 'Edit',
         'del' => 'Delete',
         'approve' => 'Approve',
-        'resubmit' => 'Resubmit',
+        'reject' => 'Reject',
         'search' => 'Search...',
         'action' => 'Action',
         'no' => 'No.',

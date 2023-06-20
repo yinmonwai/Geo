@@ -11,6 +11,7 @@ use App\Models\Nationality;
 use App\Models\PermitType;
 use App\Models\Profile;
 use App\Models\Shareholder;
+use App\Models\Userdata;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Response;
@@ -38,7 +39,18 @@ class DashboardController extends Controller
     public function update(DashboardUpdateRequest $request)
     {
         $validatedData = $request->validated();
+        $userdata = Userdata::where('user_id', auth()->id())->first();
+        if($userdata){
+            $userdata->update([
+                'investor_name' => $request->investor_name,
+                'company_name' => $request->company_name,
+                'company_reg_no' => $request->company_reg_no,
+                'businesstype_detail' => $request->businesstype_detail,
+                'permit_no' => $request->permit_no,
+                'permit_date' => $request->permit_date,
 
+            ]);
+        }
         if ($validatedData['form_of_invest_id'] == 1) {
             $validatedData['local_invest'] = 100;
             $validatedData['foreign_invest'] = 0;

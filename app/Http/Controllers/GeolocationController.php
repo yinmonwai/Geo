@@ -12,6 +12,7 @@ use App\Models\Sector;
 use App\Models\Landtype;
 use App\Models\Township;
 use App\Models\User;
+use App\Models\Userdata;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Response;
@@ -32,6 +33,7 @@ class GeolocationController extends Controller
     public function update(InvestorLocationUpdateRequest $request)
     {
         $filterprofile = Profile::where('user_id', '=', auth()->id())->first();
+        //for landtype
         $landid = $request->landtype_id;
         if ($request->other_land_type) {
             if($old_other = Landtype::where('user_id', '=', auth()->id())->first()){
@@ -42,10 +44,11 @@ class GeolocationController extends Controller
                 $landid = $otherland->id;
             }
         }
+        //for geolocation lat lng
         $geolocationvalue = $request->geolocation;
         $geolocationArray = explode(',', $geolocationvalue);
         $geolocation = array_map('floatval', $geolocationArray);
-
+        //for preview cover
         if ($request->file('cover')) {
             $path = Storage::disk('public')->put(('covers'), $request->file('cover'));
             if ($old = $filterprofile->cover) {
@@ -62,7 +65,17 @@ class GeolocationController extends Controller
                 'geolocation' => $geolocation,
             ]));
         }
-
+        //for Userdata table
+        $userdata = Userdata::where('user_id', auth()->id())->first();
+        if($userdata){
+            $userdata->update([
+                'land_area' => $request->land_area,
+                'country_id' => $request->country_id,
+                'sector_id' => $request->sector_id,
+                'geolocation' => $geolocation,
+                'type' => $request->type,
+            ]);
+        }
         return redirect()->route('geolocation')->with('message', 'Information is added successfully!');
     }
 

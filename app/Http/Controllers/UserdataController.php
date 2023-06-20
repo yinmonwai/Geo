@@ -19,10 +19,10 @@ class UserdataController extends Controller
     {
         $search = $request->searchInput;
         if ($request->ajax()) {
-            $userdatas = Userdata::paginate(5);
+            $userdatas = Userdata::where('company_name', '!=', null)->paginate(5);
             return view('admin.userdata.companydatatable', compact('userdatas'))->render();
         } else {
-            $userdatas = Userdata::paginate(5);
+            $userdatas = Userdata::where('company_name', '!=', null)->paginate(5);
             return view('admin.userdata.userdata', compact('userdatas'));
         }
         // $userdatas = Userdata::orwhere('investor_name', 'LIKE', '%'.$search.'%')

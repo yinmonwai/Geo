@@ -65,7 +65,7 @@
                                     </tr>
                                     <tr>
                                         <th class="border-r p-2 border-gray-300 w-64 text-left">{{__('investorlocation.geo')}} :</th>
-                                        <td class="pl-24 p-2">{{implode(', ',$userdata->geolocation)}}</td>
+                                        <td class="pl-24 p-2">{{implode(',', $userdata->geolocation ?? [])}}</td>
                                     </tr>
                                     <tr>
                                         <th class="border-r p-2 border-gray-300 w-64 text-left">{{__('investorlocation.i_type')}} :</th>
