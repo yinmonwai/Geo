@@ -21,6 +21,7 @@ class UserdataSeeder extends Seeder
         Userdata::truncate();
         $all = getcsv(__DIR__ . '/GeolocationUserData.csv');
         array_shift($all);
+        array_shift($all);
         foreach ($all as $key => $data) {
             preg_match('/\((.*?)\)/', $data[2], $matches);
             if (isset($matches[1])) {

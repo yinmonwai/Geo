@@ -6,8 +6,7 @@ function geoajax() {
         success: function (res) {
             // Process the data
            const features = res.map(function (profile) {
-                console.log(profile.geolocation);
-                var coordinates = JSON.parse(profile.geolocation);
+                var coordinates = profile.geolocation;
                 var sectorName = profile.sector.name;
                 var type;
                 if (profile.type == 0) {

@@ -107,4 +107,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/filter', [MapController::class, 'filtering']);
 });
 
+//test
+Route::view('/welcome2', 'welcome2');
 require __DIR__.'/auth.php';

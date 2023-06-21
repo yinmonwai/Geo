@@ -176,11 +176,11 @@ factoryGroup
 
 //layerController
 var layers = {
-    "Open Street Map": osm,
-    "Streets": googleStreets,
-    "Hybrid": googleHybrid,
-    "Satellite": googleSat,
-    "Terrain": googleTerrain,
+    "Map View": osm,
+    "Streets View": googleStreets,
+    "Hybrid View": googleHybrid,
+    "Satellite View": googleSat,
+    "Terrain View": googleTerrain,
 }
 var markerGroup = {
     // "All Factories" : factoryGroup,
