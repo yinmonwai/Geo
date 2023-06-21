@@ -2,9 +2,9 @@ import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 
 export default defineConfig({
+    base: 'http://150.95.31.88/yric-geolocation/',
     plugins: [
         laravel({
-            base: 'http://150.95.31.88/yric-geolocation/',
             input: [
                 'resources/css/app.css',
                 'resources/js/app.js',
