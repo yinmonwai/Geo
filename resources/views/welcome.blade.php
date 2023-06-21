@@ -32,7 +32,7 @@
                 text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 40px #fff;
             }
             .bodypart {
-                background-image: url('/gif/body.gif');
+                background-image: url('{{ asset('gif/body.gif') }}');
                 background-repeat: no-repeat;
                 background-size: 350px;
                 background-position: center center;
