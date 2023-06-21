@@ -12,6 +12,7 @@ export default defineConfig({
                 'resources/js/admin/userdata/userdata.js',
                 'resources/js/admin/userdata/userdata-edit.js',
                 'resources/js/admin/users/users.js',
+                'resources/js/admin/investorprofile/investorprofile.js',
                 'resources/js/user/dashboard/dashboard.js',
                 'resources/js/user/investorlocation/investorlocation.js',
                 'resources/js/user/detail/detail.js',
