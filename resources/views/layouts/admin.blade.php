@@ -13,14 +13,14 @@
         <!-- leaflet css -->
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI=" crossorigin="" />
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.locatecontrol@0.79.0/dist/L.Control.Locate.min.css" />
-        <link rel="stylesheet" href="/lib/leaflet-search-master/dist/leaflet-search.src.css"/>
-        <link rel="stylesheet" href="/lib/L.Control.SlideMenu.css">
-        <link rel="stylesheet" href="/lib/Leaflet.markercluster-1.4.1/dist/MarkerCluster.css"/>
-        <link rel="stylesheet" href="/lib/Leaflet.markercluster-1.4.1/dist/MarkerCluster.Default.css"/>
+        <link rel="stylesheet" href="{{asset('/lib/leaflet-search-master/dist/leaflet-search.src.css')}}"/>
+        <link rel="stylesheet" href="{{asset('/lib/L.Control.SlideMenu.css')}}">
+        <link rel="stylesheet" href="{{asset('/lib/Leaflet.markercluster-1.4.1/dist/MarkerCluster.css')}}"/>
+        <link rel="stylesheet" href="{{asset('/lib/Leaflet.markercluster-1.4.1/dist/MarkerCluster.Default.css')}}"/>
         <!-- bootstrap css -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
         <!-- custom css -->
-        <link rel="stylesheet" href="/css/geolocation.css">
+        <link rel="stylesheet" href="{{asset('/css/geolocation.css')}}">
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <style>
