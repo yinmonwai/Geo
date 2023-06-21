@@ -110,23 +110,23 @@
         <script src="https://unpkg.com/rbush@3.0.1/rbush.js"></script>
         <!-- lib js -->
         <script src="https://code.jquery.com/jquery-3.6.4.js" integrity="sha256-a9jBBRygX1Bh5lt8GZjXDzyOB+bWve9EiO7tROUtj/E=" crossorigin="anonymous"></script>
-        <script src="/lib/Leaflet.markercluster-1.4.1/dist/leaflet.markercluster-src.js"></script>
+        <script src="{{asset('/lib/Leaflet.markercluster-1.4.1/dist/leaflet.markercluster-src.js')}}"></script>
         <script src="https://cdn.jsdelivr.net/npm/echarts@5.3.3/dist/echarts.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@turf/turf@latest"></script>
-        {{-- <script src="/lib/Leaflet.markercluster-1.4.1/src/MarkerCluster.js"></script> --}}
-        <script src="/lib/multiselect-dropdown.js"></script>
-        <script src="/lib/leaflet.browser.print.min.js"></script>
-        <script src="/lib/leaflet-search-master/dist/leaflet-search.src.js"></script>
-        <script src="/lib/L.Control.SlideMenu.js"></script>
-        <script src="/lib/leaflet-geojson-vt.js"></script>
-        <script src="/lib/leaflet-markers-canvas.js"></script>
-        <script src="/lib/Map.SelectArea.min.js"></script>
+        {{-- <script src="{{asset('/lib/Leaflet.markercluster-1.4.1/src/MarkerCluster.js"></scri')}}pt> --}}
+        <script src="{{asset('/lib/multiselect-dropdown.js')}}"></script>
+        <script src="{{asset('/lib/leaflet.browser.print.min.js')}}"></script>
+        <script src="{{asset('/lib/leaflet-search-master/dist/leaflet-search.src.js')}}"></script>
+        <script src="{{asset('/lib/L.Control.SlideMenu.js')}}"></script>
+        <script src="{{asset('/lib/leaflet-geojson-vt.js')}}"></script>
+        <script src="{{asset('/lib/leaflet-markers-canvas.js')}}"></script>
+        <script src="{{asset('/lib/Map.SelectArea.min.js')}}"></script>
         <!-- DataJS -->
-        <script src="/data/countrylayer.js"></script>
-        <script src="/data/districtlayer.js"></script>
-        <script src="/data/stateandregionlayer.js"></script>
-        <script src="/data/townshiplayer.js"></script>
-        <script src="/data/factory.js"></script>
+        <script src="{{asset('/data/countrylayer.js')}}"></script>
+        <script src="{{asset('/data/districtlayer.js')}}"></script>
+        <script src="{{asset('/data/stateandregionlayer.js')}}"></script>
+        <script src="{{asset('/data/townshiplayer.js')}}"></script>
+        <script src="{{asset('/data/factory.js')}}"></script>
     </head>
     <body class="font-sans antialiased">
         {{-- <div class="main"></div> --}}

@@ -153,6 +153,6 @@
             @include('admin.map.map_modal')
         </div>
     </div>
-    <script src="/data/geofactory.js"></script>
-    <script src="/data/map/map.js"></script>
+    <script src="{{ asset('data/geofactory.js') }}"></script>
+    <script src="{{ asset('/data/map/map.js') }}"></script>
 </x-app-layout>
