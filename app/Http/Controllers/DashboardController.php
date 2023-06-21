@@ -48,7 +48,6 @@ class DashboardController extends Controller
                 'businesstype_detail' => $request->businesstype_detail,
                 'permit_no' => $request->permit_no,
                 'permit_date' => $request->permit_date,
-
             ]);
         }
         if ($validatedData['form_of_invest_id'] == 1) {
@@ -69,7 +68,7 @@ class DashboardController extends Controller
 
     //director
     public function director_fetch(){
-        $directors = Director::with('nationality')->paginate(5);
+        $directors = Director::with('nationality')->where('profile_id', auth()->user()->profile->id)->paginate(5);
         return view('user.dashboard.director_table', compact('directors'))->render();
     }
 
@@ -102,6 +101,22 @@ class DashboardController extends Controller
             ]
         );
         return response()->json(['message' => 'Director is added successfully!', 'director' => $director]);
+    }
+
+    public function dir_search(Request $request){
+        $searchItem = $request->item;
+        $directors = Director::query()
+        ->with('nationality')->where('profile_id', auth()->user()->profile->id)
+        ->where('name', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('passport_nrc', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('address', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('email', 'LIKE', '%' . $searchItem . '%')
+        ->orWhereHas('nationality', function ($query) use ($searchItem) {
+            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+        })
+        ->paginate(5);
+        return view('user.dashboard.director_table', compact('directors'))->render();
     }
 
     //shareholder
@@ -139,5 +154,22 @@ class DashboardController extends Controller
             ]
         );
         return response()->json(['message' => 'Shareholder is added successfully!', 'shareholder' => $shareholder]);
+    }
+
+    public function share_search(Request $request){
+        $searchItem = $request->item;
+        $shareholders = Shareholder::query()
+        ->with('nationality')->where('profile_id', auth()->user()->profile->id)
+        ->where('name', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('designation', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('passport_nrc', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('address', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('email', 'LIKE', '%' . $searchItem . '%')
+        ->orWhereHas('nationality', function ($query) use ($searchItem) {
+            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+        })
+        ->paginate(5);
+        return view('user.dashboard.shareholder_table', compact('shareholders'))->render();
     }
 }

@@ -17,12 +17,12 @@ class UserdataController extends Controller
      */
     public function index(Request $request)
     {
-        $search = $request->searchInput;
+        // $search = $request->searchInput;
         if ($request->ajax()) {
-            $userdatas = Userdata::where('company_name', '!=', null)->paginate(5);
+            $userdatas = Userdata::paginate(5);
             return view('admin.userdata.companydatatable', compact('userdatas'))->render();
         } else {
-            $userdatas = Userdata::where('company_name', '!=', null)->paginate(5);
+            $userdatas = Userdata::paginate(5);
             return view('admin.userdata.userdata', compact('userdatas'));
         }
         // $userdatas = Userdata::orwhere('investor_name', 'LIKE', '%'.$search.'%')
@@ -93,4 +93,19 @@ class UserdataController extends Controller
 
         return redirect()->route('userdata.index')->with('error', 'Data deleted successfully');
     }
+
+    //search
+    public function search(Request $request)
+    {
+        $searchItem = $request->input('item');
+        $userdatas = Userdata::query()
+            ->where('company_name', 'LIKE', '%' . $searchItem . '%')
+            ->orWhere('permit_no', 'LIKE', '%' . $searchItem . '%')
+            ->orWhere('permit_date', 'LIKE', '%' . $searchItem . '%')
+            ->orWhere('investor_name', 'LIKE', '%' . $searchItem . '%')
+            ->paginate(5);
+        return view('admin.userdata.companydatatable', compact('userdatas'))->render();
+    }
+
+
 }

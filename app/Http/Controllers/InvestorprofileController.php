@@ -37,4 +37,52 @@ class InvestorprofileController extends Controller
         $shareholders = Shareholder::with('nationality')->where('profile_id', $id)->paginate(5);
         return view('admin.investorprofile.investorprofile_shareholdertable', compact('shareholders'))->render();
     }
+
+    public function search(Request $request){
+        $searchItem = $request->item;
+        $users = User::query()
+        ->where('active', true)
+        ->where('is_admin', false)
+        ->whereHas('profile', function ($query) use ($searchItem) {
+            $query->where('company_name', 'LIKE', '%' . $searchItem . '%')
+                ->orWhere('company_reg_no', 'LIKE', '%' . $searchItem . '%')
+                ->orWhere('permit_no', 'LIKE', '%' . $searchItem . '%')
+                ->orWhere('permit_date', 'LIKE', '%' . $searchItem . '%');
+        })
+        ->paginate(5);
+        return view('admin.investorprofile.investorprofile_table', compact('users'))->render();
+    }
+
+    public function dir_search(Request $request){
+        $searchItem = $request->item;
+        $directors = Director::query()
+        ->with('nationality')->where('profile_id', $request->id)
+        ->where('name', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('passport_nrc', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('address', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('email', 'LIKE', '%' . $searchItem . '%')
+        ->orWhereHas('nationality', function ($query) use ($searchItem) {
+            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+        })
+        ->paginate(5);
+        return view('admin.investorprofile.investorprofile_directortable', compact('directors'))->render();
+    }
+
+    public function share_search(Request $request){
+        $searchItem = $request->item;
+        $shareholders = Shareholder::query()
+        ->with('nationality')->where('profile_id', $request->id)
+        ->where('name', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('designation', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('passport_nrc', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('address', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('email', 'LIKE', '%' . $searchItem . '%')
+        ->orWhereHas('nationality', function ($query) use ($searchItem) {
+            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+        })
+        ->paginate(5);
+        return view('admin.investorprofile.investorprofile_shareholdertable', compact('shareholders'))->render();
+    }
 }

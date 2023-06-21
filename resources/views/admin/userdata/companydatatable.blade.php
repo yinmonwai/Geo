@@ -22,10 +22,10 @@
                     <tr
                         class="border-b h-12 bg-white border-gray-200 hover:bg-gray-100 text-gray-700">
                         <td>{{ $loop->iteration }}</td>
-                        <td>{{ $userdata->investor_name }}</td>
-                        <td>{{ $userdata->company_name }}</td>
-                        <td>{{ $userdata->company_reg_no }}</td>
-                        <td>{{ $userdata->permit_no }}</td>
+                        <td>{{ $userdata->investor_name ?? '-'}}</td>
+                        <td>{{ $userdata->company_name ?? '-' }}</td>
+                        <td>{{ $userdata->company_reg_no ?? '-' }}</td>
+                        <td>{{ $userdata->permit_no ?? '-' }}</td>
                         <td>
                             <div class="inline-flex gap-2">
                                 @if ($userdata->user_id)

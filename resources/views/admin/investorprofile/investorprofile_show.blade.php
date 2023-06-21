@@ -225,7 +225,7 @@
                             </div>
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="geolocation" :value="__('investorlocation.geo_latlng')" />
-                                <x-text-input readonly type="text" class="mt-1" :value="old('geolocation', $profile?->geolocation)" />
+                                <x-text-input readonly type="text" class="mt-1" :value="old('geolocation', implode(',', $profile->geolocation ?? []))" />
                             </div>
                         </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">

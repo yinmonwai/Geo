@@ -75,33 +75,15 @@ $(document).ready(function () {
     //Search
     $(document).on('click', '#directorSearch', function (e) {
         e.preventDefault();
-        var input, filter, table, tr, i;
-        input = document.getElementById("directorInput");
-        filter = input.value.toUpperCase();
-        table = document.getElementById("director_table");
-        tr = table.getElementsByTagName("tr");
-        for (i = 1; i < tr.length; i++) {
-            var td1 = tr[i].getElementsByTagName("td")[0];
-            var td2 = tr[i].getElementsByTagName("td")[1];
-            var td3 = tr[i].getElementsByTagName("td")[2];
-            var td4 = tr[i].getElementsByTagName("td")[3];
-            var td5 = tr[i].getElementsByTagName("td")[4];
-            var td6 = tr[i].getElementsByTagName("td")[5];
-
-            if (td1) {
-                var txtValue1 = td1.textContent || td1.innerText;
-                var txtValue2 = td2.textContent || td2.innerText;
-                var txtValue3 = td3.textContent || td3.innerText;
-                var txtValue4 = td4.textContent || td4.innerText;
-                var txtValue5 = td5.textContent || td5.innerText;
-                var txtValue6 = td6.textContent || td6.innerText;
-                if (txtValue1.toUpperCase().indexOf(filter) > -1 || txtValue2.toUpperCase().indexOf(filter) > -1 || txtValue3.toUpperCase().indexOf(filter) > -1 || txtValue4.toUpperCase().indexOf(filter) > -1 || txtValue5.toUpperCase().indexOf(filter) > -1 || txtValue6.toUpperCase().indexOf(filter) > -1) {
-                    tr[i].style.display = "";
-                } else {
-                    tr[i].style.display = "none";
-                }
+        let data = $('#directorInput').val();
+        $.ajax({
+            method: 'GET',
+            url: '/director_search',
+            data: {'item': data},
+            success:function(res){
+                $('.director_table_data').html(res);
             }
-        }
+        })
     });
     //modal close
     $('#director_close, #director-close-btn').on('click', function () {
@@ -282,31 +264,15 @@ $(document).ready(function () {
     }
     $(document).on('click', '#shareholderSearch', function (e) {
         e.preventDefault();
-        var shareholder_input, shareholder_filter, shareholder_table, shareholder_tr, shareholder_i;
-        shareholder_input = document.getElementById("shareholderInput");
-        shareholder_filter = shareholder_input.value.toUpperCase();
-        shareholder_table = document.getElementById("shareholder_table");
-        shareholder_tr = shareholder_table.getElementsByTagName("tr");
-        for (shareholder_i = 1; shareholder_i < shareholder_tr.length; shareholder_i++) {
-            var shareholder_td1 = shareholder_tr[shareholder_i].getElementsByTagName("td")[0];
-            var shareholder_td2 = shareholder_tr[shareholder_i].getElementsByTagName("td")[1];
-            var shareholder_td3 = shareholder_tr[shareholder_i].getElementsByTagName("td")[2];
-            var shareholder_td4 = shareholder_tr[shareholder_i].getElementsByTagName("td")[3];
-            var shareholder_td5 = shareholder_tr[shareholder_i].getElementsByTagName("td")[4];
-
-            if (shareholder_td1) {
-                var shareholder_txtValue1 = shareholder_td1.textContent || shareholder_td1.innerText;
-                var shareholder_txtValue2 = shareholder_td2.textContent || shareholder_td2.innerText;
-                var shareholder_txtValue3 = shareholder_td3.textContent || shareholder_td3.innerText;
-                var shareholder_txtValue4 = shareholder_td4.textContent || shareholder_td4.innerText;
-                var shareholder_txtValue5 = shareholder_td5.textContent || shareholder_td5.innerText;
-                if (shareholder_txtValue1.toUpperCase().indexOf(shareholder_filter) > -1 || shareholder_txtValue2.toUpperCase().indexOf(shareholder_filter) > -1 || shareholder_txtValue3.toUpperCase().indexOf(shareholder_filter) > -1 || shareholder_txtValue4.toUpperCase().indexOf(shareholder_filter) > -1 || shareholder_txtValue5.toUpperCase().indexOf(shareholder_filter) > -1) {
-                    shareholder_tr[shareholder_i].style.display = "";
-                } else {
-                    shareholder_tr[shareholder_i].style.display = "none";
-                }
+        let data = $('#shareholderInput').val();
+        $.ajax({
+            method: 'GET',
+            url: '/shareholder_search',
+            data: {'item': data},
+            success:function(res){
+                $('.shareholder_table_data').html(res);
             }
-        }
+        })
     });
     //modal close
     $('#shareholder_close, #shareholder-close-btn').on('click', function () {

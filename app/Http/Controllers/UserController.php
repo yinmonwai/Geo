@@ -22,7 +22,13 @@ class UserController extends Controller
         $user->update([
             'active' => true,
         ]);
-        Userdata::create(['user_id' => $user->id]);
+        Userdata::create([
+            'user_id' => $user->id,
+            'company_name' => $user->profile->company_name,
+            'company_reg_no' => $user->profile->company_reg_no,
+            'permit_no' => $user->profile->permit_no,
+            'permit_date' => $user->profile->permit_date,
+        ]);
         ApproveRejectHistory::create([
             'name' => $user->name,
             'email' => $user->email,
@@ -54,5 +60,20 @@ class UserController extends Controller
         $user->delete();
         Mail::to($user->email)->send(new UserRejected($user));
         return back()->with('error', 'Rejected Successfully!');
+    }
+
+    public function search(Request $request){
+        $searchItem = $request->item;
+        $users = User::query()
+        ->where('active', false)
+        ->where('is_admin', false)
+        ->whereHas('profile', function ($query) use ($searchItem) {
+            $query->where('company_name', 'LIKE', '%' . $searchItem . '%')
+                ->orWhere('company_reg_no', 'LIKE', '%' . $searchItem . '%')
+                ->orWhere('permit_no', 'LIKE', '%' . $searchItem . '%')
+                ->orWhere('permit_date', 'LIKE', '%' . $searchItem . '%');
+        })
+        ->paginate(5);
+        return view('admin.users.companyregistertable', compact('users'))->render();
     }
 }

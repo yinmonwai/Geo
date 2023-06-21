@@ -127,25 +127,37 @@ $('#icon_input').on('change', function(e){
     preview.prop('src', url);
 });
 // searchbox
-$(document).on('click','#sectorSearch', function(e){
+// $(document).on('click','#sectorSearch', function(e){
+//     e.preventDefault();
+//     var input, filter, table, tr, i;
+//     input = document.getElementById("sectorInput");
+//     filter = input.value.toUpperCase();
+//     table = document.getElementById("sector-table");
+//     tr = table.getElementsByTagName("tr");
+//     for (i = 1; i < tr.length; i++) {
+//         var td1 = tr[i].getElementsByTagName("td")[0];
+//         var td2 = tr[i].getElementsByTagName("td")[1];
+//         var td3 = tr[i].getElementsByTagName("td")[2];
+//         if (td1) {
+//             var txtValue2 = td2.textContent || td2.innerText;
+//             var txtValue3 = td3.textContent || td3.innerText;
+//             if (txtValue3.toUpperCase().indexOf(filter) > -1) {
+//                 tr[i].style.display = "";
+//             } else {
+//                 tr[i].style.display = "none";
+//             }
+//         }
+//     }
+// });
+$(document).on('click', '#sectorSearch', function(e){
     e.preventDefault();
-    var input, filter, table, tr, i;
-    input = document.getElementById("sectorInput");
-    filter = input.value.toUpperCase();
-    table = document.getElementById("sector-table");
-    tr = table.getElementsByTagName("tr");
-    for (i = 1; i < tr.length; i++) {
-        var td1 = tr[i].getElementsByTagName("td")[0];
-        var td2 = tr[i].getElementsByTagName("td")[1];
-        var td3 = tr[i].getElementsByTagName("td")[2];
-        if (td1) {
-            var txtValue2 = td2.textContent || td2.innerText;
-            var txtValue3 = td3.textContent || td3.innerText;
-            if (txtValue3.toUpperCase().indexOf(filter) > -1) {
-                tr[i].style.display = "";
-            } else {
-                tr[i].style.display = "none";
-            }
+    let data = $('#sectorInput').val();
+    $.ajax({
+        method: 'GET',
+        url: 'sector_search',
+        data: {'item':data},
+        success:function(res){
+            $('.sector-table-data').html(res);
         }
-    }
-});
+    })
+})

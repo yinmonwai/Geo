@@ -39,7 +39,7 @@ class AdminDashboardController extends Controller
         $max_year = now()->year; // $year_data->max('permit_year');
         $years = range($min_year, $max_year);
 
-        $by_year = collect($years)->map(fn($year)=>$year_data->firstWhere('permit_year', $year)->toArray()??[])->map(array_values(...))->prepend(['Permit Year', 'Companies', 'Local', 'Foreign', 'Joint Venture']);
+        $by_year = collect($years)->map(fn($year)=>$year_data->firstWhere('permit_year', $year)?->toArray()??[])->map(array_values(...))->prepend(['Permit Year', 'Companies', 'Local', 'Foreign', 'Joint Venture']);
         // dd($by_year);
         return view('admin.admindashboard.admindashboard', compact('users', 'sectors', 'by_country', 'by_year', 'years'));
     }

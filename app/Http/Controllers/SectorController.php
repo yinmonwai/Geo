@@ -34,4 +34,11 @@ class SectorController extends Controller
         $sector->update(['icon'=>$path]);
         return Response::json(['message'=>'Icon is added successfully!', 'sector'=>$sector]);
     }
+    public function search(Request $request){
+        $searchItem = $request->item;
+        $sectors = Sector::query()
+        ->where('name', 'LIKE', '%' . $searchItem . '%')
+        ->paginate(10);
+        return view('admin.sectors.sectortable', compact('sectors'))->render();
+    }
 }

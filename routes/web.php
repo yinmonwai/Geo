@@ -43,6 +43,7 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::post('/director-update/{director}', [DashboardController::class, 'director_update']);
     Route::get('/fetch-directors',[DashboardController::class, 'director_fetch']);
     Route::delete('/director-delete/{director}',[DashboardController::class, 'director_destroy'])->name('director.destroy');
+    Route::get('/director_search',[DashboardController::class, 'dir_search']);
         //shareholder
     Route::get('/shareholder-paginate',[DashboardController::class, 'shareholder_paginate'])->name('shareholders.paginate');
     Route::post('/shareholder-create',[DashboardController::class, 'shareholder_create']);
@@ -50,6 +51,7 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::post('/shareholder-update/{shareholder}', [DashboardController::class, 'shareholder_update']);
     Route::get('/fetch-shareholders',[DashboardController::class, 'shareholder_fetch']);
     Route::delete('/shareholder-delete/{shareholder}',[DashboardController::class, 'shareholder_destroy'])->name('shareholder.destroy');
+    Route::get('/shareholder_search',[DashboardController::class, 'share_search']);
     //geolocation
     Route::get('/geolocation',[GeolocationController::class, 'index'])->name('geolocation');
     Route::patch('/geolocation', [GeolocationController::class, 'update'])->name('geolocation.update');
@@ -79,20 +81,26 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/investorprofile',[InvestorprofileController::class, 'index'])->name('investorprofile');
     Route::get('/investorprofile-paginate',[InvestorprofileController::class, 'paginate'])->name('investorprofile.paginate');
     Route::get('/admindirector-paginate',[InvestorprofileController::class, 'directorpaginate']);
+    Route::get('/admindir_search',[InvestorprofileController::class, 'dir_search']);
     Route::get('/adminshareholder-paginate',[InvestorprofileController::class, 'shareholderpaginate']);
+    Route::get('/adminshare_search',[InvestorprofileController::class, 'share_search']);
     Route::get('/investorprofile/{profile}',[InvestorprofileController::class, 'show'])->name('investorprofile.show');
+    Route::get('/investorprofile_search', [InvestorprofileController::class, 'search']);
         //users
     Route::get('/users',[UserController::class, 'index'])->name('users');
     Route::patch('/users/{user}', [UserController::class, 'update'])->name('users.approve');
     Route::delete('/users/{user}',[UserController::class, 'destroy'])->name('users.reject');
     Route::get('/users-paginate',[UserController::class, 'paginate'])->name('users.paginate');
+    Route::get('/users_search', [UserController::class, 'search']);
         //userdata
     Route::resource('userdata', UserdataController::class)->parameters(['userdata' => "userdata"]);
+    Route::get('/userdata_search', [UserdataController::class, 'search']);
         //sector
     Route::get('/sectors/{sector}',[SectorController::class, 'edit'])->name('sector.edit');
     Route::post('/sectors/{sector}',[SectorController::class, 'update'])->name('sector.update');
     Route::get('/fetch-sectors',[SectorController::class, 'fetch'])->name('sector.fetch');
     Route::get('/sectors',[SectorController::class, 'index'])->name('sector');
+    Route::get('/sector_search',[SectorController::class, 'search']);
         //map
     Route::get('/map', [MapController::class, 'index'])->name('map');
     Route::get('/tsp', [MapController::class, 'township']);
