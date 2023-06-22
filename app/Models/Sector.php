@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -14,12 +13,8 @@ class Sector extends Model
     public function profiles(){
         return $this->hasMany(Profile::class, 'sector_id', 'id');
     }
-    protected function iconPath(): Attribute
+    protected function geticonPathAttribute()
     {
-        if ($this->icon) {
-            return Attribute::make(
-                get: fn () => asset('/storage/'.$this->icon),
-            );
-        }
+        return asset('/storage/'.$this->icon);
     }
 }
