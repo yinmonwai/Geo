@@ -24,7 +24,7 @@ class SectorController extends Controller
         return $sectors;
     }
     public function edit(Sector $sector){ //route model binding
-        return $sector;
+        return $sector->append('icon_path'); //or u can do with camal case iconPath
     }
     public function update(IconUpdateRequest $request, Sector $sector){
         $path = Storage::disk('public')->put(('icons'), $request->file('icon'));
@@ -32,7 +32,7 @@ class SectorController extends Controller
             Storage::disk('public')->delete($old);
         }
         $sector->update(['icon'=>$path]);
-        return Response::json(['message'=>'Icon is added successfully!', 'sector'=>$sector]);
+        return Response::json(['message'=>'Icon is added successfully!', 'sector'=>$sector->append('icon_path')]);
     }
     public function search(Request $request){
         $searchItem = $request->item;

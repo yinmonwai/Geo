@@ -28,7 +28,7 @@ $(document).on('click','.open-btn', function(){
         url: '/sectors/' + sector_id,
         success:function(res){ //res is the return value from controller
             $('.sector_name').html(res.name);
-            $('.sector_icon').prop('src', '/storage/'+res.icon);
+            $('.sector_icon').prop('src', res.icon_path);
             $('#sectoricon_save').val(res.id);
             $('#my-modal').show();
         }
@@ -56,7 +56,7 @@ $('#sectoricon_save').on('click', function(){
             `);
             $('#icon_input').val('');
             $('#sector_error').html('');
-            $('.sector_icon').prop('src', '/storage/'+response.sector.icon);
+            $('.sector_icon').prop('src', response.sector.icon_path);
             $('.sector_previewicon').prop('src', '');
             $('.sector_previewicon').addClass('opacity-0');
             sectionRender();
