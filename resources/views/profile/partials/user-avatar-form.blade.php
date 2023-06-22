@@ -7,9 +7,9 @@
             {{ __("profile.create_update") }}
         </p>
         @if ($user->avatar)
-            <img class="w-20 h-20 rounded-full ring-1 ring-greenprimary" src="{{"/storage/$user->avatar"}}" alt="">
+            <img class="w-20 h-20 rounded-full ring-1 ring-greenprimary" src="{{asset("/storage/$user->avatar")}}" alt="">
         @elseif (!$user->avatar)
-            <img class="w-20 h-20 rounded-full ring-1 ring-greenprimary" src="img/user.png" alt="">
+            <img class="w-20 h-20 rounded-full ring-1 ring-greenprimary" src="{{asset('img/user.png')}}" alt="">
         @endif
     </header>
     <form method="post" action="{{ route('profile.avatar') }}" class="mt-6 space-y-6" enctype="multipart/form-data" >

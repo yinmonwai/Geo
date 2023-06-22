@@ -16,7 +16,7 @@
                         class="border-b h-12 bg-white border-gray-200 hover:bg-gray-100 text-gray-700">
                         <td>{{ $loop->iteration }}</td>
                         <td class="flex justify-center items-center py-3">
-                            <img class="w-16 h-16 rounded-full ring-1 ring-gray-200" src="{{ "/storage/$sector->icon" }}" alt="">
+                            <img class="w-16 h-16 rounded-full ring-1 ring-gray-200" src="{{ asset("/storage/$sector->icon") }}" alt="">
                         </td>
                         <td>{{ $sector->name }}</td>
                         <td>

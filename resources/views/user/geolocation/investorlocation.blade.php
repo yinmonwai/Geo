@@ -42,7 +42,7 @@
                                 <x-input-label for="cover" :value="__('investorlocation.preview')" />
                                 @if ($profile->cover)
                                     <div class="w-40 h-40 rounded-lg shadow-lg mt-3">
-                                        <img class="w-40 h-40 rounded-lg preview_cover" src="{{"/storage/$profile->cover"}}" alt="">
+                                        <img class="w-40 h-40 rounded-lg preview_cover" src="{{asset("/storage/$profile->cover")}}" alt="">
                                     </div>
                                 @else
                                     <div class="w-40 h-40 rounded-lg shadow-lg mt-3">
