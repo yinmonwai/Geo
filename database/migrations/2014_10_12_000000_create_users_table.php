@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('password');
             $table->boolean('active')->default(false);
             $table->boolean('is_admin')->default(false);
+            $table->string('area_color')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

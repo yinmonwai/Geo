@@ -24,6 +24,7 @@ class User extends Authenticatable
         'avatar',
         'active',
         'is_admin',
+        'area_color',
     ];
 
     /**

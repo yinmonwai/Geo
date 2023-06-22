@@ -8,6 +8,7 @@ use App\Models\Profile;
 use App\Models\Sector;
 use App\Models\Township;
 use App\Models\FormOfInvest;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class MapController extends Controller
@@ -17,11 +18,12 @@ class MapController extends Controller
             $profiles = Profile::with('sector', 'townships', 'districts', 'country', 'region', 'landtype', 'businesszone', 'commercial_country', 'currency', 'permit_type', 'form_of_invest')->whereNotNull('geolocation')->get();
             return $profiles;
         }
+        $user = User::where('id', auth()->id())->where('is_admin', true)->first();
         $sectors = Sector::all();
         $districts = District::where('region_id', 13)->get();
         $formOfInvests = FormOfInvest::whereIn('id', [1,2,4])->get();
         $businesszones = Businesszone::where('region_id', 13)->get();
-        return view('admin.map.map', compact('districts', 'sectors', 'formOfInvests', 'businesszones'));
+        return view('admin.map.map', compact('districts', 'sectors', 'formOfInvests', 'businesszones', 'user'));
     }
 
     public function township(Request $request){
@@ -37,5 +39,13 @@ class MapController extends Controller
         ->when($request->township, fn ($query, $value) => $query->whereIn('township_id', $value))
         ->when($request->businesszone, fn($query, $value) => $query->whereIn('businesszone_id', $value))->with('permit_type', 'form_of_invest', 'country','region', 'districts', 'townships', 'businesszone', 'landtype', 'sector')
         ->get();
+    }
+
+    public function color (Request $request){
+        $colordata = $request->color;
+        User::where('id', auth()->id())->where('is_admin', true)->update([
+            'area_color' => $colordata,
+        ]);
+        return $colordata;
     }
 }

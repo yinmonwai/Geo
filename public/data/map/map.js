@@ -195,13 +195,17 @@ var coordinate = document.getElementsByClassName('coordinate');
 map.on('mousemove', function (e) {
     coordinate[0].innerHTML = '<strong>' + 'Lattitude: ' + e.latlng.lat + ', ' + 'Longitude: ' + e.latlng.lng + '</strong>';
 });
-
 var selectedColor;
 $('#colorDiv').on('click', function(e){
     e.stopPropagation();
     map.doubleClickZoom.disable();
 });
-$(document).on('input', '#colorPicker', function(event) {
+$.ajaxSetup({
+    headers: {
+        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+    }
+});
+$(document).on('input', '#area_color', function(event) {
     event.stopPropagation();
     map.doubleClickZoom.disable();
     selectedColor = $(this).val();
@@ -221,13 +225,21 @@ $(document).on('input', '#colorPicker', function(event) {
     township.setStyle({
         color: selectedColor,
         fillColor: selectedColor
+    });
+    $.ajax({
+        method: 'POST',
+        url: '/area_color',
+        data: {'color': selectedColor},
+        success:function(res){
+            console.log('color is updated successfully' , res);
+        }
     })
 });
-
+var user_info = JSON.parse(document.getElementById('user_info').value);
 var country = L.geoJSON(countrylayer, {
     style: {
-        color: '#2436db',
-        fillColor: '#2436db',
+        color: user_info.area_color,
+        fillColor: user_info.area_color,
     }
 }).bindTooltip('<b>Myanmar</b>');
 
@@ -240,8 +252,8 @@ var district = L.geoJSON(districtlayer, {
     },
     style: {
         stroke: true,
-        color: '#2436db',
-        fillColor: '#2436db',
+        color: user_info.area_color,
+        fillColor: user_info.area_color,
     }
 });
 
@@ -254,8 +266,8 @@ var stateandregion = L.geoJSON(stateandregionlayer, {
     },
     style: {
         stroke: true,
-        color: '#2436db',
-        fillColor: '#2436db',
+        color: user_info.area_color,
+        fillColor: user_info.area_color,
     }
 });
 var township = L.geoJSON(townshiplayer, {
@@ -268,8 +280,8 @@ var township = L.geoJSON(townshiplayer, {
         layer.bindTooltip("<b>" + feature.properties.TS + "</b>");
     },
     style: {
-        color: '#2436db',
-        fillColor: '#2436db',
+        color: user_info.area_color,
+        fillColor: user_info.area_color,
         stroke: true,
     }
 });

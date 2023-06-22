@@ -5,6 +5,7 @@
         <div class="wrapper">
             <div class="leaflet-control p-12 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-11/12 mx-auto hidden">
                 <div class="selectContainer vertical-center">
+                    <input type="hidden" value='@json($user)' id="user_info">
                     <div class="w-full multi_div">
                         <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">{{__('map.type')}}</label>
                         <select class="multiSelect" id="sel1" multiple
@@ -142,8 +143,8 @@
                         {{__('investorlocation.TS')}}
                     </button>
                     <div class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-green-600 border-green-500 text-white hover:text-white hover:bg-green-500 focus:ring-green-400 focus:text-white" id="colorDiv">
-                        <label for="colorPicker" class="mr-2"> {{__('map.color')}}</label>
-                        <input type="color" id="colorPicker" class="w-8 h-8 p-0" value="#2436db">
+                        <label for="area_color" class="mr-2"> {{__('map.color')}}</label>
+                        <input type="color" id="area_color" class="w-8 h-8 p-0" @if($user->area_color) value="{{$user->area_color}}" @else value="#2436db" @endif>
                     </div>
                     <button type="button" id="Clear" class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b rounded-r-md focus:z-10 focus:ring-2 bg-red-700 border-red-600 text-white hover:text-white hover:bg-red-600 focus:ring-blue-500 focus:text-white">
                         {{__('map.clear')}}
