@@ -16,7 +16,7 @@
         @csrf
         @method('patch')
         <div>
-            <label for="avatar" class="text-gray-600 text-sm font-arial">{{__('profile.photo')}}</label>
+            <x-input-label for="avatar" :value="__('profile.photo')"/>
             <input id="avatar" name="avatar" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" id="default_size" :value="old('avatar', $user->avatar)" required autofocus autocomplete="avatar" />
             <x-input-error class="mt-1" :messages="$errors->get('avatar')" />
         </div>

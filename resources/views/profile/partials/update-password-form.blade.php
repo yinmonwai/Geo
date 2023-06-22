@@ -14,7 +14,7 @@
         @method('put')
 
         <div>
-            <label for="current_password" class="text-gray-600 font-arial text-sm">{{__('profile.current_pwd')}}</label>
+            <x-input-label for="current_password" :value="__('profile.current_pwd')"/>
             <div class="flex">
                 <span class="inline-flex items-center px-3 mx-1 text-sm border rounded-md bg-gray-900 text-gray-700 border-gray-700 mt-1 block">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="white" class="bi bi-lock" viewBox="0 0 16 16">
@@ -27,7 +27,7 @@
         </div>
 
         <div>
-            <label for="password" class="text-gray-600 text-sm font-arial">{{__('profile.new_pwd')}}</label>
+            <x-input-label for="password" :value="__('profile.new_pwd')"/>
             <div class="flex">
                 <span class="inline-flex items-center px-3 mx-1 text-sm border rounded-md bg-gray-900 text-gray-700 border-gray-700 mt-1 block">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="white" class="bi bi-person-fill-lock" viewBox="0 0 16 16">
@@ -40,7 +40,7 @@
         </div>
 
         <div>
-            <label for="password_confirmation" class="text-gray-600 text-sm font-arial">{{__('profile.confirm_pwd')}}</label>
+            <x-input-label for="password_confirmation" :value="__('profile.confirm_pwd')"/>
             <div class="flex">
                 <span class="inline-flex items-center px-3 mx-1 text-sm border rounded-md bg-gray-900 text-gray-700 border-gray-700 mt-1 block">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="white" class="bi bi-person-fill-lock" viewBox="0 0 16 16">

@@ -17,7 +17,7 @@
         @csrf
         @method('patch')
         <div>
-            <label for="name" class="text-gray  -600 font-arial text-sm">{{__('companyprofile.name')}}</label>
+            <x-input-label for="name" :value="__('companyprofile.name')"/>
             <div class="flex">
                 <span class="inline-flex items-center px-3 mx-1 text-sm border rounded-md bg-gray-900 text-gray-700 border-gray-700 mt-1 block">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="white" class="bi bi-person" viewBox="0 0 16 16">
@@ -30,7 +30,7 @@
         </div>
 
         <div>
-            <label for="email" class="text-gray-600 text-sm font-arial">{{__('companyprofile.email')}}</label>
+            <x-input-label for="email" :value="__('companyprofile.email')"/>
             <div class="flex">
                 <span class="inline-flex items-center px-3 mx-1 text-sm border rounded-md bg-gray-900 text-gray-700 border-gray-700 mt-1 block">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="white" class="bi bi-envelope" viewBox="0 0 16 16">

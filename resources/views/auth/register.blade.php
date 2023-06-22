@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <div class="min-h-screen bg-gray-900 py-6 flex justify-center sm:py-9"
+    <div class="min-h-screen bg-gray-900  flex justify-center py-6"
         style="background-image: url('img/login.jpg'); background-size: cover;">
         <div class="absolute top-0 left-0 m-4">
             @include('components.localization')
@@ -12,7 +12,7 @@
         </div>
         <div class="relative px-4 py-10 bg-gray-100 shadow-lg sm:rounded-r-3xl sm:p-10 animated-border border-l-0 border-y-2 border-r-2">
             <a href="/">
-                <h3 class="text-gray-700 text-lg font-arial hover:text-gray-600">{{__('register.r_form')}}</h3>
+                <h3 class="text-gray-700 text-lg font-arial hover:text-blue-600">{{__('register.r_form')}}</h3>
             </a>
             <form method="POST" action="{{ route('register') }}" class="mt-3">
                 @csrf
