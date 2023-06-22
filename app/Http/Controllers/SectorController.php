@@ -27,7 +27,7 @@ class SectorController extends Controller
         return $sector->append('icon_path'); //or u can do with camal case iconPath
     }
     public function update(IconUpdateRequest $request, Sector $sector){
-        $path = Storage::disk('public')->put(('icons'), $request->file('icon'));
+        $path = $request->file('icon')->store('icons', 'public');
         if ($old = $sector->icon) {
             Storage::disk('public')->delete($old);
         }
