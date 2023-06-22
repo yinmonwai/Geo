@@ -16,8 +16,10 @@ class Sector extends Model
     }
     protected function iconPath(): Attribute
     {
-        return Attribute::make(
-            get: fn () => asset('/storage/'.$this->icon),
-        );
+        if ($this->icon) {
+            return Attribute::make(
+                get: fn () => asset('/storage/'.$this->icon),
+            );
+        }
     }
 }
