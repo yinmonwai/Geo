@@ -49,7 +49,7 @@ class UserdataController extends Controller
         $val['geolocation'] = array_map('floatval', explode(',', $val['geolocation']));
         Userdata::create($val);
 
-        return redirect()->route('userdata.index')->with('message', 'Data created successfully.');
+        return redirect()->route('userdata.index')->with('message', __('alerts.data_create_success'));
     }
 
     /**
@@ -81,7 +81,7 @@ class UserdataController extends Controller
         $val['geolocation'] = array_map('floatval', explode(',', $val['geolocation']));
         $userdata->update($val);
 
-        return back()->with('message', 'Data updated successfully');
+        return back()->with('message', __('alerts.data_update_success'));
     }
 
     /**
@@ -91,7 +91,7 @@ class UserdataController extends Controller
     {
         $userdata->delete();
 
-        return redirect()->route('userdata.index')->with('error', 'Data deleted successfully');
+        return redirect()->route('userdata.index')->with('error', __('alerts.data_delete_success'));
     }
 
     //search

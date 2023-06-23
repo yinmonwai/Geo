@@ -63,7 +63,7 @@ class DashboardController extends Controller
             'commercial_date' => $request->commercial_date,
         ]));
 
-        return redirect()->route('dashboard.update')->with('message', 'Company Information is added successfully!');
+        return redirect()->route('dashboard.update')->with('message', __('alerts.com_update_success'));
     }
 
     //director
@@ -80,13 +80,13 @@ class DashboardController extends Controller
     {
         $director->update($request->validated());
 
-        return Response::json(['message'=>'Director is updated successfully!', 'director'=>$director]);
+        return Response::json(['message'=>__('alerts.dir_update_success'), 'director'=>$director]);
     }
 
     public function director_destroy(Director $director)
     {
         $director->delete();
-        return response()->json(['message' => 'Director is deleted Successfully!']);
+        return response()->json(['message' => __('alerts.dir_delete_success')]);
     }
 
     public function director_paginate(Request $request){
@@ -100,7 +100,7 @@ class DashboardController extends Controller
             'profile_id' => $request->user()->profile->id,
             ]
         );
-        return response()->json(['message' => 'Director is added successfully!', 'director' => $director]);
+        return response()->json(['message' => __('alerts.dir_create_success'), 'director' => $director]);
     }
 
     public function dir_search(Request $request){
@@ -133,13 +133,13 @@ class DashboardController extends Controller
     {
         $shareholder->update($request->validated());
 
-        return Response::json(['message'=>'Shareholder is updated successfully!', 'shareholder'=>$shareholder]);
+        return Response::json(['message'=>__('alerts.share_update_success'), 'shareholder'=>$shareholder]);
     }
 
     public function shareholder_destroy(Shareholder $shareholder)
     {
         $shareholder->delete();
-        return response()->json(['message'=>'Shareholder is deleted successfully!']);
+        return response()->json(['message'=>__('alerts.share_delete_success')]);
     }
 
     public function shareholder_paginate(Request $request){
@@ -153,7 +153,7 @@ class DashboardController extends Controller
             'profile_id' => $request->user()->profile->id,
             ]
         );
-        return response()->json(['message' => 'Shareholder is added successfully!', 'shareholder' => $shareholder]);
+        return response()->json(['message' => __('alerts.share_create_success'), 'shareholder' => $shareholder]);
     }
 
     public function share_search(Request $request){

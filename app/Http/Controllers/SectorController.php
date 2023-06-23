@@ -32,7 +32,7 @@ class SectorController extends Controller
             Storage::disk('public')->delete($old);
         }
         $sector->update(['icon'=>$path]);
-        return Response::json(['message'=>'Icon is added successfully!', 'sector'=>$sector->append('icon_path')]);
+        return Response::json(['message'=>__('alerts.icon_add_success'), 'sector'=>$sector->append('icon_path')]);
     }
     public function search(Request $request){
         $searchItem = $request->item;

@@ -17,6 +17,6 @@ class AvatarController extends Controller
             Storage::disk('public')->delete($old);
         }
         $request->user()->update(['avatar'=> $path]);
-        return redirect(route('profile.edit'))->with('message', 'Avatar is added successfully!');
+        return redirect(route('profile.edit'))->with('message', __('alerts.avatar_add_success'));
     }
 }

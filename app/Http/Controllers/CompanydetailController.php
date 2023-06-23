@@ -23,6 +23,6 @@ class CompanydetailController extends Controller
     {
         $profile = $request->user()->profile();
         $profile->update($request->validated());
-        return back()->with('message', 'Company Details are added successfully!');
+        return back()->with('message', __('alerts.investdata_add_success'));
     }
 }

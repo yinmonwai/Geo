@@ -76,7 +76,7 @@ class GeolocationController extends Controller
                 'type' => $request->type,
             ]);
         }
-        return redirect()->route('geolocation')->with('message', 'Information is added successfully!');
+        return redirect()->route('geolocation')->with('message', __('alerts.info_add_success'));
     }
 
     public function district_businesszone($region_id){

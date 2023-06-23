@@ -38,7 +38,7 @@ class UserController extends Controller
             'is_admin' => $user->is_admin,
         ]);
         Mail::to($user->email)->send(new UserApproved($user));
-        return back()->with('message', 'Approved Successfully!');
+        return back()->with('message', __('alerts.approve_success'));
     }
 
     public function paginate(Request $request)
@@ -59,7 +59,7 @@ class UserController extends Controller
         ]);
         $user->delete();
         Mail::to($user->email)->send(new UserRejected($user));
-        return back()->with('error', 'Rejected Successfully!');
+        return back()->with('error', __('alerts.reject_success'));
     }
 
     public function search(Request $request){
