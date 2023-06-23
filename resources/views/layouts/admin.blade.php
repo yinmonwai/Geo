@@ -24,6 +24,27 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <style>
+            #scrollToTopButton {
+                display: none;
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                z-index: 9999;
+                padding: 10px;
+                border: none;
+                border-radius: 50%;
+                background-color: #2112ff;
+                color: #fff;
+                font-size: 16px;
+                cursor: pointer;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+                transition: opacity 0.3s, transform 0.3s;
+            }
+
+            #scrollToTopButton:hover {
+                opacity: 0.8;
+                transform: scale(1.1);
+            }
             .main {
                 position: fixed;
                 top: 50%;
@@ -127,6 +148,21 @@
         <script src="{{asset('/data/stateandregionlayer.js')}}"></script>
         <script src="{{asset('/data/townshiplayer.js')}}"></script>
         <script src="{{asset('/data/factory.js')}}"></script>
+        <script>
+            $(document).ready(function() {
+                $(window).scroll(function() {
+                    if ($(this).scrollTop() > 200) {
+                       $('#scrollToTopButton').fadeIn();
+                    } else {
+                        $('#scrollToTopButton').fadeOut();
+                    }
+                });
+
+                $('#scrollToTopButton').click(function() {
+                   $('html, body').animate({ scrollTop: 0 }, 'slow');
+                });
+           });
+       </script>
     </head>
     <body class="font-sans antialiased">
         {{-- <div class="main"></div> --}}
@@ -143,6 +179,11 @@
             <!-- Page Content -->
             <main>
                 {{ $slot }}
+                <button id="scrollToTopButton" aria-label="{{__('buttons.top')}}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" class="bi bi-arrow-up-short" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5z"/>
+                    </svg>
+                </button>
             </main>
         </div>
     </body>

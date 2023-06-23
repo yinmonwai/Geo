@@ -13,5 +13,6 @@
         'search' => 'Search...',
         'action' => 'Action',
         'no' => 'No.',
+        'top' => 'Go to Top',
     ]
 ?>
