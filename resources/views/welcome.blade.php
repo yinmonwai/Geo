@@ -78,7 +78,7 @@
                 </div>
                 <div class="mt-16">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-                        <a href="{{ route('register') }}" class="scale-100 p-6 bg-gray-800/50 bg-gradient-to-bl from-gray-700/50 via-transparent ring-1 ring-inset ring-white/5 rounded-lg shadow-2xl shadow-none flex motion-safe:hover:scale-[1.01] transition-all duration-250 focus:outline focus:outline-2 focus:outline-red-500">
+                        <a href="{{ route('register') }}" class="scale-100 p-6 bg-gray-800/50 bg-gradient-to-bl from-gray-700/50 via-transparent ring-1 ring-inset ring-white/5 rounded-lg shadow-2xl flex motion-safe:hover:scale-[1.01] transition-all duration-250 focus:outline focus:outline-2 focus:outline-red-500">
                             <div>
                                 <div class="h-16 w-16 bg-red-50 bg-red-800/20 flex items-center justify-center rounded-full">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-7 h-7 stroke-yellow-500">
@@ -86,7 +86,7 @@
                                     </svg>
                                 </div>
 
-                                <h2 class="mt-6 text-xl font-semibold text-gray-700 text-white">{{__('welcome.g_started')}}</h2>
+                                <h2 class="mt-6 text-xl font-semibold text-white">{{__('welcome.g_started')}}</h2>
 
                                 <p class="mt-4 text-gray-400 text-sm leading-relaxed">
                                     {{__('welcome.get_started')}}
@@ -98,7 +98,7 @@
                             </svg>
                         </a>
 
-                        <div class="scale-100 p-6 bg-gray-800/50 bg-gradient-to-bl from-gray-700/50 via-transparent ring-1 ring-inset ring-white/5 rounded-lg shadow-2xl shadow-gray-500/20 shadow-none flex motion-safe:hover:scale-[1.01] transition-all duration-250 focus:outline focus:outline-2 focus:outline-red-500">
+                        <div class="scale-100 p-6 bg-gray-800/50 bg-gradient-to-bl from-gray-700/50 via-transparent ring-1 ring-inset ring-white/5 rounded-lg shadow-2xl shadow-gray-500/20 flex motion-safe:hover:scale-[1.01] transition-all duration-250 focus:outline focus:outline-2 focus:outline-red-500">
                             <div>
                                 <div class="h-16 w-16 bg-red-50 bg-red-800/20 flex items-center justify-center rounded-full">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-7 h-7 stroke-green-500">
@@ -106,7 +106,7 @@
                                     </svg>
                                 </div>
 
-                                <h2 class="mt-6 text-xl font-semibold text-gray-700 text-white">{{__('welcome.abt_geolocation')}}</h2>
+                                <h2 class="mt-6 text-xl font-semibold text-white">{{__('welcome.abt_geolocation')}}</h2>
 
                                 <p class="mt-4 text-gray-400 text-sm leading-relaxed">
                                     {{__('welcome.about_geolocation')}}
@@ -119,7 +119,7 @@
                 <div class="flex justify-center mt-16 px-0 sm:items-center sm:justify-between">
                     <div class="text-center text-sm text-gray-400 sm:text-left">
                         <div class="flex items-center gap-2">
-                            <a href="https://www.myco.dica.gov.mm/" class="group inline-flex items-center hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">
+                            <a href="https://www.dica.gov.mm/" class="group inline-flex items-center hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">
                                 {{__('welcome.dica')}}
                             </a>
                             <img src="{{ asset('img/logos/DICA logo.jpg') }}" style="width: 10%; height: 10%; border-radius: 50%; border: 1px solid #24d359;">

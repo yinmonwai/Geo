@@ -31,7 +31,7 @@
             </tbody>
         </table>
     </div>
-    <div class="sectorpaginate font-arial mt-4">
+    {{-- <div class="sectorpaginate font-arial mt-4">
         {{$sectors->links()}}
-    </div>
+    </div> --}}
 </div>

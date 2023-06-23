@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        {{-- <h2 class="textanime font-semibold text-xl text-gray-800 text-gray-200 leading-tight">
+        {{-- <h2 class="textanime font-semibold text-xl text-gray-200 leading-tight">
             {{ __('Registered Companies') }}
         </h2> --}}
         <div>
@@ -41,10 +41,10 @@
                     <section>
                         <header>
                             <h2 class="text-lg font-semibold text-gray-700 mb-1 font-arial">
-                                {{ __('users.reg_com') }}
+                                {{ __('users.reg_users') }}
                             </h2>
                             <p class="mb-4 font-semibold font-arial text-sm text-greenprimary">
-                                {{ __('users.approve_reject_com') }}
+                                {{ __('users.approve_reject_users') }}
                             </p>
                         </header>
                         <div class="relative w-72">

@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        {{-- <h2 class="textanime font-semibold text-xl text-gray-800 text-gray-200 leading-tight">
+        {{-- <h2 class="textanime font-semibold text-xl text-gray-200 leading-tight">
             {{ __('Registered Companies') }}
         </h2> --}}
         <div>
@@ -8,7 +8,7 @@
         </div>
     </x-slot>
 
-    <div class="">
+
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="p-4 sm:p-4 bg-white shadow sm:rounded-lg border-2 border-neutral-300">
                 <div class="p-6 text-gray-100">
@@ -36,5 +36,5 @@
                 </div>
             </div>
         </div>
-    </div>
+        <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8"></div>
 </x-app-layout>

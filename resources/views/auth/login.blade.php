@@ -47,14 +47,18 @@
                         </label>
                     </div>
 
-                    <div class="flex items-center justify-end mt-4">
+                    <div class="flex items-center justify-end mt-4 gap-3">
                         @if (Route::has('password.request'))
                             <a class="underline text-sm text-gray-700 hover:text-blue-600 dark:hover:text-blue-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
                                 {{ __('login.f_pwd') }}
                             </a>
                         @endif
+                        |
+                        <a class="underline text-sm text-gray-700 hover:text-blue-600 dark:hover:text-blue-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('register') }}">
+                            {{ __('login.sign_up') }}
+                        </a>
 
-                        <x-primary-button class="ml-3">
+                        <x-primary-button>
                             {{ __('login.l_btn') }}
                         </x-primary-button>
                     </div>

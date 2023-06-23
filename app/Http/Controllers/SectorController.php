@@ -11,13 +11,13 @@ use Illuminate\Support\Facades\Storage;
 class SectorController extends Controller
 {
     public function index(Request $request){
-        if($request->ajax()){
-            $sectors = Sector::paginate(6);
-            return view('admin.sectors.sectortable',compact('sectors'))->render();
-        }else{
-            $sectors = Sector::paginate(6);
+        // if($request->ajax()){
+        //     $sectors = Sector::get();
+        //     return view('admin.sectors.sectortable',compact('sectors'))->render();
+        // }else{
+            $sectors = Sector::get();
             return view('admin.sectors.sector', compact('sectors'));
-        }
+        // }
     }
     public function fetch(){
         $sectors = Sector::all();
@@ -38,7 +38,7 @@ class SectorController extends Controller
         $searchItem = $request->item;
         $sectors = Sector::query()
         ->where('name', 'LIKE', '%' . $searchItem . '%')
-        ->paginate(10);
+        ->get();
         return view('admin.sectors.sectortable', compact('sectors'))->render();
     }
 }

@@ -5,20 +5,20 @@ $.ajaxSetup({
     }
 });
 
-$(document).on('click','.sectorpaginate a', function(e){
-    e.preventDefault();
-    let page = $(this).attr('href').split('page=')[1]
-    record(page)
-});
+// $(document).on('click','.sectorpaginate a', function(e){
+//     e.preventDefault();
+//     let page = $(this).attr('href').split('page=')[1]
+//     record(page)
+// });
 
-function record(page){
-    $.ajax({
-        url: "/sectors?page=" + page,
-        success:function(res){
-            $('.sector-table-data').html(res);
-        }
-    })
-}
+// function record(page){
+//     $.ajax({
+//         url: "/sectors?page=" + page,
+//         success:function(res){
+//             $('.sector-table-data').html(res);
+//         }
+//     })
+// }
 
 //ajax edit
 $(document).on('click','.open-btn', function(){

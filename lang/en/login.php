@@ -5,5 +5,6 @@
         'r_me' => 'Remember me',
         'f_pwd' => 'Forgot your password?',
         'l_btn' => 'Login',
+        'sign_up' => 'Sign Up',
     ]
 ?>

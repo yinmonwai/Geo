@@ -1,6 +1,6 @@
 <?php
     return [
-        'reg_com' => 'Registered Companies',
-        'approve_reject_com' => 'Approve or Resubmit Companies',
+        'reg_users' => "Users' Registration",
+        'approve_reject_users' => 'Approve or Reject to Users',
     ]
 ?>
