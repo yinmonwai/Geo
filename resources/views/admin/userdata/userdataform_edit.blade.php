@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        {{-- <h2 class="textanime font-semibold text-xl text-gray-800 text-gray-200 leading-tight">
+        {{-- <h2 class="textanime font-semibold text-xl text-gray-200 leading-tight">
             {{ __('Company Information') }}
         </h2> --}}
         <div>
@@ -145,7 +145,7 @@
                                 </div>
                                 <div class="flex items-center gap-2 mt-5">
                                     <x-primary-button>{{ __('buttons.save') }}</x-primary-button>
-                                    <a href="{{route('userdata.index')}}" class="inline-flex items-center px-3 py-2 font-medium focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-red-600 hover:bg-red-700 focus:ring-red-800 font-arial">{{__('buttons.back')}}</a>
+                                    <a href="{{route('userdata.index')}}" class="inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-red-600 hover:bg-red-700 focus:ring-red-800 font-arial">{{__('buttons.back')}}</a>
                                 </div>
                             </div>
                         </form>

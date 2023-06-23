@@ -46,7 +46,18 @@
                 border-style: solid;
             }
         </style>
-
+        <script src="https://unpkg.com/imask"></script>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+            $(document).ready(function() {
+                var inputElements = document.querySelectorAll('input');
+                inputElements.forEach(function(inputElement) {
+                    var digitsMask = IMask(inputElement, {
+                        mask: /^[a-zA-Z\s.,;:'"!?@#$%^&*()\[\]{}_+=|<>-]+$/
+                    });
+                });
+            });
+        </script>
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>

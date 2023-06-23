@@ -114,6 +114,7 @@
             animation: lights 5s 750ms linear infinite;
         }
         </style>
+        <script src="https://unpkg.com/imask"></script>
         <script src="https://code.jquery.com/jquery-3.6.4.js" integrity="sha256-a9jBBRygX1Bh5lt8GZjXDzyOB+bWve9EiO7tROUtj/E=" crossorigin="anonymous"></script>
         <script>
             $(document).ready(function() {
@@ -127,6 +128,13 @@
 
                 $('#scrollToTopButton').click(function() {
                     $('html, body').animate({ scrollTop: 0 }, 'slow');
+                });
+                //for inputs prevent
+                var inputElements = document.querySelectorAll('input');
+                inputElements.forEach(function(inputElement) {
+                    var digitsMask = IMask(inputElement, {
+                        mask: /^[a-zA-Z\s.,;:'"!?@#$%^&*()\[\]{}_+=|<>-]+$/
+                    });
                 });
             });
             </script>

@@ -495,10 +495,11 @@ var myClick;
 map.on('click', function (e) {
     if (e.originalEvent.ctrlKey) {
         return;
+    }else if (e.originalEvent.altKey){
+        myClick && map.removeLayer(myClick);
+        myClick = L.marker([e.latlng.lat, e.latlng.lng], { draggable: true });
+        myClick.bindPopup('<strong>Location: </strong>' + myClick.getLatLng()).addTo(map);
     }
-    myClick && map.removeLayer(myClick);
-    myClick = L.marker([e.latlng.lat, e.latlng.lng], { draggable: true });
-    myClick.bindPopup('<strong>Location: </strong>' + myClick.getLatLng()).addTo(map);
 });
 
 var filteredMarkers;
@@ -809,6 +810,7 @@ $('#sel3').change(function () {
 //detail modal for factories
 $(document).on('click', '.show_all_details', function(e) {
     e.stopPropagation();
+    map.dragging.disable();
     const detail_factoryid = $(this).val();
     let detail_factory;
     factoryGroup.eachLayer(function(layer) {
@@ -826,6 +828,7 @@ $(document).on('click', '.show_all_details', function(e) {
         //close modal
         $('#map_close, #map-close-btn').on('click', function(e){
             e.stopPropagation();
+            map.dragging.enable();
             $('#map-modal').hide();
         });
         $('#company_header').html(detail_factory.feature.properties.company_name + "'s Information")

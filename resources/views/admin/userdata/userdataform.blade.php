@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div></div>
-        {{-- <h2 class="textanime font-semibold text-xl text-gray-800 text-gray-200 leading-tight">
+        {{-- <h2 class="textanime font-semibold text-xl text-gray-200 leading-tight">
             {{ __('Company Information') }}
         </h2> --}}
     </x-slot>
@@ -98,7 +98,7 @@
                                 <div class="flex flex-row mt-2">
                                     <div class="w-full">
                                         <x-input-label for="country_id" :value="__('investorlocation.country')" />
-                                        <select style="width: 98%;" id="country_id" name="country_id" class="mt-1 text-sm font-arial p-2 block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
+                                        <select style="width: 98%;" id="country_id" name="country_id" class="mt-1 text-sm p-2 block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                                             <option value="" selected>Select an Option</option>
                                             @foreach ($countries as $country)
                                                 <option value="{{$country->id}}">{{$country->name}}</option>
@@ -108,7 +108,7 @@
                                     </div>
                                     <div class="w-full">
                                         <x-input-label for="sector_id" :value="__('investorlocation.sec')" />
-                                        <select style="width: 98%;" name="sector_id" id="sector_id" class="mt-1 text-sm font-arial p-2 block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
+                                        <select style="width: 98%;" name="sector_id" id="sector_id" class="mt-1 text-sm p-2 block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                                             <option value="" selected>Select an Option</option>
                                             @foreach ($sectors as $sector)
                                                 <option value="{{$sector->id}}">{{$sector->name}}</option>
@@ -125,7 +125,7 @@
                                     </div>
                                     <div class="w-full">
                                         <x-input-label for="type" :value="__('investorlocation.i_type')" />
-                                        <select style="width: 98%;" name="type" id="type" class="mt-1 text-sm font-arial p-2 block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
+                                        <select style="width: 98%;" name="type" id="type" class="mt-1 text-sm p-2 block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                                             <option selected value="0">Local</option>
                                             <option value="1">Foreign</option>
                                         </select>
@@ -157,7 +157,7 @@
                                 </div>
                                 <div class="flex items-center gap-2 mt-5">
                                     <x-primary-button>{{ __('buttons.save') }}</x-primary-button>
-                                    <a href="{{route('userdata.index')}}" class="inline-flex items-center px-3 py-2 font-medium focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-red-600 hover:bg-red-700 focus:ring-red-800 font-arial text-white">{{__('buttons.back')}}</a>
+                                    <a href="{{route('userdata.index')}}" class="inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-red-600 hover:bg-red-700 focus:ring-red-800 font-arial text-white">{{__('buttons.back')}}</a>
                                 </div>
                             </div>
                         </form>

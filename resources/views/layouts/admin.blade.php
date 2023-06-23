@@ -134,6 +134,7 @@
         <script src="{{asset('/lib/Leaflet.markercluster-1.4.1/dist/leaflet.markercluster-src.js')}}"></script>
         <script src="https://cdn.jsdelivr.net/npm/echarts@5.3.3/dist/echarts.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@turf/turf@latest"></script>
+        <script src="https://unpkg.com/imask"></script>
         {{-- <script src="{{asset('/lib/Leaflet.markercluster-1.4.1/src/MarkerCluster.js"></scri')}}pt> --}}
         <script src="{{asset('/lib/multiselect-dropdown.js')}}"></script>
         <script src="{{asset('/lib/leaflet.browser.print.min.js')}}"></script>
@@ -161,6 +162,28 @@
                 $('#scrollToTopButton').click(function() {
                    $('html, body').animate({ scrollTop: 0 }, 'slow');
                 });
+
+                var inputElements = document.querySelectorAll('input');
+                inputElements.forEach(function(inputElement) {
+                    var digitsMask = IMask(inputElement, {
+                        mask: /^[a-zA-Z\s.,;:'"!?@#$%^&*()\[\]{}_+=|<>-]+$/
+                    });
+                });
+                // document.querySelectorAll('input').forEach(function(input) {
+                //     input.addEventListener('keydown', function(event) {
+                //         var disallowedCharactersRegex = /[^a-zA-Z0-9\s\.,;:'"!?@#$%^&*()\[\]{}_+=|<>]/;
+                //         var key = event.key;
+                //         console.log(key);
+                //         if (disallowedCharactersRegex.test(key)) {
+                //         event.preventDefault();
+                //         }
+                //     });
+                // });
+                // $('input').on('input', function(event) {
+                //     var inputValue = event.target.value;
+                //     var sanitizedValue = inputValue.replace(/[^a-zA-Z0-9\s\.,;:'"!?@#$%^&*()\[\]{}_+=|<>]/g, '');
+                //     this.value = sanitizedValue;
+                // });
            });
        </script>
     </head>
