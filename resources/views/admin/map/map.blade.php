@@ -1,6 +1,6 @@
 <x-app-layout>
     {{-- @vite('resources/js/admin/map/map.js') --}}
-    <div id="map" style="width: 100%; height: 90vh;">
+    <div id="map" style="height: 100%;">
         <div class="leaflet-control coordinate font-arial text-red-600"></div>
         <div class="wrapper">
             <div class="leaflet-control p-12 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-11/12 mx-auto hidden">

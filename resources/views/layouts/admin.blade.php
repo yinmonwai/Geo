@@ -166,7 +166,7 @@
     </head>
     <body class="font-sans antialiased">
         {{-- <div class="main"></div> --}}
-        <div class="min-h-screen">
+        <div class="admin-container" style="height: calc(100vh - <height of navigation bar>);">
             @include('layouts.adnavigation')
 
             <!-- Page Heading -->

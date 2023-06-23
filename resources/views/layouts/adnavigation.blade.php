@@ -115,9 +115,9 @@
         </div>
 
         <!-- Responsive Settings Options -->
-        <div class="pt-4 pb-1 border-t border-gray-200 border-gray-600">
+        <div class="pt-4 pb-1 border-t border-gray-600">
             <div class="px-4">
-                <div class="font-arial text-base font-semibold text-gray-800 text-white">{{ Auth::user()?->name }}</div>
+                <div class="font-arial text-base font-semibold text-white">{{ Auth::user()?->name }}</div>
                 <div class="font-arial text-sm font-semibold text-gray-300">{{ Auth::user()?->email }}</div>
             </div>
 
