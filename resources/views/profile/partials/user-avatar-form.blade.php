@@ -22,7 +22,7 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <button type="submit" class="inline-flex items-center text-sm px-3 py-2 font-arial focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-greenprimary hover:bg-green-700 focus:ring-green-800 text-white">{{__('buttons.save')}}</button>
+            <button type="submit" class="inline-flex items-center font-arial focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-greenprimary hover:bg-green-700 focus:ring-green-800 text-white">{{__('buttons.save')}}</button>
         </div>
     </form>
 </section>

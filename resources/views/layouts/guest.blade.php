@@ -49,11 +49,11 @@
         <script src="https://unpkg.com/imask"></script>
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script>
-            $(document).ready(function() {
-                var inputElements = document.querySelectorAll('input');
-                inputElements.forEach(function(inputElement) {
+           $(document).ready(function() {
+            var inputElements = document.getElementsByClassName('validated_input');
+                Array.from(inputElements).forEach(function(inputElement) {
                     var digitsMask = IMask(inputElement, {
-                        mask: /^[a-zA-Z\s.,;:'"!?@#$%^&*()\[\]{}_+=|<>-]+$/
+                        mask: /^[ -~]*$/
                     });
                 });
             });

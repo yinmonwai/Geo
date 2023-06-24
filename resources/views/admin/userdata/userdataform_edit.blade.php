@@ -41,36 +41,36 @@
                                 <div class="flex flex-row">
                                     <div class="w-full">
                                         <x-input-label for="investor_name">{{__('companyprofile.i_name')}}</x-input-label>
-                                        <x-text-input style="width: 97%;" id="investor_name" name="investor_name" type="text" class="mt-1" id="default_size" :value="old('investor_name', $userdata?->investor_name)" required autofocus autocomplete="investor_name" />
+                                        <x-text-input style="width: 97%;" id="investor_name" name="investor_name" type="text" class="mt-1 validated_input" id="default_size" :value="old('investor_name', $userdata?->investor_name)" required autofocus autocomplete="investor_name" />
                                         <x-input-error class="mt-1" :messages="$errors->get('investor_name')" />
                                     </div>
                                     <div class="w-full">
                                         <x-input-label for="company_name" :value="__('companyprofile.c_name')" />
-                                        <x-text-input style="width: 97%;" id="company_name" name="company_name" type="text" class="mt-1" id="default_size" :value="old('company_name', $userdata?->company_name)" required autofocus autocomplete="company_name" />
+                                        <x-text-input style="width: 97%;" id="company_name" name="company_name" type="text" class="mt-1 validated_input" id="default_size" :value="old('company_name', $userdata?->company_name)" required autofocus autocomplete="company_name" />
                                         <x-input-error class="mt-1" :messages="$errors->get('company_name')" />
                                     </div>
                                     <div class="w-full">
                                         <x-input-label for="company_reg_no" :value="__('companyprofile.c_reg_no')" />
-                                        <x-text-input style="width: 97%;" id="company_reg_no" name="company_reg_no" type="text" class="mt-1" id="default_size" :value="old('company_reg_no', $userdata?->company_reg_no)" required autofocus autocomplete="company_reg_no" />
+                                        <x-text-input style="width: 97%;" id="company_reg_no" name="company_reg_no" type="text" class="mt-1 validated_input" id="default_size" :value="old('company_reg_no', $userdata?->company_reg_no)" required autofocus autocomplete="company_reg_no" />
                                         <x-input-error class="mt-1" :messages="$errors->get('company_reg_no')" />
                                     </div>
                                 </div>
                                 <div class="flex flex-row mt-2">
                                     <div class="w-full">
                                         <x-input-label for="businesstype_detail" :value="__('companyprofile.business_detail')" />
-                                        <x-text-input style="width: 98%;" id="businesstype_detail" name="businesstype_detail" type="text" class="mt-1" id="default_size" :value="old('businesstype_detail', $userdata?->businesstype_detail)" required autofocus autocomplete="businesstype_detail" />
+                                        <x-text-input style="width: 98%;" id="businesstype_detail" name="businesstype_detail" type="text" class="mt-1 validated_input" id="default_size" :value="old('businesstype_detail', $userdata?->businesstype_detail)" required autofocus autocomplete="businesstype_detail" />
                                         <x-input-error class="mt-1" :messages="$errors->get('businesstype_detail')" />
                                     </div>
                                     <div class="w-full">
                                         <x-input-label for="business_location" :value="__('userdata.business_location')" />
-                                        <x-text-input style="width: 98%;" id="business_location" name="business_location" type="text" class="mt-1" id="default_size" :value="old('business_location', $userdata?->business_location)" required autofocus autocomplete="business_location" />
+                                        <x-text-input style="width: 98%;" id="business_location" name="business_location" type="text" class="mt-1 validated_input" id="default_size" :value="old('business_location', $userdata?->business_location)" required autofocus autocomplete="business_location" />
                                         <x-input-error class="mt-1" :messages="$errors->get('business_location')" />
                                     </div>
                                 </div>
                                 <div class="flex flex-row mt-2">
                                     <div class="w-full">
                                         <x-input-label for="permit_no" :value="__('companyprofile.p_no')" />
-                                        <x-text-input style="width: 98%;" id="permit_no" name="permit_no" type="text" class="mt-1" id="default_size" :value="old('permit_no', $userdata?->permit_no)" required autofocus autocomplete="permit_no" />
+                                        <x-text-input style="width: 98%;" id="permit_no" name="permit_no" type="text" class="mt-1 validated_input" id="default_size" :value="old('permit_no', $userdata?->permit_no)" required autofocus autocomplete="permit_no" />
                                         <x-input-error class="mt-1" :messages="$errors->get('permit_no')" />
                                     </div>
                                     <div class="w-full">
@@ -80,7 +80,7 @@
                                     </div>
                                     <div class="w-full">
                                         <x-input-label for="land_area" :value="__('investorlocation.l_area')" />
-                                        <x-text-input style="width: 98%;" id="land_area" name="land_area" type="text" class="mt-1" id="default_size" :value="old('land_area', $userdata?->land_area)" required autofocus autocomplete="land_area" />
+                                        <x-text-input style="width: 98%;" id="land_area" name="land_area" type="text" class="mt-1 validated_input" id="default_size" :value="old('land_area', $userdata?->land_area)" required autofocus autocomplete="land_area" />
                                         <x-input-error class="mt-1" :messages="$errors->get('land_area')" />
                                     </div>
                                 </div>
@@ -109,7 +109,7 @@
                                 <div class="flex flex-row mt-2">
                                     <div class="w-full">
                                         <x-input-label for="geolocation" :value="__('investorlocation.geo_latlng')" />
-                                        <x-text-input style="width: 98%;" id="geolocation" name="geolocation" type="text" class="mt-1" id="default_size" :value="old('geolocation', implode(', ', $userdata?->geolocation))" required autofocus autocomplete="geolocation" />
+                                        <x-text-input style="width: 98%;" id="geolocation" name="geolocation" type="text" class="mt-1 validated_input" id="default_size" :value="old('geolocation', implode(', ', $userdata?->geolocation))" required autofocus autocomplete="geolocation" />
                                         <x-input-error class="mt-1" :messages="$errors->get('geolocation')" />
                                     </div>
                                     <div class="w-full">
@@ -124,22 +124,22 @@
                                 <div class="flex flex-row mt-2">
                                     <div class="w-full">
                                         <x-input-label for="total_invest_amount" :value="__('userdata.invest_total')" />
-                                        <x-text-input style="width: 98%;" id="total_invest_amount" name="total_invest_amount" type="text" class="mt-1" id="default_size" :value="old('total_invest_amount',$userdata?->total_invest_amount)" required autofocus autocomplete="total_invest_amount" />
+                                        <x-text-input style="width: 98%;" id="total_invest_amount" name="total_invest_amount" type="text" class="mt-1 validated_input" id="default_size" :value="old('total_invest_amount',$userdata?->total_invest_amount)" required autofocus autocomplete="total_invest_amount" />
                                         <x-input-error class="mt-1" :messages="$errors->get('total_invest_amount')" />
                                     </div>
                                     <div class="w-full">
                                         <x-input-label for="labour_local" :value="__('userdata.labour_l')" />
-                                        <x-text-input style="width: 98%;" id="labour_local" name="labour_local" type="text" class="mt-1" id="default_size" :value="old('labour_local',$userdata?->labour_local)" required autofocus autocomplete="labour_local" />
+                                        <x-text-input style="width: 98%;" id="labour_local" name="labour_local" type="text" class="mt-1 validated_input" id="default_size" :value="old('labour_local',$userdata?->labour_local)" required autofocus autocomplete="labour_local" />
                                         <x-input-error class="mt-1" :messages="$errors->get('labour_local')" />
                                     </div>
                                     <div class="w-full">
                                         <x-input-label for="labour_foreign" :value="__('userdata.labour_f')" />
-                                        <x-text-input style="width: 98%;" id="labour_foreign" name="labour_foreign" type="text" class="mt-1" id="default_size" :value="old('labour_foreign',$userdata?->labour_foreign)" required autofocus autocomplete="labour_foreign" />
+                                        <x-text-input style="width: 98%;" id="labour_foreign" name="labour_foreign" type="text" class="mt-1 validated_input" id="default_size" :value="old('labour_foreign',$userdata?->labour_foreign)" required autofocus autocomplete="labour_foreign" />
                                         <x-input-error class="mt-1" :messages="$errors->get('labour_foreign')" />
                                     </div>
                                     <div class="w-full">
                                         <x-input-label for="investment_period" :value="__('userdata.invest_period')" />
-                                        <x-text-input style="width: 98%;" id="investment_period" name="investment_period" type="text" class="mt-1" id="default_size" :value="old('investment_period',$userdata?->investment_period)" required autofocus autocomplete="investment_period" />
+                                        <x-text-input style="width: 98%;" id="investment_period" name="investment_period" type="text" class="mt-1 validated_input" id="default_size" :value="old('investment_period',$userdata?->investment_period)" required autofocus autocomplete="investment_period" />
                                         <x-input-error class="mt-1" :messages="$errors->get('investment_period')" />
                                     </div>
                                 </div>
