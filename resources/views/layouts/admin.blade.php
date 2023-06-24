@@ -147,7 +147,6 @@
         <script src="{{asset('/data/countrylayer.js')}}"></script>
         <script src="{{asset('/data/districtlayer.js')}}"></script>
         <script src="{{asset('/data/stateandregionlayer.js')}}"></script>
-        <script src="{{asset('/data/townshiplayer.js')}}"></script>
         <script src="{{asset('/data/factory.js')}}"></script>
         <script>
             $(document).ready(function() {

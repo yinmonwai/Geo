@@ -7,5 +7,6 @@
         'large' => 'Large',
         'color' => 'Color',
         'clear' => 'Clear',
+        'sel_area' => "Selected Areas",
     ]
 ?>

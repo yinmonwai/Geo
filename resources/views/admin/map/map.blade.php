@@ -2,10 +2,11 @@
     {{-- @vite('resources/js/admin/map/map.js') --}}
     <div id="map" style="height: 100%;">
         <div class="leaflet-control coordinate font-arial text-red-600"></div>
+        <input type="hidden" value='@json($user)' id="user_info">
+        <input type="hidden" value="{{ $townships->toJson() }}" id="township_info">
         <div class="wrapper">
             <div class="leaflet-control p-12 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-11/12 mx-auto hidden">
                 <div class="selectContainer vertical-center">
-                    <input type="hidden" value='@json($user)' id="user_info">
                     <div class="w-full multi_div">
                         <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">{{__('map.type')}}</label>
                         <select class="multiSelect" id="sel1" multiple
@@ -56,6 +57,8 @@
                                 <option value="{{$businesszone->id}}">{{$businesszone->name}}</option>
                             @endforeach
                         </select>
+                        <label for="area_checkbox" class="mx-1 font-semibold text-sm font-arial text-green-600">{{__('map.sel_area')}} </label>
+                        <input id="area_checkbox" type="checkbox" class="w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2">
                     </div>
                 </div>
                 <div class="searchContainer vertical-center">
@@ -154,6 +157,7 @@
             @include('admin.map.map_modal')
         </div>
     </div>
+    <script src="{{asset('/data/townshiplayer.js')}}"></script>
     <script src="{{ asset('data/geofactory.js') }}"></script>
     <script src="{{ asset('/data/map/map.js') }}"></script>
 </x-app-layout>

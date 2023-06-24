@@ -1,4 +1,4 @@
-var districtlayer = {   
+var districtlayer = {
     "type": "FeatureCollection",
     "totalFeatures":14,
     "features" : [
@@ -12,6 +12,7 @@ var districtlayer = {
             "geometry_name":"the_geom",
             "properties":{
                 "OBJECTID":1,
+                'ID': 91,
                 "ST":"Yangon",
                 "DT":"Ahlon",
                 "DT_MMR":"အလုံခရိုင်"
@@ -27,6 +28,7 @@ var districtlayer = {
             "geometry_name":"the_geom",
             "properties":{
                 "OBJECTID":2,
+                'ID': 86,
                 "ST":"Yangon",
                 "DT":"Botahtaung",
                 "DT_MMR":"ဗိုလ်တစ်ထောင်ခရိုင်"
@@ -42,6 +44,7 @@ var districtlayer = {
             "geometry_name":"the_geom",
             "properties":{
                 "OBJECTID":3,
+                'ID': 87,
                 "ST":"Yangon",
                 "DT":"Dagon Myothit",
                 "DT_MMR":"ဒဂုံမြို့သစ်ခရိုင်"
@@ -57,6 +60,7 @@ var districtlayer = {
             "geometry_name":"the_geom",
             "properties":{
                 "OBJECTID":4,
+                'ID': 81,
                 "ST":"Yangon",
                 "DT":"Hlegu",
                 "DT_MMR":"လှည်းကူးခရိုင်"
@@ -72,6 +76,7 @@ var districtlayer = {
             "geometry_name":"the_geom",
             "properties":{
                 "OBJECTID":5,
+                'ID': 82,
                 "ST":"Yangon",
                 "DT":"Hmawbi",
                 "DT_MMR":"မှော်ဘီခရိုင်"
@@ -86,6 +91,7 @@ var districtlayer = {
             "geometry_name":"the_geom",
             "properties":{
                 "OBJECTID":6,
+                'ID': 84,
                 "ST":"Yangon",
                 "DT":"Insein",
                 "DT_MMR":"အင်းစိန်ခရိုင်"
@@ -100,6 +106,7 @@ var districtlayer = {
             "geometry_name":"the_geom",
             "properties":{
                 "OBJECTID":7,
+                'ID': 93,
                 "ST":"Yangon",
                 "DT":"Kamayut",
                 "DT_MMR":"ကမာရွတ်ခရိုင်"
@@ -115,6 +122,7 @@ var districtlayer = {
             "geometry_name":"the_geom",
             "properties":{
                 "OBJECTID":8,
+                'ID': 90,
                 "ST":"Yangon",
                 "DT":"Kyauktada",
                 "DT_MMR":"ကျောက်တံတားခရိုင်"
@@ -129,6 +137,7 @@ var districtlayer = {
             "geometry_name":"the_geom",
             "properties":{
                 "OBJECTID":9,
+                'ID': 92,
                 "ST":"Yangon",
                 "DT":"Mayangon",
                 "DT_MMR":"မရမ်းကုန်းခရိုင်"
@@ -144,6 +153,7 @@ var districtlayer = {
             "geometry_name":"the_geom",
             "properties":{
                 "OBJECTID":10,
+                'ID': 83,
                 "ST":"Yangon",
                 "DT":"Mingaladon",
                 "DT_MMR":"မင်္ဂလာဒုံခရိုင်"
@@ -158,6 +168,7 @@ var districtlayer = {
             "geometry_name":"the_geom",
             "properties":{
                 "OBJECTID":11,
+                'ID': 80,
                 "ST":"Yangon",
                 "DT":"Taikkyi",
                 "DT_MMR":"တိုက်ကြီးခရိုင်"
@@ -173,6 +184,7 @@ var districtlayer = {
             "geometry_name":"the_geom",
             "properties":{
                 "OBJECTID":12,
+                'ID': 88,
                 "ST":"Yangon",
                 "DT":"Thanlyin",
                 "DT_MMR":"သံလျင်ခရိုင်"
@@ -187,6 +199,7 @@ var districtlayer = {
             "geometry_name":"the_geom",
             "properties":{
                 "OBJECTID":13,
+                'ID': 85,
                 "ST":"Yangon",
                 "DT":"Thingangyun",
                 "DT_MMR":"သင်္ဃန်းကျွန်းခရိုင်"
@@ -201,6 +214,7 @@ var districtlayer = {
             "geometry_name":"the_geom",
             "properties":{
                 "OBJECTID":14,
+                'ID': 89,
                 "ST":"Yangon",
                 "DT":"Twantay",
                 "DT_MMR":"တွံတေးခရိုင်"

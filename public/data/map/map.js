@@ -270,6 +270,7 @@ var stateandregion = L.geoJSON(stateandregionlayer, {
         fillColor: user_info.area_color,
     }
 });
+
 var township = L.geoJSON(townshiplayer, {
     filter: function (feature) {
         return feature.properties.ST === "Yangon";
@@ -285,7 +286,6 @@ var township = L.geoJSON(townshiplayer, {
         stroke: true,
     }
 });
-
 var clustermarkers = L.markerClusterGroup({
     disableClusteringAtZoom: 13,
 });
@@ -365,7 +365,7 @@ $('#District').on('click', function (event) {
             popupContent += `<b>Foreign:</b> ${foreignCount}<br>`;
             popupContent += `<b>Joint Venture:</b> ${jointVentureCount}<br>`;
         } else {
-            popupContent += `No factories found in this state`;
+            popupContent += `No factories found in this district`;
         }
         popupContent += `</div>`;
         layer.bindPopup(popupContent);
@@ -652,7 +652,9 @@ $('.multisearch').on('click', function (event) {
     event.stopPropagation();
     map.doubleClickZoom.disable();
 });
-
+var selectedDTLayer;
+var selectedTSLayer;
+console.log(selectedDTLayer, selectedTSLayer);
 $(".searchBtn").click(function () {
     var fformOfInvest = $('#sel1').val()
     var fsector = $('#sel2').val()
@@ -674,6 +676,106 @@ $(".searchBtn").click(function () {
         data: {"formOfInvest":fformOfInvest, "sector":fsector, "district":fdistrict, "township":ftownship, 'businesszone':fbusinesszone},
         success: function (res) {
             // Process the data
+            if(selectedDTLayer){
+                map.removeLayer(selectedDTLayer);
+            }
+            var filteredDT = L.geoJSON(districtlayer, {
+                filter: function(feature){
+                    return fdistrict.includes(feature.properties.ID.toString());
+                },
+                style: {
+                    stroke: true,
+                    color: 'red',
+                    fillColor: 'red',
+                }
+            });
+            selectedDTLayer = filteredDT;
+            selectedDTLayer.eachLayer(function (layer) {
+                let districtPolygon = layer.toGeoJSON();
+                let factoryCount = 0;
+                let localCount = 0;
+                let foreignCount = 0;
+                let jointVentureCount = 0;
+
+                factoryGroup.eachLayer(function (factoryLayer) {
+                    let factoryPoint = factoryLayer.toGeoJSON();
+
+                    // Check if the factory point is within the district polygon
+                    if (turf.booleanPointInPolygon(factoryPoint, districtPolygon)) {
+                        factoryCount++;
+                        let property = factoryLayer.feature.properties;
+                        if (property.formOfInvest == 1) {
+                            localCount++;
+                        } else if (property.formOfInvest == 2) {
+                            foreignCount++;
+                        } else if (property.formOfInvest == 4) {
+                            jointVentureCount++;
+                        }
+                    }
+                });
+
+                let popupContent = `<div class="font-arial"><b>${layer.feature.properties.DT}</b><br>`;
+                if (factoryCount > 0) {
+                    popupContent += `<b>Factories:</b> ${factoryCount}<br>`;
+                    popupContent += `<b>Local:</b> ${localCount}<br>`;
+                    popupContent += `<b>Foreign:</b> ${foreignCount}<br>`;
+                    popupContent += `<b>Joint Venture:</b> ${jointVentureCount}<br>`;
+                } else {
+                    popupContent += `No factories found in this district`;
+                }
+                popupContent += `</div>`;
+                layer.bindPopup(popupContent);
+            });
+
+            if (selectedTSLayer) {
+                map.removeLayer(selectedTSLayer);
+            }
+            var filteredTS = L.geoJSON(townshiplayer, {
+                filter: function(feature){
+                    return ftownship.includes(feature.properties.ID.toString());
+                },
+                style: {
+                    stroke: true,
+                    color: 'blue',
+                    fillColor: 'blue',
+                }
+            });
+
+            selectedTSLayer = filteredTS;
+            selectedTSLayer.eachLayer(function(layer){
+                let townshippolygon = layer.toGeoJSON();
+                let factoryCount = 0;
+                let localCount = 0;
+                let foreignCount = 0;
+                let jointVentureCount = 0;
+                factoryGroup.eachLayer(function(factoryLayer){
+                    factorymarkers = factoryLayer.toGeoJSON();
+                    if(turf.booleanPointInPolygon(factorymarkers,townshippolygon)){
+                        factoryCount++
+                        let property = factoryLayer.feature.properties;
+                        if(property.formOfInvest == 1){
+                            localCount++
+                        }else if(property.formOfInvest == 2){
+                            foreignCount++
+                        }else if(property.formOfInvest == 4){
+                            jointVentureCount++
+                        }
+                    }
+                });
+                let popupContent = `<div class="font-arial"><b>${layer.feature.properties.TS}</b><br>`
+                if(factoryCount>0){
+                    popupContent += `
+                    <b>Factories: </b>${factoryCount}<br>
+                    <b>Local: </b>${localCount}<br>
+                    <b>Foreign: </b>${foreignCount}<br>
+                    <b>Joint Venture: </b>${jointVentureCount}<br>`
+                }else{
+                    popupContent += `No factories found in this township`;
+                }
+                popupContent += `</div>`;
+                layer.bindPopup(popupContent);
+            });
+
             const features = res.map(function (profile) {
                 var coordinates = profile.geolocation;
                 var sectorName = profile.sector.name;
@@ -755,8 +857,21 @@ $(".searchBtn").click(function () {
         }
     })
 });
+$('#area_checkbox').change(function () {
+    if ($(this).is(":checked")) {
+      // Show layers
+      map.addLayer(selectedDTLayer);
+      map.addLayer(selectedTSLayer);
+    } else {
+      // Hide layers
+      map.removeLayer(selectedDTLayer);
+      map.removeLayer(selectedTSLayer);
+    }
+});
 $(".remove").click(function () {
     $(".multisearch").addClass('hidden');
+    map.removeLayer(selectedDTLayer);
+    map.removeLayer(selectedTSLayer);
 });
 $(".navbtn").click(function (event) {
     event.stopPropagation();
