@@ -476,6 +476,8 @@ $('#Reset').on('click', function(event) {
     geoajax();
 
     $('#sel1, #sel2, #sel3, #sel4, #sel5').val('');
+    $('#sel4').empty();
+    sel4.loadOptions();
     $('.multiselect-dropdown span.optext').html('').css('background-color', 'transparent');
     $('.multiselect-dropdown-all-selector, .multiselect-dropdown-list input, #area_checkbox').prop('checked', false);
 
@@ -877,6 +879,8 @@ $('#area_checkbox').change(function () {
 });
 $(".remove").click(function () {
     $('#sel1, #sel2, #sel3, #sel4, #sel5').val('');
+    $('#sel4').empty();
+    sel4.loadOptions();
     $('.multiselect-dropdown span.optext').html('').css('background-color', 'transparent');
     $('.multiselect-dropdown-all-selector, .multiselect-dropdown-list input, #area_checkbox').prop('checked', false);
     $(".multisearch").addClass('hidden');

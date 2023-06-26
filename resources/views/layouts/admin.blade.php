@@ -188,7 +188,7 @@
     </head>
     <body class="font-sans antialiased">
         {{-- <div class="main"></div> --}}
-        <div class="admin-container" style="height: calc(100vh - <height of navigation bar>);">
+        <div class="admin-container">
             @include('layouts.adnavigation')
 
             <!-- Page Heading -->
@@ -199,7 +199,7 @@
             @endif
 
             <!-- Page Content -->
-            <main>
+            <main style="height: calc(100vh - 10vh);">
                 {{ $slot }}
                 <button id="scrollToTopButton" aria-label="{{__('buttons.top')}}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" class="bi bi-arrow-up-short" viewBox="0 0 16 16">

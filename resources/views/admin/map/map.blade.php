@@ -4,8 +4,8 @@
         <div class="leaflet-control coordinate font-arial text-red-600"></div>
         <input type="hidden" value='@json($user)' id="user_info">
         <input type="hidden" value="{{ $townships->toJson() }}" id="township_info">
-        <div class="wrapper">
-            <div class="leaflet-control p-12 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-11/12 mx-auto hidden">
+        <div class="wrapper h-screen flex flex-col justify-between items-center p-2">
+            <div class="leaflet-control p-12 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-11/12 mx-auto hidden flex justify-center items-start">
                 <div class="selectContainer vertical-center">
                     <div class="w-full multi_div">
                         <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">{{__('map.type')}}</label>
@@ -74,7 +74,7 @@
                     </button>
                 </div>
             </div>
-            <div class="leaflet-control reset">
+            <div class="leaflet-control flex justify-end items-center">
                 <div class="sizeSetContainer vertical-center fixed">
                     <button type="button" id="ScreenSize" class="mb-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-3 mx-2 rounded">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-arrows-fullscreen" viewBox="0 0 16 16">
@@ -100,7 +100,7 @@
                     </button>
                 </div>
             </div>
-            <div id="iconSize" class="flex items-center justify-center space-x-4 leaflet-control bg-gray-900 h-12 w-1/3 mx-auto rounded-3xl shadow-md hidden">
+            <div id="iconSize" class="fixed bottom-12 flex items-center justify-center space-x-4 leaflet-control bg-gray-900 h-12 w-1/3 mx-auto rounded-3xl shadow-md hidden">
                 <label for="iconSize" class="block text-white text-sm font-semibold font-arail">{{__('map.icon_size')}}</label>
                 <div class="flex items-center icon_size">
                     <input type="radio" id="small" name="size" value="[40, 40]" class="sr-only">
@@ -131,7 +131,7 @@
                     </button>
                 </div>
             </div>
-            <div class="leaflet-control btn_container mt-2">
+            <div class="leaflet-control fixed bottom-1 flex items-center justify-center">
                 <div class="inline-flex rounded-md shadow-sm" role="group">
                     <button type="button" id="Country" class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-blue-700 border-blue-600 text-white hover:text-white hover:bg-blue-600 focus:ring-blue-500 focus:text-white rounded-l-lg">
                         {{__('investorlocation.country')}}
