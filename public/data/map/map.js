@@ -471,15 +471,21 @@ $('#Clear').on('click', function (event) {
     map.doubleClickZoom.disable();
 });
 
-$('#Reset').on('click', function (event) {
+$('#Reset').on('click', function(event) {
     map.setView([16.8409, 96.1735], 11);
     geoajax();
-    if (!myClick) {
-        event.stopPropagation();
-        map.doubleClickZoom.disable();
-        return;
+
+    $('#sel1, #sel2, #sel3, #sel4, #sel5').val('');
+    $('.multiselect-dropdown span.optext').html('').css('background-color', 'transparent');
+    $('.multiselect-dropdown-all-selector, .multiselect-dropdown-list input, #area_checkbox').prop('checked', false);
+
+    if (myClick) {
+        myClick.remove();
     }
-    myClick.remove();
+    map.removeLayer(selectedDTLayer);
+    map.removeLayer(selectedTSLayer);
+    selectedDTLayer = '';
+    selectedTSLayer = '';
     event.stopPropagation();
     map.doubleClickZoom.disable();
 });
@@ -849,6 +855,7 @@ $(".searchBtn").click(function () {
                 "type": "FeatureCollection",
                 features
             }
+            $('#area_checkbox').change();
             factoryGroup.clearLayers();
             clustermarkers.clearLayers();
             factoryGroup.addData(geojson);
@@ -869,9 +876,14 @@ $('#area_checkbox').change(function () {
     }
 });
 $(".remove").click(function () {
+    $('#sel1, #sel2, #sel3, #sel4, #sel5').val('');
+    $('.multiselect-dropdown span.optext').html('').css('background-color', 'transparent');
+    $('.multiselect-dropdown-all-selector, .multiselect-dropdown-list input, #area_checkbox').prop('checked', false);
     $(".multisearch").addClass('hidden');
     map.removeLayer(selectedDTLayer);
     map.removeLayer(selectedTSLayer);
+    selectedDTLayer = '';
+    selectedTSLayer = '';
 });
 $(".navbtn").click(function (event) {
     event.stopPropagation();
