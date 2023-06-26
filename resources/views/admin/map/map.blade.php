@@ -4,11 +4,11 @@
         <div class="leaflet-control coordinate font-arial text-red-600"></div>
         <input type="hidden" value='@json($user)' id="user_info">
         <input type="hidden" value="{{ $townships->toJson() }}" id="township_info">
-        <div class="wrapper h-screen flex flex-col justify-between items-center p-2">
+        <div class="h-screen flex flex-col justify-between items-center p-2">
             <div class="leaflet-control p-12 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-11/12 mx-auto hidden flex justify-center items-start">
-                <div class="selectContainer vertical-center">
-                    <div class="w-full multi_div">
-                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">{{__('map.type')}}</label>
+                <div class="selectContainer fixed w-4/5 grid grid-cols-3 justify-center top-24 transform -translate-x-1/2" style="left: 46%;">
+                    <div class="grid grid-cols-3">
+                        <label class="mx-1 font-semibold text-sm font-arial text-gray-700 col-span-1" for="">{{__('map.type')}}</label>
                         <select class="multiSelect" id="sel1" multiple
                             multiselect-search="true"
                             multiselect-select-all="true"
@@ -18,7 +18,9 @@
                                 <option value="{{$formOfInvest->id}}">{{$formOfInvest->name}}</option>
                             @endforeach
                         </select>
-                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">{{__('investorlocation.sec')}}</label>
+                    </div>
+                    <div class="grid grid-cols-3">
+                        <label class="mx-1 font-semibold text-sm font-arial text-gray-700 col-span-1" for="">{{__('investorlocation.sec')}}</label>
                         <select class="multiSelect" id="sel2" multiple
                             multiselect-search="true"
                             multiselect-select-all="true"
@@ -28,7 +30,9 @@
                                 <option value="{{$sector->id}}">{{$sector->name}}</option>
                             @endforeach
                         </select>
-                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">{{__('investorlocation.DT')}}</label>
+                    </div>
+                    <div class="grid grid-cols-3">
+                        <label class="mx-1 font-semibold text-sm font-arial text-gray-700 col-span-1" for="">{{__('investorlocation.DT')}}</label>
                         <select class="multiSelect" id="sel3" multiple
                             multiselect-search="true"
                             multiselect-select-all="true"
@@ -39,15 +43,17 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="w-full mt-2 multi_div1">
-                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">{{__('investorlocation.TS')}}</label>
+                    <div class="mt-1 grid grid-cols-3">
+                        <label class="mx-1 font-semibold text-sm font-arial text-gray-700 col-span-1" for="">{{__('investorlocation.TS')}}</label>
                         <select class="multiSelect" id="sel4" multiple
                             multiselect-search="true"
                             multiselect-select-all="true"
                             multiselect-max-items="1"
                         >
                         </select>
-                        <label class="mx-1 font-semibold text-sm font-arial text-green-600" for="">{{__('investorlocation.BZ')}}</label>
+                    </div>
+                    <div class="mt-1 grid grid-cols-3">
+                        <label class="mx-1 font-semibold text-sm font-arial text-gray-700 col-span-1" for="">{{__('investorlocation.BZ')}}</label>
                         <select class="multiSelect" id="sel5" multiple
                             multiselect-search="true"
                             multiselect-select-all="true"
@@ -57,8 +63,10 @@
                                 <option value="{{$businesszone->id}}">{{$businesszone->name}}</option>
                             @endforeach
                         </select>
-                        <label for="area_checkbox" class="mx-1 font-semibold text-sm font-arial text-green-600">{{__('map.sel_area')}} </label>
-                        <input id="area_checkbox" type="checkbox" class="w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2">
+                    </div>
+                    <div class="mt-1 grid grid-cols-3">
+                        <label for="area_checkbox" class="mx-1 font-semibold text-sm font-arial text-gray-700 col-span-1">{{__('map.sel_area')}} </label>
+                        <input id="area_checkbox" type="checkbox" class="w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2 col-span-2">
                     </div>
                 </div>
                 <div class="searchContainer vertical-center">
