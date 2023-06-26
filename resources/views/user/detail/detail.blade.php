@@ -175,12 +175,12 @@
                                     </div>
                                     <div class="w-full md:w-1/2 px-2 mt-2">
                                         <x-input-label for="export_price" :value="__('detail.e_price')" />
-                                        <x-text-input id="export_price" name="export_price" type="text" class="w-full validated_input" :value="old('export_price', $profile?->export_price)" required autofocus autocomplete="export_price" />
+                                        <x-text-input id="export_price" name="export_price" type="number" class="w-full validated_input" :value="old('export_price', $profile?->export_price)" required autofocus autocomplete="export_price" />
                                         <x-input-error class="mt-2" :messages="$errors->get('export_price')" />
                                     </div>
                                     <div class="w-full md:w-1/2 px-2 mt-2">
                                         <x-input-label for="import_price" :value="__('detail.i_price')" />
-                                        <x-text-input id="import_price" name="import_price" type="text" class="w-full validated_input" :value="old('import_price', $profile?->import_price)" required autofocus autocomplete="import_price" />
+                                        <x-text-input id="import_price" name="import_price" type="number" class="w-full validated_input" :value="old('import_price', $profile?->import_price)" required autofocus autocomplete="import_price" />
                                         <x-input-error class="mt-2" :messages="$errors->get('import_price')" />
                                     </div>
                                     <div class="w-full md:w-1/2 px-2 mt-2">
@@ -239,12 +239,12 @@
                                 </div>
                                 <div class="w-full md:w-1/3 px-2 mt-1">
                                     <x-input-label for="local_labour_male" :value="__('detail.male')" />
-                                    <x-text-input name="local_labour_male" type="text" id="local_labour_male" class="w-full validated_input" :value="old('name', $profile?->local_labour_male)" required autofocus autocomplete="local_labour_male" />
+                                    <x-text-input name="local_labour_male" type="number" id="local_labour_male" class="w-full validated_input" :value="old('name', $profile?->local_labour_male)" required autofocus autocomplete="local_labour_male" />
                                     <x-input-error class="mt-2" :messages="$errors->get('local_labour_male')" />
                                 </div>
                                 <div class="w-full md:w-1/3 px-2 mt-1">
                                     <x-input-label for="local_labour_female" :value="__('detail.female')" />
-                                    <x-text-input name="local_labour_female" type="text" id="local_labour_female" class="w-full validated_input" :value="old('local_labour_female', $profile?->local_labour_female)" required autofocus autocomplete="local_labour_female" />
+                                    <x-text-input name="local_labour_female" type="number" id="local_labour_female" class="w-full validated_input" :value="old('local_labour_female', $profile?->local_labour_female)" required autofocus autocomplete="local_labour_female" />
                                     <x-input-error class="mt-2" :messages="$errors->get('local_labour_female')" />
                                 </div>
                                 <div class="w-full md:w-1/3 px-2 mt-1">
@@ -259,12 +259,12 @@
                                 </div>
                                 <div class="w-full md:w-1/3 px-2 mt-1">
                                     <x-input-label for="foreign_director_male" :value="__('detail.male')" />
-                                    <x-text-input name="foreign_director_male" type="text" id="foreign_director_male" class="w-full validated_input" :value="old('name', $profile?->foreign_director_male)" required autofocus autocomplete="foreign_director_male" />
+                                    <x-text-input name="foreign_director_male" type="number" id="foreign_director_male" class="w-full validated_input" :value="old('name', $profile?->foreign_director_male)" required autofocus autocomplete="foreign_director_male" />
                                     <x-input-error class="mt-2" :messages="$errors->get('foreign_director_male')" />
                                 </div>
                                 <div class="w-full md:w-1/3 px-2 mt-1">
                                     <x-input-label for="foreign_director_female" :value="__('detail.female')" />
-                                    <x-text-input name="foreign_director_female" type="text" id="foreign_director_female" class="w-full validated_input" :value="old('foreign_director_female', $profile?->foreign_director_female)" required autofocus autocomplete="foreign_director_female" />
+                                    <x-text-input name="foreign_director_female" type="number" id="foreign_director_female" class="w-full validated_input" :value="old('foreign_director_female', $profile?->foreign_director_female)" required autofocus autocomplete="foreign_director_female" />
                                     <x-input-error class="mt-2" :messages="$errors->get('foreign_director_female')" />
                                 </div>
                                 <div class="w-full md:w-1/3 px-2 mt-1">
@@ -279,12 +279,12 @@
                                 </div>
                                 <div class="w-full md:w-1/3 px-2 mt-1">
                                     <x-input-label for="foreign_technician_male" :value="__('detail.male')" />
-                                    <x-text-input name="foreign_technician_male" type="text" id="foreign_technician_male" class="w-full validated_input" :value="old('name', $profile?->foreign_technician_male)" required autofocus autocomplete="foreign_technician_male" />
+                                    <x-text-input name="foreign_technician_male" type="number" id="foreign_technician_male" class="w-full validated_input" :value="old('name', $profile?->foreign_technician_male)" required autofocus autocomplete="foreign_technician_male" />
                                     <x-input-error class="mt-2" :messages="$errors->get('foreign_technician_male')" />
                                 </div>
                                 <div class="w-full md:w-1/3 px-2 mt-1">
                                     <x-input-label for="foreign_technician_female" :value="__('detail.female')" />
-                                    <x-text-input name="foreign_technician_female" type="text" id="foreign_technician_female" class="w-full validated_input" :value="old('foreign_technician_female', $profile?->foreign_technician_female)" required autofocus autocomplete="foreign_technician_female" />
+                                    <x-text-input name="foreign_technician_female" type="number" id="foreign_technician_female" class="w-full validated_input" :value="old('foreign_technician_female', $profile?->foreign_technician_female)" required autofocus autocomplete="foreign_technician_female" />
                                     <x-input-error class="mt-2" :messages="$errors->get('foreign_technician_female')" />
                                 </div>
                                 <div class="w-full md:w-1/3 px-2 mt-1">
@@ -299,12 +299,12 @@
                                 </div>
                                 <div class="w-full md:w-1/3 px-2 mt-1">
                                     <x-input-label for="foreign_dependent_male" :value="__('detail.male')" />
-                                    <x-text-input name="foreign_dependent_male" type="text" id="foreign_dependent_male" class="w-full validated_input" :value="old('name', $profile?->foreign_dependent_male)" required autofocus autocomplete="foreign_dependent_male" />
+                                    <x-text-input name="foreign_dependent_male" type="number" id="foreign_dependent_male" class="w-full validated_input" :value="old('name', $profile?->foreign_dependent_male)" required autofocus autocomplete="foreign_dependent_male" />
                                     <x-input-error class="mt-2" :messages="$errors->get('foreign_dependent_male')" />
                                 </div>
                                 <div class="w-full md:w-1/3 px-2 mt-1">
                                     <x-input-label for="foreign_dependent_female" :value="__('detail.female')" />
-                                    <x-text-input name="foreign_dependent_female" type="text" id="foreign_dependent_female" class="w-full validated_input" :value="old('foreign_dependent_female', $profile?->foreign_dependent_female)" required autofocus autocomplete="foreign_dependent_female" />
+                                    <x-text-input name="foreign_dependent_female" type="number" id="foreign_dependent_female" class="w-full validated_input" :value="old('foreign_dependent_female', $profile?->foreign_dependent_female)" required autofocus autocomplete="foreign_dependent_female" />
                                     <x-input-error class="mt-2" :messages="$errors->get('foreign_dependent_female')" />
                                 </div>
                                 <div class="w-full md:w-1/3 px-2 mt-1">

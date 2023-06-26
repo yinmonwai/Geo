@@ -91,7 +91,7 @@
                                     </div>
                                     <div class="w-full">
                                         <x-input-label for="land_area" :value="__('investorlocation.l_area')" />
-                                        <x-text-input style="width: 98%;" id="land_area" name="land_area" type="text" class="mt-1 validated_input" id="default_size" :value="old('land_area')" required autofocus autocomplete="land_area" />
+                                        <x-text-input style="width: 98%;" id="land_area" name="land_area" type="number" class="mt-1 validated_input" id="default_size" :value="old('land_area')" required autofocus autocomplete="land_area" />
                                         <x-input-error class="mt-1" :messages="$errors->get('land_area')" />
                                     </div>
                                 </div>
@@ -136,17 +136,17 @@
                                 <div class="flex flex-row mt-2">
                                     <div class="w-full">
                                         <x-input-label for="total_invest_amount" :value="__('userdata.invest_total')" />
-                                        <x-text-input style="width: 98%;" id="total_invest_amount" name="total_invest_amount" type="text" class="mt-1 validated_input" id="default_size" :value="old('total_invest_amount')" required autofocus autocomplete="total_invest_amount" />
+                                        <x-text-input style="width: 98%;" id="total_invest_amount" name="total_invest_amount" type="number" class="mt-1 validated_input" id="default_size" :value="old('total_invest_amount')" required autofocus autocomplete="total_invest_amount" />
                                         <x-input-error class="mt-1" :messages="$errors->get('total_invest_amount')" />
                                     </div>
                                     <div class="w-full">
                                         <x-input-label for="labour_local" :value="__('userdata.labour_l')" />
-                                        <x-text-input style="width: 98%;" id="labour_local" name="labour_local" type="text" class="mt-1 validated_input" id="default_size" :value="old('labour_local')" required autofocus autocomplete="labour_local" />
+                                        <x-text-input style="width: 98%;" id="labour_local" name="labour_local" type="number" class="mt-1 validated_input" id="default_size" :value="old('labour_local')" required autofocus autocomplete="labour_local" />
                                         <x-input-error class="mt-1" :messages="$errors->get('labour_local')" />
                                     </div>
                                     <div class="w-full">
                                         <x-input-label for="labour_foreign" :value="__('userdata.labour_f')" />
-                                        <x-text-input style="width: 98%;" id="labour_foreign" name="labour_foreign" type="text" class="mt-1 validated_input" id="default_size" :value="old('labour_foreign')" required autofocus autocomplete="labour_foreign" />
+                                        <x-text-input style="width: 98%;" id="labour_foreign" name="labour_foreign" type="number" class="mt-1 validated_input" id="default_size" :value="old('labour_foreign')" required autofocus autocomplete="labour_foreign" />
                                         <x-input-error class="mt-1" :messages="$errors->get('labour_foreign')" />
                                     </div>
                                     <div class="w-full">

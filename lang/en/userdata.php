@@ -4,7 +4,7 @@
         'com_data' => 'Company Data',
         'info_com' => 'Information of Company',
         'business_location' => 'Business Location',
-        'invest_total'=> 'Investment Total Amount (USD in Million)',
+        'invest_total'=> 'Investment Total (USD in Million)',
         'labour_l' => 'Labour (Local)',
         'labour_f' => 'Labour (Foreign)',
         'invest_period' => 'Investment Period',

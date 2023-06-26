@@ -17,7 +17,7 @@
         'cons_permit_bcc_label' => 'Construction Permit and BCC',
         'fire_ins' => 'Fire Insurance',
         'fire_ins_label' => 'Fire Insurance',
-        'fire_ins_com' => 'Fire Insurance CompanyName',
+        'fire_ins_com' => 'Fire Insurance Company Name',
         'muni_license' => 'Municipal Business License',
         'muni_license_label' => 'Municipal Business License',
         'fire_rec' => 'Fire Recommandation',

@@ -977,6 +977,5 @@ $(document).on('click', '.show_all_details', function(e) {
         $('#map_zone').val(detail_factory.feature.properties.zone);
         $('#map_land_area').val(detail_factory.feature.properties.land_area);
         $('#map_land_type').val(detail_factory.feature.properties.land_type);
-
     }
 });
