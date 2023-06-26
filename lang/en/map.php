@@ -8,5 +8,6 @@
         'color' => 'Color',
         'clear' => 'Clear',
         'sel_area' => "Filtered Areas",
+        'check' => 'Check Here',
     ]
 ?>

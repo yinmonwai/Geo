@@ -65,8 +65,13 @@
                         </select>
                     </div>
                     <div class="mt-1 grid grid-cols-3">
-                        <label for="area_checkbox" class="mx-1 font-semibold text-sm font-arial text-gray-700 col-span-1">{{__('map.sel_area')}} </label>
-                        <input id="area_checkbox" type="checkbox" class="w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2 col-span-2">
+                        <div class="col-span-1">
+                            <label for="" class="mx-1 font-semibold text-sm font-arial text-gray-700 col-span-1">{{__('map.sel_area')}} </label>
+                        </div>
+                        <div class="pl-2 border border-gray-200 rounded col-span-2 flex items-center">
+                            <input id="area_checkbox" type="checkbox" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500">
+                            <label for="area_checkbox" class="w-full ml-2 text-sm font-medium text-gray-500 font-arial">{{__('map.check')}}</label>
+                        </div>
                     </div>
                 </div>
                 <div class="searchContainer vertical-center">
