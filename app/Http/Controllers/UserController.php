@@ -37,7 +37,7 @@ class UserController extends Controller
             'active' => $user->active,
             'is_admin' => $user->is_admin,
         ]);
-        Mail::to($user->email)->send(new UserApproved($user));
+        // Mail::to($user->email)->send(new UserApproved($user));
         return back()->with('message', __('alerts.approve_success'));
     }
 
@@ -58,7 +58,7 @@ class UserController extends Controller
             'is_admin' => $user->is_admin,
         ]);
         $user->delete();
-        Mail::to($user->email)->send(new UserRejected($user));
+        // Mail::to($user->email)->send(new UserRejected($user));
         return back()->with('error', __('alerts.reject_success'));
     }
 
