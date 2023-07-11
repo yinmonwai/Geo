@@ -84,7 +84,7 @@
     </div>
 
     <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
+    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden fixed w-full bg-greenprimary z-50">
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('navigation.c_profile') }}
@@ -92,10 +92,10 @@
             <x-responsive-nav-link :href="route('geolocation')" :active="request()->routeIs('geolocation')">
                 {{ __('navigation.geolocation') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('geolocation')" :active="request()->routeIs('detail')">
+            <x-responsive-nav-link :href="route('detail')" :active="request()->routeIs('detail')">
                 {{ __('navigation.invest_data') }}
             </x-responsive-nav-link>
-            {{-- <x-responsive-nav-link :href="route('geolocation')" :active="request()->routeIs('contribution')">
+            {{-- <x-responsive-nav-link :href="route('contribution')" :active="request()->routeIs('contribution')">
                 {{ __('navigation.contribute') }}
             </x-responsive-nav-link> --}}
         </div>
