@@ -238,8 +238,8 @@ $(document).on('input', '#area_color', function(event) {
 var user_info = JSON.parse(document.getElementById('user_info').value);
 var country = L.geoJSON(countrylayer, {
     style: {
-        color: user_info.area_color,
-        fillColor: user_info.area_color,
+        color: user_info.area_color || '#2436db',
+        fillColor: user_info.area_color || '#2436db',
     }
 }).bindTooltip('<b>Myanmar</b>');
 
@@ -252,8 +252,8 @@ var district = L.geoJSON(districtlayer, {
     },
     style: {
         stroke: true,
-        color: user_info.area_color,
-        fillColor: user_info.area_color,
+        color: user_info.area_color || '#2436db',
+        fillColor: user_info.area_color || '#2436db',
     }
 });
 
@@ -266,8 +266,8 @@ var stateandregion = L.geoJSON(stateandregionlayer, {
     },
     style: {
         stroke: true,
-        color: user_info.area_color,
-        fillColor: user_info.area_color,
+        color: user_info.area_color || '#2436db',
+        fillColor: user_info.area_color || '#2436db',
     }
 });
 
@@ -281,8 +281,8 @@ var township = L.geoJSON(townshiplayer, {
         layer.bindTooltip("<b>" + feature.properties.TS + "</b>");
     },
     style: {
-        color: user_info.area_color,
-        fillColor: user_info.area_color,
+        color: user_info.area_color || '#2436db',
+        fillColor: user_info.area_color || '#2436db',
         stroke: true,
     }
 });
