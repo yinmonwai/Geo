@@ -91,24 +91,24 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-nav-link class="font-semibold font-arial" :href="route('users')" :active="request()->routeIs('users')">
+            <x-responsive-nav-link class="font-semibold font-arial" :href="route('users')" :active="request()->routeIs('users')">
                 {{ __('navigation.users') }}
-            </x-nav-link>
-            <x-nav-link class="font-semibold font-arial" :href="route('admindashboard')" :active="request()->routeIs('admindashboard')">
+            </x-responsive-nav-link>
+            <x-responsive-nav-link class="font-semibold font-arial" :href="route('admindashboard')" :active="request()->routeIs('admindashboard')">
                 {{ __('navigation.dash') }}
-            </x-nav-link>
-            <x-nav-link class="font-semibold font-arial" :href="route('map')" :active="request()->routeIs('map')">
+            </x-responsive-nav-link>
+            <x-responsive-nav-link class="font-semibold font-arial" :href="route('map')" :active="request()->routeIs('map')">
                 {{ __('navigation.map') }}
-            </x-nav-link>
-            <x-nav-link class="font-semibold font-arial" :href="route('userdata.index')" :active="request()->routeIs('userdata.index')">
+            </x-responsive-nav-link>
+            <x-responsive-nav-link class="font-semibold font-arial" :href="route('userdata.index')" :active="request()->routeIs('userdata.index')">
                 {{ __('navigation.userdata') }}
-            </x-nav-link>
-            <x-nav-link class="font-semibold font-arial" :href="route('sector')" :active="request()->routeIs('sector')">
+            </x-responsive-nav-link>
+            <x-responsive-nav-link class="font-semibold font-arial" :href="route('sector')" :active="request()->routeIs('sector')">
                 {{ __('navigation.sector') }}
-            </x-nav-link>
-            <x-nav-link class="font-semibold font-arial" :href="route('investorprofile')" :active="request()->routeIs('investorprofile')">
+            </x-responsive-nav-link>
+            <x-responsive-nav-link class="font-semibold font-arial" :href="route('investorprofile')" :active="request()->routeIs('investorprofile')">
                 {{ __('navigation.inv_profile') }}
-            </x-nav-link>
+            </x-responsive-nav-link>
             <div class="m-4">
                 @include('components.localization')
             </div>

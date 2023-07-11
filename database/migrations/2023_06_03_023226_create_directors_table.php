@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name')->nullable();
             $table->string('passport_nrc')->nullable();
             $table->string('address')->nullable();
+            $table->string('f_address')->nullable();
             $table->string('phone')->nullable();
             $table->string('email')->nullable();
             $table->foreign('nationality_id')->references('id')->on('nationalities');

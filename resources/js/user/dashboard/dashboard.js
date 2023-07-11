@@ -154,6 +154,7 @@ $(document).ready(function () {
                 $('#director_name').val(res.name);
                 $('#director_passport_nrc').val(res.passport_nrc);
                 $('#director_address').val(res.address);
+                $('#director_f_address').val(res.f_address);
                 $('#director_phone').val(res.phone);
                 $('#director_email').val(res.email);
                 $('#director_nationality_id').val(res.nationality_id);
@@ -186,6 +187,7 @@ $(document).ready(function () {
                 $('#director_name').val(response.director.name);
                 $('#director_passport_nrc').val(response.director.passport_nrc);
                 $('#director_address').val(response.director.address);
+                $('#director_f_address').val(response.director.f_address);
                 $('#director_phone').val(response.director.phone);
                 $('#director_email').val(response.director.email);
                 $('#director_nationality_id').val(response.director.nationality_id);

@@ -31,6 +31,8 @@
         'name' => 'Name',
         'design' => 'Designation',
         'passport' => 'Passport/NRC',
+        'm_address' => 'Address In Myanmar',
+        'f_address' => 'Address In Foreign',
         'address' => 'Address',
         'nation' => 'Nationality',
         'action' => 'Action',

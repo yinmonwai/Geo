@@ -7,7 +7,8 @@
                     <td class="py-3 w-16">{{__('companyprofile.no')}}</td>
                     <td>{{__('companyprofile.name')}}</td>
                     <td>{{__('companyprofile.passport')}}</td>
-                    <td>{{__('companyprofile.address')}}</td>
+                    <td>{{__('companyprofile.m_address')}}</td>
+                    <td>{{__('companyprofile.f_address')}}</td>
                     <td>{{__('companyprofile.ph_no')}}</td>
                     <td>{{__('companyprofile.email')}}</td>
                     <td>{{__('companyprofile.nation')}}</td>
@@ -29,6 +30,7 @@
                         <td>{{ $director->name }}</td>
                         <td>{{ $director->passport_nrc }}</td>
                         <td>{{ $director->address }}</td>
+                        <td>{{ $director->f_address }}</td>
                         <td>{{ $director->phone }}</td>
                         <td>{{ $director->email }}</td>
                         <td>{{ $director->nationality->name }}</td>

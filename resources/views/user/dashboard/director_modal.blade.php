@@ -35,9 +35,14 @@
                         <x-input-error class="mt-2" :messages="$errors->get('passport_nrc')" />
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
-                        <x-input-label for="address" :value="__('companyprofile.address')" />
-                        <x-text-input name="address" type="text" id="director_address" class="w-full validated_input" :value="old('address', $profile?->address)" required autofocus autocomplete="address" />
+                        <x-input-label for="address" :value="__('companyprofile.m_address')" />
+                        <x-text-input name="address" type="text" id="director_address" class="w-full validated_input" :value="old('address', $profile?->address)" autofocus autocomplete="address" />
                         <x-input-error class="mt-2" :messages="$errors->get('address')" />
+                    </div>
+                    <div class="w-full md:w-1/2 px-2 mt-2">
+                        <x-input-label for="f_address" :value="__('companyprofile.f_address')" />
+                        <x-text-input name="f_address" type="text" id="director_f_address" class="w-full validated_input" :value="old('f_address', $profile?->f_address)" autofocus autocomplete="f_address" />
+                        <x-input-error class="mt-2" :messages="$errors->get('f_address')" />
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="phone" :value="__('companyprofile.ph_no')" />
@@ -49,7 +54,7 @@
                         <x-text-input name="email" type="text" id="director_email" class="w-full validated_input" :value="old('email', $profile?->email)" required autofocus autocomplete="email" />
                         <x-input-error class="mt-2" :messages="$errors->get('email')" />
                     </div>
-                    <div class="w-full md:w-1/2 px-2 mt-2">
+                    <div class="w-full md:w-full px-2 mt-2">
                         <x-input-label for="nationality_id" :value="__('companyprofile.nation')" />
                         <select name="nationality_id" id="director_nationality_id" class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                             <option value="" @if (!$profile?->nationality_id) selected @endif>Select an Option</option>

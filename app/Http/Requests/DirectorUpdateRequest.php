@@ -24,7 +24,8 @@ class DirectorUpdateRequest extends FormRequest
         return [
             'name'=>'required',
             'passport_nrc'=>'required',
-            'address'=>'required',
+            'address'=>'',
+            'f_address'=>'',
             'phone'=>'required',
             'email'=>'required',
             'nationality_id'=>'required',

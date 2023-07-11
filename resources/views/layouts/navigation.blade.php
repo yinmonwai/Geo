@@ -21,9 +21,9 @@
                     <x-nav-link class="font-semibold font-arial" :href="route('detail')" :active="request()->routeIs('detail')">
                         {{ __('navigation.invest_data') }}
                     </x-nav-link>
-                    <x-nav-link class="font-semibold font-arial" :href="route('contribution')" :active="request()->routeIs('contribution')">
+                    {{-- <x-nav-link class="font-semibold font-arial" :href="route('contribution')" :active="request()->routeIs('contribution')">
                         {{ __('navigation.contribute') }}
-                    </x-nav-link>
+                    </x-nav-link> --}}
                     <div class="m-4">
                         @include('components.localization')
                     </div>
@@ -87,11 +87,17 @@
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                {{ __('Company Profile') }}
+                {{ __('navigation.c_profile') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('geolocation')" :active="request()->routeIs('geolocation')">
-                {{ __('Geolocation') }}
+                {{ __('navigation.geolocation') }}
             </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('geolocation')" :active="request()->routeIs('detail')">
+                {{ __('navigation.invest_data') }}
+            </x-responsive-nav-link>
+            {{-- <x-responsive-nav-link :href="route('geolocation')" :active="request()->routeIs('contribution')">
+                {{ __('navigation.contribute') }}
+            </x-responsive-nav-link> --}}
         </div>
 
         <!-- Responsive Settings Options -->

@@ -110,6 +110,7 @@ class DashboardController extends Controller
         ->where('name', 'LIKE', '%' . $searchItem . '%')
         ->orWhere('passport_nrc', 'LIKE', '%' . $searchItem . '%')
         ->orWhere('address', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('f_address', 'LIKE', '%' . $searchItem . '%')
         ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
         ->orWhere('email', 'LIKE', '%' . $searchItem . '%')
         ->orWhereHas('nationality', function ($query) use ($searchItem) {
