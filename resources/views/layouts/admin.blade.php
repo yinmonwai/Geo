@@ -199,7 +199,7 @@
             @endif
 
             <!-- Page Content -->
-            <main style="height: calc(100vh - 10vh);">
+            <main style="height: calc(100vh - 65px);">
                 {{ $slot }}
                 <button id="scrollToTopButton" aria-label="{{__('buttons.top')}}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" class="bi bi-arrow-up-short" viewBox="0 0 16 16">
