@@ -30,7 +30,7 @@ $focus.last()" x-data="{
     profile_id: @js($profile_id),
     capitals: @js($capitals),
     proposal_capitals: @js($proposal_capitals),
-}" @submit.prevent="refresh" x-trap="true">
+}" @submit.prevent="refresh">
     <fieldset class="contents" :disabled="loading">
         <div class="capital_table_data">
             <div class="relative mt-1 space-y-6 overflow-x-auto">
