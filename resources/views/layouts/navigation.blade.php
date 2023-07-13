@@ -21,9 +21,9 @@
                     <x-nav-link class="font-semibold font-arial" :href="route('detail')" :active="request()->routeIs('detail')">
                         {{ __('navigation.invest_data') }}
                     </x-nav-link>
-                    {{-- <x-nav-link class="font-semibold font-arial" :href="route('contribution')" :active="request()->routeIs('contribution')">
+                    <x-nav-link class="font-semibold font-arial" :href="route('contribution')" :active="request()->routeIs('contribution')">
                         {{ __('navigation.contribute') }}
-                    </x-nav-link> --}}
+                    </x-nav-link>
                     <div class="m-4">
                         @include('components.localization')
                     </div>
