@@ -7,7 +7,7 @@
         'actual' => 'Actual',
         'from' => 'From',
         'to' => 'To',
-        'kind' => 'Kind',
-        'cash' => 'Cash',
+        'noncapital' => 'Non-Capital',
+        'capital' => 'Capital',
     ]
 ?>
