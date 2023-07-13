@@ -14,5 +14,9 @@
         'action' => 'Action',
         'no' => 'No.',
         'top' => 'Go to Top',
+        'remove' => 'Remove',
+        'add' => 'Add',
+        'add_p' => 'Add Period',
+        'total' => 'Total',
     ]
 ?>

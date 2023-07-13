@@ -34,7 +34,7 @@
                 <section>
                     <header>
                         <h2 class="mb-1 font-arial text-lg font-semibold text-gray-700">
-                            {{ __('In Cash Contribution') }}
+                            {{ __('contribution.contributions') }}
                         </h2>
                     </header>
                     @include('user.contribution.form')

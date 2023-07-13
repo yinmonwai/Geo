@@ -2,6 +2,7 @@
     <x-slot name="header">
         @vite('resources/js/admin/investorprofile/investorprofile.js')
     </x-slot>
+    {{-- Investor Profile --}}
     <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
         <div id= "profile_info" class="hidden">{{ json_encode($profile) }}</div>
         <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg border-2 border-neutral-300">
@@ -184,6 +185,7 @@
             </div>
         </div>
     </div>
+    {{-- Geolocation --}}
     <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
         <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg border-2 border-neutral-300">
             <div class="p-6 text-gray-100">
@@ -299,6 +301,7 @@
             </div>
         </div>
     </div>
+    {{-- Investment data --}}
     <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
         <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg border-2 border-neutral-300">
             <div class="p-6 text-gray-100">
@@ -555,4 +558,5 @@
             </div>
         </div>
     </div>
+    {{-- Contribution --}}
 </x-app-layout>
