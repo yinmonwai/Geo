@@ -17,8 +17,8 @@ class BudgetPeriod extends Model
     ];
 
     protected $casts = [
-        'from' => 'date:Y-m',
-        'to' => 'date:Y-m',
+        'from' => 'date',
+        'to' => 'date',
     ];
 
     protected $appends = [
@@ -27,7 +27,7 @@ class BudgetPeriod extends Model
 
     public function name(): Attribute
     {
-        return Attribute::get(fn () => collect($this->only(['from', 'to']))->/* map->year-> */ join('-'));
+        return Attribute::get(fn () => collect($this->only(['from', 'to']))->filter()->join('-'));
     }
 
     public function profile()

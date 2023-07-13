@@ -22,7 +22,8 @@ refresh = async (fn) => {
     const { data } = await axios.get(route('contribution'))
     _.assign($data, data);
     $data.loading = false;
-};" x-data="{
+};
+$focus.last()" x-data="{
     loading: false,
     capital_types: @js($capital_types),
     budget_periods: @js($budget_periods),
@@ -57,12 +58,10 @@ refresh = async (fn) => {
                                     <button tabindex="-1" type="button"
                                         class="whitespace-nowrap rounded-md bg-red-300 px-2 py-0.5 text-xs transition duration-300 invalid:border-red-500 invalid:!ring-red-500 hover:ring-2 hover:brightness-105 active:scale-95 disabled:brightness-95"
                                         @click="removePeriod(period)">Remove</button>
-                                    <input
-                                        class="block max-w-min px-2 py-1.5 text-right text-xs transition duration-300 invalid:border-red-500 invalid:!ring-red-500 disabled:brightness-95"
-                                        type="month" x-model="period.from" />
-                                    <input
-                                        class="block max-w-min px-2 py-1.5 text-right text-xs transition duration-300 invalid:border-red-500 invalid:!ring-red-500 disabled:brightness-95"
-                                        type="month" x-model="period.to" />
+                                    <input x-flatpickr-month x-model="period.from"
+                                        class="block max-w-min px-2 py-1.5 text-right text-xs transition duration-300 invalid:border-red-500 invalid:!ring-red-500 disabled:brightness-95" />
+                                    <input x-flatpickr-month x-model="period.to"
+                                        class="block max-w-min px-2 py-1.5 text-right text-xs transition duration-300 invalid:border-red-500 invalid:!ring-red-500 disabled:brightness-95" />
                                 </th>
                             </template>
                         </tr>
@@ -86,20 +85,20 @@ refresh = async (fn) => {
                                     </template>
                                     <td class="relative whitespace-nowrap border">
                                         <input :readonly="type.profile_id === null" type="text"
-                                            class="absolute inset-0 border-none bg-green-200/50 px-2 text-left text-sm tabular-nums placeholder:italic invalid:bg-red-200 invalid:!ring-red-500 focus:outline-none focus:ring-1 focus:ring-inset disabled:brightness-95"
+                                            class="absolute inset-0 w-full border-none bg-green-200/50 px-2 text-left text-sm tabular-nums placeholder:italic invalid:bg-red-200 invalid:!ring-red-500 focus:outline-none focus:ring-1 focus:ring-inset disabled:brightness-95"
                                             x-model="type.name" :placeholder="`Investment (${ct})`" />
                                     </td>
                                     <td class="relative border">
                                         <input @input="proposal_capitals[type.id].amount = $el.value"
                                             :value="proposal_capitals[type.id]?.amount ?? 0" type="text"
-                                            class="absolute inset-0 border-none bg-green-200/50 px-2 text-right text-sm tabular-nums invalid:bg-red-200 invalid:!ring-red-500 focus:outline-none focus:ring-1 focus:ring-inset disabled:brightness-95"
+                                            class="absolute inset-0 w-full border-none bg-green-200/50 px-2 text-right text-sm tabular-nums invalid:bg-red-200 invalid:!ring-red-500 focus:outline-none focus:ring-1 focus:ring-inset disabled:brightness-95"
                                             x-mask:dynamic="$money($input, '.', '', 4)" />
                                     </td>
                                     <template x-for="period in budget_periods" :key="period.id">
                                         <td class="relative border">
                                             <input @input="capitals[type.id][period.id].amount = $el.value"
                                                 :value="capitals[type.id]?.[period.id]?.amount ?? 0" type="text"
-                                                class="absolute inset-0 border-none bg-green-200/50 px-2 text-right text-sm tabular-nums invalid:bg-red-200 invalid:!ring-red-500 focus:outline-none focus:ring-1 focus:ring-inset disabled:brightness-95"
+                                                class="absolute inset-0 w-full border-none bg-green-200/50 px-2 text-right text-sm tabular-nums invalid:bg-red-200 invalid:!ring-red-500 focus:outline-none focus:ring-1 focus:ring-inset disabled:brightness-95"
                                                 x-mask:dynamic="$money($input, '.', '', 4)" />
                                         </td>
                                     </template>
