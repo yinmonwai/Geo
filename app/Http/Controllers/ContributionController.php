@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ContributionTypeEnum;
 use App\Models\BudgetPeriod;
 use App\Models\Capital;
 use App\Models\CapitalType;
@@ -52,6 +53,7 @@ class ContributionController extends Controller
             'budget_periods' => $budget_periods,
             'capitals' => $crossed,
             'proposal_capitals' => $proposal_capitals,
+            'contribution_types' => ContributionTypeEnum::toArray(),
         ];
 
         return $request->ajax() ? $data : view('user.contribution.contribution', $data);

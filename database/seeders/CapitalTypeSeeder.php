@@ -14,8 +14,8 @@ class CapitalTypeSeeder extends Seeder
     public function run(): void
     {
         $types = [
-            ContributionTypeEnum::cash()->value => ['cash a', 'cash b'],
-            ContributionTypeEnum::kind()->value => ['kind c', 'kind d'],
+            ContributionTypeEnum::capital()->value => ['capital a', 'capital b'],
+            ContributionTypeEnum::noncapital()->value => ['noncapital c', 'noncapital d'],
         ];
 
         foreach ($types as $type => $names) {

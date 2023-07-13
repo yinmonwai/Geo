@@ -30,6 +30,7 @@ $focus.last()" x-data="{
     profile_id: @js($profile_id),
     capitals: @js($capitals),
     proposal_capitals: @js($proposal_capitals),
+    contribution_types: @js($contribution_types),
 }" @submit.prevent="refresh">
     <fieldset class="contents" :disabled="loading">
         <div class="capital_table_data">
@@ -61,9 +62,9 @@ $focus.last()" x-data="{
                                     <button tabindex="-1" type="button"
                                         class="m-1 whitespace-nowrap rounded-md px-2 py-0.5 text-xs transition duration-300 bg-red-600 hover:bg-red-700 focus:ring-red-800 font-arial text-white"
                                         @click="removePeriod(period)">{{__('buttons.remove')}}</button>
-                                    <input x-flatpickr-month x-model="period.from" placeholder="From"
+                                    <input required x-flatpickr-month x-model="period.from" placeholder="From"
                                         class="block w-full min-w-[8rem] px-2 py-1.5 text-right text-xs transition duration-300 invalid:border-red-500 invalid:!ring-red-500 disabled:brightness-95 font-arial" />
-                                    <input x-flatpickr-month x-model="period.to" placeholder="To"
+                                    <input required x-flatpickr-month x-model="period.to" placeholder="To"
                                         class="block w-full min-w-[8rem] px-2 py-1.5 text-right text-xs transition duration-300 invalid:border-red-500 invalid:!ring-red-500 disabled:brightness-95 font-arial" />
                                 </th>
                             </template>
@@ -76,7 +77,7 @@ $focus.last()" x-data="{
                                     <template x-if="index === 0">
                                         <th valign="top" class="-md left-[-0.5px] z-10 border-x border-t bg-white p-2"
                                             :rowspan="types.length - 1">
-                                            <span class="capitalize font-arial" x-text="ct"></span>
+                                            <span class="capitalize font-arial" x-text="contribution_types[ct]"></span>
                                         </th>
                                     </template>
                                     <template x-if="index === types.length - 1">
@@ -89,7 +90,7 @@ $focus.last()" x-data="{
                                     <td class="relative whitespace-nowrap border">
                                         <input required :readonly="type.profile_id === null" type="text"
                                             class="absolute inset-0 w-full border-none bg-green-200/50 px-2 text-left text-sm tabular-nums placeholder:italic invalid:bg-red-200 invalid:!ring-red-500 read-only:bg-white focus:outline-none focus:ring-1 focus:ring-inset disabled:brightness-95 font-arial"
-                                            x-model="type.name" :placeholder="`{{__('contribution.invest')}} (${ct})`" />
+                                            x-model="type.name" :placeholder="`{{__('contribution.invest')}} (${contribution_types[ct]})`" />
                                     </td>
                                     <td class="relative border">
                                         <input @input="proposal_capitals[type.id].amount = $el.value"
