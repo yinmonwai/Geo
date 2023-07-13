@@ -30,6 +30,7 @@ addEventListener("alpine:init", () => {
         const instance = flatpickr(el, {
             plugins: [new monthSelectPlugin()],
         });
+        el.readOnly = false;
         Alpine.effect(() => {
             Alpine.evaluate(el, el.getAttribute("x-model"));
             instance.updateValue();

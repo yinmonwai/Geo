@@ -37,31 +37,34 @@ $focus.last()" x-data="{
                 <table id="capital_table" class="table-auto text-sm text-gray-800">
                     <thead class="bg-white text-gray-700">
                         <tr class="border">
-                            <th class="-md left-[-0.5px] z-10 min-w-[5rem] border bg-white p-2" rowspan="2"></th>
+                            <th class="-md left-[-0.5px] z-10 min-w-[5rem] border bg-white p-2" rowspan="2">
+                                Type
+                            </th>
                             <th class="min-w-[12rem] border p-2" rowspan="2">Investment</th>
                             <th class="min-w-[5rem] border p-2" rowspan="2">Proposal</th>
                             <th class="border p-2" :colspan="budget_periods.length">
                                 <div class="inline-flex w-full items-center">
                                     <span class="flex-1">Actual</span>
                                     <button tabindex="-1" type="button"
-                                        class="whitespace-nowrap rounded-md bg-blue-300 px-3 py-1 transition duration-300 invalid:border-red-500 invalid:!ring-red-500 hover:ring-2 hover:brightness-105 active:scale-95 disabled:brightness-95"
+                                        class="whitespace-nowrap rounded-md bg-green-300 px-3 py-1 transition duration-300 invalid:border-red-500 invalid:!ring-red-500 hover:ring-2 hover:brightness-105 active:scale-95 disabled:brightness-95"
                                         @click="newPeriod">Add Year</button>
                                 </div>
                             </th>
-                            <th class="min-w-[7rem] border p-2" rowspan="2">Total</th>
+                            <th class="min-w-[8rem] border p-2" rowspan="2">Total</th>
                             <th class="right-[-0.5px] z-10 min-w-[6rem] border bg-white p-2" rowspan="2">
+                                Action
                             </th>
                         </tr>
                         <tr>
                             <template x-for="(period, index) in budget_periods">
-                                <th class="min-w-[5rem] space-y-2 border p-2 text-right">
+                                <th class="w-[8rem] space-y-0.5 border text-right">
                                     <button tabindex="-1" type="button"
-                                        class="whitespace-nowrap rounded-md bg-red-300 px-2 py-0.5 text-xs transition duration-300 invalid:border-red-500 invalid:!ring-red-500 hover:ring-2 hover:brightness-105 active:scale-95 disabled:brightness-95"
+                                        class="m-1 whitespace-nowrap rounded-md bg-red-300 px-2 py-0.5 text-xs transition duration-300 invalid:border-red-500 invalid:!ring-red-500 hover:ring-2 hover:brightness-105 active:scale-95 disabled:brightness-95"
                                         @click="removePeriod(period)">Remove</button>
-                                    <input x-flatpickr-month x-model="period.from"
-                                        class="block max-w-min px-2 py-1.5 text-right text-xs transition duration-300 invalid:border-red-500 invalid:!ring-red-500 disabled:brightness-95" />
-                                    <input x-flatpickr-month x-model="period.to"
-                                        class="block max-w-min px-2 py-1.5 text-right text-xs transition duration-300 invalid:border-red-500 invalid:!ring-red-500 disabled:brightness-95" />
+                                    <input x-flatpickr-month x-model="period.from" placeholder="From"
+                                        class="block w-full min-w-[8rem] px-2 py-1.5 text-right text-xs transition duration-300 invalid:border-red-500 invalid:!ring-red-500 disabled:brightness-95" />
+                                    <input x-flatpickr-month x-model="period.to" placeholder="To"
+                                        class="block w-full min-w-[8rem] px-2 py-1.5 text-right text-xs transition duration-300 invalid:border-red-500 invalid:!ring-red-500 disabled:brightness-95" />
                                 </th>
                             </template>
                         </tr>
@@ -79,13 +82,13 @@ $focus.last()" x-data="{
                                     <template x-if="index === types.length - 1">
                                         <th class="-md left-[-0.5px] z-10 border-x bg-white">
                                             <button tabindex="-1" type="button"
-                                                class="whitespace-nowrap rounded-md bg-blue-300 px-3 py-1 transition duration-300 invalid:border-red-500 invalid:!ring-red-500 hover:ring-2 hover:brightness-105 active:scale-95 disabled:brightness-95"
+                                                class="whitespace-nowrap rounded-md bg-green-300 px-3 py-1 transition duration-300 invalid:border-red-500 invalid:!ring-red-500 hover:ring-2 hover:brightness-105 active:scale-95 disabled:brightness-95"
                                                 @click="newType(ct)">Add</button>
                                         </th>
                                     </template>
                                     <td class="relative whitespace-nowrap border">
-                                        <input :readonly="type.profile_id === null" type="text"
-                                            class="absolute inset-0 w-full border-none bg-green-200/50 px-2 text-left text-sm tabular-nums placeholder:italic invalid:bg-red-200 invalid:!ring-red-500 focus:outline-none focus:ring-1 focus:ring-inset disabled:brightness-95"
+                                        <input required :readonly="type.profile_id === null" type="text"
+                                            class="absolute inset-0 w-full border-none bg-green-200/50 px-2 text-left text-sm tabular-nums placeholder:italic invalid:bg-red-200 invalid:!ring-red-500 read-only:bg-white focus:outline-none focus:ring-1 focus:ring-inset disabled:brightness-95"
                                             x-model="type.name" :placeholder="`Investment (${ct})`" />
                                     </td>
                                     <td class="relative border">
@@ -140,7 +143,7 @@ $focus.last()" x-data="{
         </div>
         <div class="mt-4 flex">
             <button tabindex="-1" :class="loading && 'scale-95'"
-                class="ml-auto flex gap-2 whitespace-nowrap rounded-md bg-blue-300 px-4 py-2 transition duration-300 invalid:border-red-500 invalid:!ring-red-500 hover:ring-2 hover:brightness-105 active:scale-95 disabled:brightness-95">
+                class="ml-auto flex gap-2 whitespace-nowrap rounded-md bg-green-300 px-4 py-2 transition duration-300 invalid:border-red-500 invalid:!ring-red-500 hover:ring-2 hover:brightness-105 active:scale-95 disabled:brightness-95">
                 <x-spinner x-show="loading" x-transition="" />
                 Save
             </button>
