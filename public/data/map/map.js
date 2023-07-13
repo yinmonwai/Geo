@@ -124,7 +124,7 @@ factoryGroup
                     <h3 class="uppercase font-arial mb-2 mt-2 font-semibold text-blue-600 text-lg">${e.layer.feature.properties.company_name}</h3>
                     <p1 class= "font-arial mb-1 font-semibold text-gray-900 text-sm">${e.layer.feature.properties.sector} Sector</p1>
                     <p2 class= "font-arial font-semibold text-gray-900 text-sm">${e.layer.feature.properties.type} Investment</p2>
-                    <table class="table-auto border-separate border-collapse mt-3">
+                    <table class="table-auto border-separate mt-3">
                         <tr>
                             <td class="px-4 py-2 border-r-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="#1a73e8" class="bi bi-telephone" viewBox="0 0 16 16">
@@ -560,7 +560,7 @@ $(document).on('click', '.specificDetail', function () {
                     <h3 class="uppercase font-arial mb-2 mt-2 font-semibold text-blue-600 text-xl">${matchedMarker.feature.properties.company_name}</h3>
                     <p1 class= "font-arial mb-1 font-semibold text-gray-900 text-sm">${matchedMarker.feature.properties.sector} Sector</p1>
                     <p2 class= "font-arial font-semibold text-gray-900 text-sm">${matchedMarker.feature.properties.type} Investment</p2>
-                    <table class="table-auto border-separate border-collapse mt-3">
+                    <table class="table-auto border-separate mt-3">
                         <tr>
                             <td class="px-4 py-2 border-r-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="#1a73e8" class="bi bi-telephone" viewBox="0 0 16 16">

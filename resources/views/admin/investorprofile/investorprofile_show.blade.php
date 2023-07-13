@@ -314,7 +314,7 @@
                     <div class="max-w-full mx-auto">
                         <div class="flex flex-wrap -mx-2">
                             <div class="w-full md:w-full px-2 mt-5">
-                                <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                     {{__('detail.e_plan')}}
                                 </h4>
                             </div>
@@ -330,7 +330,7 @@
                                 <x-text-input readonly type="date" class="w-full" :value="old('environment_plan_date', $profile?->environment_plan_date)" />
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
-                                <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                     {{__('detail.indus_reg')}}
                                 </h4>
                             </div>
@@ -350,7 +350,7 @@
                                 <x-text-input readonly type="date" class="w-full" :value="old('industry_reg_date', $profile?->industry_reg_date)" />
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
-                                <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                     {{__('detail.cons_permit_bcc')}}
                                 </h4>
                             </div>
@@ -362,7 +362,7 @@
                                 )" />
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
-                                <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                     {{__('detail.fire_ins')}}
                                 </h4>
                             </div>
@@ -378,7 +378,7 @@
                                 <x-text-input readonly type="text" class="mt-1" :value="old('fire_insurance_com', $profile?->fire_insurance_com)" />
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
-                                <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                    {{__('detail.muni_license')}}
                                 </h4>
                             </div>
@@ -390,7 +390,7 @@
                                 )" />
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
-                                <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                     {{__('detail.ex/im_license')}}
                                 </h4>
                             </div>
@@ -402,7 +402,7 @@
                                 )" />
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
-                                <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                     {{__('detail.fire_rec')}}
                                 </h4>
                             </div>
@@ -467,7 +467,7 @@
                         </p>
                         <div class="flex flex-wrap -mx-2">
                             <div class="w-full md:w-full px-2 mt-2">
-                                <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                     {{__('detail.l_labour')}}
                                 </h4>
                             </div>
@@ -488,7 +488,7 @@
                                     )" />
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
-                                <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                     {{__('detail.fd_labour')}}
                                 </h4>
                             </div>
@@ -509,7 +509,7 @@
                                     )" />
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
-                                <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                     {{__('detail.ft_labour')}}
                                 </h4>
                             </div>
@@ -530,7 +530,7 @@
                                     )" />
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
-                                <h4 class="text-sm font-semibold text-gray-700 font-arial">
+                                <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                     {{__('detail.fde_labour')}}
                                 </h4>
                             </div>
