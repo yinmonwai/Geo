@@ -96,7 +96,7 @@
                                     </div>
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="land_measure_no" :value="__('investorlocation.l_plotmno')" />
-                                        <x-text-input id="land_measure_no" name="land_measure_no" type="number" class="mt-1 validated_input" id="default_size" :value="old('land_measure_no', $profile->land_measure_no)" required autofocus autocomplete="land_measure_no" />
+                                        <x-text-input id="land_measure_no" name="land_measure_no" type="text" class="mt-1 validated_input" id="default_size" :value="old('land_measure_no', $profile->land_measure_no)" required autofocus autocomplete="land_measure_no" />
                                         <x-input-error class="mt-1" :messages="$errors->get('land_measure_no')" />
                                     </div>
                                 </div>
