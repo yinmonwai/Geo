@@ -6,9 +6,9 @@
                 <tr>
                     <td class="py-3 w-16">{{__('companyprofile.no')}}</td>
                     <td>{{__('companyprofile.name')}}</td>
-                    <td>{{__('companyprofile.design')}}</td>
+                    {{-- <td>{{__('companyprofile.design')}}</td> --}}
                     <td>{{__('companyprofile.passport')}}</td>
-                    <td>{{__('companyprofile.address')}}</td>
+                    {{-- <td>{{__('companyprofile.address')}}</td> --}}
                     <td>{{__('companyprofile.ph_no')}}</td>
                     <td>{{__('companyprofile.email')}}</td>
                     <td>{{__('companyprofile.nation')}}</td>
@@ -28,9 +28,9 @@
                         class="border-b h-12 bg-white border-gray-200 hover:bg-gray-100 text-gray-700">
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $shareholder->name }}</td>
-                        <td>{{ $shareholder->designation }}</td>
+                        {{-- <td>{{ $shareholder->designation }}</td> --}}
                         <td>{{ $shareholder->passport_nrc }}</td>
-                        <td>{{ $shareholder->address }}</td>
+                        {{-- <td>{{ $shareholder->address }}</td> --}}
                         <td>{{ $shareholder->phone }}</td>
                         <td>{{ $shareholder->email }}</td>
                         <td>{{ $shareholder->nationality->name }}</td>

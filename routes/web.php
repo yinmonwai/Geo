@@ -38,6 +38,14 @@ Route::middleware(['auth', 'user'])->group(function () {
     //Company Profile
     Route::get('/dashboard',[DashboardController::class,'index'])->middleware(['auth', 'verified'])->name('dashboard');
     Route::patch('/dashboard',[DashboardController::class, 'update'])->name('dashboard.update');
+        //companyname
+    Route::get('/companyname-paginate',[DashboardController::class, 'companyname_paginate'])->name('companynames.paginate');
+    Route::post('/companyname-create',[DashboardController::class, 'companyname_create']);
+    Route::get('/companyname/{companyname}',[DashboardController::class, 'companyname_edit']);
+    Route::post('/companyname-update/{companyname}', [DashboardController::class, 'companyname_update']);
+    Route::get('/fetch-companynames',[DashboardController::class, 'companyname_fetch']);
+    Route::delete('/companyname-delete/{companyname}',[DashboardController::class, 'companyname_destroy'])->name('companyname.destroy');
+    Route::get('/companyname_search',[DashboardController::class, 'com_search']);
         //director
     Route::get('/director-paginate',[DashboardController::class, 'director_paginate'])->name('directors.paginate');
     Route::post('/director-create',[DashboardController::class, 'director_create']);

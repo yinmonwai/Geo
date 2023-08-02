@@ -53,11 +53,202 @@ $(document).ready(function () {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     });
+
+    //companyname
+     $('#companyname-del-close').click(function () {
+        $('#companyname-del-msg').slideUp(400);
+    });
+    //pagination
+    // $(document).on('click', '.companyname_pagination a', function (e) {
+    //     e.preventDefault();
+    //     let companynamepage = $(this).attr('href').split('page=')[1]
+    //     companyname_record(companynamepage)
+    // });
+
+    // function companyname_record(companynamepage) {
+    //     $.ajax({
+    //         url: "/companyname-paginate?page=" + companynamepage,
+    //         success: function (res) {
+    //             $('.companyname_table_data').html(res);
+    //         }
+    //     });
+    // }
+    //Search
+    $(document).on('click', '#companyNameSearch', function (e) {
+        e.preventDefault();
+        let data = $('#companyNameInput').val();
+        $.ajax({
+            method: 'GET',
+            url: '/companyname_search',
+            data: {'item': data},
+            success:function(res){
+                $('.companyname_table_data').html(res);
+            }
+        })
+    });
+    //modal close
+    $('#companyname_close, #companyname-close-btn').on('click', function () {
+        $('#companyname-modal').hide();
+        $('.companyname_form')[0].reset();
+        $('#companyname_message, #companyname_error').html('');
+    });
+    //add
+    $(document).on('click', '#companyname_add', function () {
+        $('#companyname_save').removeClass('hidden');
+        $('#companyname_update').addClass('hidden');
+        $('#companyname-modal').show();
+        $('#companyname_save').on('click', function () {
+            var form = document.getElementById('companyname_form_id');
+            var formData = new FormData(form);
+            $.ajax({
+                method: 'POST',
+                url: '/companyname-create',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    $('#companyname_message').html(`
+                    <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                        <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                        <span class="sr-only">Info</span>
+                        <div class="ml-3 text-sm font-arial">
+                            ${response.message}
+                        </div>
+                    </div>
+                    `);
+                    $('#companyname_error').html('');
+                    $('.companyname_form')[0].reset();
+                    companynameRender();
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    if (jqXHR.status == 422) {
+                        var errorResponse = JSON.parse(jqXHR.responseText);
+                        $('#companyname_message').html('');
+                        $('#companyname_error').html(`
+                            <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                                <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                                <span class="sr-only">Info</span>
+                                <div class="ml-3 text-sm font-arial">
+                                    ${errorResponse.message}
+                                </div>
+                            </div>
+                        `);
+                    }
+                    else {
+                        console.log('Error occurred:', textStatus, errorThrown);
+                    }
+                }
+            });
+        });
+    });
+    //edit
+    $(document).on('click', '.companyname_edit', function () {
+        $('#companyname_update').removeClass('hidden');
+        $('#companyname_save').addClass('hidden');
+        var companyname_id = $(this).val();
+        console.log(companyname_id);
+        $.ajax({
+            method: 'GET',
+            url: '/companyname/' + companyname_id,
+            success: function (res) { //res is the return value from controller
+                console.log(res);
+                $('#companyname_status_id').val(res.status_id);
+                $('#companyname_name').val(res.name);
+                $('#companyname_meeting_no').val(res.meeting_number);
+                $('#companyname_meeting_date').val(res.meeting_date);
+                $('#companyname_f_address').val(res.f_address);
+                $('#companyname_update').val(res.id);
+                $('#companyname-modal').show();
+            }
+        })
+    });
+    $('#companyname_update').on('click', function () {
+        var companyname_id = $(this).val();
+        var form = document.getElementById('companyname_form_id');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/companyname-update/' + companyname_id,
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                $('#companyname_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);7
+                $('#companyname_error').html('');
+                $('#companyname_name').val(response.companyname.name);
+                $('#companyname_passport_nrc').val(response.companyname.passport_nrc);
+                $('#companyname_address').val(response.companyname.address);
+                $('#companyname_f_address').val(response.companyname.f_address);
+                $('#companyname_phone').val(response.companyname.phone);
+                $('#companyname_email').val(response.companyname.email);
+                $('#companyname_nationality_id').val(response.companyname.nationality_id);
+                companynameRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#companyname_message').html('');
+                    $('#companyname_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+    function companynameRender() {
+        $.ajax({
+            method: 'GET',
+            url: '/fetch-companynames',
+            success: function (res) {
+                $('.companyname_table_data').html(res);
+            }
+        });
+    };
+    //delete
+    $(document).on('click', '#companyname_delete', function (e) {
+        const c_id = $(this).val();
+        e.preventDefault()
+        $('#reject_modal').show();
+        $('#yes1_btn').click(function () {
+            $.ajax({
+                method: 'DELETE',
+                url: '/companyname-delete/' + c_id,
+                success: function (res) {
+                    $('#companyname-del-msg').show();
+                    $('.companyname_del_alert').html(res.message);
+                    $('#reject_modal').hide();
+                    companynameRender();
+                }
+            });
+        });
+
+        $('#no1_btn, #no1_icon').click(function () {
+            $('#reject_modal').hide();
+        });
+    });
+
     //director
     $('#director-del-close').click(function () {
         $('#director-del-msg').slideUp(400);
     });
-
+    //pagination
     $(document).on('click', '.director_pagination a', function (e) {
         e.preventDefault();
         let directorpage = $(this).attr('href').split('page=')[1]

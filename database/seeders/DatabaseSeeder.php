@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
             NationalitySeeder::class,
             LandtypeSeeder::class,
             CapitalTypeSeeder::class,
+            StatusSeeder::class,
         ]);
     }
 }

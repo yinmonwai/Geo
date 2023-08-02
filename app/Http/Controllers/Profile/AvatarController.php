@@ -11,7 +11,7 @@ class AvatarController extends Controller
 {
     public function update(UpdateAvatarRequest $request)
     {
-        $path = Storage::disk('public')->put(('avatars'), $request->file('avatar'));
+        $path = Storage::disk('public')->put('avatars', $request->file('avatar'));
         // $path = $request->file('avatar')->store('avatars', 'public');
         if ($old = $request->user()->avatar) {
             Storage::disk('public')->delete($old);

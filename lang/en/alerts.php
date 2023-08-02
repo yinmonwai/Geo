@@ -1,5 +1,8 @@
 <?php
     return [
+        'cname_create_success' => 'Company Name is added successfully!',
+        'cname_update_success' => 'Company Name is updated successfully!',
+        'cname_delete_success' => 'Company Name is deleted successfully!',
         'com_update_success' => 'Company Information is added successfully!',
         'dir_create_success' => 'Director is added successfully!',
         'dir_update_success' => 'Director is updated successfully!',

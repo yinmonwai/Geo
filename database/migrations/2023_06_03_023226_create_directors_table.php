@@ -19,10 +19,10 @@ return new class extends Migration
             $table->string('f_address')->nullable();
             $table->string('phone')->nullable();
             $table->string('email')->nullable();
-            $table->foreign('nationality_id')->references('id')->on('nationalities');
             $table->unsignedBigInteger('nationality_id')->nullable();
-            $table->foreign('profile_id')->references('id')->on('profiles');
+            $table->foreign('nationality_id')->references('id')->on('nationalities');
             $table->unsignedBigInteger('profile_id')->nullable();
+            $table->foreign('profile_id')->references('id')->on('profiles');
             $table->timestamps();
         });
     }

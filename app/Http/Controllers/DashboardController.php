@@ -2,15 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CompanyNameUpdateRequest;
 use App\Http\Requests\DashboardUpdateRequest;
 use App\Http\Requests\DirectorUpdateRequest;
 use App\Http\Requests\ShareholderUpdateRequest;
+use App\Models\CompanyName;
 use App\Models\Director;
 use App\Models\FormOfInvest;
 use App\Models\Nationality;
 use App\Models\PermitType;
 use App\Models\Profile;
 use App\Models\Shareholder;
+use App\Models\Status;
 use App\Models\Userdata;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -30,7 +33,13 @@ class DashboardController extends Controller
         $directors = Director::with('nationality')->where('profile_id', auth()->user()->profile->id)->paginate(5);
         $shareholders = Shareholder::with('nationality')->where('profile_id', auth()->user()->profile->id)->paginate(5);
         $nationalities = Nationality::all();
-        return view('user.dashboard.dashboard', compact('profile','permit_types','form_of_invests','directors', 'shareholders', 'nationalities'));
+        $status_states = Status::all();
+        $companynames = CompanyName::where('profile_id', $profile->id)
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->get();
+        $companyname = null;
+        return view('user.dashboard.dashboard', compact('profile','permit_types','form_of_invests','directors', 'shareholders', 'nationalities', 'companynames', 'status_states', 'companyname'));
     }
 
     /**
@@ -64,6 +73,56 @@ class DashboardController extends Controller
         ]));
 
         return redirect()->route('dashboard.update')->with('message', __('alerts.com_update_success'));
+    }
+    //companyname
+    public function companyname_fetch(){
+        $companynames = CompanyName::where('profile_id', auth()->user()->profile->id)->with('status')->get();
+        return view('user.dashboard.companyname_table', compact('companynames'))->render();
+    }
+
+    public function companyname_edit(CompanyName $companyname){
+        return $companyname;
+    }
+
+    public function companyname_update(CompanyNameUpdateRequest $request, CompanyName $companyname)
+    {
+        $companyname->update($request->validated());
+
+        return Response::json(['message'=>__('alerts.cname_update_success'), 'companyname'=>$companyname]);
+    }
+
+    public function companyname_destroy(CompanyName $companyname)
+    {
+        $companyname->delete();
+        return response()->json(['message' => __('alerts.cname_delete_success')]);
+    }
+
+    // public function companyname_paginate(Request $request){
+    //     $companyname = CompanyName::where('profile_id', auth()->user()->profile->id)->paginate(5);
+    //     return view('user.dashboard.companyname_table', compact('companyname'))->render();
+    // }
+
+    public function companyname_create(CompanyNameUpdateRequest $request){
+        $validatedData = $request->validated();
+        $companyname = CompanyName::firstOrCreate($validatedData,[
+            'profile_id' => $request->user()->profile->id,
+            ]
+        );
+        return response()->json(['message' => __('alerts.cname_create_success'), 'companyname' => $companyname]);
+    }
+
+    public function com_search(Request $request){
+        $searchItem = $request->item;
+        $companynames = CompanyName::query()
+        ->with('status')->where('profile_id', auth()->user()->profile->id)
+        ->where('name', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
+        ->orWhereHas('status', function ($query) use ($searchItem) {
+            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+        })
+        ->get();
+        return view('user.dashboard.companyname_table', compact('companynames'))->render();
     }
 
     //director
