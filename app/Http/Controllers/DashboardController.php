@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\BusinessDetailUpdateRequest;
 use App\Http\Requests\CompanyNameUpdateRequest;
 use App\Http\Requests\DashboardUpdateRequest;
 use App\Http\Requests\DirectorUpdateRequest;
 use App\Http\Requests\ShareholderUpdateRequest;
+use App\Models\BusinessTypeDetail;
 use App\Models\CompanyName;
 use App\Models\Director;
 use App\Models\FormOfInvest;
@@ -37,9 +39,12 @@ class DashboardController extends Controller
         $companynames = CompanyName::where('profile_id', $profile->id)
         ->orderBy('status_id', 'asc')
         ->orderBy('meeting_date', 'asc')
-        ->get();
-        $companyname = null;
-        return view('user.dashboard.dashboard', compact('profile','permit_types','form_of_invests','directors', 'shareholders', 'nationalities', 'companynames', 'status_states', 'companyname'));
+        ->paginate(5);
+        $businessdetails = BusinessTypeDetail::where('profile_id', $profile->id)
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
+        return view('user.dashboard.dashboard', compact('profile','permit_types','form_of_invests','directors', 'shareholders', 'nationalities', 'companynames', 'status_states', 'businessdetails'));
     }
 
     /**
@@ -74,9 +79,58 @@ class DashboardController extends Controller
 
         return redirect()->route('dashboard.update')->with('message', __('alerts.com_update_success'));
     }
+    //businessdetail
+    public function businessdetail_search(Request $request){
+        $searchItem = $request->item;
+        $businessdetails = BusinessTypeDetail::query()
+        ->with('status')->where('profile_id', auth()->user()->profile->id)
+        ->where('name', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
+        ->orWhereHas('status', function ($query) use ($searchItem) {
+            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+        })
+        ->paginate(5);
+        return view('user.dashboard.businessdetail_table', compact('businessdetails'))->render();
+    }
+
+    public function businessdetail_create(BusinessDetailUpdateRequest $request){
+        $validatedData = $request->validated();
+        $businessdetail = BusinessTypeDetail::firstOrCreate($validatedData,[
+            'profile_id' => $request->user()->profile->id,
+            ]
+        );
+        return response()->json(['message' => __('alerts.bdetail_create_success'), 'businessdetail' => $businessdetail]);
+    }
+
+    public function businessdetail_edit(BusinessTypeDetail $businessdetail){
+        return $businessdetail;
+    }
+
+    public function businessdetail_update(BusinessDetailUpdateRequest $request, BusinessTypeDetail $businessdetail)
+    {
+        $businessdetail->update($request->validated());
+
+        return Response::json(['message'=>__('alerts.bdetail_update_success'), 'businessdetail'=>$businessdetail]);
+    }
+
+    public function businessdetail_fetch(){
+        $businessdetails = BusinessTypeDetail::where('profile_id', auth()->user()->profile->id)->with('status')->paginate(5);
+        return view('user.dashboard.businessdetail_table', compact('businessdetails'))->render();
+    }
+
+    public function businessdetail_destroy(BusinessTypeDetail $businessdetail){
+        $businessdetail->delete();
+        return response()->json(['message' => __('alerts.bdetail_delete_success')]);
+    }
+
+    public function businessdetail_paginate(){
+        $businessdetails = BusinessTypeDetail::where('profile_id', auth()->user()->profile->id)->paginate(5);
+        return view('user.dashboard.businessdetail_table', compact('businessdetails'))->render();
+    }
     //companyname
     public function companyname_fetch(){
-        $companynames = CompanyName::where('profile_id', auth()->user()->profile->id)->with('status')->get();
+        $companynames = CompanyName::where('profile_id', auth()->user()->profile->id)->with('status')->paginate(5);
         return view('user.dashboard.companyname_table', compact('companynames'))->render();
     }
 
@@ -97,10 +151,10 @@ class DashboardController extends Controller
         return response()->json(['message' => __('alerts.cname_delete_success')]);
     }
 
-    // public function companyname_paginate(Request $request){
-    //     $companyname = CompanyName::where('profile_id', auth()->user()->profile->id)->paginate(5);
-    //     return view('user.dashboard.companyname_table', compact('companyname'))->render();
-    // }
+    public function companyname_paginate(Request $request){
+        $companynames = CompanyName::where('profile_id', auth()->user()->profile->id)->paginate(5);
+        return view('user.dashboard.companyname_table', compact('companynames'))->render();
+    }
 
     public function companyname_create(CompanyNameUpdateRequest $request){
         $validatedData = $request->validated();

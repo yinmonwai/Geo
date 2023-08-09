@@ -24,29 +24,30 @@
             </div>
             <div class="m-auto w-3/4">
                 <div class="flex flex-wrap -mx-2 mt-2">
+                    <input type="hidden" name="company_name_id" id="company_name_id">
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="status_id" :value="__('companyprofile.status')" />
                         <select name="status_id" id="companyname_status_id" class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
-                            <option value="" @if (!$companyname?->status_id) selected @endif>Select an Option</option>
+                            <option value="" selected>Select an Option</option>
                             @foreach ($status_states as $status)
-                                <option value="{{$status?->id}}" @if ($companyname?->status_id == $status?->id) selected @endif>{{$status->name}}</option>
+                                <option value="{{$status?->id}}">{{$status->name}}</option>
                             @endforeach
                         </select>
                         <x-input-error class="mt-2" :messages="$errors->get('status_id')" />
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="name" :value="__('companyprofile.name')" />
-                        <x-text-input name="name" type="text" id="companyname_name" class="w-full validated_input" :value="old('name', $companyname?->name)" required autofocus autocomplete="name" />
+                        <x-text-input name="name" type="text" id="companyname_name" class="w-full validated_input" required autofocus/>
                         <x-input-error class="mt-2" :messages="$errors->get('name')" />
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="meeting_no" :value="__('companyprofile.meeting_no')" />
-                        <x-text-input name="meeting_number" type="text" id="companyname_meeting_no" class="w-full validated_input" :value="old('meeting_no', $companyname?->meeting_number)" required autofocus autocomplete="meeting_no" />
+                        <x-text-input name="meeting_number" type="text" id="companyname_meeting_no" class="w-full validated_input" required autofocus/>
                         <x-input-error class="mt-2" :messages="$errors->get('meeting_no')" />
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="meeting_date" :value="__('companyprofile.meeting_date')" />
-                        <x-text-input name="meeting_date" type="date" id="companyname_meeting_date" class="w-full validated_input" :value="old('meeting_date', $companyname?->meeting_date)" required autofocus autocomplete="meeting_date" />
+                        <x-text-input name="meeting_date" type="date" id="companyname_meeting_date" class="w-full validated_input" required autofocus/>
                         <x-input-error class="mt-2" :messages="$errors->get('meeting_date')" />
                     </div>
                 </div>

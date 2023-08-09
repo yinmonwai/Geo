@@ -45,7 +45,7 @@
             </tbody>
         </table>
     </div>
-    {{-- <div class="companyname_pagination font-arial mt-4">
-        {{$companyname->links()}}
-    </div> --}}
+    <div class="companyname_pagination font-arial mt-4">
+        {{$companynames->links()}}
+    </div>
 </div>

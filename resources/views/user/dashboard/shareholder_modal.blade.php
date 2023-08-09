@@ -26,40 +26,40 @@
                 <div class="flex flex-wrap -mx-2 mt-2">
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="name" :value="__('companyprofile.name')" />
-                        <x-text-input id="shareholder_name" name="name" type="text" class="w-full validated_input" :value="old('name', $profile?->name)" required autofocus autocomplete="name" />
+                        <x-text-input id="shareholder_name" name="name" type="text" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('name')" />
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="designation" :value="__('companyprofile.design')" />
-                        <x-text-input id="shareholder_designation" name="designation" type="text" class="w-full validated_input" :value="old('designation', $profile?->designation)" required autofocus autocomplete="designation" />
+                        <x-text-input id="shareholder_designation" name="designation" type="text" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('designation')" />
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="passport_nrc" :value="__('companyprofile.passport')" />
-                        <x-text-input id="shareholder_passport_nrc" name="passport_nrc" type="text" class="w-full validated_input" :value="old('passport_nrc', $profile?->passport_nrc)" required autofocus autocomplete="passport_nrc" />
+                        <x-text-input id="shareholder_passport_nrc" name="passport_nrc" type="text" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('passport_nrc')" />
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="address" :value="__('companyprofile.address')" />
-                        <x-text-input id="shareholder_address" name="address" type="text" class="w-full validated_input" :value="old('address', $profile?->address)" required autofocus autocomplete="address" />
+                        <x-text-input id="shareholder_address" name="address" type="text" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('address')" />
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="phone" :value="__('companyprofile.ph_no')" />
-                        <x-text-input id="shareholder_phone" name="phone" type="text" class="w-full validated_input" :value="old('phone', $profile?->phone)" required autofocus autocomplete="phone" />
+                        <x-text-input id="shareholder_phone" name="phone" type="text" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('phone')" />
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="email" :value="__('companyprofile.email')" />
-                        <x-text-input id="shareholder_email" name="email" type="text" class="w-full validated_input" :value="old('email', $profile?->email)" required autofocus autocomplete="email" />
+                        <x-text-input id="shareholder_email" name="email" type="text" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('email')" />
                     </div>
                     <div class="w-full md:w-full px-2 mt-2">
                         <x-input-label for="nationality_id" :value="__('companyprofile.nation')" />
                         <select name="nationality_id" id="shareholder_nationality_id" class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
-                            <option value="" @if (!$profile?->nationality_id) selected @endif>Select an Option</option>
+                            <option value="" selected>Select an Option</option>
                             @foreach ($nationalities as $nationality)
-                                <option value="{{$nationality?->id}}" @if ($profile?->nationality_id == $nationality?->id) selected @endif>{{$nationality->name}}</option>
+                                <option value="{{$nationality?->id}}">{{$nationality->name}}</option>
                             @endforeach
                         </select>
                         <x-input-error class="mt-2" :messages="$errors->get('nationality_id')" />

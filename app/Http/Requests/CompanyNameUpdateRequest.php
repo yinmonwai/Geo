@@ -22,13 +22,15 @@ class CompanyNameUpdateRequest extends FormRequest
      */
     public function rules(): array
     {
+        $companyNameID = $this->company_name_id;
         return [
             'status_id' => [
                 'required',
                 Rule::unique('company_names', 'status_id')
                     ->where(function ($query) {
                         $query->whereIn('status_id', [1, 2, 3]);
-                    }),
+                    })
+                    ->ignore($companyNameID),
             ],
             'name'=>'required',
             'meeting_number'=>'required',

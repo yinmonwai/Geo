@@ -1,5 +1,8 @@
 <?php
     return [
+        'bdetail_create_success' => 'Business Type Detail is added successfully!',
+        'bdetail_update_success' => 'Business Type Detail is updated successfully!',
+        'bdetail_delete_success' => 'Business Type Detail is deleted successfully!',
         'cname_create_success' => 'Company Name is added successfully!',
         'cname_update_success' => 'Company Name is updated successfully!',
         'cname_delete_success' => 'Company Name is deleted successfully!',

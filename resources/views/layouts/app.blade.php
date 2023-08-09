@@ -130,12 +130,12 @@
                     $('html, body').animate({ scrollTop: 0 }, 'slow');
                 });
                 //for inputs prevent
-                var inputElements = document.getElementsByClassName('validated_input');
-                Array.from(inputElements).forEach(function(inputElement) {
-                    var digitsMask = IMask(inputElement, {
-                        mask: /^[ -~]*$/
-                    });
-                });
+                // var inputElements = document.getElementsByClassName('validated_input');
+                // Array.from(inputElements).forEach(function(inputElement) {
+                //     var digitsMask = IMask(inputElement, {
+                //         mask: /^[ -~]*$/
+                //     });
+                // });
             });
             </script>
     </head>

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Status;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 
 class StatusSeeder extends Seeder
 {
@@ -13,7 +14,9 @@ class StatusSeeder extends Seeder
      */
     public function run(): void
     {
+        Schema::disableForeignKeyConstraints();
         Status::truncate();
+        Schema::enableForeignKeyConstraints();
         $columns = ['id', 'name', 'name_mm'];
 
         $items = [
