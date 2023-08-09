@@ -168,9 +168,6 @@
                     @include('user.dashboard.businessdetail_table')
                     @push('modal')
                         @include('user.dashboard.businessdetail_modal')
-                        @include('reject-modal', [
-                            'message' => __('reject_approvemodal.dash_del'),
-                        ]);
                     @endpush
                 </section>
             </div>
@@ -212,9 +209,6 @@
                     @include('user.dashboard.companyname_table')
                     @push('modal')
                         @include('user.dashboard.companyname_modal')
-                        @include('reject-modal', [
-                            'message' => __('reject_approvemodal.dash_del'),
-                        ]);
                     @endpush
                 </section>
             </div>
@@ -256,9 +250,6 @@
                     @include('user.dashboard.director_table')
                     @push('modal')
                         @include('user.dashboard.director_modal')
-                        @include('reject-modal', [
-                            'message' => __('reject_approvemodal.dash_del'),
-                        ]);
                     @endpush
                 </section>
             </div>
@@ -300,6 +291,18 @@
                     @include('user.dashboard.shareholder_table')
                     @push('modal')
                         @include('user.dashboard.shareholder_modal')
+                        @include('rejectmodal.type_of_business', [
+                            'message' => __('reject_approvemodal.dash_del'),
+                        ]);
+                        @include('rejectmodal.company_name', [
+                            'message' => __('reject_approvemodal.dash_del'),
+                        ]);
+                        @include('rejectmodal.director_information', [
+                            'message' => __('reject_approvemodal.dash_del'),
+                        ]);
+                        @include('rejectmodal.shareholder_information', [
+                            'message' => __('reject_approvemodal.dash_del'),
+                        ]);
                     @endpush
                 </section>
             </div>

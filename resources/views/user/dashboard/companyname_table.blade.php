@@ -34,7 +34,7 @@
                                     {{__('buttons.edit')}}
                                 </button>
                                 <p>|</p>
-                                <button id="companyname_delete" value="{{$companyName->id}}" class="font-medium text-blue-500 hover:underline">
+                                <button value="{{$companyName->id}}" class="companyname_delete font-medium text-blue-500 hover:underline">
                                     {{__('buttons.del')}}
                                 </button>
                             </div>
