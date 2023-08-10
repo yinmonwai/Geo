@@ -9,8 +9,7 @@
         'p_date' => 'Permit Date',
         'p_type' => 'Permit Type',
         'commercial' => 'Commercial Date',
-        'business_detail' => 'Business Type Detail',
-        'i_name' => 'Investor Name',
+        'business_detail' => 'Type Of Business',
         'ph_no' => 'Phone No.',
         'email' => 'Email',
         'hr'=> 'HR Manager',
@@ -45,6 +44,9 @@
         'meeting_no' => 'Meeting Number',
         'meeting_date' => 'Meeting Date',
         'c_name_fill_amend_info' => "Fill Company Name's Amend Infomration",
-        'business_detail_fill_amend_info' => "Fill Business Detail's Amend Information",
+        'business_detail_fill_amend_info' => "Fill Type of Business's Amend Information",
+        'i_name' => 'Investor Name',
+        'i_info' => 'Investor Information',
+        'i_info_fill_amend_info' => "Fill Investor Infomation's Amend Information",
     ]
 ?>

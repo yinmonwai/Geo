@@ -28,8 +28,6 @@ return new class extends Migration
             $table->unsignedBigInteger('form_of_invest_id')->nullable();
             $table->foreign('form_of_invest_id')->references('id')->on('form_of_invests');
             $table->text('investor_name')->nullable();
-            $table->text('investor_phone')->nullable();
-            $table->text('investor_email')->nullable();
             //geolocation
             $table->unsignedBigInteger('sector_id')->nullable();
             $table->foreign('sector_id')->references('id')->on('sectors');

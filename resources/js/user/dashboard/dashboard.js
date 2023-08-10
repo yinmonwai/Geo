@@ -53,6 +53,198 @@ $(document).ready(function () {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     });
+    //investorname
+    //alert
+    $('#investorname-del-close').click(function () {
+        $('#investorname-del-msg').slideUp(400);
+    });
+    //search
+    $(document).on('click', '#investornameSearch', function (e) {
+        e.preventDefault();
+        let data = $('#investornameInput').val();
+        $.ajax({
+            method: 'GET',
+            url: '/investorname_search',
+            data: {'item': data},
+            success:function(res){
+                $('.investorname_table_data').html(res);
+            }
+        })
+    });
+
+    //modal close
+    $('#investorname_close, #investorname-close-btn').on('click', function () {
+        $('#investorname-modal').hide();
+        $('.investorname_form')[0].reset();
+        $('#investorname_message, #investorname_error').html('');
+    });
+
+    // add
+    $(document).on('click', '#investorname_add', function () {
+        $('#investorname_save').removeClass('hidden');
+        $('#investorname_update').addClass('hidden');
+        $('#investorname-modal').show();
+    });
+    $('#investorname_save').on('click', function () {
+        var form = document.getElementById('investorname_form_id');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/investorname-create',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                $('#investorname_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $('#investorname_error').html('');
+                $('.investorname_form')[0].reset();
+                investornameRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#investorname_message').html('');
+                    $('#investorname_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+
+    //edit
+    $(document).on('click', '.investorname_edit', function () {
+        $('#investorname_update').removeClass('hidden');
+        $('#investorname_save').addClass('hidden');
+        var investorname_id = $(this).val();
+        console.log(investorname_id);
+        $.ajax({
+            method: 'GET',
+            url: '/investorname/' + investorname_id,
+            success: function (res) {
+                $('#investorname_id').val(res.id);
+                $('#investorname_status_id').val(res.status_id);
+                $('#investorname_name').val(res.name);
+                $('#investorname_meeting_no').val(res.meeting_number);
+                $('#investorname_meeting_date').val(res.meeting_date);
+                $('#investorname_update').val(res.id);
+                $('#investorname-modal').show();
+            }
+        })
+    });
+    $('#investorname_update').on('click', function () {
+        var investorname_id = $(this).val();
+        var form = document.getElementById('investorname_form_id');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/investorname-update/' + investorname_id,
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                $('#investorname_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);7
+                $('#investorname_error').html('');
+                $('#investorname_status_id').val(response.investorname.status_id);
+                $('#investorname_name').val(response.investorname.name);
+                $('#investorname_meeting_no').val(response.investorname.meeting_number);
+                $('#investorname_meeting_date').val(response.investorname.meeting_date);
+                investornameRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    console.log(errorResponse.message);
+                    $('#investorname_message').html('');
+                    $('#investorname_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+    function investornameRender() {
+        $.ajax({
+            method: 'GET',
+            url: '/fetch-investornames',
+            success: function (res) {
+                $('.investorname_table_data').html(res);
+            }
+        });
+    };
+    //delete
+    $(document).on('click', '#investorname_delete', function (e) {
+        const b_id = $(this).val();
+        e.preventDefault()
+        $('#investorname_reject_modal').show();
+        $('#investorname_yes').val(b_id);
+    });
+    $('#investorname_yes').click(function () {
+        const delete_id = $(this).val();
+        $.ajax({
+            method: 'DELETE',
+            url: '/investorname-delete/' + delete_id,
+            success: function (res) {
+                $('#investorname-del-msg').show();
+                $('.investorname_del_alert').html(res.message);
+                $('#investorname_reject_modal').hide();
+                investornameRender();
+            }
+        });
+    });
+
+    $('#investorname_no, #investorname_noIcon').click(function () {
+        $('#investorname_reject_modal').hide();
+    });
+    // pagination
+    $(document).on('click', '.investorname_pagination a', function (e) {
+        e.preventDefault();
+        let investornamepage = $(this).attr('href').split('page=')[1]
+        investorname_record(investornamepage)
+    });
+
+    function investorname_record(investornamepage) {
+        $.ajax({
+            url: "/investorname-paginate?page=" + investornamepage,
+            success: function (res) {
+                $('.investorname_table_data').html(res);
+            }
+        });
+    }
     //businessdetail
     //alert
     $('#businessdetail-del-close').click(function () {
