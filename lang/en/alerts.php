@@ -30,5 +30,8 @@
         'hr_update_success' =>  'HR Manager is updated successfully!',
         'hr_create_success' => 'HR Manger is created successfully!',
         'hr_delete_success' =>  'HR Manager is deleted successfully!',
+        'i_info_create_success' => 'Investor Information is created successfully!',
+        'i_info_update_success' => 'Investor Information is updated successfully!',
+        'i_info_delete_success' => 'Investor Information is deleted successfully!',
     ]
 ?>

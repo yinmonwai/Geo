@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Status;
 use App\Models\Profile;
+use App\Http\Requests\InvestorInfoUpdateRequest;
 use App\Http\Requests\HRManagerUpdateRequest;
 use App\Models\Userdata;
 use App\Models\PermitType;
 use App\Models\CompanyName;
+use App\Models\InvestorInformation;
 use App\Models\HrManager;
 use App\Models\Director;
 use App\Models\Nationality;
@@ -47,12 +49,16 @@ class DashboardController extends Controller
         ->orderBy('status_id', 'asc')
         ->orderBy('meeting_date', 'asc')
         ->paginate(5);
+        $investornames = InvestorInformation::where('profile_id', $profile->id)
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
         $constructionData = ConstructionPeriod::where('profile_id', $profile->id)
         ->orderBy('status_id', 'asc')
         ->orderBy('meeting_date', 'asc')
         ->paginate(5);
 
-        return view('user.dashboard.dashboard', compact('profile','permit_types','form_of_invests','directors', 'shareholders', 'nationalities', 'companynames', 'status_states', 'businessdetails','hrmanagers', 'constructionData'));
+        return view('user.dashboard.dashboard', compact('profile','permit_types','form_of_invests','directors', 'shareholders', 'nationalities', 'companynames', 'status_states', 'businessdetails','hrmanagers','investornames', 'constructionData'));
     }
 
     /**
@@ -86,6 +92,57 @@ class DashboardController extends Controller
         ]));
 
         return redirect()->route('dashboard.update')->with('message', __('alerts.com_update_success'));
+    }
+    //investorname
+    public function investorname_search(Request $request){
+        $searchItem = $request->item;
+        $investornames = InvestorInformation::query()
+        ->with('status')->where('profile_id', auth()->user()->profile->id)
+        ->where('name', 'LIKE', '%' . $searchItem . '%')
+        ->orwhere('email', 'LIKE', '%' . $searchItem . '%')
+        ->orwhere('phone', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
+        ->orWhereHas('status', function ($query) use ($searchItem) {
+            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+        })
+        ->paginate(5);
+        return view('user.dashboard.investorname_table', compact('investornames'))->render();
+    }
+
+    public function investorname_create(InvestorInfoUpdateRequest $request){
+        $validatedData = $request->validated();
+        $investorname = InvestorInformation::firstOrCreate($validatedData,[
+            'profile_id' => $request->user()->profile->id,
+            ]
+        );
+        return response()->json(['message' => __('alerts.i_info_create_success'), 'investorname' => $investorname]);
+    }
+
+    public function investorname_edit(InvestorInformation $investorname){
+        return $investorname;
+    }
+
+    public function investorname_update(InvestorInfoUpdateRequest $request, InvestorInformation $investorname)
+    {
+        $investorname->update($request->validated());
+
+        return Response::json(['message'=>__('alerts.bdetail_update_success'), 'investorname'=>$investorname]);
+    }
+
+    public function investorname_fetch(){
+        $investornames = InvestorInformation::where('profile_id', auth()->user()->profile->id)->with('status')->paginate(5);
+        return view('user.dashboard.investorname_table', compact('investornames'))->render();
+    }
+
+    public function investorname_destroy(InvestorInformation $investorname){
+        $investorname->delete();
+        return response()->json(['message' => __('alerts.i_info_delete_success')]);
+    }
+
+    public function investorname_paginate(){
+        $investornames = InvestorInformation::where('profile_id', auth()->user()->profile->id)->paginate(5);
+        return view('user.dashboard.investorname_table', compact('investornames'))->render();
     }
     //businessdetail
     public function businessdetail_search(Request $request){
