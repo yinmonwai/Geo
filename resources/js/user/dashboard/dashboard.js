@@ -1206,4 +1206,262 @@ $(document).ready(function () {
             }
         });
     };
+
+    // construction add
+    $(document).on('click', '#construction_period', function () {
+        $("#construction_save").removeClass('hidden');
+        $('#construction_period_modal').removeClass('hidden');
+        $('#construction_period_modal').addClass('hidden');
+        $('#construction_period_modal').show();
+        $("#construction_update").addClass("hidden");
+    });
+
+    //pagination
+    $(document).on('click', '.construction-pagination a', function (e) {
+        e.preventDefault();
+        let paginationPage = $(this).attr('href').split('page=')[1]
+        pagination_record(paginationPage)
+    });
+
+    // pagination
+    function pagination_record(paginationPage) {
+        $.ajax({
+            url: "/construction-paginate?page=" + paginationPage,
+            success: function (res) {
+
+                $('.construction_table_data').html(res);
+            }
+        });
+    }
+
+    // construction render
+    function constructionRender() {
+        $.ajax({
+            method: 'GET',
+            url: '/fetch-construction',
+            success: function (res) {
+                $('.construction_table_data').html(res);
+            }
+        });
+    };
+
+    // construction save
+    $('#construction_save').on('click', function () {
+        var form = document.getElementById('construction_period_form');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/constructionSave',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                console.log(response);
+                $('#construction_period_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $('#construction_period_error').html('');
+                $('.construction_period_form')[0].reset();
+                constructionRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#construction_period_message').html('');
+                    $('#construction_period_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+
+    //modal close
+    $('#construction_period_close').on('click', function () {
+        $('#construction_period_modal').hide();
+        $('.construction_period_form')[0].reset();
+        $('#construction_period_message, #construction_period_error').html('');
+    });
+
+    // edit
+    $(document).on('click', '.construction_edit', function() {
+        $("#construction_update").removeClass("hidden");
+        $("#construction_save").addClass('hidden');
+        var construction_id = $(this).val();
+
+
+        $.ajax({
+            type: "GET",
+            url: `/construction-edit/${construction_id}`,
+            success: function (response) {
+                $("#constructionId").val(response.id);
+                $("#construction_name_status_id").val(response.status_id);
+                $("#start").val(response.construction_start);
+                $("#end").val(response.construction_end);
+                $("#day").val(response.day);
+                $("#month").val(response.month);
+                $("#year").val(response.year);
+                $("#meetingNumber").val(response.meeting_number);
+                $("#meetingDate").val(response.meeting_date);
+                $("#construction_update").val(response.id);
+                $("#construction_period_modal").show();
+            }
+        });
+    });
+
+    $('#construction_update').on('click', function () {
+        var construction_id = $(this).val();
+        var form = document.getElementById('construction_period_form');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/construction-update/' + construction_id,
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                console.log(response);
+                $('#construction_period_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $('#construction_period_error').html('');
+                $('#construction_name_status_id').val(response.constructionPeriod.status_id);
+                $('#construction_start').val(response.constructionPeriod.coonstruction_start);
+                $('#construction_end').val(response.constructionPeriod.construction_end);
+                $('#day').val(response.constructionPeriod.day);
+                $('#month').val(response.constructionPeriod.month);
+                $('#year').val(response.constructionPeriod.year);
+                $('#meeting_number').val(response.constructionPeriod.meeting_number);
+                $("#meeting_date").val(response.constructionPeriod.meeting_date);
+                constructionRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#construction_period_message').html('');
+                    $('#construction_period_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+
+    // search
+    $(document).on('click', '#constructionSearch', function (e) {
+        e.preventDefault();
+        let data = $("#constructionInput").val();
+        $.ajax({
+            type: "GET",
+            url: "/construction_search",
+            data: {'item' : data},
+            success: function (response) {
+                console.log(response);
+                $(".construction_table_data").html(response);
+            }
+        });
+    });
+
+    // delete
+    $(document).on('click', '.construction_delete', function (e) {
+        const construction_id  = $(this).val();
+        e.preventDefault()
+        $('#construction_period_reject_modal').show();
+        $('#construction_period_yes').val(construction_id);
+    });
+    $('#construction_period_yes').click(function () {
+        const delete_id = $(this).val();
+        $.ajax({
+            method: 'POST',
+            url: '/construction-delete',
+            data: {id : delete_id},
+            success: function (res) {
+                $('#construction-del-msg').show();
+                $('.construction_del_alert').html(res.message);
+                $('#construction_period_reject_modal').hide();
+                constructionRender();
+            }
+        });
+    });
+
+    $('#construction_no, #construction_noIcon').click(function () {
+        $('#construction_period_reject_modal').hide();
+    });
+
+    // modal close
+    $('#construction-close-btn, #businessdetail-construction-close-btn-btn').on('click', function () {
+        $('#construction_period_modal').hide();
+        $('.construction_period_form')[0].reset();
+        $('#construction_period_message, #construction_period_error').html('');
+    });
+
+    // calculation date
+    function calculateConLastDate() {
+        var year = parseInt($("#year").val()) || 0;
+        var month = parseInt($("#month").val()) || 0;
+        var day = parseInt($("#day").val()) || 0;
+
+
+        if (year || month || day) {
+            var noOfmonths = year * 12 + month;
+            let dt = new Date($("#start").val());
+
+            dt.setMonth(dt.getMonth() + noOfmonths);
+            dt.setDate(dt.getDate() + day);
+            dt.setDate(dt.getDate() - 1);
+
+            var con_endDate = dt.toISOString().split("T")[0];
+            $("#end").val(con_endDate);
+            console.log(con_endDate);
+        } else {
+            $("#end").val("");
+        }
+    }
+
+    $("#start").on('input', function() {
+        calculateConLastDate();
+    });
+
+    $("#year").on('input', function() {
+        calculateConLastDate();
+    });
+
+    $("#month").on('input', function() {
+        calculateConLastDate();
+    });
+
+    $("#day").on('input', function() {
+        calculateConLastDate();
+    });
+
 });

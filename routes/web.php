@@ -86,6 +86,15 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::get('/fetch-shareholders',[DashboardController::class, 'shareholder_fetch']);
     Route::delete('/shareholder-delete/{shareholder}',[DashboardController::class, 'shareholder_destroy'])->name('shareholder.destroy');
     Route::get('/shareholder_search',[DashboardController::class, 'share_search']);
+        // company construction
+    Route::get('/fetch-construction', [DashboardController::class, 'fetchConstruction']);
+    Route::post('/constructionSave', [DashboardController::class, 'saveContruction']);
+    Route::get('/constructionTable', [DashboardController::class, 'constructionTable']);
+    Route::get('/construction-paginate', [DashboardController::class, 'constructionPaginate']);
+    Route::get('/construction-edit/{construction_id}', [DashboardController::class, 'construction_edit']);
+    Route::post('/construction-update/{constructionPeriod}', [DashboardController::class, 'construction_update']);
+    Route::get('/construction_search', [DashboardController::class, 'construction_search']);
+    Route::post('/construction-delete', [DashboardController::class, 'construction_delete']);
     //geolocation
     Route::get('/geolocation',[GeolocationController::class, 'index'])->name('geolocation');
     Route::patch('/geolocation', [GeolocationController::class, 'update'])->name('geolocation.update');
