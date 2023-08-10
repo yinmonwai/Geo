@@ -2,27 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\BusinessDetailUpdateRequest;
-use App\Http\Requests\CompanyNameUpdateRequest;
-use App\Http\Requests\DashboardUpdateRequest;
-use App\Http\Requests\DirectorUpdateRequest;
-use App\Http\Requests\HRManagerUpdateRequest;
-use App\Http\Requests\ShareholderUpdateRequest;
-use App\Models\BusinessTypeDetail;
-use App\Models\CompanyName;
-use App\Models\Director;
-use App\Models\FormOfInvest;
-use App\Models\HrManager;
-use App\Models\Nationality;
-use App\Models\PermitType;
-use App\Models\Profile;
-use App\Models\Shareholder;
 use App\Models\Status;
+use App\Models\Profile;
+use App\Http\Requests\HRManagerUpdateRequest;
 use App\Models\Userdata;
+use App\Models\PermitType;
+use App\Models\CompanyName;
+use App\Models\HrManager;
+use App\Models\Director;
+use App\Models\Nationality;
+use App\Models\Shareholder;
+use App\Models\FormOfInvest;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Models\BusinessTypeDetail;
+use App\Models\ConstructionPeriod;
 use Illuminate\Support\Facades\Response;
-use Laravel\Sanctum\Sanctum;
+use App\Http\Requests\DirectorUpdateRequest;
+use App\Http\Requests\DashboardUpdateRequest;
+use App\Http\Requests\CompanyNameUpdateRequest;
+use App\Http\Requests\ShareholderUpdateRequest;
+use App\Http\Requests\BusinessDetailUpdateRequest;
+use App\Http\Requests\ConstructionPeriodUpdateRequest;
 
 class DashboardController extends Controller
 {
@@ -47,7 +47,12 @@ class DashboardController extends Controller
         ->orderBy('status_id', 'asc')
         ->orderBy('meeting_date', 'asc')
         ->paginate(5);
-        return view('user.dashboard.dashboard', compact('profile','permit_types','form_of_invests','directors', 'shareholders', 'nationalities', 'companynames', 'status_states', 'businessdetails','hrmanagers'));
+        $constructionData = ConstructionPeriod::where('profile_id', $profile->id)
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
+
+        return view('user.dashboard.dashboard', compact('profile','permit_types','form_of_invests','directors', 'shareholders', 'nationalities', 'companynames', 'status_states', 'businessdetails','hrmanagers', 'constructionData'));
     }
 
     /**
@@ -118,7 +123,11 @@ class DashboardController extends Controller
     }
 
     public function businessdetail_fetch(){
-        $businessdetails = BusinessTypeDetail::where('profile_id', auth()->user()->profile->id)->with('status')->paginate(5);
+        $businessdetails = BusinessTypeDetail::where('profile_id', auth()->user()->profile->id)
+        ->with('status')
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
         return view('user.dashboard.businessdetail_table', compact('businessdetails'))->render();
     }
 
@@ -133,7 +142,11 @@ class DashboardController extends Controller
     }
     //companyname
     public function companyname_fetch(){
-        $companynames = CompanyName::where('profile_id', auth()->user()->profile->id)->with('status')->paginate(5);
+        $companynames = CompanyName::where('profile_id', auth()->user()->profile->id)
+        ->with('status')
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
         return view('user.dashboard.companyname_table', compact('companynames'))->render();
     }
 
@@ -335,5 +348,70 @@ class DashboardController extends Controller
         })
         ->paginate(5);
         return view('user.dashboard.shareholder_table', compact('shareholders'))->render();
+    }
+
+    // construction period save
+    public function saveContruction(ConstructionPeriodUpdateRequest $request) {
+        $validatedData = $request->validated();
+        $constructionData = ConstructionPeriod::firstOrCreate($validatedData,[
+            'profile_id' => $request->user()->profile->id,
+            'year' => $request->year,
+            'month' => $request->month,
+            'day' => $request->day
+            ]
+        );
+        return response()->json(['message' => __('alerts.construction_create_success'), 'constructionData' => $constructionData]);
+    }
+
+    public function fetchConstruction () {
+        $constructionData = ConstructionPeriod::where('profile_id', auth()->user()->profile->id)
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
+        return view('user.dashboard.constructionPeriod_table', compact('constructionData'))->render();
+    }
+
+    // construction paginate
+    public function constructionPaginate(Request $request){
+        $constructionData = ConstructionPeriod::where('profile_id', auth()->user()->profile->id)->paginate(5);
+        return view('user.dashboard.constructionPeriod_table', compact('constructionData'))->render();
+    }
+
+    // construction edit
+    public function construction_edit(ConstructionPeriod $construction_id){
+        return $construction_id;
+    }
+
+    // construction update
+    public function construction_update(ConstructionPeriodUpdateRequest $request, ConstructionPeriod $constructionPeriod) {
+
+        $constructionPeriod->update($request->validated());
+
+        return Response::json(['message'=>__('alerts.construction_update_success'), 'constructionPeriod'=>$constructionPeriod]);
+    }
+
+    // construction search
+    public function construction_search(Request $request) {
+        $searchItem = $request->item;
+
+        $constructionData = ConstructionPeriod::query()
+                            ->with('status')->where('profile_id', auth()->user()->profile->id)
+                            ->where('meeting_number', 'LIKE', '%' . $searchItem . '%')
+                            ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
+                            ->orWhere('construction_start', 'LIKE', '%' . $searchItem . '%')
+                            ->orWhere('construction_end', 'LIKE', '%' . $searchItem . '%')
+                            ->orWhereHas('status', function ($query) use ($searchItem) {
+                                $query->where('name', 'LIKE', '%' . $searchItem . '%');
+                            })
+                            ->paginate(5);
+
+        return view('user.dashboard.constructionPeriod_table', compact('constructionData'))->render();
+    }
+
+    public function construction_delete(Request $request)
+    {
+        ConstructionPeriod::where('id', $request->id)->delete();
+
+        return response()->json(['message' => __('alerts.construction_delete_success')]);
     }
 }
