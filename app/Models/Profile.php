@@ -96,4 +96,9 @@ class Profile extends Model
     {
         return $this->hasMany(Capital::class);
     }
+
+    public function hr_manager()
+    {
+        return $this->hasMany(HrManager::class);
+    }
 }
