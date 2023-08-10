@@ -1425,6 +1425,10 @@ $(document).ready(function () {
         $('#construction_period_message, #construction_period_error').html('');
     });
 
+     $('#construction-del-close').click(function () {
+        $('#construction-del-msg').slideUp(400);
+    });
+
     // calculation date
     function calculateConLastDate() {
         var year = parseInt($("#year").val()) || 0;

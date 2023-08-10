@@ -131,7 +131,11 @@ class DashboardController extends Controller
     }
 
     public function investorname_fetch(){
-        $investornames = InvestorInformation::where('profile_id', auth()->user()->profile->id)->with('status')->paginate(5);
+        $investornames = InvestorInformation::where('profile_id', auth()->user()->profile->id)
+        ->with('status')
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
         return view('user.dashboard.investorname_table', compact('investornames'))->render();
     }
 
