@@ -35,8 +35,6 @@ class DashboardUpdateRequest extends FormRequest
             'investor_name' => 'required',
             'investor_phone' => 'required',
             'investor_email' => 'required',
-            'hr_name' => 'required',
-            'hr_phone' => 'required',
         ];
     }
 }

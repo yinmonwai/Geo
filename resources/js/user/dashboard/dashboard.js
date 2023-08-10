@@ -629,6 +629,197 @@ $(document).ready(function () {
         $('#director_reject_modal').hide();
     });
 
+    //hrManager
+    //Search
+    $('#hrManager-del-close').click(function () {
+        $('#hrManager-del-msg').slideUp(400);
+    });
+
+    $(document).on('click', '#hrManagerSearch', function (e) {
+        e.preventDefault();
+        let data = $('#hrManagerInput').val();
+        console.log(data);
+        $.ajax({
+            method: 'GET',
+            url: '/hrmanager_search',
+            data: {'item': data},
+            success:function(res){
+                $('.hrManager_table_data').html(res);
+            }
+        })
+    });
+
+    //pagination
+    $(document).on('click', '.hrManager_pagination a', function (e) {
+        e.preventDefault();
+        let hrmanagerpage = $(this).attr('href').split('page=')[1]
+        hrmanager_record(hrmanagerpage);
+    });
+
+    function hrmanager_record(hrmanagerpage) {
+        $.ajax({
+            url: "/hrmanager-paginate?page=" + hrmanagerpage,
+            success: function (res) {
+                $('.hrManager_table_data').html(res);
+            }
+        });
+    }
+        //edit
+    $(document).on('click', '.hrManager_edit', function () {
+        $('#hrManager_update').removeClass('hidden');
+        $('#hrManager_save').addClass('hidden');
+        var hrmanager_id = $(this).val();
+        $.ajax({
+            method: 'GET',
+            url: '/hrmanager/' + hrmanager_id,
+            success: function (res) { //res is the return value from controller
+                $('#hrManager_name').val(res.name);
+                $('#hrManager_phone').val(res.phone);
+                $('#hrManager_email').val(res.email);
+                $('#hrManager_update').val(res.id);
+                $('#hrManager-modal').show();
+            }
+        })
+    });
+    $('#hrManager_update').on('click', function () {
+        var hrmanager_id = $(this).val();
+        var form = document.getElementById('hrManager_form_id');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/hrmanager-update/' + hrmanager_id,
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                $('#hrManager_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $('#hrManager_error').html('');
+                $('#hrManager_name').val(response.hrmanager.name);
+                $('#hrManager_phone').val(response.hrmanager.phone);
+                $('#hrManager_email').val(response.hrmanager.email);
+                hrManagerRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#hrManager_message').html('');
+                    $('#hrManager_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+
+    //delete
+    $(document).on('click', '#hrManager_delete', function (e) {
+        const hr_id = $(this).val();
+        e.preventDefault();
+        $('#hrManager_reject_modal').show();
+        $('#hrManager_yes').val(hr_id);
+    });
+    $('#hrManager_yes').click(function () {
+        const delete_id = $(this).val();
+        $.ajax({
+            method: 'DELETE',
+            url: '/hrmanager-delete/' + delete_id,
+            success: function (res) {
+                $('#hrManager_reject_modal').hide();
+                $('#hrManager-del-msg').show();
+                $('.hrManager_del_alert').html(res.message);
+                hrManagerRender();
+            }
+        })
+    });
+
+    $('#hrManager_no, #hrManager_noIcon').click(function () {
+        $('#hrManager_reject_modal').hide();
+    });
+
+    function hrManagerRender() {
+        $.ajax({
+            method: 'GET',
+            url: '/fetch-hrmanagers',
+            success: function (res) {
+                $('.hrManager_table_data').html(res);
+            }
+        });
+    };
+     //add
+     $(document).on('click', '#hrManager_add', function () {
+        $('#hrManager_save').removeClass('hidden');
+        $('#hrManager_update').addClass('hidden');
+        $('#hrManager-modal').show();
+    });
+    $('#hrManager_save').on('click', function () {
+        var form = document.getElementById('hrManager_form_id');
+        var formData = new FormData(form);
+        console.log('manager create',formData);
+
+        $.ajax({
+            method: 'POST',
+            url: '/hrmanager-create',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                $('#hrManager_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $('#hrManager_error').html('');
+                $('.hrManager_form')[0].reset();
+                hrManagerRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#hrManager_message').html('');
+                    $('#hrManager_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+        //close
+    $('#hrManager_close, #hrManager-close-btn').on('click', function () {
+        $('#hrManager-modal').hide();
+        $('.hrManager_form')[0].reset();
+        $('#hrManager_message, #hrManager_error').html('');
+    });
+
     //shareholder
     $('#shareholder-del-close').click(function () {
         $('#shareholder-del-msg').slideUp(400);

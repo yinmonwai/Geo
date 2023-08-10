@@ -24,5 +24,8 @@
         'data_create_success' => 'ဒေတာကို အောင်မြင်စွာ ထည့်သွင်းလိုက်ပါပြီ။',
         'data_update_success' => 'ဒေတာကို အောင်မြင်စွာ မွမ်းမံပြီးပါပြီ။',
         'data_delete_success' => 'ဒေတာကို အောင်မြင်စွာ ဖျက်ပြီးပါပြီ။',
+        'hr_create_success'   => 'HR Managerကို အောင်မြင်စွာ ထည့်သွင်းလိုက်ပါပြီ။',
+        'hr_update_success' => 'HR Managerကို အောင်မြင်စွာ မွမ်းမံပြီးပါပြီ။',
+        'hr_delete-success'=>   'HR Managerကို အောင်မြင်စွာ ဖျက်ပြီးပါပြီ။',
     ]
 ?>

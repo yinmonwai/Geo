@@ -54,6 +54,14 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::get('/fetch-companynames',[DashboardController::class, 'companyname_fetch']);
     Route::delete('/companyname-delete/{companyname}',[DashboardController::class, 'companyname_destroy'])->name('companyname.destroy');
     Route::get('/companyname_search',[DashboardController::class, 'com_search']);
+        //hrmanager
+    Route::get('/hrmanager-paginate',[DashboardController::class, 'hrmanager_paginate'])->name('hrmanagers.paginate');
+    Route::post('/hrmanager-create',[DashboardController::class, 'hrmanager_create']);
+    Route::get('/hrmanager/{hrmanager}',[DashboardController::class, 'hrmanager_edit']);
+    Route::post('/hrmanager-update/{hrmanager}', [DashboardController::class, 'hrmanager_update']);
+    Route::get('/fetch-hrmanagers',[DashboardController::class, 'hrmanager_fetch']);
+    Route::delete('/hrmanager-delete/{hrmanager}',[DashboardController::class, 'hrmanager_destroy'])->name('hrmanager.destroy');
+    Route::get('/hrmanager_search',[DashboardController::class, 'hr_search']);
         //director
     Route::get('/director-paginate',[DashboardController::class, 'director_paginate'])->name('directors.paginate');
     Route::post('/director-create',[DashboardController::class, 'director_create']);

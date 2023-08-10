@@ -30,8 +30,6 @@ return new class extends Migration
             $table->text('investor_name')->nullable();
             $table->text('investor_phone')->nullable();
             $table->text('investor_email')->nullable();
-            $table->text('hr_name')->nullable();
-            $table->text('hr_phone')->nullable();
             //geolocation
             $table->unsignedBigInteger('sector_id')->nullable();
             $table->foreign('sector_id')->references('id')->on('sectors');

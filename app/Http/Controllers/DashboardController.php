@@ -6,11 +6,13 @@ use App\Http\Requests\BusinessDetailUpdateRequest;
 use App\Http\Requests\CompanyNameUpdateRequest;
 use App\Http\Requests\DashboardUpdateRequest;
 use App\Http\Requests\DirectorUpdateRequest;
+use App\Http\Requests\HRManagerUpdateRequest;
 use App\Http\Requests\ShareholderUpdateRequest;
 use App\Models\BusinessTypeDetail;
 use App\Models\CompanyName;
 use App\Models\Director;
 use App\Models\FormOfInvest;
+use App\Models\HrManager;
 use App\Models\Nationality;
 use App\Models\PermitType;
 use App\Models\Profile;
@@ -33,6 +35,7 @@ class DashboardController extends Controller
         $permit_types = PermitType::whereIn('id', [1,2,16])->get();
         $form_of_invests = FormOfInvest::whereIn('id', [1,2,4])->get();
         $directors = Director::with('nationality')->where('profile_id', auth()->user()->profile->id)->paginate(5);
+        $hrmanagers = HrManager::where('profile_id', auth()->user()->profile->id)->paginate(5);
         $shareholders = Shareholder::with('nationality')->where('profile_id', auth()->user()->profile->id)->paginate(5);
         $nationalities = Nationality::all();
         $status_states = Status::all();
@@ -44,7 +47,7 @@ class DashboardController extends Controller
         ->orderBy('status_id', 'asc')
         ->orderBy('meeting_date', 'asc')
         ->paginate(5);
-        return view('user.dashboard.dashboard', compact('profile','permit_types','form_of_invests','directors', 'shareholders', 'nationalities', 'companynames', 'status_states', 'businessdetails'));
+        return view('user.dashboard.dashboard', compact('profile','permit_types','form_of_invests','directors', 'shareholders', 'nationalities', 'companynames', 'status_states', 'businessdetails','hrmanagers'));
     }
 
     /**
@@ -231,6 +234,53 @@ class DashboardController extends Controller
         })
         ->paginate(5);
         return view('user.dashboard.director_table', compact('directors'))->render();
+    }
+
+    //hrManager
+    public function hrmanager_fetch(){
+        $hrmanagers = HrManager::where('profile_id', auth()->user()->profile->id)->paginate(5);
+        return view('user.dashboard.hrmanager_table', compact('hrmanagers'))->render();
+    }
+
+    public function hrmanager_edit(HrManager $hrmanager){
+        return $hrmanager;
+    }
+
+    public function hrmanager_update(HRManagerUpdateRequest $request, HrManager $hrmanager)
+    {
+        $hrmanager->update($request->validated());
+
+        return Response::json(['message'=>__('alerts.hr_update_success'), 'hrmanager'=>$hrmanager]);
+    }
+
+    public function hrmanager_destroy(HrManager $hrmanager)
+    {
+        $hrmanager->delete();
+        return response()->json(['message' => __('alerts.hr_delete_success')]);
+    }
+
+    public function hrmanager_paginate(Request $request){
+        $hrmanagers=HrManager::where('profile_id', auth()->user()->profile->id)->paginate(5);
+        return view('user.dashboard.hrmanager_table', compact('hrmanagers'))->render();
+    }
+
+    public function hrmanager_create(HRManagerUpdateRequest $request){
+        $validatedData=$request->validated();
+        $hrmanager=HrManager::firstOrCreate($validatedData,[
+            'profile_id' => $request->user()->profile->id,
+        ]
+        );
+        return response()->json(['message' =>__('alerts.hr_create_success'),'hrmanager' => $hrmanager]);
+    }
+
+    public function hr_search(Request $request){
+        $searchItem = $request->item;
+        $hrmanagers = HrManager::query()
+        ->where('name', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('email', 'LIKE', '%' . $searchItem . '%')
+        ->paginate(5);
+        return view('user.dashboard.hrmanager_table', compact('hrmanagers'))->render();
     }
 
     //shareholder

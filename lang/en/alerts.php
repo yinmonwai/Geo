@@ -24,5 +24,8 @@
         'data_create_success' => 'Data is created successfully!',
         'data_update_success' => 'Data is updated successfully!',
         'data_delete_success' => 'Data is deleted successfully!',
+        'hr_update_success' =>  'HR Manager is updated successfully!',
+        'hr_create_success' => 'HR Manger is created successfully!',
+        'hr_delete_success' =>  'HR Manager is deleted successfully!',
     ]
 ?>
