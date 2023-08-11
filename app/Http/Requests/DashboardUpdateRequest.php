@@ -29,7 +29,6 @@ class DashboardUpdateRequest extends FormRequest
             'permit_date'=>'required',
             'local_invest'=>'required',
             'foreign_invest'=>'required',
-            'businesstype_detail'=>'required',
             'permit_type_id'=>'required',
             'form_of_invest_id'=>'required',
             'investor_name' => 'required',

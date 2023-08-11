@@ -73,7 +73,6 @@ class DashboardController extends Controller
                 'investor_name' => $request->investor_name,
                 'company_name' => $request->company_name,
                 'company_reg_no' => $request->company_reg_no,
-                'businesstype_detail' => $request->businesstype_detail,
                 'permit_no' => $request->permit_no,
                 'permit_date' => $request->permit_date,
             ]);

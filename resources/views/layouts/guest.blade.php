@@ -46,9 +46,9 @@
                 border-style: solid;
             }
         </style>
-        <script src="https://unpkg.com/imask"></script>
+        {{-- <script src="https://unpkg.com/imask"></script> --}}
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-        <script>
+        {{-- <script>
            $(document).ready(function() {
             var inputElements = document.getElementsByClassName('validated_input');
                 Array.from(inputElements).forEach(function(inputElement) {
@@ -57,7 +57,7 @@
                     });
                 });
             });
-        </script>
+        </script> --}}
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
