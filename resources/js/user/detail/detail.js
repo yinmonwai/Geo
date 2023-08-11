@@ -70,4 +70,225 @@ $(document).ready(function(){
         $('#foreign_technician_total').val(f_t_sum);
         $('#foreign_dependent_total').val(f_de_sum);
     });
+
+    //Employee List
+    //alert
+    $('#employee-del-close').click(function () {
+        $('#employee-del-msg').slideUp(400);
+    });
+    //search
+    $(document).on('click', '#employeeSearch', function (e) {
+        e.preventDefault();
+        let data = $('#employeeInput').val();
+        $.ajax({
+            method: 'GET',
+            url: '/employee_search',
+            data: {'item': data},
+            success:function(res){
+                $('.employee_table_data').html(res);
+            }
+        })
+    });
+
+    //modal close
+    $('#employee_close, #employee-close-btn').on('click', function () {
+        $('#employee-modal').hide();
+        $('.employee_form')[0].reset();
+        $('#employee_message, #employee_error').html('');
+    });
+
+    // add
+    $(document).on('click', '#employee_add', function () {
+        $('#employee_save').removeClass('hidden');
+        $('#employee_update').addClass('hidden');
+        $('#employee_status_id').change();
+        $('#employee-modal').show();
+    });
+    $('#employee_save').on('click', function () {
+        var form = document.getElementById('employee_form_id');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/employee-create',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                $('#employee_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $('#employee_error').html('');
+                $('.employee_form')[0].reset();
+                employeeRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#employee_message').html('');
+                    $('#employee_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+
+    //edit
+    $(document).on('click', '.employee_edit', function () {
+        $('#employee_update').removeClass('hidden');
+        $('#employee_save').addClass('hidden');
+        var employee_id = $(this).val();
+        $.ajax({
+            method: 'GET',
+            url: '/employee/' + employee_id,
+            success: function (res) {
+                $('#employee_id').val(res.id);
+                $('#employee_status_id').val(res.status_id);
+                $('#employee_local').val(res.e_local);
+                $('#employee_foreign').val(res.e_foreign);
+                $('#employee_local_condition').val(res.el_condition);
+                $('#employee_foreign_condition').val(res.ef_condition);
+                $('#employee_meeting_no').val(res.meeting_number);
+                $('#employee_meeting_date').val(res.meeting_date);
+                $('#employee_update').val(res.id);
+                $('#employee-modal').show();
+                if (res.status_id == 1) {
+                    $('#employee_local_div').hide();
+                    $('#employee_foreign_div').hide();
+                    $('#employee_local_condition').val('');
+                    $('#employee_foreign_condition').val('');
+                }
+                else {
+                    $('#employee_local_div').show();
+                    $('#employee_foreign_div').show();
+                }
+            }
+        })
+    });
+    $('#employee_update').on('click', function () {
+        var employee_id = $(this).val();
+        var form = document.getElementById('employee_form_id');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/employee-update/' + employee_id,
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                $('#employee_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);7
+                $('#employee_error').html('');
+                $('#employee_status_id').val(response.employee.status_id);
+                $('#employee_local').val(response.employee.e_local);
+                $('#employee_foreign').val(response.employee.e_foreign);
+                $('#employee_local_condition').val(response.employee.el_condition);
+                $('#employee_foreign_condition').val(response.employee.ef_condition);
+                $('#employee_meeting_no').val(response.employee.meeting_number);
+                $('#employee_meeting_date').val(response.employee.meeting_date);
+                employeeRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    console.log(errorResponse.message);
+                    $('#employee_message').html('');
+                    $('#employee_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+    function employeeRender() {
+        $.ajax({
+            method: 'GET',
+            url: '/fetch-employees',
+            success: function (res) {
+                $('.employee_table_data').html(res);
+            }
+        });
+    };
+    //delete
+    $(document).on('click', '#employee_delete', function (e) {
+        const b_id = $(this).val();
+        e.preventDefault()
+        $('#employee_reject_modal').show();
+        $('#employee_yes').val(b_id);
+    });
+    $('#employee_yes').click(function () {
+        const delete_id = $(this).val();
+        $.ajax({
+            method: 'DELETE',
+            url: '/employee-delete/' + delete_id,
+            success: function (res) {
+                $('#employee-del-msg').show();
+                $('.employee_del_alert').html(res.message);
+                $('#employee_reject_modal').hide();
+                employeeRender();
+            }
+        });
+    });
+
+    $('#employee_no, #employee_noIcon').click(function () {
+        $('#employee_reject_modal').hide();
+    });
+    // pagination
+    $(document).on('click', '.employee_pagination a', function (e) {
+        e.preventDefault();
+        let employeepage = $(this).attr('href').split('page=')[1]
+        employee_record(employeepage)
+    });
+
+    function employee_record(employeepage) {
+        $.ajax({
+            url: "/employee-paginate?page=" + employeepage,
+            success: function (res) {
+                $('.employee_table_data').html(res);
+            }
+        });
+    }
+    $(document).on('change', '#employee_status_id', function(e){
+        let status = $(this).val();
+        if (status == 1 || status == '') {
+            $('#employee_local_div').hide();
+            $('#employee_foreign_div').hide();
+            $('#employee_local_condition').val('');
+            $('#employee_foreign_condition').val('');
+        } else {
+            $('#employee_local_div').show();
+            $('#employee_foreign_div').show();
+        }
+    });
 });

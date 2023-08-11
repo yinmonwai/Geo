@@ -33,5 +33,8 @@
         'i_info_create_success' => 'Investor Information is created successfully!',
         'i_info_update_success' => 'Investor Information is updated successfully!',
         'i_info_delete_success' => 'Investor Information is deleted successfully!',
+        'employee_create_success' => 'Employee Information is created successfully!',
+        'employee_update_success' => 'Employee Information is updated successfully!',
+        'employee_delete_success' => 'Employee Information is deleted successfully!',
     ]
 ?>

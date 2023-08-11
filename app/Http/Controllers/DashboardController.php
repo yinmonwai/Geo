@@ -126,7 +126,7 @@ class DashboardController extends Controller
     {
         $investorname->update($request->validated());
 
-        return Response::json(['message'=>__('alerts.bdetail_update_success'), 'investorname'=>$investorname]);
+        return Response::json(['message'=>__('alerts.i_info_update_success'), 'investorname'=>$investorname]);
     }
 
     public function investorname_fetch(){

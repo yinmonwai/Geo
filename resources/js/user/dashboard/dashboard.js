@@ -142,6 +142,8 @@ $(document).ready(function () {
                 $('#investorname_id').val(res.id);
                 $('#investorname_status_id').val(res.status_id);
                 $('#investorname_name').val(res.name);
+                $('#investorname_email').val(res.email);
+                $('#investorname_phone').val(res.phone);
                 $('#investorname_meeting_no').val(res.meeting_number);
                 $('#investorname_meeting_date').val(res.meeting_date);
                 $('#investorname_update').val(res.id);
@@ -172,6 +174,8 @@ $(document).ready(function () {
                 $('#investorname_error').html('');
                 $('#investorname_status_id').val(response.investorname.status_id);
                 $('#investorname_name').val(response.investorname.name);
+                $('#investorname_email').val(response.investorname.email);
+                $('#investorname_phone').val(response.investorname.phone);
                 $('#investorname_meeting_no').val(response.investorname.meeting_number);
                 $('#investorname_meeting_date').val(response.investorname.meeting_date);
                 investornameRender();

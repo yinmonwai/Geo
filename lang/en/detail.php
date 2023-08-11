@@ -40,5 +40,11 @@
         'male' => 'Male',
         'female' => 'Female',
         'total' => 'Total',
+        'e_list' => 'Employee List',
+        'e_list_fill_amend_info' => 'Fill Employee list information',
+        'e_local' => 'Local',
+        'e_foreign' => 'Foreign',
+        'el_condition' => 'Local Condition',
+        'ef_condition' => 'Foreign Condition',
     ]
 ?>

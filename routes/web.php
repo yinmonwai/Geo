@@ -103,6 +103,14 @@ Route::middleware(['auth', 'user'])->group(function () {
     //Company Detail
     Route::get('/detail', [CompanydetailController::class, 'index'])->name('detail');
     Route::patch('/detail',[CompanydetailController::class, 'update'])->name('detail.update');
+        //employeelist
+    Route::get('/employee-paginate',[CompanydetailController::class, 'employee_paginate'])->name('employees.paginate');
+    Route::post('/employee-create',[CompanydetailController::class, 'employee_create']);
+    Route::get('/employee/{employee}',[CompanydetailController::class, 'employee_edit']);
+    Route::post('/employee-update/{employee}', [CompanydetailController::class, 'employee_update'])->name('employee.update');
+    Route::get('/fetch-employees',[CompanydetailController::class, 'employee_fetch']);
+    Route::delete('/employee-delete/{employee}',[CompanydetailController::class, 'employee_destroy'])->name('employee.destroy');
+    Route::get('/employee_search',[CompanydetailController::class, 'employee_search']);
     //Capital
     Route::get('/contribution', [ContributionController::class, 'index'])->name('contribution');
     Route::post('/contribution', [ContributionController::class, 'store'])->name('contribution.store');
