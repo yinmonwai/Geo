@@ -32,6 +32,130 @@ $(document).ready(function(){
             }
         })
     });
+    // investor
+    $(document).on('click','.admininvestor_pagination a', function(e){
+        e.preventDefault();
+        let investorpage = $(this).attr('href').split('page=')[1]
+        investor_record(investorpage)
+    });
+    function investor_record(investorpage){
+        var profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        $.ajax({
+            url: "/admininvestor-paginate?page=" + investorpage + "&id=" + profile_info.id,
+            success:function(res){
+                $('.admininvestor_table_data').html(res);
+            }
+        });
+    }
+
+    $(document).on('click', '#admininvestorSearch', function(e){
+        e.preventDefault();
+        let profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        let profile_id = profile_info.id;
+        let data = $('#admininvestorInput').val();
+        $.ajax({
+            method: 'GET',
+            url: '/admininvestor_search',
+            data: {'item': data, 'id':profile_id},
+            success:function(res){
+                $('.admininvestor_table_data').html(res);
+            }
+        });
+    });
+
+    //business type
+    $(document).on('click','.adminbusiness_pagination a', function(e){
+        e.preventDefault();
+        let businesspage = $(this).attr('href').split('page=')[1]
+        business_record(businesspage)
+    });
+    function business_record(businesspage){
+        var profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        $.ajax({
+            url: "/adminbusiness-paginate?page=" + businesspage + "&id=" + profile_info.id,
+            success:function(res){
+                $('.adminbusiness_table_data').html(res);
+            }
+        });
+    }
+
+    $(document).on('click', '#adminbusinessSearch', function(e){
+        e.preventDefault();
+        let profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        let profile_id = profile_info.id;
+        let data = $('#adminbusinessInput').val();
+        $.ajax({
+            method: 'GET',
+            url: '/adminbusiness_search',
+            data: {'item': data, 'id':profile_id},
+            success:function(res){
+                $('.adminbusiness_table_data').html(res);
+            }
+        });
+    });
+
+    //company name
+    $(document).on('click','.admincompanyName_pagination a', function(e){
+        e.preventDefault();
+        let companyNamepage = $(this).attr('href').split('page=')[1]
+        companyName_record(companyNamepage)
+    });
+    function companyName_record(companyNamepage){
+        var profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        $.ajax({
+            url: "/admincompanyName-paginate?page=" + companyNamepage + "&id=" + profile_info.id,
+            success:function(res){
+                $('.admincompanyName_table_data').html(res);
+            }
+        });
+    }
+
+    $(document).on('click', '#admincompanyNameSearch', function(e){
+        e.preventDefault();
+        let profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        let profile_id = profile_info.id;
+        let data = $('#admincompanyNameInput').val();
+        $.ajax({
+            method: 'GET',
+            url: '/admincompanyName_search',
+            data: {'item': data, 'id':profile_id},
+            success:function(res){
+                $('.admincompanyName_table_data').html(res);
+            }
+        });
+    });
+
+    // HR Manager
+    $(document).on('click','.adminhrmanager_pagination a', function(e){
+        e.preventDefault();
+        let hrmanagerpage = $(this).attr('href').split('page=')[1]
+        hrmanager_record(hrmanagerpage)
+    });
+    function hrmanager_record(hrmanagerpage){
+        var profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        $.ajax({
+            url: "/adminhrmanager-paginate?page=" + hrmanagerpage + "&id=" + profile_info.id,
+            success:function(res){
+                $('.adminhrmanager_table_data').html(res);
+            }
+        });
+    }
+
+    $(document).on('click', '#adminhrmanagerSearch', function(e){
+        e.preventDefault();
+        let profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        let profile_id = profile_info.id;
+        let data = $('#adminhrmanagerInput').val();
+        $.ajax({
+            method: 'GET',
+            url: '/adminhrmanager_search',
+            data: {'item': data, 'id':profile_id},
+            success:function(res){
+                $('.adminhrmanager_table_data').html(res);
+            }
+        });
+    });
+
     //director
     $(document).on('click','.admindirector_pagination a', function(e){
         e.preventDefault();
@@ -93,4 +217,72 @@ $(document).ready(function(){
             }
         })
     });
+    // Construction Period
+    $(document).on('click','.adminconstruction_pagination a', function(e){
+        e.preventDefault();
+        let constructionpage = $(this).attr('href').split('page=')[1]
+        construction_record(constructionpage)
+    });
+    function construction_record(constructionpage){
+        var profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        $.ajax({
+            url: "/adminconstruction-paginate?page=" + constructionpage + "&id=" + profile_info.id,
+            success:function(res){
+                $('.adminconstruction_table_data').html(res);
+            }
+        });
+    }
+
+    $(document).on('click', '#adminconstructionSearch', function(e){
+        e.preventDefault();
+        let profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        let profile_id = profile_info.id;
+        let data = $('#adminconstructionInput').val();
+        $.ajax({
+            method: 'GET',
+            url: '/adminconstruction_search',
+            data: {'item': data, 'id':profile_id},
+            success:function(res){
+                $('.adminconstruction_table_data').html(res);
+            }
+        });
+    });
+
+    // floating action menu button
+    const popoverButton = document.getElementById('popoverButton');
+    const popoverMenu = document.getElementById('popoverMenu');
+
+    popoverButton.addEventListener('click', () => {
+        popoverMenu.style.display = 'block';
+        const buttonRect = popoverButton.getBoundingClientRect();
+        popoverMenu.style.top = `${buttonRect.top + buttonRect.height -40}px`;
+        popoverMenu.style.left = `${buttonRect.right}px`;
+    });
+
+    // Close the popover menu when clicking outside
+    document.addEventListener('click', (event) => {
+        if (!popoverMenu.contains(event.target) && event.target !== popoverButton) {
+            popoverMenu.style.display = 'none';
+        }
+    });
+
+    // Smooth scroll function
+    function smoothScroll(target) {
+        const targetElement = $(target);
+        if (targetElement.length) {
+            $('html, body').animate({
+                scrollTop: targetElement.offset().top
+            }, 1,function(){
+                $('#popoverMenu').css('display', 'none');
+            });
+        }
+    }
+    // Add click event listeners to menu items
+    $('nav a').on('click', function(event) {
+        event.preventDefault();
+        const target = $(this).attr('href');
+        smoothScroll(target);
+    });
+
+    // end floating action menu button
 })

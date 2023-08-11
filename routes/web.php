@@ -134,6 +134,24 @@ Route::middleware(['auth', 'admin'])->group(function () {
         //investorprofile
     Route::get('/investorprofile',[InvestorprofileController::class, 'index'])->name('investorprofile');
     Route::get('/investorprofile-paginate',[InvestorprofileController::class, 'paginate'])->name('investorprofile.paginate');
+
+    Route::get('/admininvestor-paginate',[InvestorprofileController::class, 'investorpaginate']);
+    Route::get('/admininvestor_search',[InvestorprofileController::class, 'investor_search']);
+
+    Route::get('/adminbusiness-paginate',[InvestorprofileController::class, 'businesspaginate']);
+    Route::get('/adminbusiness_search',[InvestorprofileController::class, 'business_search']);
+
+    Route::get('/admincompanyName-paginate',[InvestorprofileController::class, 'companyNamepaginate']);
+    Route::get('/admincompanyName_search',[InvestorprofileController::class, 'companyName_search']);
+
+    Route::get('/adminhrmanager-paginate',[InvestorprofileController::class, 'hrmanagerpaginate']);
+    Route::get('/adminhrmanager_search',[InvestorprofileController::class, 'hrmanager_search']);
+
+    Route::get('/adminconstruction-paginate',[InvestorprofileController::class, 'constructionpaginate']);
+    Route::get('/adminconstruction_search',[InvestorprofileController::class, 'construction_search']);
+
+
+
     Route::get('/admindirector-paginate',[InvestorprofileController::class, 'directorpaginate']);
     Route::get('/admindir_search',[InvestorprofileController::class, 'dir_search']);
     Route::get('/adminshareholder-paginate',[InvestorprofileController::class, 'shareholderpaginate']);
