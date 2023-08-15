@@ -94,6 +94,7 @@ $(document).ready(function(){
     $('#employee_close, #employee-close-btn').on('click', function () {
         $('#employee-modal').hide();
         $('.employee_form')[0].reset();
+        $('#employee_id').val('');
         $('#employee_message, #employee_error').html('');
     });
 
@@ -281,7 +282,7 @@ $(document).ready(function(){
     }
     $(document).on('change', '#employee_status_id', function(e){
         let status = $(this).val();
-        if (status == 1 || status == '') {
+        if (status == 1 || status == '') {employee_id
             $('#employee_local_div').hide();
             $('#employee_foreign_div').hide();
             $('#employee_local_condition').val('');

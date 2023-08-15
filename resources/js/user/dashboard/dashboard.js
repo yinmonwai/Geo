@@ -76,6 +76,7 @@ $(document).ready(function () {
     $('#investorname_close, #investorname-close-btn').on('click', function () {
         $('#investorname-modal').hide();
         $('.investorname_form')[0].reset();
+        $('#investorname_id').val('');
         $('#investorname_message, #investorname_error').html('');
     });
 
@@ -272,6 +273,7 @@ $(document).ready(function () {
     $('#businessdetail_close, #businessdetail-close-btn').on('click', function () {
         $('#businessdetail-modal').hide();
         $('.businessdetail_form')[0].reset();
+        $('#business_detail_id').val('');
         $('#businessdetail_message, #businessdetail_error').html('');
     });
 
@@ -477,6 +479,7 @@ $(document).ready(function () {
     $('#companyname_close, #companyname-close-btn').on('click', function () {
         $('#companyname-modal').hide();
         $('.companyname_form')[0].reset();
+        $('#company_name_id').val('');
         $('#companyname_message, #companyname_error').html('');
     });
     //add
@@ -1296,10 +1299,11 @@ $(document).ready(function () {
     });
 
     //modal close
-    $('#construction_period_close').on('click', function () {
+    $('#construction_period_close, #construction-close-btn').on('click', function () {
         $('#construction_period_modal').hide();
         $('.construction_period_form')[0].reset();
         $('#construction_period_message, #construction_period_error').html('');
+        $('#constructionId').val('');
     });
 
     // edit
