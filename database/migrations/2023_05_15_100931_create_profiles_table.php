@@ -52,6 +52,8 @@ return new class extends Migration
             $table->boolean('land_lease_contract_stamp')->default(false);
             $table->boolean('land_lease_contract_register')->default(false);
             $table->string('cover')->nullable();
+            $table->string('frontcover')->nullable();
+            $table->string('insidecover')->nullable();
             $table->boolean('type')->default(false);
             //companydetail
             $table->text('environment_management_plan')->nullable();

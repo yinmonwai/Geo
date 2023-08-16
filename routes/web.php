@@ -100,6 +100,14 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::patch('/geolocation', [GeolocationController::class, 'update'])->name('geolocation.update');
     Route::get('/district_businesszone/{region_id}', [GeolocationController::class, 'district_businesszone']);
     Route::get('/township/{district_id}', [GeolocationController::class, 'township']);
+        //land area
+    Route::get('/landarea-paginate',[GeolocationController::class, 'landarea_paginate'])->name('landareas.paginate');
+    Route::post('/landarea-create',[GeolocationController::class, 'landarea_create']);
+    Route::get('/landarea/{landarea}',[GeolocationController::class, 'landarea_edit']);
+    Route::post('/landarea-update/{landarea}', [GeolocationController::class, 'landarea_update'])->name('landarea.update');
+    Route::get('/fetch-landareas',[GeolocationController::class, 'landarea_fetch']);
+    Route::delete('/landarea-delete/{landarea}',[GeolocationController::class, 'landarea_destroy'])->name('landarea.destroy');
+    Route::get('/landarea_search',[GeolocationController::class, 'landarea_search']);
     //Company Detail
     Route::get('/detail', [CompanydetailController::class, 'index'])->name('detail');
     Route::patch('/detail',[CompanydetailController::class, 'update'])->name('detail.update');

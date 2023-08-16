@@ -366,7 +366,7 @@ $(document).ready(function () {
                         ${response.message}
                     </div>
                 </div>
-                `);7
+                `);
                 $('#businessdetail_error').html('');
                 $('#businessdetail_status_id').val(response.businessdetail.status_id);
                 $('#businessdetail_name').val(response.businessdetail.name);
@@ -572,7 +572,7 @@ $(document).ready(function () {
                         ${response.message}
                     </div>
                 </div>
-                `);7
+                `);
                 $('#companyname_error').html('');
                 $('#companyname_status_id').val(response.companyname.status_id);
                 $('#companyname_name').val(response.companyname.name);

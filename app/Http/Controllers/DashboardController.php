@@ -111,10 +111,10 @@ class DashboardController extends Controller
 
     public function investorname_create(InvestorInfoUpdateRequest $request){
         $validatedData = $request->validated();
-        $investorname = InvestorInformation::firstOrCreate($validatedData,[
+        $investorname = InvestorInformation::firstOrCreate(array_merge($validatedData,[
             'profile_id' => $request->user()->profile->id,
             ]
-        );
+        ));
         return response()->json(['message' => __('alerts.i_info_create_success'), 'investorname' => $investorname]);
     }
 

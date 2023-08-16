@@ -35,10 +35,8 @@ class InvestorLocationUpdateRequest extends FormRequest
             'businesszone_id'=>'required',
             'land_lease_contract_stamp'=>'required',
             'land_lease_contract_register'=>'required',
-            // 'landtype_id'=>'required',
             'geolocation'=>'required',
             'type'=>'required',
-            'cover'=>'image',
         ];
     }
 }

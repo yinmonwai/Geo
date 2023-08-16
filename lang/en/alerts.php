@@ -36,5 +36,8 @@
         'employee_create_success' => 'Employee Information is created successfully!',
         'employee_update_success' => 'Employee Information is updated successfully!',
         'employee_delete_success' => 'Employee Information is deleted successfully!',
+        'land_create_success'   =>  'Land Area is created successfully!',
+        'land_update_success'   =>  'Land Area is updated successfully!',
+        'land_delete_success'   =>  'Land Area is deleted successfully!',
     ]
 ?>
