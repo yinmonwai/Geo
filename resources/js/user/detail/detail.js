@@ -200,7 +200,7 @@ $(document).ready(function(){
                         ${response.message}
                     </div>
                 </div>
-                `);7
+                `);
                 $('#employee_error').html('');
                 $('#employee_status_id').val(response.employee.status_id);
                 $('#employee_local').val(response.employee.e_local);
@@ -292,4 +292,31 @@ $(document).ready(function(){
             $('#employee_foreign_div').show();
         }
     });
+
+    $("#construct_BBC").change(function (e) {
+        e.preventDefault();
+        $(this).val() == 1 ? $("#construct_attach_div").show() : $("#construct_attach_div").hide();
+    }).change();
+
+    $('#fire_insurance').change(function (e) {
+        e.preventDefault();
+        $(this).val() == 1 ?  $("#fire_insu_attach_div").show() :  $("#fire_insu_attach_div").hide();
+    }).change();
+
+    $("#municipal_business_license").change(function (e) {
+        e.preventDefault();
+        $(this).val() == 1 ? $("#municipal_attach_div").show() : $("#municipal_attach_div").hide();
+
+    }).change();
+
+    $('#export_import_license').change(function (e) {
+        e.preventDefault();
+        $(this).val() == 1 ? $("#export_inport_attach_div").show() : $("#export_inport_attach_div").hide();
+    }).change();
+
+    $('#fire_recommendation').change(function (e) {
+        e.preventDefault();
+        $(this).val() == 1 ? $("#recommendation_attach_div").show() : $("#recommendation_attach_div").hide();
+    }).change();
+
 });

@@ -36,7 +36,7 @@ $(document).ready(function () {
     //ajax for district and townships
     var profiles = JSON.parse(document.getElementById('investor_profile').textContent);
     $('#region_id').change(function () {
-        console.log(profiles.district_id);
+        // console.log(profiles.district_id);
         var regionId = $(this).val();
         if (regionId) {
             $.ajax({
@@ -51,12 +51,10 @@ $(document).ready(function () {
                     $.each(data.district, function (key, value) {
                         var option = `<option value="${value.id}" ${profiles.district_id == value.id ? 'selected ' : ''}>${value.name}</option>`
                         $('#district_id').append(option);
-                        // console.log(option);
                     });
                     $.each(data.businesszone, function (key, value) {
                         var businesszones = `<option value="${value.id}" ${profiles.businesszone_id == value.id ? 'selected ' : ''}>${value.name}</option>`;
                         $('#businesszone_id').append(businesszones);
-                        // console.log(businesszones);
                     });
                     $('#district_id, #businesszone_id').change();
                 }
@@ -310,5 +308,326 @@ $(document).ready(function () {
         } else {
             $('#land_area_condition').show();
         }
+    });
+
+    $("#regionId").on('change', function () {
+        var regionId = $(this).val();
+        if (regionId) {
+            $.ajax({
+                url: "/districtBusinesszone/" + regionId,
+                type: "GET",
+                success: function (data) {
+                    $('#districtId').empty();
+                    $('#districtId').append('<option value="">Select a District</option>');
+                    $('#industrialZonId').empty();
+                    $('#industrialZonId').append('<option value="">Select a Business Zone</option>');
+
+                    $.each(data.district, function (key, value) {
+                            var option = `<option value="${value.id}">${value.name}</option>`
+                            $('#districtId').append(option);
+                    });
+                    $.each(data.businesszone, function (key, value) {
+                        var businesszones = `<option value="${value.id}">${value.name}</option>`;
+                        $('#industrialZonId').append(businesszones);
+                    });
+                    $('#districtId, #industrialZonId').change();
+                }
+            });
+        } else {
+            $('#townshipId').empty();
+            $('#townshipId').append('<option value="">Select a Township</option>');
+            $('#districtId').empty();
+            $('#districtId').append('<option value="">Select a District</option>');
+        }
+    }).change();
+
+    $("#districtId").on('change', function () {
+        let districtId = $(this).val();
+        if (districtId) {
+        $.ajax({
+            url: "/townShip/" + districtId,
+            type: "GET",
+            success: function(data) {
+                $('#townshipId').empty();
+                $('#townshipId').append('<option value="">Select a Township</option>');
+                $.each(data, function (key, value) {
+                    var option = `<option value="${value.id}">${value.name}</option>`
+                    $('#townshipId').append(option);
+                });
+            }
+        });
+        } else {
+            $('#townshipId').empty();
+            $('#townshipId').append('<option value="">Select a Township</option>');
+        }
+    });
+
+    // investment_location
+    $(document).on('click', "#invest_location_add", function () {
+        $("#investment_place_modal").show();
+        $("#investment_location_save").removeClass('hidden');
+        $("#investment_location_update").addClass('hidden');
+        $("#districtId").val('');
+        $("#districtId").append(`<option>Select a District</option>`);
+        $("#townshipId").empty();
+        $("#townshipId").append(`<option>Select a Township</option>`);
+    });
+
+    // modal close
+    $("#investment_location_close, #investment_location_close_btn").on('click', function () {
+        $("#investment_place_modal").hide();
+        $(".investment_location_form")[0].reset();
+        $("#investment_location_message, #investment_location_error").html('');
+    });
+
+    // placeOfinvestmentRender
+    function placeOfInvestmentRender() {
+        $.ajax({
+            type: "GET",
+            url: "/fetch-ivestmentPlaceRender",
+            success: function (response) {
+                console.log(response);
+                $(".investment_location_table").html(response);
+            }
+        });
+    }
+
+    // pagination
+    $(document).on('click', '.investment_place_pagination a', function (e) {
+        e.preventDefault();
+        let investmentPlacePaginationPage = $(this).attr('href').split('page=')[1];
+        paginationRecord(investmentPlacePaginationPage);
+    });
+
+    function paginationRecord(investmentPlacePaginationPage) {
+        $.ajax({
+            type: "GET",
+            url: "/investmentPlacePagination?page=" + investmentPlacePaginationPage,
+            success: function (response) {
+                $('.investment_location_table').html(response);
+            }
+        });
+    }
+
+    // search
+    $(document).on('click', '#investment_place_search', function (e) {
+        e.preventDefault();
+        let investmentPlaceInput = $("#investment_place_input").val();
+        console.log(investmentPlaceInput);
+        $.ajax({
+            type: "GET",
+            url: "/investmentPlaceSearch",
+            data: { item : investmentPlaceInput },
+            success: function (response) {
+                $(".investment_location_table").html(response);
+            }
+        });
+    });
+
+    // investment location create
+    $('#investment_location_save').on('click', function () {
+        var form = document.getElementById('investment_location_form');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/placeOfInvestmentCreate',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                $('#investment_location_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $('#investment_location_error').html('');
+                $('.investment_location_form')[0].reset();
+                placeOfInvestmentRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#investment_location_message').html('');
+                    $('#investment_location_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+
+    // investment place edit
+    $(document).on('click', '.investment_place_edit', function () {
+        $('#investment_location_update').removeClass('hidden');
+        $('#investment_location_save').addClass('hidden');
+        $("#investment_place_modal").show();
+        var investmentPlaceId = $(this).val();
+
+        $.ajax({
+            method: 'GET',
+            url: '/investmentPlaceEdit/' + investmentPlaceId,
+            success: function (response) {
+                let regionId = $("#regionId").val();
+                let dist = response.district_id;
+                let town = response.township_id;
+
+                $.ajax({
+                    url: "/districtBusinesszone/" + regionId,
+                    type: "GET",
+                    success: function(data) {
+                        console.log(data);
+                        $('#districtId').empty();
+                        $("#districtId").append(`<option>Select a District</option>`)
+                        var option = '';
+                        $.each(data.district, function (key, value) {
+                            if(value.id == dist){
+                                option = `<option selected value="${value.id}">${value.name}</option>`;
+                            }else{
+                                option = `<option value="${value.id}">${value.name}</option>`;
+                            }
+                            $('#districtId').append(option);
+                        });
+                    }
+                });
+
+                $.ajax({
+                    type: "GET",
+                    url: "/townShip/" + dist,
+                    success: function (data) {
+                        $("#townshipId").empty();
+                        $("#townshipId").append(`<option>Select a Township</option>`)
+                        var option = ``;
+                        $.each(data, function (key, value) {
+                            console.log(data);
+                            if (value.id == town) {
+                                option = `<option selected value=${value.id}>${value.name}</option>`
+                            } else {
+                                option = `<option value=${value.id}>${value.name}</option>`
+                            }
+                            $("#townshipId").append(option);
+                        });
+                    }
+                });
+
+                $("#investmentPlaceId").val(response.id);
+                $("#status_id").val(response.status_id);
+                $("#investment_plot_number").val(response.investment_plot_number);
+                $("#myay_tai_number").val(response.myay_tai_number);
+                $("#townshipId").val(response.township_id);
+                $("#village").val(response.village);
+                $("#industrialZonId").val(response.industrial_zone_id);
+                $("#meeting_number").val(response.meeting_number);
+                $("#meeting_date").val(response.meeting_date);
+                $("#investment_location_update").val(response.id);
+
+            }
+        });
+    });
+
+    // investment place update
+    $('#investment_location_update').on('click', function () {
+        var investmentPlaceId = $(this).val();
+        var form = document.getElementById('investment_location_form');
+        var formData = new FormData(form);
+        console.log(formData);
+        $.ajax({
+            method: 'POST',
+            url: `/updateInvestmentPlace/${investmentPlaceId}`,
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                console.log(response);
+                $('#investment_location_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $("#investmentPlaceId").val(response.placeOfInvestmentData.id);
+                $("#status_id").val(response.placeOfInvestmentData.status_id);
+                $("#investment_plot_number").val(response.placeOfInvestmentData.investment_plot_number);
+                $("#myay_tai_number").val(response.placeOfInvestmentData.myay_tai_number);
+                $("#regionId").val(response.placeOfInvestmentData.region_id);
+                $("#districtId").val(response.placeOfInvestmentData.district_id);
+                $("#townshipId").val(response.placeOfInvestmentData.township_id);
+                $("#village").val(response.placeOfInvestmentData.village);
+                $("#industrialZonId").val(response.placeOfInvestmentData.industrial_zone_id);
+                $("#meeting_number").val(response.placeOfInvestmentData.meeting_number);
+                $("#meeting_date").val(response.placeOfInvestmentData.meeting_date);
+                $("#investment_location_update").val(response.placeOfInvestmentData.id);
+                placeOfInvestmentRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    console.log(errorResponse.message);
+                    $('#investorname_message').html('');
+                    $('#investorname_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+
+    // investment delete
+     $(document).on('click', '#investment_place_delete', function (e) {
+        const investmentPlaceId = $(this).val();
+        e.preventDefault()
+        $('#investment_place_reject_model').show();
+        $('#investment_place_yes').val(investmentPlaceId);
+    });
+
+    $('#investment_place_yes').click(function () {
+        const delete_id = $(this).val();
+        var csrfToken = $('meta[name="csrf-token"]').attr('content');
+        console.log(csrfToken);
+        $.ajax({
+            method: 'POST',
+            url: '/investmentPlaceDelete/' + delete_id,
+            headers: {
+                'X-CSRF-TOKEN': csrfToken
+            },
+            success: function (res) {
+                $('#investment_place_del_msg').show();
+                $('.investment_place_del_alert').html(res.message);
+                $('#investment_place_reject_model').hide();
+                placeOfInvestmentRender();
+            }
+        });
+    });
+
+    $("#investment_place_no, #investment_place_noIcon").click(function () {
+        $("#investment_place_reject_model").hide();
+    });
+
+    $("#investment_place_del_close").click(function () {
+        $("#investment_place_del_msg").slideUp(400);
     });
 });

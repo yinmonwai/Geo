@@ -54,6 +54,7 @@
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="permit_no" :value="__('companyprofile.p_no')" />
+                                    <span class="text-red-500 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
                                     <x-text-input id="permit_no" name="permit_no" type="text" class="w-full validated_input" :value="old('permit_no', $profile?->permit_no)" required autofocus autocomplete="permit_no" />
                                     <x-input-error class="mt-2" :messages="$errors->get('permit_no')" />
                                 </div>
@@ -101,6 +102,31 @@
                                     <x-input-label for="foreign_invest" :value="__('companyprofile.f_invest')" />
                                     <x-text-input id="foreign_invest" name="foreign_invest" type="number" min='0' max='100' class="w-full validated_input" :value="old('foreign_invest', $profile?->foreign_invest)" required autofocus autocomplete="foreign_invest" />
                                     <x-input-error class="mt-2" :messages="$errors->get('foreign_invest')" />
+                                </div>
+                                <div id="contact_person_name_div" class="w-full md:w-1/2 px-2 mt-2 ">
+                                    <x-input-label for="contact_person_name" :value="__('companyprofile.contact_person_name')" />
+                                    <x-text-input id="contact_person_name" name="contact_person_name" type="text" class="w-full validated_input" :value="old('contact_person_name', $profile?->contact_person_name)" required autofocus autocomplete="contact_person_name" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('contact_person_name')" />
+                                </div>
+                                <div id="contact_person_phone_div" class="w-full md:w-1/2 px-2 mt-2 ">
+                                    <x-input-label for="contact_person_phone" :value="__('companyprofile.contact_person_phone')" />
+                                    <x-text-input id="contact_person_phone" name="contact_person_phone" type="text" class="w-full validated_input" :value="old('contact_person_phone', $profile?->contact_person_phone)" required autofocus autocomplete="contact_person_phone" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('contact_person_phone')" />
+                                </div>
+                                <div id="contact_person_email_div" class="w-full md:w-1/2 px-2 mt-2 ">
+                                    <x-input-label for="contact_person_email" :value="__('companyprofile.contact_person_email')" />
+                                    <x-text-input id="contact_person_email" name="contact_person_email" type="text" class="w-full validated_input" :value="old('contact_person_email', $profile?->contact_person_email)" required autofocus autocomplete="contact_person_email" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('contact_person_email')" />
+                                </div>
+                                <div id="bank_acc_no" class="w-full md:w-1/2 px-2 mt-2 ">
+                                    <x-input-label for="bank_account_number" :value="__('companyprofile.bank_no')" />
+                                    <x-text-input id="bank_account_number" name="bank_account_number" type="text" class="w-full validated_input" :value="old('bank_account_number', $profile?->bank_account_number)" required autofocus autocomplete="bank_account_number" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('bank_account_number')" />
+                                </div>
+                                <div id="bank_name" class="w-full md:w-1/2 px-2 mt-2 ">
+                                    <x-input-label for="bank_name" :value="__('companyprofile.bank_name')" />
+                                    <x-text-input id="bank_name" name="bank_name" type="text" class="w-full validated_input" :value="old('bank_name', $profile?->bank_name)" required autofocus autocomplete="bank_name" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('bank_name')" />
                                 </div>
                             </div>
                             <div class="flex mt-5">
@@ -351,6 +377,9 @@
                         </form>
                     </div>
                     @include('user.dashboard.shareholder_table')
+                    @push('modal')
+                        @include('user.dashboard.shareholder_modal')
+                    @endpush
                 </section>
             </div>
         </div>
@@ -393,28 +422,72 @@
                     @include('user.dashboard.constructionPeriod_table')
                     @push('modal')
                         @include('user.dashboard.constructionPeriod_modal')
-                        @include('user.dashboard.shareholder_modal')
+                    @endpush
+                </section>
+            </div>
+        </div>
+    </div>
+
+    {{-- Form Investment --}}
+    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+        <div id="investment-del-msg" class="flex p-4 rounded-lg bg-green-50 text-green-800" style="display: none;" role="alert">
+            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+            <span class="sr-only">Info</span>
+            <div class="ml-3 text-sm font-arial investment-form-del-alert">
+            </div>
+            <button type="button" id="investment-form-del-close" class="ml-auto -mx-1.5 -my-1.5 rounded-lg focus:ring-2 p-1.5 inline-flex h-8 w-8 bg-green-50 text-green-500 hover:bg-green-200" data-dismiss-target="#dash-msg" aria-label="Close"> <span class="sr-only">Close</span>
+                <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+            </button>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 p-4">
+        <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg border-2 border-neutral-300">
+            <div class="p-6 text-gray-100">
+                <section>
+                    <header>
+                        <h2 class="text-lg font-semibold font-arial text-gray-700 mb-1">
+                            {{ __('companyprofile.investment_name') }}
+                        </h2>
+                        <p class="mb-4 font-arial font-semibold text-sm text-greenprimary">
+                            {{ __('companyprofile.investment_info') }}
+                        </p>
+                    </header>
+                    <div class="relative w-72">
+                        <form>
+                            <input type="search" name="investmentSearch" id="investmentInput" class="validated_input block p-2.5 w-full font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary" placeholder="{{__('buttons.search')}}">
+                            <button type="submit" id="investmentSearch" class="absolute top-0 right-0 p-2.5 text-sm font-medium rounded-r-lg border focus:ring-1 focus:outline-none bg-greenprimary hover:bg-green-700 focus:ring-green-700">
+                                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                <span class="sr-only">Search</span>
+                            </button>
+                        </form>
+                    </div>
+                    @include('user.dashboard.investmentForm_table')
+                    @push('modal')
+                        @include('user.dashboard.investmentForm-modal')
                         @include('rejectmodal.type_of_business', [
                             'message' => __('reject_approvemodal.dash_del'),
-                        ]);
+                        ])
                         @include('rejectmodal.company_name', [
                             'message' => __('reject_approvemodal.dash_del'),
-                        ]);
+                        ])
                         @include('rejectmodal.director_information', [
                             'message' => __('reject_approvemodal.dash_del'),
-                        ]);
+                        ])
                         @include('rejectmodal.shareholder_information', [
                             'message' => __('reject_approvemodal.dash_del'),
-                        ]);
+                        ])
                         @include('rejectmodal.hrManager_information', [
                             'message' => __('reject_approvemodal.dash_del'),
-                        ]);
+                        ])
                         @include('rejectmodal.investor_name', [
                             'message' => __('reject_approvemodal.dash_del'),
-                        ]);
+                        ])
                         @include('rejectmodal.construction_period', [
                             'message' => __('reject_approvemodal.dash_del'),
-                        ]);
+                        ])
+                        @include('rejectmodal.investmentForm', [
+                            'message' => __('reject_approvemodal.dash_del')
+                        ])
                     @endpush
                 </section>
             </div>

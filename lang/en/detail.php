@@ -46,5 +46,6 @@
         'e_foreign' => 'Foreign',
         'el_condition' => 'Local Condition',
         'ef_condition' => 'Foreign Condition',
+        'attachment' => 'Attachment'
     ]
 ?>

@@ -47,5 +47,6 @@
         'condition' => 'အခြေအနေ',
         'el_condition' => 'ပြည်တွင်း အခြေအနေ',
         'ef_condition' => 'ပြည်ပ အခြေအနေ',
+        'attachment' => 'ဖိုင်တွဲများ'
     ]
 ?>

@@ -55,6 +55,11 @@ return new class extends Migration
             $table->boolean('type')->default(false);
             $table->unsignedBigInteger('user_id')->nullable();
             $table->foreign('user_id')->references('id')->on('users');
+            $table->string('contact_person_name')->nullable();
+            $table->string('contact_person_address')->nullable();
+            $table->string('contact_person_phone')->nullable();
+            $table->string('bank_account_number')->nullable();
+            $table->string('bank_name')->nullable();
             $table->timestamps();
         });
     }

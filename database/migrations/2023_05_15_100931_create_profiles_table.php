@@ -55,6 +55,8 @@ return new class extends Migration
             $table->string('frontcover')->nullable();
             $table->string('insidecover')->nullable();
             $table->boolean('type')->default(false);
+            $table->string('village')->nullable();
+            
             //companydetail
             $table->text('environment_management_plan')->nullable();
             $table->boolean('environment_plan')->default(false);
@@ -88,6 +90,16 @@ return new class extends Migration
             $table->string('foreign_technician_female')->nullable();
             $table->string('foreign_dependent_male')->nullable();
             $table->string('foreign_dependent_female')->nullable();
+            $table->string('contact_person_name')->nullable();
+            $table->string('contact_person_email')->nullable();
+            $table->string('contact_person_phone')->nullable();
+            $table->string('bank_account_number')->nullable();
+            $table->string('bank_name')->nullable();
+            $table->string('construct_attach')->nullable();
+            $table->string('fire_insu_attach')->nullable();
+            $table->string('municipal_attach')->nullable();
+            $table->string('export_inport_attach')->nullable();
+            $table->string('recommendation_attach')->nullable();
             $table->timestamps();
         });
     }

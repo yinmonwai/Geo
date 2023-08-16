@@ -32,7 +32,7 @@
                             {{ __("detail.fill_idata") }}
                         </p>
                     </header>
-                    <form method="post" action="{{ route('detail.update') }}">
+                    <form method="post" action="{{ route('detail.update') }}" enctype="multipart/form-data">
                         @csrf
                         @method('patch')
                         <div class="max-w-full mx-auto">
@@ -82,6 +82,11 @@
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('industry_reg')" />
                                 </div>
+                                {{-- <div id="industry_reg_attach_div" class="w-full md:w-1/2 mt-2">
+                                    <x-input-label for="indusry_reg_attach" :value="__('detail.attachment')" />
+                                    <x-text-input id="indusry_reg_attach" name="indusry_reg_attach" type="file" class="w-full"/>
+                                    <x-input-error class="mt-2" :messages="$errors->get('indusry_reg_attach')" />
+                                </div> --}}
                                 <div class="w-full md:w-1/2 px-2 mt-2 hidden ind_reg_no">
                                     <x-input-label for="industry_reg_no" :value="__('detail.indus_reg_no')" />
                                     <x-text-input id="industry_reg_no" name="industry_reg_no" type="text" class="w-full validated_input" :value="old('industry_reg_no', $profile?->industry_reg_no)" required autocomplete="industry_reg_no" />
@@ -105,6 +110,11 @@
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('construct_BBC')" />
                                 </div>
+                                <div id="construct_attach_div" class="w-full md:w-1/2 mt-2">
+                                    <x-input-label for="construct_attach" :value="__('detail.attachment')" />
+                                    <x-text-input id="construct_attach" name="construct_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"/>
+                                    <x-input-error class="mt-2" :messages="$errors->get('construct_attach')" />
+                                </div>
                                 <div class="w-full md:w-full px-2 mt-5">
                                     <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                         {{__('detail.fire_ins')}}
@@ -117,6 +127,11 @@
                                             <option value="1"  @if ($profile->fire_insurance == 1) selected @endif>Yes</option>
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('fire_insurance')" />
+                                </div>
+                                <div id="fire_insu_attach_div" class="w-full md:w-1/2 mt-2">
+                                    <x-input-label for="fire_insu_attach" :value="__('detail.attachment')" />
+                                    <x-text-input id="fire_insu_attach" name="fire_insu_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"/>
+                                    <x-input-error class="mt-2" :messages="$errors->get('fire_insu_attach')" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2 hidden fire_ins">
                                     <x-input-label for="fire_insurance_com" :value="__('detail.fire_ins_com')" />
@@ -136,11 +151,19 @@
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('municipal_business_license')" />
                                 </div>
+
+                                <div id="municipal_attach_div" class="w-full md:w-1/2 px-2 mt-2">
+                                    <x-input-label for="municipal_attach" :value="__('detail.attachment')" />
+                                    <x-text-input id="municipal_attach" name="municipal_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"/>
+                                    <x-input-error class="mt-1" :messages="$errors->get('municipal_attach')" />
+                                </div>
+
                                 <div class="w-full md:w-full px-2 mt-5">
                                     <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                         {{__('detail.ex/im_license')}}
                                     </h4>
                                 </div>
+
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="export_import_license" :value="__('detail.ex/im_license_label')" />
                                         <select id="export_import_license" name="export_import_license" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
@@ -149,6 +172,13 @@
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('export_import_license')" />
                                 </div>
+
+                                <div id="export_inport_attach_div" class="export_inport_attach_div w-full md:w-1/2 px-2 mt-2">
+                                    <x-input-label for="export_inport_attach" :value="__('detail.attachment')" />
+                                    <x-text-input id="export_inport_attach" name="export_inport_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"/>
+                                    <x-input-error class="mt-1" :messages="$errors->get('export_inport_attach')" />
+                                </div>
+
                                 <div class="w-full md:w-full px-2 mt-5">
                                     <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                         {{__('detail.fire_rec')}}
@@ -162,6 +192,13 @@
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('fire_recommendation')" />
                                 </div>
+
+                                <div id="recommendation_attach_div" class="w-full md:w-1/2 px-2 mt-2">
+                                    <x-input-label for="recommendation_attach" :value="__('detail.attachment')" />
+                                    <x-text-input id="recommendation_attach" name="recommendation_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"/>
+                                    <x-input-error class="mt-1" :messages="$errors->get('recommendation_attach')" />
+                                </div>
+
                             </div>
                             @if($profile->commercial_date)
                                 <p class=" mt-4 font-arial font-semibold text-sm text-greenprimary">

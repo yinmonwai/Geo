@@ -39,5 +39,11 @@
         'land_create_success'   =>  'Land Area is created successfully!',
         'land_update_success'   =>  'Land Area is updated successfully!',
         'land_delete_success'   =>  'Land Area is deleted successfully!',
+        'investment_form_success' => 'Investment form create successfully!',
+        'investment_form_update' => 'Investment form update successfully!',
+        'investment_form_delete' => 'Investment form delete successfully!',
+        'investment_place_success' => 'Investment Place form create successfully!',
+        'investment_place_update' => 'Investment Place form update successfully!',
+        'investment_place_delete' => 'Investment Place form delete successfully!'
     ]
 ?>

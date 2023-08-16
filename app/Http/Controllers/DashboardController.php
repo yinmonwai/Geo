@@ -25,6 +25,8 @@ use App\Http\Requests\CompanyNameUpdateRequest;
 use App\Http\Requests\ShareholderUpdateRequest;
 use App\Http\Requests\BusinessDetailUpdateRequest;
 use App\Http\Requests\ConstructionPeriodUpdateRequest;
+use App\Http\Requests\InvestmentFormRequest;
+use App\Models\InvestmentForm;
 
 class DashboardController extends Controller
 {
@@ -57,8 +59,13 @@ class DashboardController extends Controller
         ->orderBy('status_id', 'asc')
         ->orderBy('meeting_date', 'asc')
         ->paginate(5);
+        $investFormData = InvestmentForm::where('profile_id', $profile->id)
+        ->orderBy('investment_id', 'asc')
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
 
-        return view('user.dashboard.dashboard', compact('profile','permit_types','form_of_invests','directors', 'shareholders', 'nationalities', 'companynames', 'status_states', 'businessdetails','hrmanagers','investornames', 'constructionData'));
+        return view('user.dashboard.dashboard', compact('profile','permit_types','form_of_invests','directors', 'shareholders', 'nationalities', 'companynames', 'status_states', 'businessdetails','hrmanagers','investornames', 'constructionData', 'investFormData'));
     }
 
     /**
@@ -75,6 +82,11 @@ class DashboardController extends Controller
                 'company_reg_no' => $request->company_reg_no,
                 'permit_no' => $request->permit_no,
                 'permit_date' => $request->permit_date,
+                'contact_person_name' => $request->contact_person_name,
+                'contact_person_phone' => $request->contact_person_phone,
+                'contact_person_email' => $request->contact_person_email,
+                'bank_account_number' => $request->bank_account_number,
+                'bank_name' => $request->bank_name
             ]);
         }
         if ($validatedData['form_of_invest_id'] == 1) {
@@ -88,6 +100,11 @@ class DashboardController extends Controller
         $profile = $request->user()->profile();
         $profile->update(array_merge($validatedData, [
             'commercial_date' => $request->commercial_date,
+            'contact_person_name' => $request->contact_person_name,
+            'contact_person_phone' => $request->contact_person_phone,
+            'contact_person_email' => $request->contact_person_email,
+            'bank_account_number' => $request->bank_account_number,
+            'bank_name' => $request->bank_name
         ]));
 
         return redirect()->route('dashboard.update')->with('message', __('alerts.com_update_success'));
@@ -433,7 +450,10 @@ class DashboardController extends Controller
 
     // construction paginate
     public function constructionPaginate(Request $request){
-        $constructionData = ConstructionPeriod::where('profile_id', auth()->user()->profile->id)->paginate(5);
+        $constructionData = ConstructionPeriod::where('profile_id', auth()->user()->profile->id)
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
         return view('user.dashboard.constructionPeriod_table', compact('constructionData'))->render();
     }
 
@@ -443,10 +463,15 @@ class DashboardController extends Controller
     }
 
     // construction update
-    public function construction_update(ConstructionPeriodUpdateRequest $request, ConstructionPeriod $constructionPeriod) {
-
-        $constructionPeriod->update($request->validated());
-
+    public function construction_update(ConstructionPeriodUpdateRequest $request, $constructionPeriod) {
+        $validatedData = $request->validated();
+        $constructionPeriod = ConstructionPeriod::where('id', $constructionPeriod)
+        ->update(array_merge($validatedData,[
+            'profile_id' => $request->user()->profile->id,
+            'year' => $request->year,
+            'month' => $request->month,
+            'day' => $request->day
+        ]));
         return Response::json(['message'=>__('alerts.construction_update_success'), 'constructionPeriod'=>$constructionPeriod]);
     }
 
@@ -468,10 +493,126 @@ class DashboardController extends Controller
         return view('user.dashboard.constructionPeriod_table', compact('constructionData'))->render();
     }
 
+    // construction delete
     public function construction_delete(Request $request)
     {
         ConstructionPeriod::where('id', $request->id)->delete();
 
         return response()->json(['message' => __('alerts.construction_delete_success')]);
+    }
+
+    // investment create
+    public function investmentCreate(InvestmentFormRequest $request) {
+        $validateData = $request->validated();
+
+        if ($validateData['investment_id'] == 1) {
+            $localInvestment = $validateData['local_investment'] = 100;
+            $foreignInvestment = $validateData['foreign_investment'] = 0;
+        }else if ($validateData['investment_id'] == 2) {
+            $localInvestment = $validateData['local_investment'] = 0;
+            $foreignInvestment = $validateData['foreign_investment'] = 100;
+        } else if ($validateData['investment_id'] == 4) {
+            $localInvestment = $request->local_investment;
+            $foreignInvestment = $request->foreign_investment;
+        }
+
+        $investFormData = InvestmentForm::firstOrCreate($validateData, [
+            'profile_id' => $request->user()->profile->id,
+            'local_investment' => $localInvestment,
+            'foreign_investment' => $foreignInvestment,
+            'remark' => $request->remark
+        ]);
+
+        return response()->json([
+            'investFormData' => $investFormData,
+            'message' => __('alerts.investment_form_success')
+        ]);
+    }
+
+    // investment render
+    public function investmentRender() {
+        $investFormData = InvestmentForm::where('profile_id', auth()->user()->profile->id)
+        ->orderBy('investment_id', 'asc')
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
+
+        return view('user.dashboard.investmentForm_table', compact('investFormData'))->render();
+    }
+
+    // investment pagination
+    public function investmentPagination() {
+        $investFormData = InvestmentForm::where('profile_id', auth()->user()->profile->id)
+        ->orderBy('investment_id', 'asc')
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
+
+        return view('user.dashboard.investmentForm_table', compact('investFormData'))->render();
+    }
+
+    // investment search
+    public function investmentSearch(Request $request) {
+        $searchItem = $request->item;
+        $investFormData = InvestmentForm::query()
+                                        ->with('status')->where('profile_id', auth()->user()->profile->id)
+                                        ->with('investment')->where('profile_id', auth()->user()->profile->id)
+                                        ->where('meeting_number', 'LIKE', '%' . $searchItem . '%')
+                                        ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
+                                        ->orWhere('remark', 'LIKE', '%' . $searchItem . '%')
+                                        ->orWhereHas('status', function($query) use ($searchItem) {
+                                            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+                                        })
+                                        ->orWhereHas('investment', function ($query) use ($searchItem) {
+                                            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+                                        })
+                                        ->paginate(5);
+
+        return view('user.dashboard.investmentForm_table', compact('investFormData'))->render();
+    }
+
+    // Investment edit
+    public function investmentEdit(InvestmentForm $investmentForm_id) {
+        return $investmentForm_id;
+    }
+
+    // investment update
+    public function investmentUpdate(InvestmentFormRequest $request, $investmentForm) {
+        $validateData = $request->validated();
+
+        if ($validateData['investment_id'] == 1) {
+            $localInvestment = $validateData['local_investment'] = 100;
+            $foreignInvestment = $validateData['foreign_investment'] = 0;
+        }else if ($validateData['investment_id'] == 2) {
+            $localInvestment = $validateData['local_investment'] = 0;
+            $foreignInvestment = $validateData['foreign_investment'] = 100;
+        } else if ($validateData['investment_id'] == 4) {
+            $localInvestment = $request->local_investment;
+            $foreignInvestment = $request->foreign_investment;
+        }
+
+        InvestmentForm::where('id', $investmentForm)->update(
+            array_merge($validateData, [
+            'profile_id' => $request->user()->profile->id,
+            'local_investment' => $localInvestment,
+            'foreign_investment' => $foreignInvestment,
+            'remark' => $request->remark,
+            ]));
+            
+        $investmentFormData = InvestmentForm::where('id', $investmentForm)->first();
+
+        return response()->json([
+            'message' => __('alerts.investment_form_update'),
+            'investmentFormData' => $investmentFormData
+        ]);
+    }
+
+    // investment delete
+    public function investmentDelete(InvestmentForm $investmentForm) {
+        $investmentForm->delete();
+        return response()->json([
+            'investmentData' => $investmentForm,
+            'message' => __('alerts.investment_form_delete')
+        ]);
     }
 }

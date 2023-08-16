@@ -1,5 +1,6 @@
 <?php
     return [
+        'no' => 'No. ',
         'geo' => 'Geolocation',
         'fill_info' => 'Fill your information',
         'preview' => 'Preview',
@@ -38,5 +39,12 @@
         'action' => 'Action',
         'condition' =>  'Condition',
         'land'  =>  'Land Areas',
+        'place_of_investment' => 'Place Of Investment Project',
+        'place_investment_info' => 'Fill Investment Project Information',
+        'plot_no' => 'Plot No',
+        'myay_taing_block' => 'Myay Taing Block',
+        'industrial_zone' => 'Industrial Zone',
+        'village' => 'Village',
+        'fill_myanmar' => 'Fill myanmar language'
     ]
 ?>

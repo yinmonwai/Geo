@@ -95,6 +95,16 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::post('/construction-update/{constructionPeriod}', [DashboardController::class, 'construction_update']);
     Route::get('/construction_search', [DashboardController::class, 'construction_search']);
     Route::post('/construction-delete', [DashboardController::class, 'construction_delete']);
+
+    // investment
+    Route::post('/investmentCreate', [DashboardController::class, 'investmentCreate']);
+    Route::get('/investmentRender', [DashboardController::class, 'investmentRender']);
+    Route::get('/investmentPagination', [DashboardController::class, 'investmentPagination']);
+    Route::get('/investmentSearch', [DashboardController::class, 'investmentSearch']);
+    Route::get('/investFormEdit/{investmentForm_id}', [DashboardController::class, 'investmentEdit']);
+    Route::post('/investmentFormUpdate/{investmentFormId}', [DashboardController::class, 'investmentUpdate']);
+    Route::post('/investmentFormDelete/{investmentForm}', [DashboardController::class, 'investmentDelete']);
+
     //geolocation
     Route::get('/geolocation',[GeolocationController::class, 'index'])->name('geolocation');
     Route::patch('/geolocation', [GeolocationController::class, 'update'])->name('geolocation.update');
@@ -108,9 +118,22 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::get('/fetch-landareas',[GeolocationController::class, 'landarea_fetch']);
     Route::delete('/landarea-delete/{landarea}',[GeolocationController::class, 'landarea_destroy'])->name('landarea.destroy');
     Route::get('/landarea_search',[GeolocationController::class, 'landarea_search']);
+
+    // place of investment
+    Route::post('/placeOfInvestmentCreate', [GeolocationController::class, 'create']);
+    Route::get('/fetch-ivestmentPlaceRender', [GeolocationController::class, 'investmentPlaceRender']);
+    Route::get('/investmentPlacePagination', [GeolocationController::class, 'investmentPlacePagination']);
+    Route::get('/investmentPlaceSearch', [GeolocationController::class, 'search']);
+    Route::get('/investmentPlaceEdit/{investmentPlace}', [GeolocationController::class, 'edit']);
+    Route::post('/updateInvestmentPlace/{investmentPlace}', [GeolocationController::class, 'investmentPlaceUpdate']);
+    Route::post('/investmentPlaceDelete/{investmentPlace}', [GeolocationController::class, 'investmentPlaceDelete']);
+    Route::get('/districtBusinesszone/{region_id}', [GeolocationController::class, 'districtBusinesszone']);
+    Route::get('/townShip/{district_id}', [GeolocationController::class, 'townships']);
+
     //Company Detail
     Route::get('/detail', [CompanydetailController::class, 'index'])->name('detail');
     Route::patch('/detail',[CompanydetailController::class, 'update'])->name('detail.update');
+    Route::patch('/detail/test', [CompanydetailController::class, 'test'])->name('detail.test');
         //employeelist
     Route::get('/employee-paginate',[CompanydetailController::class, 'employee_paginate'])->name('employees.paginate');
     Route::post('/employee-create',[CompanydetailController::class, 'employee_create']);

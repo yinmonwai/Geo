@@ -59,5 +59,14 @@
         'i_name' => 'Investor Name',
         'i_info' => 'Investor Information',
         'i_info_fill_amend_info' => "Fill Investor Infomation's Amend Information",
+        'investment_name' => 'Form Of Investment',
+        'investment_info' => 'Fill Investment Information',
+        'remark' => 'Remark',
+        'no_remark' => 'No remark',
+        'contact_person_name' => "Contact person's name",
+        'contact_person_phone' => "Contact person's phone number",
+        'contact_person_email' => "Contact person's email address",
+        'bank_no' => "Bank account number",
+        'bank_name' => "Bank name"
     ]
 ?>

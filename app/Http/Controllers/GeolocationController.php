@@ -11,15 +11,16 @@ use App\Models\LandArea;
 use App\Models\Profile;
 use App\Models\Region;
 use App\Models\Sector;
-use App\Models\Landtype;
 use App\Models\Status;
+use App\Models\Landtype;
 use App\Models\Township;
-use App\Models\User;
 use App\Models\Userdata;
-use Illuminate\Http\Request;
+use App\Models\PlaceOfInvestment;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Response;
+use App\Http\Requests\PlaceOfInvestmentRequest;
+use Illuminate\Http\Request;
 
 class GeolocationController extends Controller
 {
@@ -29,13 +30,22 @@ class GeolocationController extends Controller
         $sectors = Sector::all();
         $status_states = Status::all();
         $landtypes = Landtype::where('user_id', null)->orWhere('user_id', auth()->id())->get();
+        $statuses = Status::get();
         // $regions = DB::table('regions')->get();
         $regions = Region::where('id', 13)->get();
         $landAreas = LandArea::where('profile_id', $profile->id)
         ->orderBy('status_id', 'asc')
         ->orderBy('meeting_date', 'asc')
         ->paginate(5);
-        return view('user.geolocation.investorlocation', compact('profile','countries','sectors', 'regions', 'landtypes', 'landAreas', 'status_states'));
+        $townships = Township::get();
+        $districts = District::get();
+        $businesszones = Businesszone::get();
+        $placeOfInvestmentData = PlaceOfInvestment::where('profile_id', $profile->id)
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
+
+        return view('user.geolocation.investorlocation', compact('profile','countries','sectors', 'regions', 'landtypes', 'landAreas', 'status_states', 'statuses', 'townships', 'districts', 'businesszones', 'placeOfInvestmentData'));
     }
 
     public function update(InvestorLocationUpdateRequest $request)
@@ -88,6 +98,7 @@ class GeolocationController extends Controller
             'insidecover' => $insidepath,
             'landtype_id' => $landid,
             'geolocation' => $geolocation,
+            'village' => $request->village,
         ]));
 
         //for Userdata table
@@ -105,6 +116,12 @@ class GeolocationController extends Controller
     }
 
     public function district_businesszone($region_id){
+        $districts = District::where('region_id', $region_id)->get();
+        $businesszones = Businesszone::where('region_id', $region_id)->get();
+        return Response::json(['district' => $districts, 'businesszone' => $businesszones]);
+    }
+
+    public function districtBusinesszone($region_id) {
         $districts = District::where('region_id', $region_id)->get();
         $businesszones = Businesszone::where('region_id', $region_id)->get();
         return Response::json(['district' => $districts, 'businesszone' => $businesszones]);
@@ -172,5 +189,91 @@ class GeolocationController extends Controller
     public function landarea_paginate(){
         $landAreas = LandArea::where('profile_id', auth()->user()->profile->id)->paginate(5);
         return view('user.geolocation.landarea_table', compact('landAreas'))->render();
+    }
+
+    public function townships($district_id) {
+        $townships = Township::where('district_id', $district_id)->get();
+        return $townships;
+    }
+
+    // place of investment create
+    public function create(PlaceOfInvestmentRequest $request) {
+        $validateData = $request->validated();
+        $placeOfInvestmentData = PlaceOfInvestment::firstOrCreate($validateData, [
+            'profile_id' => auth()->user()->profile->id,
+        ]);
+
+        return response()->json([
+            'placeOfInvestmentData' => $placeOfInvestmentData,
+            'message' => __('alerts.investment_place_success')
+        ]);
+    }
+
+    // ivestment place render
+    public function investmentPlaceRender() {
+        $placeOfInvestmentData = PlaceOfInvestment::where('profile_id', auth()->user()->profile->id)
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
+        return view('user.geolocation.investmentPlace_table', compact('placeOfInvestmentData'))->render();
+    }
+
+    // investment place pagination
+    public function investmentPlacePagination() {
+        $placeOfInvestmentData = PlaceOfInvestment::where('profile_id', auth()->user()->profile->id)
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
+
+        return view('user.geolocation.investmentPlace_table', compact('placeOfInvestmentData'))->render();
+    }
+
+    // investment place search
+    public function search(Request $request) {
+        $searchItem = $request->item;
+        $placeOfInvestmentData = PlaceOfInvestment::query()
+        ->with('status', 'district', 'township', 'industrial_zone')->where('profile_id', auth()->user()->profile->id)
+        ->where('village', 'LIKE', '%' . $searchItem . '%')
+        ->orWhereHas('status', function($query) use ($searchItem) {
+            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+        })
+        ->orWhereHas('district', function($query) use ($searchItem) {
+            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+        })
+        ->orWhereHas('township', function($query) use ($searchItem) {
+            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+        })
+        ->orWhereHas('industrial_zone', function($query) use ($searchItem) {
+            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+        })
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
+
+        return view('user.geolocation.investmentPlace_table', compact('placeOfInvestmentData'))->render();
+    }
+
+    // investment place edit
+    public function edit(PlaceOfInvestment $investmentPlace) {
+        return $investmentPlace;
+    }
+
+    // investment place update
+    public function investmentPlaceUpdate(PlaceOfInvestment $investmentPlace, PlaceOfInvestmentRequest $request) {
+        $investmentPlace->update($request->validated());
+
+        return response()->json([
+            'placeOfInvestmentData' => $investmentPlace,
+            'message' => __("alerts.investment_place_update")
+        ]);
+    }
+
+    // investment delete
+    public function investmentPlaceDelete(PlaceOfInvestment $investmentPlace) {
+        $investmentPlace->delete();
+        return response()->json([
+            'investmentForm' => $investmentPlace,
+            'message' => __('alerts.investment_place_delete')
+        ]);
     }
 }

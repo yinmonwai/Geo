@@ -1476,4 +1476,311 @@ $(document).ready(function () {
         calculateConLastDate();
     });
 
+    // investment add button
+    $(document).on('click', '#investment-period-add', function () {
+        $('#investment-save').removeClass('hidden');
+        $('#investment-update').addClass('hidden');
+        $('#investment-modal').show();
+        $("#investmentId").val('');
+    });
+
+    // modal close
+    $('#investment-close, #investment-close-btn').on('click', function () {
+        $('#investment-modal').hide();
+        $('.investment-form')[0].reset();
+        $('#investment-message, #investment-error').html('');
+        $("#remark-div").hide();
+        $("#local-invest-div, #foreign-invest-div").hide();
+    });
+
+    // investment render
+    function investmentRender() {
+        $.ajax({
+            type: "GET",
+            url: "/investmentRender",
+            success: function (response) {
+                $(".investment-table-data").html(response)
+            }
+        });
+    }
+
+    // investment create
+    $("#investment-save").on('click', function () {
+        var form = $("#investment-form").get(0);
+        var formData = new FormData(form);
+            // create ajax
+            $.ajax({
+                type: "POST",
+                url: "/investmentCreate",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    console.log(response);
+                    $('#investment-message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $('#investment-error').html('');
+                $('.investment-form')[0].reset();
+                investmentRender();
+                },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        if (jqXHR.status == 422) {
+                            var errorResponse = JSON.parse(jqXHR.responseText);
+                            $('#investment-message').html('');
+                            $('#investment-error').html(`
+                            <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                                <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                                <span class="sr-only">Info</span>
+                                <div class="ml-3 text-sm font-arial">
+                                    ${errorResponse.message}
+                                </div>
+                            </div>
+                        `);
+                    }
+                    else {
+                        console.log('Error occurred:', textStatus, errorThrown);
+                    }
+                }
+            });
+    });
+
+    // pagination
+    $(document).on('click', '.investment-pagination a', function (e) {
+        e.preventDefault();
+        let paginationPage = $(this).attr('href').split('page=')[1];
+        paginationRecord(paginationPage);
+    });
+
+    // pagination_record
+    function paginationRecord(paginationPage) {
+        $.ajax({
+            type: "GET",
+            url: "/investmentPagination?page=" + paginationPage,
+            success: function (response) {
+                $(".investment-table-data").html(response);
+            }
+        });
+    }
+
+    // search
+    $("#investmentSearch").on('click', function (e) {
+        e.preventDefault();
+        let investmentData = $("#investmentInput").val();
+        $.ajax({
+            type: "GET",
+            url: "/investmentSearch",
+            data: {item : investmentData},
+            success: function (response) {
+                $(".investment-table-data").html(response);
+            }
+        });
+    });
+
+    // investment edit
+    $(document).on('click', '.investment-edit', function() {
+        $('#investment-save').addClass('hidden');
+        $('#investment-update').removeClass('hidden');
+        $('#investment-modal').show();
+
+        let investmentFormId = $(this).val();
+
+        $.ajax({
+            type: "GET",
+            url: "/investFormEdit/" + investmentFormId,
+            success: function (response) {
+                console.log(response);
+                $("#investmentId").val(response.id);
+                $("#local_investment").val(response.local_investment);
+                $("#foreign_investment").val(response.foreign_investment);
+                $("#investment_id").val(response.investment_id);
+                $("#status_id").val(response.status_id);
+                $("#meeting_date").val(response.meeting_date);
+                $("#meeting_number").val(response.meeting_number);
+                $("#remark").val(response.remark);
+
+                if (response.investment_id != 4) {
+                    $("#local-invest-div, #foreign-invest-div").hide();
+                } else {
+                    $("#local-invest-div, #foreign-invest-div").show();
+                }
+
+                if (response.status_id == 1) {
+                    $("#remark-div").hide();
+                    $("#remark").val('');
+                }
+                else {
+                    $("#remark-div").show();
+                }
+            }
+        });
+    });
+
+    // investment form update
+    $('#investment-update').on('click', function () {
+        let investFormId = $("#investmentId").val();
+        let form = $("#investment-form").get(0);
+        let formData = new FormData(form);
+        $.ajax({
+            type: "POST",
+            url: "/investmentFormUpdate/" + investFormId ,
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                console.log(response);
+                $('#investment-message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $("#investmentId").val(response.investmentFormData.id);
+                $("#local_investment").val(response.investmentFormData.local_investment);
+                $("#foreign_investment").val(response.investmentFormData.foreign_investment);
+                $("#investment_id").val(response.investmentFormData.investment_id);
+                $("#status_id").val(response.investmentFormData.status_id);
+                $("#meeting_date").val(response.investmentFormData.meeting_date);
+                $("#meeting_number").val(response.investmentFormData.meeting_number);
+                $("#remark").val(response.investmentFormData.remark);
+                investmentRender();
+            },
+                error: function (jqXHR, textStatus, errorThrown) {
+                        if (jqXHR.status == 422) {
+                            var errorResponse = JSON.parse(jqXHR.responseText);
+                            $('#investment-message').html('');
+                            $('#investment-error').html(`
+                            <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                                <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                                <span class="sr-only">Info</span>
+                                <div class="ml-3 text-sm font-arial">
+                                    ${errorResponse.message}
+                                </div>
+                            </div>
+                        `);
+                    }
+                    else {
+                        console.log('Error occurred:', textStatus, errorThrown);
+                    }
+                }
+        });
+    });
+
+    // investment delete
+    $(document).on('click', '.investment-delete', function (e) {
+        const investmentId  = $(this).val();
+        e.preventDefault()
+        $('#investment_form_reject_modal').show();
+        $('#investment_yes').val(investmentId);
+    });
+
+    $('#investment_yes').click(function () {
+        const investmentId = $(this).val();
+        $.ajax({
+            type: "POST",
+            url: "/investmentFormDelete/" + investmentId,
+            success: function (response) {
+                $('#investment-del-msg').show();
+                $('.investment-form-del-alert').html(response.message);
+                $('#investment_form_reject_modal').hide();
+                investmentRender();
+            }
+        });
+    });
+
+    $('#investment-form-del-close').click(function () {
+        $('#investment-del-msg').slideUp(400);
+    });
+
+    $('#investment_no, #investment_noIcon').click(function () {
+        $('#investment_form_reject_modal').hide();
+    });
+
+    hideFunction();
+
+    $("#status_id").on('change', function () {
+        if ($(this).val() != 1) {
+            $("#remark-div").show();
+        } else {
+            $("#remark-div").hide();
+        }
+    });
+
+    $("#investment_id").on('change', function () {
+        if ($(this).val() == 1) {
+            $("#local_investment").val(0);
+            $("#foreign_investment").val(0);
+        }
+
+        if ($(this).val() == 2) {
+            $("#foreign_investment").val(0);
+            $("#local_investment").val(0);
+        }
+
+        if ($(this).val() == 4) {
+            $("#local-invest-div, #foreign-invest-div").show();
+            localInvestmentCalculation();
+            foreignInvestmentCalculation ();
+        } else {
+            $("#local-invest-div, #foreign-invest-div").hide();
+        }
+    });
+
+    localInvestmentCalculation ();
+    foreignInvestmentCalculation ();
+
+    // local investment calculation
+    function localInvestmentCalculation () {
+        $("#local_investment").on('input', function () {
+            let localValue = parseInt($(this).val() ) || 0;
+            let result = 100 - localValue;
+            $("#foreign_investment").val(result);
+            if (isNaN(localValue)) {
+                $(this).val(0);
+            } else if (localValue < 0) {
+                $(this).val(0);
+            } else if (localValue >= 100) {
+                $(this).val(100);
+                $("#foreign_investment").val(0);
+            }
+
+            console.log("local" + $("#local_investment").val());
+            console.log("foreign" + $("#foreign_investment").val());
+        });
+    }
+
+    function foreignInvestmentCalculation () {
+        $("#foreign_investment").on('input', function () {
+            let foreignValue = $(this).val() || 0;
+            let result = 100 - foreignValue;
+            $("#local_investment").val(result);
+            if (isNaN(foreignValue)) {
+                $(this).val(0);
+            } else if (foreignValue < 0) {
+                $(this).val(0);
+            } else if (foreignValue >= 100) {
+                $(this).val(100);
+                $("#local_investment").val(0);
+            }
+
+            console.log("local" + $("#local_investment").val());
+            console.log("foreign" + $("#foreign_investment").val());
+        });
+    }
+
+    function hideFunction() {
+        $("#remark-div").hide();
+        $("#local-invest-div, #foreign-invest-div").hide();
+        $("#foreign_investment").val(0);
+        $('#local_investment').val(0);
+    }
 });

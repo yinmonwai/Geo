@@ -32,6 +32,11 @@ class DashboardUpdateRequest extends FormRequest
             'permit_type_id'=>'required',
             'form_of_invest_id'=>'required',
             'investor_name' => 'required',
+            'contact_person_name' => 'required',
+            'contact_person_phone' => 'required',
+            'contact_person_email' => 'required',
+            'bank_account_number' => 'required',
+            'bank_name' => 'required'
         ];
     }
 }
