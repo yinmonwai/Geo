@@ -40,6 +40,8 @@ class PlaceOfInvestmentRequest extends FormRequest
             'township_id' => 'required',
             'village' => 'required',
             'industrial_zone_id' => 'required',
+            'investment_street_no' => 'required',
+            'investment_street_name' => 'required',
             'meeting_number' => 'required',
             'meeting_date' => 'required'
         ];

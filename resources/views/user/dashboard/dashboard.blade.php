@@ -54,7 +54,7 @@
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="permit_no" :value="__('companyprofile.p_no')" />
-                                    <span class="text-red-500 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
+                                    <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
                                     <x-text-input id="permit_no" name="permit_no" type="text" class="w-full validated_input" :value="old('permit_no', $profile?->permit_no)" required autofocus autocomplete="permit_no" />
                                     <x-input-error class="mt-2" :messages="$errors->get('permit_no')" />
                                 </div>

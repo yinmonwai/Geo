@@ -49,11 +49,11 @@ $(document).ready(function () {
                     $('#businesszone_id').empty();
                     $('#businesszone_id').append('<option value="">Select a Business Zone</option>');
                     $.each(data.district, function (key, value) {
-                        var option = `<option value="${value.id}" ${profiles.district_id == value.id ? 'selected ' : ''}>${value.name}</option>`
+                        var option = `<option value="${value.id}" ${profiles.district_id == value.id ? 'selected ' : ''}>${value.name_mm}</option>`
                         $('#district_id').append(option);
                     });
                     $.each(data.businesszone, function (key, value) {
-                        var businesszones = `<option value="${value.id}" ${profiles.businesszone_id == value.id ? 'selected ' : ''}>${value.name}</option>`;
+                        var businesszones = `<option value="${value.id}" ${profiles.businesszone_id == value.id ? 'selected ' : ''}>${value.name_mm}</option>`;
                         $('#businesszone_id').append(businesszones);
                     });
                     $('#district_id, #businesszone_id').change();
@@ -78,7 +78,7 @@ $(document).ready(function () {
                     $('#township_id').empty();
                     $('#township_id').append('<option value="">Select a Township</option>');
                     $.each(data, function (key, value) {
-                        var option = `<option value="${value.id}" ${profiles.township_id == value.id ? 'selected' : ''}>${value.name}</option>`
+                        var option = `<option value="${value.id}" ${profiles.township_id == value.id ? 'selected' : ''}>${value.name_mm}</option>`
                         $('#township_id').append(option);
                     });
                 }
@@ -323,11 +323,11 @@ $(document).ready(function () {
                     $('#industrialZonId').append('<option value="">Select a Business Zone</option>');
 
                     $.each(data.district, function (key, value) {
-                            var option = `<option value="${value.id}">${value.name}</option>`
+                            var option = `<option value="${value.id}">${value.name_mm}</option>`
                             $('#districtId').append(option);
                     });
                     $.each(data.businesszone, function (key, value) {
-                        var businesszones = `<option value="${value.id}">${value.name}</option>`;
+                        var businesszones = `<option value="${value.id}">${value.name_mm}</option>`;
                         $('#industrialZonId').append(businesszones);
                     });
                     $('#districtId, #industrialZonId').change();
@@ -351,7 +351,7 @@ $(document).ready(function () {
                 $('#townshipId').empty();
                 $('#townshipId').append('<option value="">Select a Township</option>');
                 $.each(data, function (key, value) {
-                    var option = `<option value="${value.id}">${value.name}</option>`
+                    var option = `<option value="${value.id}">${value.name_mm}</option>`
                     $('#townshipId').append(option);
                 });
             }
@@ -521,7 +521,7 @@ $(document).ready(function () {
                         });
                     }
                 });
-
+                console.log(response.investment_street_no);
                 $("#investmentPlaceId").val(response.id);
                 $("#status_id").val(response.status_id);
                 $("#investment_plot_number").val(response.investment_plot_number);
@@ -529,6 +529,8 @@ $(document).ready(function () {
                 $("#townshipId").val(response.township_id);
                 $("#village").val(response.village);
                 $("#industrialZonId").val(response.industrial_zone_id);
+                $("#investment_street_no").val(response.investment_street_no);
+                $("#investment_street_name").val(response.investment_street_name);
                 $("#meeting_number").val(response.meeting_number);
                 $("#meeting_date").val(response.meeting_date);
                 $("#investment_location_update").val(response.id);
@@ -569,6 +571,8 @@ $(document).ready(function () {
                 $("#townshipId").val(response.placeOfInvestmentData.township_id);
                 $("#village").val(response.placeOfInvestmentData.village);
                 $("#industrialZonId").val(response.placeOfInvestmentData.industrial_zone_id);
+                $("#investment_street_no").val(response.placeOfInvestmentData.investment_street_no);
+                $("#investment_street_name").val(response.placeOfInvestmentData.investment_street_name);
                 $("#meeting_number").val(response.placeOfInvestmentData.meeting_number);
                 $("#meeting_date").val(response.placeOfInvestmentData.meeting_date);
                 $("#investment_location_update").val(response.placeOfInvestmentData.id);

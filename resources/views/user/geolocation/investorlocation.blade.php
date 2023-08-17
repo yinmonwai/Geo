@@ -131,12 +131,13 @@
                                 <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="land_plot_no" :value="__('investorlocation.l_plotno')" />
+                                        <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
                                         <x-text-input id="land_plot_no" name="land_plot_no" type="text" class="mt-1 validated_input" id="default_size" :value="old('land_plot_no', $profile->land_plot_no)" required autofocus autocomplete="land_plot_no" />
                                         <x-input-error class="mt-1" :messages="$errors->get('land_plot_no')" />
                                     </div>
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="land_measure_no" :value="__('investorlocation.l_plotmno')" />
-                                        <span class="text-red-500 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
+                                        <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
                                         <x-text-input id="land_measure_no" name="land_measure_no" type="text" class="mt-1 validated_input" id="default_size" :value="old('land_measure_no', $profile->land_measure_no)" required autofocus autocomplete="land_measure_no" />
                                         <x-input-error class="mt-1" :messages="$errors->get('land_measure_no')" />
                                     </div>
@@ -144,11 +145,13 @@
                                 <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="street_no" :value="__('investorlocation.s_no')" />
+                                        <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
                                         <x-text-input id="street_no" name="street_no" type="text" class="mt-1 validated_input" id="default_size" :value="old('street_no', $profile->street_no)" required autofocus autocomplete="street_no" />
                                         <x-input-error class="mt-1" :messages="$errors->get('street_no')" />
                                     </div>
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="street_name" :value="__('investorlocation.s_name')" />
+                                        <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
                                         <x-text-input id="street_name" name="street_name" type="text" class="mt-1 validated_input" id="default_size" :value="old('street_name', $profile->street_name)" required autofocus autocomplete="street_name" />
                                         <x-input-error class="mt-1" :messages="$errors->get('street_name')" />
                                     </div>
@@ -158,7 +161,7 @@
                                         <x-input-label for="region_id" :value="__('investorlocation.RG')" />
                                         <select id="region_id" name="region_id" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" readonly>
                                             @foreach ($regions as $region)
-                                                <option value="{{$region->id}}" @if ($profile->region_id == $region->id) selected @endif selected>{{$region->name}}</option>
+                                                <option value="{{$region->id}}" @if ($profile->region_id == $region->id) selected @endif selected>{{$region->name_mm}}</option>
                                             @endforeach
                                         </select>
                                         <x-input-error class="mt-1" :messages="$errors->get('region_id')" />
@@ -179,7 +182,7 @@
                                     </div>
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="village" :value="__('investorlocation.village')" />
-                                        <span class="text-red-500 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
+                                        <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
                                         <x-text-input id="village" name="village" type="text" class="mt-1 validated_input" id="default_size" :value="old('village', $profile->village)" required autofocus autocomplete="village" />
                                         <x-input-error class="mt-1" :messages="$errors->get('village')" />
                                     </div>
@@ -295,7 +298,7 @@
     </div>
 
     {{-- Place of Investment Project --}}
-    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6 mt-3">
+    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
         <div id="investment_place_del_msg" class="flex p-4 rounded-lg bg-green-50 text-green-800" style="display: none;" role="alert">
             <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
             <span class="sr-only">Info</span>

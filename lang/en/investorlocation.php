@@ -3,14 +3,14 @@
         'no' => 'No. ',
         'geo' => 'Geolocation',
         'fill_info' => 'Fill your information',
-        'preview' => 'Preview',
+        'preview' => 'Preview Cover',
         'cv' => 'Cover',
         'country' => 'Country',
         'i_type' => 'Investment Type',
         'l_area' => 'Land Area',
         'geo_latlng' => 'Geolocation (Latitude, Longitude)',
         'l_plotno' => 'Plot No.',
-        'l_plotmno' => 'Myay Taing Block No.',
+        'l_plotmno' => 'MyayTaingBlock No.',
         's_no' => 'Street No.',
         's_name' => 'Street Name',
         'RG' => 'Region',
@@ -23,7 +23,7 @@
         'l_type' => 'Land Type',
         'other_l_type' => 'Other Land Type',
         'frontview' =>  'Preview Front',
-        'backview'  =>  'Preview Back',
+        'backview'  =>  'Preview Inside',
         'fc'    =>  'Front Cover',
         'bc'    =>  'Inside Cover',
         'land-info' =>  'Land Area',
@@ -45,6 +45,6 @@
         'myay_taing_block' => 'Myay Taing Block',
         'industrial_zone' => 'Industrial Zone',
         'village' => 'Village',
-        'fill_myanmar' => 'Fill myanmar language'
+        'fill_myanmar' => 'With Myanmar'
     ]
 ?>

@@ -29,10 +29,10 @@
                         class="border-b h-12 bg-white border-gray-200 hover:bg-gray-100 text-gray-700">
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $data->status->name }}</td>
-                        <td>{{ $data->district->name }}</td>
-                        <td>{{ $data->township->name  }}</td>
+                        <td>{{ $data->district->name_mm }}</td>
+                        <td>{{ $data->township->name_mm  }}</td>
                         <td>{{ $data->village }}</td>
-                        <td>{{ $data->industrial_zone->name }}</td>
+                        <td>{{ $data->industrial_zone->name_mm }}</td>
                         <td>{{ $data->meeting_date }}</td>
                         <td>{{ $data->meeting_number }}</td>
                         <td>

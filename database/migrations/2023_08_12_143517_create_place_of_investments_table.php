@@ -28,6 +28,8 @@ return new class extends Migration
             $table->foreign('industrial_zone_id')->references('id')->on('businesszones');
             $table->string('investment_plot_number')->nullable();
             $table->string('myay_tai_number')->nullable();
+            $table->string('investment_street_no')->nullable();
+            $table->text('investment_street_name')->nullable();
             $table->string('meeting_number')->nullable();
             $table->string('meeting_date')->nullable();
             $table->timestamps();
