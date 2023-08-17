@@ -60,6 +60,7 @@
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('environment_management_plan')" />
                                 </div>
+
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="environment_plan" :value="__('detail.completion')" />
                                         <select id="environment_plan" name="environment_plan" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
@@ -68,16 +69,35 @@
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('environment_plan')" />
                                 </div>
-                                <div class="w-full md:w-1/2 px-2 mt-2 hidden enplan_letterno">
+
+                                <div class="w-full md:w-1/3 px-2 mt-2 hidden enplan_letterno">
                                     <x-input-label for="environment_letterNo" :value="__('detail.letter_no')" />
                                     <x-text-input id="environment_letterNo" name="environment_letterNo" type="text" class="w-full validated_input" :value="old('environment_letterNo', $profile?->environment_letterNo)" required autocomplete="environment_letterNo" />
                                     <x-input-error class="mt-2" :messages="$errors->get('environment_letterNo')" />
                                 </div>
-                                <div class="w-full md:w-1/2 px-2 mt-2 hidden enplan_date">
+
+                                <div class="w-full md:w-1/3 px-2 mt-2 hidden enplan_date">
                                     <x-input-label for="environment_plan_date" :value="__('detail.e_plan_date')" />
                                     <x-text-input id="environment_plan_date" name="environment_plan_date" type="date" class="w-full" :value="old('environment_plan_date', $profile?->environment_plan_date)" required autocomplete="environment_plan_date" />
                                     <x-input-error class="mt-2" :messages="$errors->get('environment_plan_date')" />
                                 </div>
+
+                                <div id="enviromental_manage_plan_div" class="px-2 w-full md:w-1/3 mt-2">
+                                    <x-input-label for="enviromental_manage_plan_attach" :value="__('detail.attachment')" />
+                                    <div class="flex items-center">
+                                        <input id="enviromental_manage_plan_attach" name="enviromental_manage_plan_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        @if ($profile->enviromental_manage_plan_attach)
+                                            <a href="{{asset('/storage/'.$profile->enviromental_manage_plan_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                </svg>
+                                            </a>
+                                        @endif
+                                    </div>
+
+                                    <x-input-error class="mt-2" :messages="$errors->get('enviromental_manage_plan_attach')" />
+                                </div>
+
                                 <div class="w-full md:w-full px-2 mt-5">
                                     <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                         {{__('detail.indus_reg')}}
@@ -91,11 +111,23 @@
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('industry_reg')" />
                                 </div>
-                                {{-- <div id="industry_reg_attach_div" class="w-full md:w-1/2 mt-2">
+
+                                <div id="industry_reg_attach_div" class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="indusry_reg_attach" :value="__('detail.attachment')" />
-                                    <x-text-input id="indusry_reg_attach" name="indusry_reg_attach" type="file" class="w-full"/>
+                                    <div class="flex items-center">
+                                        <input id="indusry_reg_attach" name="indusry_reg_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        @if ($profile->indusry_reg_attach)
+                                            <a href="{{asset('/storage/'.$profile->indusry_reg_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                </svg>
+                                            </a>
+                                        @endif
+                                    </div>
+
                                     <x-input-error class="mt-2" :messages="$errors->get('indusry_reg_attach')" />
-                                </div> --}}
+                                </div>
+
                                 <div class="w-full md:w-1/2 px-2 mt-2 hidden ind_reg_no">
                                     <x-input-label for="industry_reg_no" :value="__('detail.indus_reg_no')" />
                                     <x-text-input id="industry_reg_no" name="industry_reg_no" type="text" class="w-full validated_input" :value="old('industry_reg_no', $profile?->industry_reg_no)" required autocomplete="industry_reg_no" />
@@ -119,10 +151,18 @@
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('construct_BBC')" />
                                 </div>
-                                <div id="construct_attach_div" class="w-full md:w-1/2 mt-2">
+                                <div id="construct_attach_div" class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="construct_attach" :value="__('detail.attachment')" />
-                                    <x-text-input id="construct_attach" name="construct_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"/>
-                                    <x-input-error class="mt-2" :messages="$errors->get('construct_attach')" />
+                                    <div class="flex items-center">
+                                        <input id="construct_attach" name="construct_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        @if ($profile->construct_attach)
+                                            <a href="{{asset('/storage/'.$profile->construct_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                </svg>
+                                            </a>
+                                        @endif
+                                    </div>
                                 </div>
                                 <div class="w-full md:w-full px-2 mt-5">
                                     <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
@@ -137,9 +177,19 @@
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('fire_insurance')" />
                                 </div>
-                                <div id="fire_insu_attach_div" class="w-full md:w-1/2 mt-2">
+                                <div id="fire_insu_attach_div" class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="fire_insu_attach" :value="__('detail.attachment')" />
-                                    <x-text-input id="fire_insu_attach" name="fire_insu_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"/>
+                                    <div class="flex items-center">
+                                        <input id="fire_insu_attach" name="fire_insu_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        @if ($profile->fire_insu_attach)
+                                            <a href="{{asset('/storage/'.$profile->fire_insu_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                </svg>
+                                            </a>
+                                        @endif
+                                    </div>
+
                                     <x-input-error class="mt-2" :messages="$errors->get('fire_insu_attach')" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2 hidden fire_ins">
@@ -163,7 +213,17 @@
 
                                 <div id="municipal_attach_div" class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="municipal_attach" :value="__('detail.attachment')" />
-                                    <x-text-input id="municipal_attach" name="municipal_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"/>
+                                    <div class="flex items-center">
+                                        <input id="municipal_attach" name="municipal_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        @if ($profile->municipal_attach)
+                                            <a href="{{asset('/storage/'.$profile->municipal_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                </svg>
+                                            </a>
+                                        @endif
+                                    </div>
+
                                     <x-input-error class="mt-1" :messages="$errors->get('municipal_attach')" />
                                 </div>
 
@@ -184,7 +244,16 @@
 
                                 <div id="export_inport_attach_div" class="export_inport_attach_div w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="export_inport_attach" :value="__('detail.attachment')" />
-                                    <x-text-input id="export_inport_attach" name="export_inport_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"/>
+                                    <div class="flex items-center">
+                                        <input id="export_inport_attach" name="export_inport_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        @if ($profile->export_inport_attach)
+                                            <a href="{{asset('/storage/'.$profile->export_inport_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                </svg>
+                                            </a>
+                                        @endif
+                                    </div>
                                     <x-input-error class="mt-1" :messages="$errors->get('export_inport_attach')" />
                                 </div>
 
@@ -204,7 +273,16 @@
 
                                 <div id="recommendation_attach_div" class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="recommendation_attach" :value="__('detail.attachment')" />
-                                    <x-text-input id="recommendation_attach" name="recommendation_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"/>
+                                    <div class="flex items-center">
+                                        <input id="recommendation_attach" name="recommendation_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        @if ($profile->recommendation_attach)
+                                            <a href="{{asset('/storage/'.$profile->recommendation_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                </svg>
+                                            </a>
+                                        @endif
+                                    </div>
                                     <x-input-error class="mt-1" :messages="$errors->get('recommendation_attach')" />
                                 </div>
 
@@ -274,10 +352,10 @@
                                     </div>
                                 </div>
                             @endif
-                            <p class="mt-5 font-arial mb-4 font-semibold text-sm text-greenprimary">
+                            {{-- <p class="mt-5 font-arial mb-4 font-semibold text-sm text-greenprimary">
                                 {{ __("detail.l_f_labour") }}
-                            </p>
-                            <div class="flex flex-wrap -mx-2">
+                            </p> --}}
+                            {{-- <div class="flex flex-wrap -mx-2">
                                 <div class="w-full md:w-full px-2 mt-2">
                                     <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                         {{__('detail.l_labour')}}
@@ -358,7 +436,7 @@
                                     <x-text-input type="text" id="foreign_dependent_total" class="w-full bg-gray-300 validated_input" :value="old('foreign_dependent_total', $profile?->foreign_dependent_female + $profile?->foreign_dependent_male)" disabled autocomplete="foreign_dependent_total" />
                                     <x-input-error class="mt-2" :messages="$errors->get('foreign_dependent_total')" />
                                 </div>
-                            </div>
+                            </div> --}}
                             <div class="flex mt-5">
                                 <x-primary-button>{{ __('buttons.save') }}</x-primary-button>
                             </div>
@@ -405,6 +483,52 @@
                     @push('modal')
                         @include('user.detail.employee_modal')
                         @include('rejectmodal.employee', [
+                            'message' => __('reject_approvemodal.dash_del'),
+                        ]);
+                    @endpush
+                </section>
+            </div>
+        </div>
+    </div>
+
+    {{-- General Amend --}}
+    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+        <div id="general_amend_del_msg" class="flex p-4 rounded-lg bg-green-50 text-green-800" style="display: none;" role="alert">
+            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+            <span class="sr-only">Info</span>
+            <div class="ml-3 text-sm font-arial general_amend_del_alert">
+            </div>
+            <button type="button" id="general_amend_alert_close" class="ml-auto -mx-1.5 -my-1.5 rounded-lg focus:ring-2 p-1.5 inline-flex h-8 w-8 bg-green-50 text-green-500 hover:bg-green-200" data-dismiss-target="#dash-msg" aria-label="Close">
+                <span class="sr-only">Close</span>
+                <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+            </button>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 p-4">
+        <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg border-2 border-neutral-300">
+            <div class="p-6 text-gray-100">
+                <section>
+                    <header>
+                        <h2 class="text-lg font-semibold font-arial text-gray-700 mb-1">
+                            {{ __('detail.g_amend') }}
+                        </h2>
+                        <p class="mb-4 font-arial font-semibold text-sm text-greenprimary">
+                            {{ __("detail.g_information") }}
+                        </p>
+                    </header>
+                    <div class="relative w-72">
+                        <form>
+                            <input type="search" name="generalAmend" id="generalAmendInput" class="validated_input block p-2.5 w-full font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary" placeholder="{{__('buttons.search')}}">
+                            <button type="submit" id="generalAmendSearch" class="absolute top-0 right-0 p-2.5 text-sm font-medium rounded-r-lg border focus:ring-1 focus:outline-none bg-greenprimary hover:bg-green-700 focus:ring-green-700">
+                                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                <span class="sr-only">Search</span>
+                            </button>
+                        </form>
+                    </div>
+                    @include('user.detail.generalAmend_table')
+                    @push('modal')
+                        @include('user.detail.generalAmend_modal')
+                        @include('rejectmodal.generalAmend', [
                             'message' => __('reject_approvemodal.dash_del'),
                         ]);
                     @endpush

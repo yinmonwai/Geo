@@ -39,11 +39,16 @@
         'land_create_success'   =>  'Land Area is created successfully!',
         'land_update_success'   =>  'Land Area is updated successfully!',
         'land_delete_success'   =>  'Land Area is deleted successfully!',
-        'investment_form_success' => 'Investment form create successfully!',
-        'investment_form_update' => 'Investment form update successfully!',
-        'investment_form_delete' => 'Investment form delete successfully!',
-        'investment_place_success' => 'Investment Place form create successfully!',
-        'investment_place_update' => 'Investment Place form update successfully!',
-        'investment_place_delete' => 'Investment Place form delete successfully!'
+        'investment_form_success' => 'Investment form created successfully!',
+        'investment_form_update' => 'Investment form updated successfully!',
+        'investment_form_delete' => 'Investment form deleted successfully!',
+        'investment_place_success' => 'Investment Place form created successfully!',
+        'investment_place_update' => 'Investment Place form updated successfully!',
+        'investment_place_delete' => 'Investment Place form deleted successfully!',
+        'g_amend_create' => 'General Amend created successfully!',
+        'g_amend_update' => 'General Amend updated successfully!',
+        'g_amend_delete' => 'General Amend deleted successfully!',
+        'terminate_alert' => 'Your profile has been terminated!',
+        'assistance' => 'Please contact support for further assistance.',
     ]
 ?>

@@ -46,6 +46,9 @@
         'e_foreign' => 'Foreign',
         'el_condition' => 'Local Condition',
         'ef_condition' => 'Foreign Condition',
-        'attachment' => 'Attachment'
+        'attachment' => 'Attachment',
+        'g_amend' => 'General Amend',
+        'g_information' => 'Fill General Amend Information',
+        'g_info' => 'Information',
     ]
 ?>

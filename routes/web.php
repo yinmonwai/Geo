@@ -134,6 +134,13 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::get('/detail', [CompanydetailController::class, 'index'])->name('detail');
     Route::patch('/detail',[CompanydetailController::class, 'update'])->name('detail.update');
     Route::patch('/detail/test', [CompanydetailController::class, 'test'])->name('detail.test');
+    Route::post('/generalAmendCreate', [CompanydetailController::class, 'generalAmendCreate']);
+    Route::get('/generalAmendRender', [CompanydetailController::class, 'generalAmendRender']);
+    Route::get('/generalAmendPagination', [CompanydetailController::class, 'generalAmendPagination']);
+    Route::post('/generalAmendSearch', [CompanydetailController::class, 'generalAmendSearch']);
+    Route::get('/generalAmendEdit/{generalAmend}', [CompanydetailController::class, 'generalAmendEdit']);
+    Route::post('/generalAmend/{generalAmend}', [CompanydetailController::class, 'generalAmendUpdate']);
+    Route::post('/generalAmendDelete/{generalAmend}', [CompanydetailController::class, 'generalAmendDelete']);
         //employeelist
     Route::get('/employee-paginate',[CompanydetailController::class, 'employee_paginate'])->name('employees.paginate');
     Route::post('/employee-create',[CompanydetailController::class, 'employee_create']);

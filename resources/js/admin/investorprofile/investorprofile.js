@@ -25,6 +25,7 @@ $(document).ready(function(){
             success: function(res){
                 $('#investorprofile_reject_modal').hide();
                 $('#terminate-msg').show();
+                $('#terminate_wrapper').removeClass('hidden');
                 $('#terminate_success_alert').html(res.message);
             },
             error: function(jqXHR, textStatus, errorThrown){

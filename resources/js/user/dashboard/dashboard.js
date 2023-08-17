@@ -1760,9 +1760,6 @@ $(document).ready(function () {
                 $(this).val(100);
                 $("#foreign_investment").val(0);
             }
-
-            console.log("local" + $("#local_investment").val());
-            console.log("foreign" + $("#foreign_investment").val());
         });
     }
 

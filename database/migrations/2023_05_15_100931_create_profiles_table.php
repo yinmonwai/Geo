@@ -82,14 +82,14 @@ return new class extends Migration
             $table->foreign('commercial_country_id')->references('id')->on('countries');
             $table->unsignedBigInteger('currency_id')->nullable();
             $table->foreign('currency_id')->references('id')->on('currencies');
-            $table->string('local_labour_male')->nullable();
-            $table->string('local_labour_female')->nullable();
-            $table->string('foreign_director_male')->nullable();
-            $table->string('foreign_director_female')->nullable();
-            $table->string('foreign_technician_male')->nullable();
-            $table->string('foreign_technician_female')->nullable();
-            $table->string('foreign_dependent_male')->nullable();
-            $table->string('foreign_dependent_female')->nullable();
+            // $table->string('local_labour_male')->nullable();
+            // $table->string('local_labour_female')->nullable();
+            // $table->string('foreign_director_male')->nullable();
+            // $table->string('foreign_director_female')->nullable();
+            // $table->string('foreign_technician_male')->nullable();
+            // $table->string('foreign_technician_female')->nullable();
+            // $table->string('foreign_dependent_male')->nullable();
+            // $table->string('foreign_dependent_female')->nullable();
             $table->string('contact_person_name')->nullable();
             $table->string('contact_person_email')->nullable();
             $table->string('contact_person_phone')->nullable();
@@ -100,7 +100,8 @@ return new class extends Migration
             $table->string('municipal_attach')->nullable();
             $table->string('export_inport_attach')->nullable();
             $table->string('recommendation_attach')->nullable();
-
+            $table->string('enviromental_manage_plan_attach')->nullable();
+            $table->string('indusry_reg_attach')->nullable();
             //terminate
             $table->boolean('terminate')->default(false);
             $table->timestamps();

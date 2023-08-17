@@ -155,7 +155,14 @@
 
             <!-- Page Content -->
             <main>
-                {{ $slot }}
+                @if (auth()->user()->profile->terminate == 0)
+                    {{ $slot }}
+                @else
+                    <div class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-1/2 bg-red-600 text-white p-4 rounded-lg shadow-lg text-center">
+                        <p class="text-xl font-semibold">{{__('alerts.terminate_alert')}}</p>
+                        <p class="mt-2">{{__('alerts.assistance')}}</p>
+                    </div>
+                @endif
                 <button id="scrollToTopButton" aria-label="{{__('buttons.top')}}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" class="bi bi-arrow-up-short" viewBox="0 0 16 16">
                         <path fill-rule="evenodd" d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5z"/>

@@ -10,7 +10,7 @@
         'l_area' => 'Land Area',
         'geo_latlng' => 'Geolocation (Latitude, Longitude)',
         'l_plotno' => 'Plot No.',
-        'l_plotmno' => 'MyayTaingBlock No.',
+        'l_plotmno' => 'Myay Taing Block No. / Kwin No.',
         's_no' => 'Street No.',
         's_name' => 'Street Name',
         'RG' => 'Region',
