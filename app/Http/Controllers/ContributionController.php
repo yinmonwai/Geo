@@ -53,6 +53,7 @@ class ContributionController extends Controller
             'budget_periods' => $budget_periods,
             'capitals' => $crossed,
             'proposal_capitals' => $proposal_capitals,
+            'profile' => $profile,
             'contribution_types' => ContributionTypeEnum::toArray(),
         ];
 

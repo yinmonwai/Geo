@@ -9,6 +9,7 @@
                     <td>{{__('companyprofile.c_reg_no')}}</td>
                     <td>{{__('companyprofile.p_no')}}</td>
                     <td>{{__('companyprofile.p_date')}}</td>
+                    <td>{{__('buttons.terminate')}}</td>
                     <td>{{__('buttons.action')}}</td>
                 </tr>
             </thead>
@@ -21,6 +22,7 @@
                         <td>{{ $user->profile->company_reg_no }}</td>
                         <td>{{ $user->profile->permit_no }}</td>
                         <td>{{ $user->profile->permit_date }}</td>
+                        <td>{{ $user->profile->terminate == 1 ? 'Yes' : 'No'}}</td>
                         <td>
                             <div class="inline-flex gap-2">
                                     <a href="{{route('investorprofile.show',$user->profile->id)}}" class="font-medium text-blue-500 hover:underline">

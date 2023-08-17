@@ -1,6 +1,16 @@
 <x-app-layout>
     <x-slot name="header">
         @vite('resources/js/admin/investorprofile/investorprofile.js')
+        <div id="terminate-msg" class="flex p-4 rounded-lg bg-green-50 text-green-800" style="display: none;" role="alert">
+            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+            <span class="sr-only">Info</span>
+            <div class="ml-3 text-sm font-arial" id="terminate_success_alert">
+            </div>
+            <button type="button" id="terminate-close" class="ml-auto -mx-1.5 -my-1.5 rounded-lg focus:ring-2 p-1.5 inline-flex h-8 w-8 bg-green-50 text-green-500 hover:bg-green-200" data-dismiss-target="#dash-msg" aria-label="Close">
+                <span class="sr-only">Close</span>
+                <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+            </button>
+        </div>
     </x-slot>
     {{-- floating action menu button --}}
     <div class="fixed top-20 left-10 w-10 rounded-full">
@@ -14,6 +24,7 @@
         <a href="#investmentdata" class="block px-4 py-2 text-gray-800 hover:bg-gray-200">Investment Data</a>
         <a href="#contribution" class="block px-4 py-2 text-gray-800 hover:bg-gray-200">Contribution</a>
     </nav>
+
     {{-- Investor Profile --}}
     <div id="companyinfo">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
@@ -31,10 +42,19 @@
                                 </p>
                             </div>
                             <div>
+                                <button type="button" id="terminate_trigger" value="{{$profile->id}}" class="text-white font-arial bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 rounded-lg text-sm items-center px-5 py-2.5 text-center mr-2">{{__('buttons.terminate')}}</button>
                                 <a href="{{route('investorprofile')}}" class="text-white font-arial bg-greenprimary hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">{{__('buttons.back')}}</a>
                             </div>
                         </header>
-
+                        @if ($profile->terminate == 1)
+                            <div class="flex p-2 rounded-lg bg-yellow-400 text-white w-1/6" role="alert">
+                                <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                                <span class="sr-only">Info</span>
+                                <div class="ml-1 text-sm font-arial font-semibold">
+                                    <p>{{__('investorprofile.already_terminate')}}</p>
+                                </div>
+                            </div>
+                        @endif
                         <div class="max-w-full mx-auto">
                             <div class="flex flex-wrap -mx-2">
                                 <div class="w-full md:w-1/2 px-2 mt-2">
@@ -732,6 +752,11 @@
             </div>
         </div>
     </div>
+    @push('adminmodal')
+        @include('rejectmodal.investorprofile_reject', [
+            'message' => __('reject_approvemodal.dash_del')
+        ])
+    @endpush
     {{-- Contribution --}}
 </x-app-layout>
 <style>

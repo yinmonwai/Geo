@@ -4,6 +4,38 @@ $(document).ready(function(){
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     });
+    //terminate
+    $(document).on('click', '#terminate_trigger', function(){
+        let profile_id = $(this).val();
+        $('#investorprofile_reject_modal').show();
+        $('#investorprofile_yes').val(profile_id);
+    });
+
+    $('#investorprofile_noIcon, #investorprofile_no').click(function(){
+        $('#investorprofile_reject_modal').hide();
+        $('#investorprofile_yes').val('');
+    });
+
+    $('#investorprofile_yes').click(function(e){
+        e.preventDefault();
+        let profile_id = $(this).val();
+        $.ajax({
+            method: 'POST',
+            url: '/terminate/' + profile_id,
+            success: function(res){
+                $('#investorprofile_reject_modal').hide();
+                $('#terminate-msg').show();
+                $('#terminate_success_alert').html(res.message);
+            },
+            error: function(jqXHR, textStatus, errorThrown){
+                console.log(textStatus ,errorThrown);
+            }
+        })
+    });
+
+    $('#terminate-close').click(function(){
+        $('#terminate-msg').slideUp(400);
+    });
 
     $(document).on('click','.investorprofile_paginate a', function(e){
         e.preventDefault();

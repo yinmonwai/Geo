@@ -181,14 +181,14 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/adminconstruction-paginate',[InvestorprofileController::class, 'constructionpaginate']);
     Route::get('/adminconstruction_search',[InvestorprofileController::class, 'construction_search']);
 
-
-
     Route::get('/admindirector-paginate',[InvestorprofileController::class, 'directorpaginate']);
     Route::get('/admindir_search',[InvestorprofileController::class, 'dir_search']);
     Route::get('/adminshareholder-paginate',[InvestorprofileController::class, 'shareholderpaginate']);
     Route::get('/adminshare_search',[InvestorprofileController::class, 'share_search']);
     Route::get('/investorprofile/{profile}',[InvestorprofileController::class, 'show'])->name('investorprofile.show');
     Route::get('/investorprofile_search', [InvestorprofileController::class, 'search']);
+
+    Route::post('/terminate/{profile}', [InvestorprofileController::class, 'terminate'])->name('terminate');
         //users
     Route::get('/users',[UserController::class, 'index'])->name('users');
     Route::patch('/users/{user}', [UserController::class, 'update'])->name('users.approve');

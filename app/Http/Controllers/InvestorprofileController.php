@@ -20,6 +20,13 @@ class InvestorprofileController extends Controller
         return view('admin.investorprofile.investorprofile', compact('users'));
     }
 
+    public function terminate(Profile $profile){
+        $profile->update([
+            'terminate' => 1,
+        ]);
+        return response()->json(['message' => 'This company has been terminated!']);
+    }
+
     public function paginate(Request $request)
     {
         $users = User::where('is_admin', false)->where('active', true)->with('profile')->paginate(5);

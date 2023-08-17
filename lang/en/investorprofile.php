@@ -13,5 +13,6 @@
         'geo_detail' => "Detail information of Investors' Locations",
         'i_data_detail' => "Details of Investment data",
         'after_c_date' => 'Information after having the commercial date.',
+        'already_terminate' => 'Already Terminated!',
     ]
 ?>

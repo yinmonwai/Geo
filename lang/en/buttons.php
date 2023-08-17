@@ -18,5 +18,6 @@
         'add' => 'Add',
         'add_p' => 'Add Period',
         'total' => 'Total',
-    ]
+        'terminate' => 'Terminate',
+        ]
 ?>
