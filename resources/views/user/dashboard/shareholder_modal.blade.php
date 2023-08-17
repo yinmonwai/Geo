@@ -24,32 +24,32 @@
             </div>
             <div class="m-auto w-3/4">
                 <div class="flex flex-wrap -mx-2 mt-2">
-                    <div class="w-full md:w-1/2 px-2 mt-2">
+                    <div class="w-full md:w-1/3 px-2 mt-2">
                         <x-input-label for="name" :value="__('companyprofile.name')" />
                         <x-text-input id="shareholder_name" name="name" type="text" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('name')" />
                     </div>
-                    <div class="w-full md:w-1/2 px-2 mt-2">
+                    <div class="w-full md:w-1/3 px-2 mt-2">
                         <x-input-label for="designation" :value="__('companyprofile.design')" />
                         <x-text-input id="shareholder_designation" name="designation" type="text" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('designation')" />
                     </div>
-                    <div class="w-full md:w-1/2 px-2 mt-2">
+                    <div class="w-full md:w-1/3 px-2 mt-2">
                         <x-input-label for="passport_nrc" :value="__('companyprofile.passport')" />
                         <x-text-input id="shareholder_passport_nrc" name="passport_nrc" type="text" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('passport_nrc')" />
                     </div>
-                    <div class="w-full md:w-1/2 px-2 mt-2">
+                    <div class="w-full md:w-1/3 px-2 mt-2">
                         <x-input-label for="address" :value="__('companyprofile.address')" />
                         <x-text-input id="shareholder_address" name="address" type="text" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('address')" />
                     </div>
-                    <div class="w-full md:w-1/2 px-2 mt-2">
+                    <div class="w-full md:w-1/3 px-2 mt-2">
                         <x-input-label for="phone" :value="__('companyprofile.ph_no')" />
                         <x-text-input id="shareholder_phone" name="phone" type="text" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('phone')" />
                     </div>
-                    <div class="w-full md:w-1/2 px-2 mt-2">
+                    <div class="w-full md:w-1/3 px-2 mt-2">
                         <x-input-label for="email" :value="__('companyprofile.email')" />
                         <x-text-input id="shareholder_email" name="email" type="text" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('email')" />
@@ -63,6 +63,16 @@
                             @endforeach
                         </select>
                         <x-input-error class="mt-2" :messages="$errors->get('nationality_id')" />
+                    </div>
+                    <div class="w-full md:w-1/2 px-2 mt-2">
+                        <x-input-label for="meeting_no" :value="__('companyprofile.meeting_no')" />
+                        <x-text-input name="meeting_number" type="text" id="shareholder_meeting_no" class="w-full validated_input" required autofocus />
+                        <x-input-error class="mt-2" :messages="$errors->get('meeting_no')" />
+                    </div>
+                    <div class="w-full md:w-1/2 px-2 mt-2">
+                        <x-input-label for="meeting_date" :value="__('companyprofile.meeting_date')" />
+                        <x-text-input name="meeting_date" type="date" id="shareholder_meeting_date" class="w-full validated_input" required autofocus />
+                        <x-input-error class="mt-2" :messages="$errors->get('meeting_date')" />
                     </div>
                 </div>
             </div>

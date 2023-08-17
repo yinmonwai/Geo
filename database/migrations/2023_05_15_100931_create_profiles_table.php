@@ -56,7 +56,7 @@ return new class extends Migration
             $table->string('insidecover')->nullable();
             $table->boolean('type')->default(false);
             $table->string('village')->nullable();
-            
+
             //companydetail
             $table->text('environment_management_plan')->nullable();
             $table->boolean('environment_plan')->default(false);
@@ -100,6 +100,9 @@ return new class extends Migration
             $table->string('municipal_attach')->nullable();
             $table->string('export_inport_attach')->nullable();
             $table->string('recommendation_attach')->nullable();
+
+            //terminate
+            $table->boolean('terminate')->default(false);
             $table->timestamps();
         });
     }

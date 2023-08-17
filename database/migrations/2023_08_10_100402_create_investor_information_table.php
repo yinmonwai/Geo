@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('email')->nullable();
             $table->text('phone')->nullable();
             $table->text('meeting_number')->nullable();
-            $table->text('meeting_date')->nullable();
+            $table->date('meeting_date')->nullable();
             $table->unsignedBigInteger('profile_id')->nullable();
             $table->foreign('profile_id')->references('id')->on('profiles');
             $table->timestamps();

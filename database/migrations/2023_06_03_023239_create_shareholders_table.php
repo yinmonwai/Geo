@@ -23,6 +23,8 @@ return new class extends Migration
             $table->unsignedBigInteger('nationality_id')->nullable();
             $table->foreign('profile_id')->references('id')->on('profiles');
             $table->unsignedBigInteger('profile_id')->nullable();
+            $table->text('meeting_number')->nullable();
+            $table->date('meeting_date')->nullable();
             $table->timestamps();
         });
     }

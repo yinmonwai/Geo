@@ -38,9 +38,9 @@ class DashboardController extends Controller
         $profile = Profile::where('user_id', '=', auth()->id())->first();
         $permit_types = PermitType::whereIn('id', [1,2,16])->get();
         $form_of_invests = FormOfInvest::whereIn('id', [1,2,4])->get();
-        $directors = Director::with('nationality')->where('profile_id', auth()->user()->profile->id)->paginate(5);
+        $directors = Director::with('nationality')->where('profile_id', auth()->user()->profile->id)->orderBy('meeting_date', 'asc')->paginate(5);
         $hrmanagers = HrManager::where('profile_id', auth()->user()->profile->id)->paginate(5);
-        $shareholders = Shareholder::with('nationality')->where('profile_id', auth()->user()->profile->id)->paginate(5);
+        $shareholders = Shareholder::with('nationality')->where('profile_id', auth()->user()->profile->id)->orderBy('meeting_date', 'asc')->paginate(5);
         $nationalities = Nationality::all();
         $status_states = Status::all();
         $companynames = CompanyName::where('profile_id', $profile->id)
@@ -274,7 +274,7 @@ class DashboardController extends Controller
 
     //director
     public function director_fetch(){
-        $directors = Director::with('nationality')->where('profile_id', auth()->user()->profile->id)->paginate(5);
+        $directors = Director::with('nationality')->where('profile_id', auth()->user()->profile->id)->orderBy('meeting_date', 'asc')->paginate(5);
         return view('user.dashboard.director_table', compact('directors'))->render();
     }
 
@@ -296,7 +296,7 @@ class DashboardController extends Controller
     }
 
     public function director_paginate(Request $request){
-        $directors = Director::with('nationality')->where('profile_id', auth()->user()->profile->id)->paginate(5);
+        $directors = Director::with('nationality')->where('profile_id', auth()->user()->profile->id)->orderBy('meeting_date', 'asc')->paginate(5);
         return view('user.dashboard.director_table', compact('directors'))->render();
     }
 
@@ -319,9 +319,12 @@ class DashboardController extends Controller
         ->orWhere('f_address', 'LIKE', '%' . $searchItem . '%')
         ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
         ->orWhere('email', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
         ->orWhereHas('nationality', function ($query) use ($searchItem) {
             $query->where('name', 'LIKE', '%' . $searchItem . '%');
         })
+        ->orderBy('meeting_date', 'asc')
         ->paginate(5);
         return view('user.dashboard.director_table', compact('directors'))->render();
     }
@@ -375,7 +378,7 @@ class DashboardController extends Controller
 
     //shareholder
     public function shareholder_fetch(){
-        $shareholders = Shareholder::with('nationality')->where('profile_id', auth()->user()->profile->id)->paginate(5);
+        $shareholders = Shareholder::with('nationality')->where('profile_id', auth()->user()->profile->id)->orderBy('meeting_date', 'asc')->paginate(5);
         return view('user.dashboard.shareholder_table', compact('shareholders'))->render();
     }
 
@@ -397,7 +400,7 @@ class DashboardController extends Controller
     }
 
     public function shareholder_paginate(Request $request){
-        $shareholders = Shareholder::with('nationality')->paginate(5);
+        $shareholders = Shareholder::with('nationality')->orderBy('meeting_date', 'asc')->paginate(5);
         return view('user.dashboard.shareholder_table', compact('shareholders'))->render();
     }
 
@@ -420,9 +423,12 @@ class DashboardController extends Controller
         ->orWhere('address', 'LIKE', '%' . $searchItem . '%')
         ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
         ->orWhere('email', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
         ->orWhereHas('nationality', function ($query) use ($searchItem) {
             $query->where('name', 'LIKE', '%' . $searchItem . '%');
         })
+        ->orderBy('meeting_date', 'asc')
         ->paginate(5);
         return view('user.dashboard.shareholder_table', compact('shareholders'))->render();
     }
@@ -598,7 +604,7 @@ class DashboardController extends Controller
             'foreign_investment' => $foreignInvestment,
             'remark' => $request->remark,
             ]));
-            
+
         $investmentFormData = InvestmentForm::where('id', $investmentForm)->first();
 
         return response()->json([

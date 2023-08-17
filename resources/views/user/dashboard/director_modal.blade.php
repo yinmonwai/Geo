@@ -24,15 +24,35 @@
             </div>
             <div class="m-auto w-3/4">
                 <div class="flex flex-wrap -mx-2 mt-2">
-                    <div class="w-full md:w-1/2 px-2 mt-2">
+                    <div class="w-full md:w-1/3 px-2 mt-2">
                         <x-input-label for="name" :value="__('companyprofile.name')" />
                         <x-text-input name="name" type="text" id="director_name" class="w-full validated_input" required autofocus/>
                         <x-input-error class="mt-2" :messages="$errors->get('name')" />
                     </div>
-                    <div class="w-full md:w-1/2 px-2 mt-2">
+                    <div class="w-full md:w-1/3 px-2 mt-2">
+                        <x-input-label for="phone" :value="__('companyprofile.ph_no')" />
+                        <x-text-input name="phone" type="text" id="director_phone" class="w-full validated_input" required autofocus/>
+                        <x-input-error class="mt-2" :messages="$errors->get('phone')" />
+                    </div>
+                    <div class="w-full md:w-1/3 px-2 mt-2">
+                        <x-input-label for="email" :value="__('companyprofile.email')" />
+                        <x-text-input name="email" type="text" id="director_email" class="w-full validated_input" required autofocus/>
+                        <x-input-error class="mt-2" :messages="$errors->get('email')" />
+                    </div>
+                    <div class="w-full md:w-1/3 px-2 mt-2">
                         <x-input-label for="passport_nrc" :value="__('companyprofile.passport')" />
                         <x-text-input name="passport_nrc" type="text" id="director_passport_nrc" class="w-full validated_input" required autofocus/>
                         <x-input-error class="mt-2" :messages="$errors->get('passport_nrc')" />
+                    </div>
+                    <div class="w-full md:w-2/3 px-2 mt-2">
+                        <x-input-label for="nationality_id" :value="__('companyprofile.nation')" />
+                        <select name="nationality_id" id="director_nationality_id" class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
+                            <option value="" selected>Select an Option</option>
+                            @foreach ($nationalities as $nationality)
+                            <option value="{{$nationality?->id}}">{{$nationality->name}}</option>
+                            @endforeach
+                        </select>
+                        <x-input-error class="mt-2" :messages="$errors->get('nationality_id')" />
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="address" :value="__('companyprofile.m_address')" />
@@ -45,24 +65,14 @@
                         <x-input-error class="mt-2" :messages="$errors->get('f_address')" />
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
-                        <x-input-label for="phone" :value="__('companyprofile.ph_no')" />
-                        <x-text-input name="phone" type="text" id="director_phone" class="w-full validated_input" required autofocus/>
-                        <x-input-error class="mt-2" :messages="$errors->get('phone')" />
+                        <x-input-label for="meeting_no" :value="__('companyprofile.meeting_no')" />
+                        <x-text-input name="meeting_number" type="text" id="director_meeting_no" class="w-full validated_input" required autofocus />
+                        <x-input-error class="mt-2" :messages="$errors->get('meeting_no')" />
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
-                        <x-input-label for="email" :value="__('companyprofile.email')" />
-                        <x-text-input name="email" type="text" id="director_email" class="w-full validated_input" required autofocus/>
-                        <x-input-error class="mt-2" :messages="$errors->get('email')" />
-                    </div>
-                    <div class="w-full md:w-full px-2 mt-2">
-                        <x-input-label for="nationality_id" :value="__('companyprofile.nation')" />
-                        <select name="nationality_id" id="director_nationality_id" class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
-                            <option value="" selected>Select an Option</option>
-                            @foreach ($nationalities as $nationality)
-                                <option value="{{$nationality?->id}}">{{$nationality->name}}</option>
-                            @endforeach
-                        </select>
-                        <x-input-error class="mt-2" :messages="$errors->get('nationality_id')" />
+                        <x-input-label for="meeting_date" :value="__('companyprofile.meeting_date')" />
+                        <x-text-input name="meeting_date" type="date" id="director_meeting_date" class="w-full validated_input" required autofocus />
+                        <x-input-error class="mt-2" :messages="$errors->get('meeting_date')" />
                     </div>
                 </div>
             </div>

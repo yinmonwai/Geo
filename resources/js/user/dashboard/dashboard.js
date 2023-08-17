@@ -740,6 +740,8 @@ $(document).ready(function () {
                 $('#director_email').val(res.email);
                 $('#director_nationality_id').val(res.nationality_id);
                 $('#director_update').val(res.id);
+                $('#director_meeting_no').val(res.meeting_number);
+                $('#director_meeting_date').val(res.meeting_date);
                 $('#director-modal').show();
             }
         })
@@ -772,6 +774,8 @@ $(document).ready(function () {
                 $('#director_phone').val(response.director.phone);
                 $('#director_email').val(response.director.email);
                 $('#director_nationality_id').val(response.director.nationality_id);
+                $('#director_meeting_no').val(response.meeting_number);
+                $('#director_meeting_date').val(response.meeting_date);
                 directorRender();
             },
             error: function (jqXHR, textStatus, errorThrown) {
@@ -1124,6 +1128,8 @@ $(document).ready(function () {
                 $('#shareholder_email').val(res.email);
                 $('#shareholder_nationality_id').val(res.nationality_id);
                 $('#shareholder_update').val(res.id);
+                $('#shareholder_meeting_no').val(res.meeting_number);
+                $('#shareholder_meeting_date').val(res.meeting_date);
                 $('#shareholder-modal').show();
             }
         })
@@ -1156,6 +1162,8 @@ $(document).ready(function () {
                 $('#shareholder_phone').val(response.shareholder.phone);
                 $('#shareholder_email').val(response.shareholder.email);
                 $('#shareholder_nationality_id').val(response.shareholder.nationality_id);
+                $('#shareholder_meeting_no').val(response.meeting_number);
+                $('#shareholder_meeting_date').val(response.meeting_date);
                 shareholderRender();
             },
             error: function (jqXHR, textStatus, errorThrown) {

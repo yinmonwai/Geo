@@ -9,9 +9,11 @@
                     <td>{{__('companyprofile.passport')}}</td>
                     {{-- <td>{{__('companyprofile.m_address')}}</td>
                     <td>{{__('companyprofile.f_address')}}</td> --}}
-                    <td>{{__('companyprofile.ph_no')}}</td>
-                    <td>{{__('companyprofile.email')}}</td>
+                    {{-- <td>{{__('companyprofile.ph_no')}}</td>
+                    <td>{{__('companyprofile.email')}}</td> --}}
                     <td>{{__('companyprofile.nation')}}</td>
+                    <td>{{__('companyprofile.meeting_no')}}</td>
+                    <td>{{__('companyprofile.meeting_date')}}</td>
                     <td class="w-28">{{__('companyprofile.action')}}</td>
                     <td>
                         <a id="director_add" class="inline-flex font-arial text-semibold uppercase items-center px-2 py-2 text-xs font-medium text-center rounded-lg focus:ring-2 focus:outline-none bg-greenprimary hover:bg-green-500 focus:ring-green-700">
@@ -31,9 +33,11 @@
                         <td>{{ $director->passport_nrc }}</td>
                         {{-- <td>{{ $director->address }}</td>
                         <td>{{ $director->f_address }}</td> --}}
-                        <td>{{ $director->phone }}</td>
-                        <td>{{ $director->email }}</td>
+                        {{-- <td>{{ $director->phone }}</td>
+                        <td>{{ $director->email }}</td> --}}
                         <td>{{ $director->nationality->name }}</td>
+                        <td>{{ $director->meeting_number}}</td>
+                        <td>{{ $director->meeting_date }}</td>
                         <td>
                             <div class="inline-flex gap-2">
                                 <button value="{{$director->id}}" class="director_edit font-medium text-blue-500 hover:underline">

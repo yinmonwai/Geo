@@ -29,6 +29,8 @@ class DirectorUpdateRequest extends FormRequest
             'phone'=>'required',
             'email'=>'required',
             'nationality_id'=>'required',
+            'meeting_number'=>'required',
+            'meeting_date'=>'required',
         ];
     }
 }

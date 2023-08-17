@@ -22,13 +22,15 @@ class ShareholderUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'=>'required',
-            'designation'=> 'required',
-            'passport_nrc'=>'required',
-            'address'=>'required',
-            'phone'=>'required',
-            'email'=>'required',
-            'nationality_id'=>'required',
+            'name' => 'required',
+            'designation' => 'required',
+            'passport_nrc' => 'required',
+            'address' => 'required',
+            'phone' => 'required',
+            'email' => 'required',
+            'nationality_id' => 'required',
+            'meeting_number' => 'required',
+            'meeting_date' => 'required',
         ];
     }
 }
