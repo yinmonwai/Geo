@@ -352,91 +352,71 @@
                                     </div>
                                 </div>
                             @endif
-                            {{-- <p class="mt-5 font-arial mb-4 font-semibold text-sm text-greenprimary">
-                                {{ __("detail.l_f_labour") }}
-                            </p> --}}
-                            {{-- <div class="flex flex-wrap -mx-2">
+                            <p class="mt-5 font-arial mb-4 font-semibold text-sm text-greenprimary">
+                                {{ __("detail.l_f_labours") }}
+                            </p>
+                            <div class="flex flex-wrap -mx-2">
                                 <div class="w-full md:w-full px-2 mt-2">
                                     <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
-                                        {{__('detail.l_labour')}}
+                                        {{__('detail.number_local')}}
                                     </h4>
                                 </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="local_labour_male" :value="__('detail.male')" />
-                                    <x-text-input name="local_labour_male" type="number" id="local_labour_male" class="w-full validated_input" :value="old('name', $profile?->local_labour_male)" required autocomplete="local_labour_male" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('local_labour_male')" />
+                                <div class="w-full md:w-1/5 px-2 mt-1">
+                                    <x-input-label for="proposal_local" :value="__('detail.proposal')" />
+                                    <x-text-input name="proposal_local" type="number" id="proposal_local" class="w-full validated_input" :value="old('name', $profile?->proposal_local)" required autocomplete="proposal_local" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('proposal_local')" />
                                 </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="local_labour_female" :value="__('detail.female')" />
-                                    <x-text-input name="local_labour_female" type="number" id="local_labour_female" class="w-full validated_input" :value="old('local_labour_female', $profile?->local_labour_female)" required autocomplete="local_labour_female" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('local_labour_female')" />
+                                <div class="w-full md:w-1/5 px-2 mt-1">
+                                    <x-input-label for="local_increased" :value="__('detail.increase')" />
+                                    <x-text-input name="local_increased" type="number" id="local_increased" class="w-full validated_input" :value="old('local_increased', $profile?->local_increased)" required autocomplete="local_increased" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('local_increased')" />
                                 </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="local_labour_total" :value="__('detail.total')" />
-                                    <x-text-input type="text" id="local_labour_total" class="w-full bg-gray-300 validated_input" :value="old('local_labour_total', $profile?->local_labour_female + $profile?->local_labour_male)" disabled autocomplete="local_labour_total" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('local_labour_total')" />
+                                <div class="w-full md:w-1/5 px-2 mt-1">
+                                    <x-input-label for="local_appointed_male" :value="__('detail.a_male')" />
+                                    <x-text-input name="local_appointed_male" type="number" id="local_appointed_male" class="w-full validated_input" :value="old('name', $profile?->local_appointed_male)" required autocomplete="local_appointed_male" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('local_appointed_male')" />
+                                </div>
+                                <div class="w-full md:w-1/5 px-2 mt-1">
+                                    <x-input-label for="local_appointed_female" :value="__('detail.a_female')" />
+                                    <x-text-input name="local_appointed_female" type="number" id="local_appointed_female" class="w-full validated_input" :value="old('local_appointed_female', $profile?->local_appointed_female)" required autocomplete="local_appointed_female" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('local_appointed_female')" />
+                                </div>
+                                <div class="w-full md:w-1/5 px-2 mt-1">
+                                    <x-input-label for="local_appointed_total" :value="__('detail.a_total')" />
+                                    <x-text-input type="text" id="local_appointed_total" class="w-full bg-gray-300 validated_input" :value="old('local_appointed_total', $profile?->local_labour_female + $profile?->local_labour_male)" disabled autocomplete="local_appointed_total" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('local_appointed_total')" />
                                 </div>
                                 <div class="w-full md:w-full px-2 mt-5">
                                     <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
-                                       {{__('detail.fd_labour')}}
+                                       {{__('detail.number_foreign')}}
                                     </h4>
                                 </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_director_male" :value="__('detail.male')" />
-                                    <x-text-input name="foreign_director_male" type="number" id="foreign_director_male" class="w-full validated_input" :value="old('name', $profile?->foreign_director_male)" required autocomplete="foreign_director_male" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_director_male')" />
+                                <div class="w-full md:w-1/5 px-2 mt-1">
+                                    <x-input-label for="proposal_foreign" :value="__('detail.proposal')" />
+                                    <x-text-input name="proposal_foreign" type="number" id="proposal_foreign" class="w-full validated_input" :value="old('name', $profile?->proposal_foreign)" required autocomplete="proposal_foreign" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('proposal_foreign')" />
                                 </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_director_female" :value="__('detail.female')" />
-                                    <x-text-input name="foreign_director_female" type="number" id="foreign_director_female" class="w-full validated_input" :value="old('foreign_director_female', $profile?->foreign_director_female)" required autocomplete="foreign_director_female" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_director_female')" />
+                                <div class="w-full md:w-1/5 px-2 mt-1">
+                                    <x-input-label for="foreign_increased" :value="__('detail.increase')" />
+                                    <x-text-input name="foreign_increased" type="number" id="foreign_increased" class="w-full validated_input" :value="old('foreign_increased', $profile?->foreign_increased)" required autocomplete="foreign_increased" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_increased')" />
                                 </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_director_total" :value="__('detail.total')" />
-                                    <x-text-input type="text" id="foreign_director_total" class="w-full bg-gray-300 validated_input" :value="old('foreign_director_total', $profile?->foreign_director_female + $profile?->foreign_director_male)" disabled autocomplete="foreign_director_total" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_director_total')" />
+                                <div class="w-full md:w-1/5 px-2 mt-1">
+                                    <x-input-label for="foreign_appointed_male" :value="__('detail.a_male')" />
+                                    <x-text-input name="foreign_appointed_male" type="number" id="foreign_appointed_male" class="w-full validated_input" :value="old('name', $profile?->foreign_appointed_male)" required autocomplete="foreign_appointed_male" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_appointed_male')" />
                                 </div>
-                                <div class="w-full md:w-full px-2 mt-5">
-                                    <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
-                                       {{__('detail.ft_labour')}}
-                                    </h4>
+                                <div class="w-full md:w-1/5 px-2 mt-1">
+                                    <x-input-label for="foreign_appointed_female" :value="__('detail.a_female')" />
+                                    <x-text-input name="foreign_appointed_female" type="number" id="foreign_appointed_female" class="w-full validated_input" :value="old('foreign_appointed_female', $profile?->foreign_appointed_female)" required autocomplete="foreign_appointed_female" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_appointed_female')" />
                                 </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_technician_male" :value="__('detail.male')" />
-                                    <x-text-input name="foreign_technician_male" type="number" id="foreign_technician_male" class="w-full validated_input" :value="old('name', $profile?->foreign_technician_male)" required autocomplete="foreign_technician_male" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_technician_male')" />
+                                <div class="w-full md:w-1/5 px-2 mt-1">
+                                    <x-input-label for="foreign_appointed_total" :value="__('detail.a_total')" />
+                                    <x-text-input type="text" id="foreign_appointed_total" class="w-full bg-gray-300 validated_input" :value="old('foreign_appointed_total', $profile?->foreign_director_female + $profile?->foreign_director_male)" disabled autocomplete="foreign_appointed_total" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_appointed_total')" />
                                 </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_technician_female" :value="__('detail.female')" />
-                                    <x-text-input name="foreign_technician_female" type="number" id="foreign_technician_female" class="w-full validated_input" :value="old('foreign_technician_female', $profile?->foreign_technician_female)" required autocomplete="foreign_technician_female" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_technician_female')" />
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_technician_total" :value="__('detail.total')" />
-                                    <x-text-input type="text" id="foreign_technician_total" class="w-full bg-gray-300 validated_input" :value="old('foreign_technician_total', $profile?->foreign_technician_female + $profile?->foreign_technician_male)" disabled autocomplete="foreign_technician_total" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_technician_total')" />
-                                </div>
-                                <div class="w-full md:w-full px-2 mt-5">
-                                    <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
-                                        {{__('detail.fde_labour')}}
-                                    </h4>
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_dependent_male" :value="__('detail.male')" />
-                                    <x-text-input name="foreign_dependent_male" type="number" id="foreign_dependent_male" class="w-full validated_input" :value="old('name', $profile?->foreign_dependent_male)" required autocomplete="foreign_dependent_male" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_dependent_male')" />
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_dependent_female" :value="__('detail.female')" />
-                                    <x-text-input name="foreign_dependent_female" type="number" id="foreign_dependent_female" class="w-full validated_input" :value="old('foreign_dependent_female', $profile?->foreign_dependent_female)" required autocomplete="foreign_dependent_female" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_dependent_female')" />
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_dependent_total" :value="__('detail.total')" />
-                                    <x-text-input type="text" id="foreign_dependent_total" class="w-full bg-gray-300 validated_input" :value="old('foreign_dependent_total', $profile?->foreign_dependent_female + $profile?->foreign_dependent_male)" disabled autocomplete="foreign_dependent_total" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_dependent_total')" />
-                                </div>
-                            </div> --}}
+                            </div>
                             <div class="flex mt-5">
                                 <x-primary-button>{{ __('buttons.save') }}</x-primary-button>
                             </div>

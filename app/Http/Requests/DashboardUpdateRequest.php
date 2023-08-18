@@ -36,7 +36,8 @@ class DashboardUpdateRequest extends FormRequest
             'contact_person_phone' => 'required',
             'contact_person_email' => 'required',
             'bank_account_number' => 'required',
-            'bank_name' => 'required'
+            'bank_name' => 'required',
+            'type_of_business' => 'required',
         ];
     }
 }

@@ -13,16 +13,26 @@ return new class extends Migration
     {
         Schema::create('appointed_labours', function (Blueprint $table) {
             $table->id();
-            $table->string('local_labour_male')->nullable();
-            $table->string('local_labour_female')->nullable();
-            $table->string('foreign_director_male')->nullable();
-            $table->string('foreign_director_female')->nullable();
-            $table->string('foreign_technician_male')->nullable();
-            $table->string('foreign_technician_female')->nullable();
-            $table->string('foreign_dependent_male')->nullable();
-            $table->string('foreign_dependent_female')->nullable();
+            $table->string('image')->nullable();
+            $table->string('honorific')->nullable();
+            $table->string('name')->nullable();
+            $table->string('rank')->nullable();
+            $table->text('qualification')->nullable();
+            $table->string('passport')->nullable();
+            $table->string('phone')->nullable();
+            $table->string('dateofbirth')->nullable();
+            $table->string('formc')->nullable();
+            $table->text('formcaddress')->nullable();
+            $table->text('permanent_address')->nullable();
+            $table->boolean('gender')->nullable();
+            $table->unsignedBigInteger('labourtype_id')->nullable();
+            $table->foreign('labourtype_id')->references('id')->on('labourtypes');
             $table->unsignedBigInteger('profile_id')->nullable();
             $table->foreign('profile_id')->references('id')->on('profiles');
+            $table->string('labour_card')->nullable();
+            $table->string('mic_approve_letter')->nullable();
+            $table->string('extract_form')->nullable();
+            $table->text('relation')->nullable();
             $table->timestamps();
         });
     }

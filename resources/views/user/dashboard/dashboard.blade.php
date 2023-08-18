@@ -137,6 +137,11 @@
                                     <x-text-input id="bank_name" name="bank_name" type="text" class="w-full validated_input" :value="old('bank_name', $profile?->bank_name)" required autofocus autocomplete="bank_name" />
                                     <x-input-error class="mt-2" :messages="$errors->get('bank_name')" />
                                 </div>
+                                <div id="type_of_business" class="w-full md:w-1/2 px-2 mt-2 ">
+                                    <x-input-label for="type_of_business" :value="__('companyprofile.business_detail')" />
+                                    <x-text-input id="type_of_business" name="type_of_business" type="text" class="w-full validated_input" :value="old('type_of_business', $profile?->type_of_business)" required autofocus autocomplete="type_of_business" />
+                                    <x-input-error class="mt-2" :messages="$errors->get('type_of_business')" />
+                                </div>
                             </div>
                             <div class="flex mt-5">
                                 <x-primary-button>{{ __('buttons.save') }}</x-primary-button>

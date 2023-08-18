@@ -29,6 +29,7 @@ class DatabaseSeeder extends Seeder
             LandtypeSeeder::class,
             CapitalTypeSeeder::class,
             StatusSeeder::class,
+            LabourTypeSeeder::class,
         ]);
     }
 }

@@ -56,24 +56,16 @@ $(document).ready(function(){
         }
     }).change();
 
-    // $('#local_labour_male, #local_labour_female, #foreign_director_male, #foreign_director_female, #foreign_technician_male, #foreign_technician_female, #foreign_dependent_male, #foreign_dependent_female').on('input', function() {
-    //     const l_male = parseInt($('#local_labour_male').val()) || 0;
-    //     const l_female = parseInt($('#local_labour_female').val()) || 0;
-    //     const f_dir_male = parseInt($('#foreign_director_male').val()) || 0;
-    //     const f_dir_female = parseInt($('#foreign_director_female').val()) || 0;
-    //     const f_t_male = parseInt($('#foreign_technician_male').val()) || 0;
-    //     const f_t_female = parseInt($('#foreign_technician_female').val()) || 0;
-    //     const f_de_male = parseInt($('#foreign_dependent_male').val()) || 0;
-    //     const f_de_female = parseInt($('#foreign_dependent_female').val()) || 0;
-    //     const l_sum = l_male + l_female;
-    //     const f_dir_sum = f_dir_male + f_dir_female;
-    //     const f_t_sum = f_t_male + f_t_female;
-    //     const f_de_sum = f_de_male + f_de_female;
-    //     $('#local_labour_total').val(l_sum);
-    //     $('#foreign_director_total').val(f_dir_sum);
-    //     $('#foreign_technician_total').val(f_t_sum);
-    //     $('#foreign_dependent_total').val(f_de_sum);
-    // });
+    $('#local_appointed_male, #local_appointed_female, #foreign_appointed_male, #foreign_appointed_female').on('input', function() {
+        const l_appoint_male = parseInt($('#local_appointed_male').val()) || 0;
+        const l_appoint_female = parseInt($('#local_appointed_female').val()) || 0;
+        const f_appoint_male = parseInt($('#foreign_appointed_male').val()) || 0;
+        const f_appoint_female = parseInt($('#foreign_appointed_female').val()) || 0;
+        const l_appoint_sum = l_appoint_male + l_appoint_female;
+        const f_appoint_sum = f_appoint_male + f_appoint_female;
+        $('#local_appointed_total').val(l_appoint_sum);
+        $('#foreign_appointed_total').val(f_appoint_sum);
+    }).trigger('input');
 
     //Employee List
     //alert

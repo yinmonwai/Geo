@@ -46,14 +46,14 @@ class DetailUpdateRequest extends FormRequest
             'commercial_company_name' => $profile->commercial_date ? 'required' : '',
             'commercial_country_id' => $profile->commercial_date ? 'required' : '',
             'currency_id' => $profile->commercial_date ? 'required' : '',
-            // 'local_labour_male' => 'required',
-            // 'local_labour_female' => 'required',
-            // 'foreign_director_male' => 'required',
-            // 'foreign_director_female' => 'required',
-            // 'foreign_technician_male' => 'required',
-            // 'foreign_technician_female' => 'required',
-            // 'foreign_dependent_male' => 'required',
-            // 'foreign_dependent_female' => 'required',
+            'proposal_local' => 'required',
+            'local_increased' => 'required',
+            'local_appointed_male' => 'required',
+            'local_appointed_female' => 'required',
+            'proposal_foreign' => 'required',
+            'foreign_increased' => 'required',
+            'foreign_appointed_male' => 'required',
+            'foreign_appointed_female' => 'required',
         ];
     }
 }

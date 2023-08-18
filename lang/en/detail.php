@@ -50,5 +50,13 @@
         'g_amend' => 'General Amend',
         'g_information' => 'Fill General Amend Information',
         'g_info' => 'Information',
+        'l_f_labours' => 'Local/Foreign Labours',
+        'number_local' => 'Numbers of Local Labours',
+        'number_foreign' => 'Numbers of Foreign Labours',
+        'proposal' => 'In Proposal',
+        'increase' => 'Increased',
+        'a_male' => 'Appointed (Male)',
+        'a_female' => 'Appointed (Female)',
+        'a_total' => 'Appointed (Total)',
     ]
 ?>

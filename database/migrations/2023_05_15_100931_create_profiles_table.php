@@ -21,6 +21,7 @@ return new class extends Migration
             $table->date('permit_date')->nullable();
             $table->double('local_invest')->nullable();
             $table->double('foreign_invest')->nullable();
+            $table->text('type_of_business')->nullable();
             $table->unsignedBigInteger('user_id');
             $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
             $table->unsignedBigInteger('permit_type_id')->nullable();
@@ -56,7 +57,6 @@ return new class extends Migration
             $table->string('insidecover')->nullable();
             $table->boolean('type')->default(false);
             $table->string('village')->nullable();
-
             //companydetail
             $table->text('environment_management_plan')->nullable();
             $table->boolean('environment_plan')->default(false);
@@ -82,14 +82,14 @@ return new class extends Migration
             $table->foreign('commercial_country_id')->references('id')->on('countries');
             $table->unsignedBigInteger('currency_id')->nullable();
             $table->foreign('currency_id')->references('id')->on('currencies');
-            // $table->string('local_labour_male')->nullable();
-            // $table->string('local_labour_female')->nullable();
-            // $table->string('foreign_director_male')->nullable();
-            // $table->string('foreign_director_female')->nullable();
-            // $table->string('foreign_technician_male')->nullable();
-            // $table->string('foreign_technician_female')->nullable();
-            // $table->string('foreign_dependent_male')->nullable();
-            // $table->string('foreign_dependent_female')->nullable();
+            $table->string('proposal_local')->nullable();
+            $table->string('local_increased')->nullable();
+            $table->string('local_appointed_male')->nullable();
+            $table->string('local_appointed_female')->nullable();
+            $table->string('proposal_foreign')->nullable();
+            $table->string('foreign_increased')->nullable();
+            $table->string('foreign_appointed_male')->nullable();
+            $table->string('foreign_appointed_female')->nullable();
             $table->string('contact_person_name')->nullable();
             $table->string('contact_person_email')->nullable();
             $table->string('contact_person_phone')->nullable();
