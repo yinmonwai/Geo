@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
             CapitalTypeSeeder::class,
             StatusSeeder::class,
             LabourTypeSeeder::class,
+            HonorificSeeder::class,
         ]);
     }
 }

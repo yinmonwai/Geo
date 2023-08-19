@@ -2,19 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AppointedLabourUpdateRequest;
 use App\Models\Status;
 use App\Models\Country;
 use App\Models\Profile;
 use App\Models\Currency;
-use App\Models\EmployeeList;
 use Illuminate\Http\Request;
 use App\Models\AppointedLabour;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Response;
 use App\Http\Requests\DetailUpdateRequest;
-use App\Http\Requests\EmployeeListUpdateRequest;
 use App\Http\Requests\GeneralAmendRequest;
 use App\Models\GeneralAmend;
+use App\Models\LabourType;
+use App\Models\Honorific;
 
 class CompanydetailController extends Controller
 {
@@ -24,16 +25,14 @@ class CompanydetailController extends Controller
         $status_states = Status::all();
         $currencies = Currency::all();
         $countries = Country::all();
-        $employees = EmployeeList::where('profile_id', $profile->id)
-        ->orderBy('status_id', 'asc')
-        ->orderBy('meeting_date', 'asc')
-        ->paginate(5);
+        $appointedlabours = AppointedLabour::where('profile_id', $profile->id)->paginate(5);
         $generalAmendData = GeneralAmend::where('profile_id', auth()->user()->profile->id)
         ->orderBy('status_id', 'asc')
         ->orderBy('meeting_date', 'asc')
         ->paginate(5);
-
-        return view('user.detail.detail', compact('profile', 'currencies', 'countries', 'status_states', 'employees', 'generalAmendData'));
+        $labourtypes = LabourType::all();
+        $honorifics = Honorific::all();
+        return view('user.detail.detail', compact('profile', 'currencies', 'countries', 'status_states', 'appointedlabours', 'generalAmendData', 'labourtypes', 'honorifics'));
     }
 
     public function update(DetailUpdateRequest $request)
@@ -116,67 +115,162 @@ class CompanydetailController extends Controller
         return back()->with('message', __('alerts.investdata_add_success'));
     }
 
-    //Employee List
-    public function employee_search(Request $request){
+    //AppointedLabour List
+    public function appointedlabour_search(Request $request){
         $searchItem = $request->item;
-        $employees = EmployeeList::query()
-        ->with('status')->where('profile_id', auth()->user()->profile->id)
-        ->where('e_local', 'LIKE', '%' . $searchItem . '%')
-        ->orwhere('el_condition', 'LIKE', '%' . $searchItem . '%')
-        ->orwhere('e_foreign', 'LIKE', '%' . $searchItem . '%')
-        ->orwhere('ef_condition', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
-        ->orWhereHas('status', function ($query) use ($searchItem) {
+        $genderSearch = null;
+            if ($searchItem === 'male') {
+                $genderSearch = 0;
+            } elseif ($searchItem === 'female') {
+                $genderSearch = 1;
+            }
+        $appointedlabours = AppointedLabour::query()
+        ->when($genderSearch !== null, function ($query) use ($genderSearch) {
+            $query->where('gender', $genderSearch);
+        })
+        ->orwhereHas('honorific', function ($query) use ($searchItem) {
             $query->where('name', 'LIKE', '%' . $searchItem . '%');
         })
-        ->orderBy('status_id', 'asc')
-        ->orderBy('meeting_date', 'asc')
+        ->orwhere('name', 'LIKE', '%' . $searchItem . '%')
+        ->orwhere('rank', 'LIKE', '%' . $searchItem . '%')
+        ->orwhere('qualification', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('passport', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('formcaddress', 'LIKE', '%' . $searchItem . '%')
+        ->orWhere('permanent_address', 'LIKE', '%' . $searchItem . '%')
         ->paginate(5);
-    return view('user.detail.employee_table', compact('employees'))->render();
+        return view('user.detail.appointedlabour_table', compact('appointedlabours'))->render();
     }
 
-    public function employee_create(EmployeeListUpdateRequest $request){
+    public function appointedlabour_create(AppointedLabourUpdateRequest $request){
         $validatedData = $request->validated();
-        $employee = EmployeeList::firstOrCreate($validatedData,[
+        $labourimage = null;
+        $labourformc = null;
+        $labourcard = null;
+        $labourextract_form = null;
+        $labour_mic_approve_letter = null;
+
+        if ($request->file('image')) {
+            $labourimage = Storage::disk('public')->put(('appointedlabour_image'), $request->file('image'));
+        }
+        if ($request->file('formc')) {
+            $labourformc = Storage::disk('public')->put(('appointedlabour_formc'), $request->file('formc'));
+        }
+        if ($request->file('labour_card')) {
+            $labourcard = Storage::disk('public')->put(('appointedlabour_labourcard'), $request->file('labour_card'));
+        }
+        if ($request->file('extract_form')) {
+            $labourextract_form = Storage::disk('public')->put(('appointedlabour_extract_form'), $request->file('extract_form'));
+        }
+        if ($request->file('mic_approve_letter')) {
+            $labour_mic_approve_letter = Storage::disk('public')->put(('appointedlabour_mic_approve_letter'), $request->file('mic_approve_letter'));
+        }
+        $appointedlabour = AppointedLabour::firstOrCreate(array_merge($validatedData, [
             'profile_id' => $request->user()->profile->id,
-            'el_condition' => $request->el_condition,
-            'ef_condition' => $request->ef_condition,
-            ]
-        );
-        return response()->json(['message' => __('alerts.employee_create_success'), 'employee' => $employee]);
-    }
-
-    public function employee_edit(EmployeeList $employee){
-        return $employee;
-    }
-
-    public function employee_update(EmployeeListUpdateRequest $request, EmployeeList $employee)
-    {
-        $employee->update(array_merge($request->validated(), [
-            'el_condition' => $request->el_condition,
-            'ef_condition' => $request->ef_condition,
+            'image' => $labourimage,
+            'formc' => $labourformc,
+            'labour_card' => $labourcard,
+            'extract_form' => $labourextract_form,
+            'mic_approve_letter' => $labour_mic_approve_letter,
         ]));
-        return Response::json(['message'=>__('alerts.employee_update_success'), 'employee'=>$employee]);
+        return response()->json(['message' => __('alerts.employee_create_success'), 'appointedlabour' => $appointedlabour]);
     }
 
-    public function employee_fetch(){
-        $employees = EmployeeList::where('profile_id', auth()->user()->profile->id)
-        ->with('status')
-        ->orderBy('status_id', 'asc')
-        ->orderBy('meeting_date', 'asc')
-        ->paginate(5);
-        return view('user.detail.employee_table', compact('employees'))->render();
+    public function appointedlabour_edit(AppointedLabour $appointedlabour){
+        return $appointedlabour;
     }
 
-    public function employee_destroy(EmployeeList $employee){
-        $employee->delete();
+    public function appointedlabour_update(AppointedLabourUpdateRequest $request, AppointedLabour $appointedlabour)
+    {
+        if ($request->file('image')) {
+            $labourimage = Storage::disk('public')->put(('appointedlabour_image'), $request->file('image'));
+            if($oldimage = $appointedlabour->image){
+                Storage::disk('public')->delete($oldimage);
+            }
+        } else {
+            $labourimage = $appointedlabour->image;
+        }
+
+        if ($request->file('formc')) {
+            $labourformc = Storage::disk('public')->put(('appointedlabour_formc'), $request->file('formc'));
+            if ($oldformc = $appointedlabour->formc) {
+                Storage::disk('public')->delete($oldformc);
+            }
+        } else {
+            $labourformc = $appointedlabour->formc;
+        }
+
+        if ($request->file('labour_card')) {
+            $labourcard = Storage::disk('public')->put(('appointedlabour_labourcard'), $request->file('labour_card'));
+            if ($oldlabourcard = $appointedlabour->labourcard) {
+                Storage::disk('public')->delete($oldlabourcard);
+            }
+        } else {
+            $labourcard = $appointedlabour->labour_card;
+        }
+
+        if ($request->file('extract_form')) {
+            $labourextract_form = Storage::disk('public')->put(('appointedlabour_extract_form'), $request->file('extract_form'));
+            if ($oldextract_form = $appointedlabour->extract_form) {
+                Storage::disk('public')->delete($oldextract_form);
+            }
+        } else {
+            $labourextract_form = $appointedlabour->extract_form;
+        }
+
+        if ($request->file('mic_approve_letter')) {
+            $labour_mic_approve_letter = Storage::disk('public')->put(('appointedlabour_mic_approve_letter'), $request->file('mic_approve_letter'));
+            if ($oldlabour_mic_approve_letter = $appointedlabour->mic_approve_letter) {
+                Storage::disk('public')->delete($oldlabour_mic_approve_letter);
+            }
+        } else {
+            $labour_mic_approve_letter = $appointedlabour->mic_approve_letter;
+        }
+
+        $appointedlabour->update(array_merge($request->validated(), [
+            'mic_approve_letter' => $request->mic_approve_letter,
+            'image' => $labourimage,
+            'formc' => $labourformc,
+            'labour_card' => $labourcard,
+            'extract_form' => $labourextract_form,
+            'mic_approve_letter' => $labour_mic_approve_letter,
+        ]));
+
+        return Response::json(['message'=>__('alerts.employee_update_success'), 'appointedlabour'=>$appointedlabour]);
+    }
+
+    public function appointedlabour_fetch(){
+        $appointedlabours = AppointedLabour::where('profile_id', auth()->user()->profile->id)->paginate(5);
+        return view('user.detail.appointedlabour_table', compact('appointedlabours'))->render();
+    }
+
+    public function appointedlabour_destroy(AppointedLabour $appointedlabour){
+        if ($appointedlabour->image) {
+            Storage::disk('public')->delete($appointedlabour->image);
+        }
+
+        if ($appointedlabour->formc) {
+            Storage::disk('public')->delete($appointedlabour->formc);
+        }
+
+        if ($appointedlabour->labour_card) {
+            Storage::disk('public')->delete($appointedlabour->labour_card);
+        }
+
+        if ($appointedlabour->extract_form) {
+            Storage::disk('public')->delete($appointedlabour->extract_form);
+        }
+
+        if ($appointedlabour->mic_approve_letter) {
+            Storage::disk('public')->delete($appointedlabour->mic_approve_letter);
+        }
+        $appointedlabour->delete();
         return response()->json(['message' => __('alerts.employee_delete_success')]);
     }
 
-    public function employee_paginate(){
-        $employees = EmployeeList::where('profile_id', auth()->user()->profile->id)->paginate(5);
-        return view('user.detail.employee_table', compact('employees'))->render();
+    public function appointedlabour_paginate(){
+        $appointedlabours = AppointedLabour::where('profile_id', auth()->user()->profile->id)->paginate(5);
+        return view('user.detail.appointedlabour_table', compact('appointedlabours'))->render();
     }
 
     // general amend create

@@ -13,4 +13,8 @@ class AppointedLabour extends Model
     public function profile(){
         return $this->hasOne(Profile::class, 'id', 'profile_id');
     }
+
+    public function honorific(){
+        return $this->hasOne(Honorific::class, 'id', 'honorific_id');
+    }
 }

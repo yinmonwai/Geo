@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('appointed_labours', function (Blueprint $table) {
             $table->id();
             $table->string('image')->nullable();
-            $table->string('honorific')->nullable();
+            $table->unsignedBigInteger('honorific_id')->nullable();
+            $table->foreign('honorific_id')->references('id')->on('honorifics');
             $table->string('name')->nullable();
             $table->string('rank')->nullable();
             $table->text('qualification')->nullable();
@@ -33,6 +34,8 @@ return new class extends Migration
             $table->string('mic_approve_letter')->nullable();
             $table->string('extract_form')->nullable();
             $table->text('relation')->nullable();
+            $table->date('meeting_date')->nullable();
+            $table->text('meeting_number')->nullable();
             $table->timestamps();
         });
     }

@@ -142,13 +142,13 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::post('/generalAmend/{generalAmend}', [CompanydetailController::class, 'generalAmendUpdate']);
     Route::post('/generalAmendDelete/{generalAmend}', [CompanydetailController::class, 'generalAmendDelete']);
         //employeelist
-    Route::get('/employee-paginate',[CompanydetailController::class, 'employee_paginate'])->name('employees.paginate');
-    Route::post('/employee-create',[CompanydetailController::class, 'employee_create']);
-    Route::get('/employee/{employee}',[CompanydetailController::class, 'employee_edit']);
-    Route::post('/employee-update/{employee}', [CompanydetailController::class, 'employee_update'])->name('employee.update');
-    Route::get('/fetch-employees',[CompanydetailController::class, 'employee_fetch']);
-    Route::delete('/employee-delete/{employee}',[CompanydetailController::class, 'employee_destroy'])->name('employee.destroy');
-    Route::get('/employee_search',[CompanydetailController::class, 'employee_search']);
+    Route::get('/appointedlabour-paginate',[CompanydetailController::class, 'appointedlabour_paginate'])->name('appointedlabours.paginate');
+    Route::post('/appointedlabour-create',[CompanydetailController::class, 'appointedlabour_create']);
+    Route::get('/appointedlabour/{appointedlabour}',[CompanydetailController::class, 'appointedlabour_edit']);
+    Route::post('/appointedlabour-update/{appointedlabour}', [CompanydetailController::class, 'appointedlabour_update'])->name('appointedlabour.update');
+    Route::get('/fetch-appointedlabours',[CompanydetailController::class, 'appointedlabour_fetch']);
+    Route::delete('/appointedlabour-delete/{appointedlabour}',[CompanydetailController::class, 'appointedlabour_destroy'])->name('appointedlabour.destroy');
+    Route::get('/appointedlabour_search',[CompanydetailController::class, 'appointedlabour_search']);
     //Capital
     Route::get('/contribution', [ContributionController::class, 'index'])->name('contribution');
     Route::post('/contribution', [ContributionController::class, 'store'])->name('contribution.store');

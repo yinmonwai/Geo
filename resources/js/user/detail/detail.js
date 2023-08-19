@@ -67,51 +67,56 @@ $(document).ready(function(){
         $('#foreign_appointed_total').val(f_appoint_sum);
     }).trigger('input');
 
-    //Employee List
+    //AppointedLabour List
     //alert
-    $('#employee-del-close').click(function () {
-        $('#employee-del-msg').slideUp(400);
+    $('#appointedlabour-del-close').click(function () {
+        $('#appointedlabour-del-msg').slideUp(400);
     });
     //search
-    $(document).on('click', '#employeeSearch', function (e) {
+    $(document).on('click', '#appointedlabourSearch', function (e) {
         e.preventDefault();
-        let data = $('#employeeInput').val();
+        let data = $('#appointedlabourInput').val();
         $.ajax({
             method: 'GET',
-            url: '/employee_search',
+            url: '/appointedlabour_search',
             data: {'item': data},
             success:function(res){
-                $('.employee_table_data').html(res);
+                $('.appointedlabour_table_data').html(res);
             }
         })
     });
 
     //modal close
-    $('#employee_close, #employee-close-btn').on('click', function () {
-        $('#employee-modal').hide();
-        $('.employee_form')[0].reset();
-        $('#employee_id').val('');
-        $('#employee_message, #employee_error').html('');
+    $('#appointedlabour_close, #appointedlabour-close-btn').on('click', function () {
+        $('#appointedlabour-modal').hide();
+        $('.appointedlabour_form')[0].reset();
+        $('#appointedlabour_id').val('');
+        $('#appointedlabour_message, #appointedlabour_error').html('');
+        $('#formc_attach, #labour_card_attach, #mic_approve_letter_attach, #extract_form_attach').hide();
     });
 
     // add
-    $(document).on('click', '#employee_add', function () {
-        $('#employee_save').removeClass('hidden');
-        $('#employee_update').addClass('hidden');
-        $('#employee_status_id').change();
-        $('#employee-modal').show();
+    $(document).on('click', '#appointedlabour_add', function () {
+        $('.labour_image').prop('src', '');
+        $('#appointedlabour_save').removeClass('hidden');
+        $('#appointedlabour_update').addClass('hidden');
+        $('#appointedlabour_labourtype_id').change();
+        $('#appointedlabour-modal').show();
+        $('#formc_attach, #labour_card_attach, #mic_approve_letter_attach, #extract_form_attach').hide();
     });
-    $('#employee_save').on('click', function () {
-        var form = document.getElementById('employee_form_id');
+
+    $('#appointedlabour_save').on('click', function () {
+        var form = document.getElementById('appointedlabour_form_id');
         var formData = new FormData(form);
         $.ajax({
             method: 'POST',
-            url: '/employee-create',
+            url: '/appointedlabour-create',
             data: formData,
             processData: false,
             contentType: false,
             success: function (response) {
-                $('#employee_message').html(`
+                $('.labour_image').prop('src', '');
+                $('#appointedlabour_message').html(`
                 <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
                     <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
                     <span class="sr-only">Info</span>
@@ -120,15 +125,15 @@ $(document).ready(function(){
                     </div>
                 </div>
                 `);
-                $('#employee_error').html('');
-                $('.employee_form')[0].reset();
-                employeeRender();
+                $('#appointedlabour_error').html('');
+                $('.appointedlabour_form')[0].reset();
+                appointedlabourRender();
             },
             error: function (jqXHR, textStatus, errorThrown) {
                 if (jqXHR.status == 422) {
                     var errorResponse = JSON.parse(jqXHR.responseText);
-                    $('#employee_message').html('');
-                    $('#employee_error').html(`
+                    $('#appointedlabour_message').html('');
+                    $('#appointedlabour_error').html(`
                         <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
                             <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
                             <span class="sr-only">Info</span>
@@ -146,49 +151,81 @@ $(document).ready(function(){
     });
 
     //edit
-    $(document).on('click', '.employee_edit', function () {
-        $('#employee_update').removeClass('hidden');
-        $('#employee_save').addClass('hidden');
-        var employee_id = $(this).val();
+    $(document).on('click', '.appointedlabour_edit', function () {
+        $('#appointedlabour_update').removeClass('hidden');
+        $('#appointedlabour_save').addClass('hidden');
+        var appointedlabour_id = $(this).val();
         $.ajax({
             method: 'GET',
-            url: '/employee/' + employee_id,
+            url: '/appointedlabour/' + appointedlabour_id,
             success: function (res) {
-                $('#employee_id').val(res.id);
-                $('#employee_status_id').val(res.status_id);
-                $('#employee_local').val(res.e_local);
-                $('#employee_foreign').val(res.e_foreign);
-                $('#employee_local_condition').val(res.el_condition);
-                $('#employee_foreign_condition').val(res.ef_condition);
-                $('#employee_meeting_no').val(res.meeting_number);
-                $('#employee_meeting_date').val(res.meeting_date);
-                $('#employee_update').val(res.id);
-                $('#employee-modal').show();
-                if (res.status_id == 1) {
-                    $('#employee_local_div').hide();
-                    $('#employee_foreign_div').hide();
-                    $('#employee_local_condition').val('');
-                    $('#employee_foreign_condition').val('');
+                console.log(res.image);
+                $('.labour_image').prop('src', 'storage/' + res.image);
+                $('#appointedlabour_id').val(res.id);
+                $('#appointedlabour_labourtype_id').val(res.labourtype_id).trigger('change');
+                $('#appointedlabour_honorific_id').val(res.honorific_id);
+                $('#appointedlabour_name').val(res.name);
+                $('#appointedlabour_rank').val(res.rank);
+                $('#appointedlabour_qualification').val(res.qualification);
+                $('#appointedlabour_passport').val(res.passport);
+                $('#appointedlabour_phone').val(res.phone);
+                $('#appointedlabour_dateofbirth').val(res.dateofbirth);
+                $('#appointedlabour_formcaddress').val(res.formcaddress);
+                $('#appointedlabour_permanent_address').val(res.permanent_address);
+                $('#appointedlabour_relation').val(res.relation);
+                $('#appointedlabour_meeting_number').val(res.meeting_number);
+                $('#appointedlabour_meeting_date').val(res.meeting_date);
+                $('#appointedlabour_gender').val(res.gender);
+                $('#appointedlabour_update').val(res.id);
+
+                if (res.formc) {
+                    $('#formc_attach').prop('href', 'storage/' + res.formc);
+                    $('#formc_attach').show();
+                } else {
+                    $('#formc_attach').prop('href', '');
+                    $('#formc_attach').hide();
                 }
-                else {
-                    $('#employee_local_div').show();
-                    $('#employee_foreign_div').show();
+
+                if (res.labour_card) {
+                    $('#labour_card_attach').prop('href', 'storage/' + res.labour_card);
+                    $('#labour_card_attach').show();
+                } else {
+                    $('#labour_card_attach').prop('href', '');
+                    $('#labour_card_attach').hide();
                 }
+
+                if (res.mic_approve_letter) {
+                    $('#mic_approve_letter_attach').prop('href', 'storage/' + res.mic_approve_letter);
+                    $('#mic_approve_letter_attach').show();
+                } else {
+                    $('#mic_approve_letter_attach').prop('href', '');
+                    $('#mic_approve_letter_attach').hide();
+                }
+
+                if (res.extract_form) {
+                    $('#extract_form_attach').prop('href', 'storage/' + res.extract_form);
+                    $('#extract_form_attach').show();
+                } else {
+                    $('#extract_form_attach').prop('href', '');
+                    $('#extract_form_attach').hide();
+                }
+
+                $('#appointedlabour-modal').show();
             }
         })
     });
-    $('#employee_update').on('click', function () {
-        var employee_id = $(this).val();
-        var form = document.getElementById('employee_form_id');
+    $('#appointedlabour_update').on('click', function () {
+        var appointedlabour_id = $(this).val();
+        var form = document.getElementById('appointedlabour_form_id');
         var formData = new FormData(form);
         $.ajax({
             method: 'POST',
-            url: '/employee-update/' + employee_id,
+            url: '/appointedlabour-update/' + appointedlabour_id,
             data: formData,
             processData: false,
             contentType: false,
             success: function (response) {
-                $('#employee_message').html(`
+                $('#appointedlabour_message').html(`
                 <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
                     <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
                     <span class="sr-only">Info</span>
@@ -197,22 +234,30 @@ $(document).ready(function(){
                     </div>
                 </div>
                 `);
-                $('#employee_error').html('');
-                $('#employee_status_id').val(response.employee.status_id);
-                $('#employee_local').val(response.employee.e_local);
-                $('#employee_foreign').val(response.employee.e_foreign);
-                $('#employee_local_condition').val(response.employee.el_condition);
-                $('#employee_foreign_condition').val(response.employee.ef_condition);
-                $('#employee_meeting_no').val(response.employee.meeting_number);
-                $('#employee_meeting_date').val(response.employee.meeting_date);
-                employeeRender();
+                $('#appointedlabour_error').html('');
+                $('.labour_image').prop('src', 'storage/' + response.appointedlabour.image);
+                $('#appointedlabour_labourtype_id').val(response.appointedlabour.labourtype_id).trigger('change');
+                $('#appointedlabour_honorific_id').val(response.appointedlabour.honorific_id);
+                $('#appointedlabour_name').val(response.appointedlabour.name);
+                $('#appointedlabour_rank').val(response.appointedlabour.rank);
+                $('#appointedlabour_qualification').val(response.appointedlabour.qualification);
+                $('#appointedlabour_passport').val(response.appointedlabour.passport);
+                $('#appointedlabour_phone').val(response.appointedlabour.phone);
+                $('#appointedlabour_dateofbirth').val(response.appointedlabour.dateofbirth);
+                $('#appointedlabour_formcaddress').val(response.appointedlabour.formcaddress);
+                $('#appointedlabour_permanent_address').val(response.appointedlabour.permanent_address);
+                $('#appointedlabour_relation').val(response.appointedlabour.relation);
+                $('#appointedlabour_meeting_number').val(response.appointedlabour.meeting_number);
+                $('#appointedlabour_meeting_date').val(response.appointedlabour.meeting_date);
+                $('#appointedlabour_gender').val(response.appointedlabour.gender);
+                appointedlabourRender();
             },
             error: function (jqXHR, textStatus, errorThrown) {
                 if (jqXHR.status == 422) {
                     var errorResponse = JSON.parse(jqXHR.responseText);
                     console.log(errorResponse.message);
-                    $('#employee_message').html('');
-                    $('#employee_error').html(`
+                    $('#appointedlabour_message').html('');
+                    $('#appointedlabour_error').html(`
                         <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
                             <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
                             <span class="sr-only">Info</span>
@@ -228,65 +273,86 @@ $(document).ready(function(){
             }
         });
     });
-    function employeeRender() {
+    function appointedlabourRender() {
         $.ajax({
             method: 'GET',
-            url: '/fetch-employees',
+            url: '/fetch-appointedlabours',
             success: function (res) {
-                $('.employee_table_data').html(res);
+                $('.appointedlabour_table_data').html(res);
             }
         });
     };
     //delete
-    $(document).on('click', '#employee_delete', function (e) {
+    $(document).on('click', '#appointedlabour_delete', function (e) {
         const b_id = $(this).val();
         e.preventDefault()
-        $('#employee_reject_modal').show();
-        $('#employee_yes').val(b_id);
+        $('#appointedlabour_reject_modal').show();
+        $('#appointedlabour_yes').val(b_id);
     });
-    $('#employee_yes').click(function () {
+    $('#appointedlabour_yes').click(function () {
         const delete_id = $(this).val();
         $.ajax({
             method: 'DELETE',
-            url: '/employee-delete/' + delete_id,
+            url: '/appointedlabour-delete/' + delete_id,
             success: function (res) {
-                $('#employee-del-msg').show();
-                $('.employee_del_alert').html(res.message);
-                $('#employee_reject_modal').hide();
-                employeeRender();
+                $('#appointedlabour-del-msg').show();
+                $('.appointedlabour_del_alert').html(res.message);
+                $('#appointedlabour_reject_modal').hide();
+                appointedlabourRender();
             }
         });
     });
 
-    $('#employee_no, #employee_noIcon').click(function () {
-        $('#employee_reject_modal').hide();
+    $('#appointedlabour_no, #appointedlabour_noIcon').click(function () {
+        $('#appointedlabour_reject_modal').hide();
     });
     // pagination
-    $(document).on('click', '.employee_pagination a', function (e) {
+    $(document).on('click', '.appointedlabour_pagination a', function (e) {
         e.preventDefault();
-        let employeepage = $(this).attr('href').split('page=')[1]
-        employee_record(employeepage)
+        let appointedlabourpage = $(this).attr('href').split('page=')[1]
+        appointedlabour_record(appointedlabourpage)
     });
 
-    function employee_record(employeepage) {
+    function appointedlabour_record(appointedlabourpage) {
         $.ajax({
-            url: "/employee-paginate?page=" + employeepage,
+            url: "/appointedlabour-paginate?page=" + appointedlabourpage,
             success: function (res) {
-                $('.employee_table_data').html(res);
+                $('.appointedlabour_table_data').html(res);
             }
         });
     }
-    $(document).on('change', '#employee_status_id', function(e){
-        let status = $(this).val();
-        if (status == 1 || status == '') {employee_id
-            $('#employee_local_div').hide();
-            $('#employee_foreign_div').hide();
-            $('#employee_local_condition').val('');
-            $('#employee_foreign_condition').val('');
+
+    $('#appointedlabour_labourtype_id').on('change', function(){
+        let labourtype = $(this).val();
+        if (labourtype == 1) {
+            $('.foreigntech_only').show();
+            $('.director_only').hide();
+            $('.dependent_only').hide();
+            $('#extract_form, #appointedlabour_meeting_number, #appointedlabour_meeting_date, #appointedlabour_relation').val('');
+        } else if (labourtype == 2) {
+            $('.foreigntech_only').hide();
+            $('.director_only').show();
+            $('.dependent_only').hide();
+            $('#labour_card, #mic_approve_letter, #appointedlabour_relation').val('');
+        } else if (labourtype == 3) {
+            $('.foreigntech_only').hide();
+            $('.director_only').hide();
+            $('.dependent_only').show();
+            $('#extract_form, #appointedlabour_meeting_number, #appointedlabour_meeting_date, #labour_card, #mic_approve_letter').val('');
         } else {
-            $('#employee_local_div').show();
-            $('#employee_foreign_div').show();
+            $('.foreigntech_only').hide();
+            $('.director_only').hide();
+            $('.dependent_only').hide();
+            $('#extract_form, #appointedlabour_meeting_number, #appointedlabour_meeting_date, #labour_card, #mic_approve_letter, #appointedlabour_relation').val('');
         }
+    }).trigger('change');
+
+    $('#image').on('change', function(e){
+        var file = e.target.files[0];
+        var preview = $('.labour_image');
+        var url = URL.createObjectURL(file);
+        preview.removeClass('opacity-0');
+        preview.prop('src', url);
     });
 
     $("#construct_BBC").change(function (e) {
