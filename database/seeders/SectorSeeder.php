@@ -17,6 +17,8 @@ class SectorSeeder extends Seeder
     public function run(): void
     {
         Schema::disableForeignKeyConstraints();
+        $existingIcons = Storage::disk('public')->files('icons');
+        Storage::disk('public')->delete($existingIcons);
         Sector::truncate();
         Schema::enableForeignKeyConstraints();
         Sector::create([

@@ -76,7 +76,7 @@ var factoryGroup = L.geoJSON({
                 fillOpacity: 0.1
             }
         });
-        feature.properties.searchFactories = feature.properties.company_name + ', ' + feature.properties.sector + ', ' + feature.properties.type + ', ' + feature.properties.company_reg_no;
+        feature.properties.searchFactories = feature.properties.company_name + ', ' + feature.properties.sector  + ', ' + feature.properties.company_reg_no;
     }
 });
 map.addLayer(factoryGroup);
@@ -123,7 +123,7 @@ factoryGroup
                 <div class="container content">
                     <h3 class="uppercase font-arial mb-2 mt-2 font-semibold text-blue-600 text-lg">${e.layer.feature.properties.company_name}</h3>
                     <p1 class= "font-arial mb-1 font-semibold text-gray-900 text-sm">${e.layer.feature.properties.sector} Sector</p1>
-                    <p2 class= "font-arial font-semibold text-gray-900 text-sm">${e.layer.feature.properties.type} Investment</p2>
+                    <p2 class= "font-arial font-semibold text-gray-900 text-sm">${e.layer.feature.properties.form_of_invest}</p2>
                     <table class="table-auto border-separate mt-3">
                         <tr>
                             <td class="px-4 py-2 border-r-2">
@@ -131,7 +131,7 @@ factoryGroup
                                     <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/>
                                 </svg>
                             </td>
-                            <td class="font-arial font-medium text-gray-900 text-sm px-4 py-2">${e.layer.feature.properties.investor_phone}</td>
+                            <td class="font-arial font-medium text-gray-900 text-sm px-4 py-2">${e.layer.feature.properties.contact_phone}</td>
                         </tr>
                         <tr>
                             <td class="px-4 py-2 border-r-2">
@@ -139,7 +139,7 @@ factoryGroup
                                     <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"/>
                                 </svg>
                             </td>
-                            <td class="font-arial font-medium text-gray-900 text-sm px-4 py-2">${e.layer.feature.properties.investor_email}</td>
+                            <td class="font-arial font-medium text-gray-900 text-sm px-4 py-2">${e.layer.feature.properties.contact_email}</td>
                         </tr>
                         <tr>
                             <td class="px-4 py-2 border-r-2">
@@ -538,7 +538,7 @@ function backEventHandler() {
         specificMarker += `
             <div>
                 <div style="flex-direction: row; display:flex; align-items:center; margin:10px; background-color:white;">
-                    <button value="${filteredMarkers[i].feature.properties.id}" type="button" class="w-full font-arial bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-3 mx-2 rounded specificDetail">${filteredMarkers[i].feature.properties.company_name}, ${filteredMarkers[i].feature.properties.sector}, ${filteredMarkers[i].feature.properties.type}</button>
+                    <button value="${filteredMarkers[i].feature.properties.id}" type="button" class="w-full font-arial bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-3 mx-2 rounded specificDetail">${filteredMarkers[i].feature.properties.company_name}, ${filteredMarkers[i].feature.properties.sector}, ${filteredMarkers[i].feature.properties.form_of_invest}</button>
                 </div>
             </div>`
     }
@@ -559,7 +559,7 @@ $(document).on('click', '.specificDetail', function () {
                 <div class="container content">
                     <h3 class="uppercase font-arial mb-2 mt-2 font-semibold text-blue-600 text-xl">${matchedMarker.feature.properties.company_name}</h3>
                     <p1 class= "font-arial mb-1 font-semibold text-gray-900 text-sm">${matchedMarker.feature.properties.sector} Sector</p1>
-                    <p2 class= "font-arial font-semibold text-gray-900 text-sm">${matchedMarker.feature.properties.type} Investment</p2>
+                    <p2 class= "font-arial font-semibold text-gray-900 text-sm">${matchedMarker.feature.properties.form_of_invest} Investment</p2>
                     <table class="table-auto border-separate mt-3">
                         <tr>
                             <td class="px-4 py-2 border-r-2">
@@ -567,7 +567,7 @@ $(document).on('click', '.specificDetail', function () {
                                     <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/>
                                 </svg>
                             </td>
-                            <td class="font-arial font-medium text-gray-900 text-sm px-4 py-2">${matchedMarker.feature.properties.investor_phone}</td>
+                            <td class="font-arial font-medium text-gray-900 text-sm px-4 py-2">${matchedMarker.feature.properties.contact_phone}</td>
                         </tr>
                         <tr>
                             <td class="px-4 py-2 border-r-2">
@@ -575,7 +575,7 @@ $(document).on('click', '.specificDetail', function () {
                                     <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"/>
                                 </svg>
                             </td>
-                            <td class="font-arial font-medium text-gray-900 text-sm px-4 py-2">${matchedMarker.feature.properties.investor_email}</td>
+                            <td class="font-arial font-medium text-gray-900 text-sm px-4 py-2">${matchedMarker.feature.properties.contact_email}</td>
                         </tr>
                         <tr>
                             <td class="px-4 py-2 border-r-2">
@@ -787,13 +787,7 @@ $(".searchBtn").click(function () {
             const features = res.map(function (profile) {
                 var coordinates = profile.geolocation;
                 var sectorName = profile.sector.name;
-                var type;
-                if (profile.type == 0) {
-                    type = 'Local';
-                } else {
-                    type = 'Foreign';
-                }
-                var selectedSize1
+                var selectedSize1;
                 $('input[name="size"]').on('change', function() {
                     selectedSize1 = $('input[name="size"]:checked').val();
                 }).trigger('change');
@@ -806,46 +800,38 @@ $(".searchBtn").click(function () {
                     "type": "Feature",
                     "properties": {
                         "id": profile.id,
-                        "company_name": profile.company_name,
-                        "company_reg_no": profile.company_reg_no,
-                        'company_reg_date': profile.company_reg_date,
-                        'commercial_date': profile.commercial_date,
-                        'permit_no': profile.permit_no,
-                        'permit_date': profile.permit_date,
-                        'permit_type': profile.permit_type.name,
-                        'formOfInvest': profile.form_of_invest_id,
-                        'form_of_invest': profile.form_of_invest.name,
-                        'investor_name': profile.investor_name,
-                        'investor_phone': profile.investor_phone,
-                        'investor_email': profile.investor_email,
-                        "businesstype": profile.businesstype_detail,
-                        "sector": sectorName,
-                        "icon": sectorIcon,
-                        "icon_url": profile.sector.icon,
-                        'country': profile.country.name,
-                        'region': profile.region.name,
-                        'district': profile.districts.name,
-                        'township': profile.townships.name,
-                        "TS": profile.townships.id,
-                        "DT": profile.districts.id,
-                        "RG": profile.region_id,
-                        "zone": profile.businesszone.name,
-                        'land_area': profile.land_area,
-                        'land_plot_no': profile.land_plot_no,
-                        'land_measure_no': profile.land_measure_no,
-                        'street_no': profile.street_no,
-                        'street_name': profile.street_name,
-                        'land_type': profile.landtype.name,
-                        "type": type,
-                        'local_labour_male': profile.local_labour_male,
-                        'local_labour_female': profile.local_labour_female,
-                        'foreign_director_male': profile.foreign_director_male,
-                        'foreign_director_female': profile.foreign_director_female,
-                        'foreign_technician_male': profile.foreign_technician_male,
-                        'foreign_technician_female': profile.foreign_technician_female,
-                        'foreign_dependent_male': profile.foreign_dependent_male,
-                        'foreign_dependent_female': profile.foreign_dependent_female,
-                        "image": '/storage/' + profile.cover,
+                        "company_name": profile.company_name ? profile.company_name : '' ,
+                        "company_reg_no": profile.company_reg_no ? profile.company_reg_no : '' ,
+                        'company_reg_date': profile.company_reg_date ? profile.company_reg_date : '' ,
+                        'commercial_date': profile.commercial_date ? profile.commercial_date : '' ,
+                        'permit_no': profile.permit_no ? profile.permit_no : '' ,
+                        'permit_date': profile.permit_date ? profile.permit_date : '' ,
+                        'permit_type': profile.permit_type ? profile.permit_type.name : '' ,
+                        'formOfInvest': profile.form_of_invest_id ? profile.form_of_invest_id : '' ,
+                        'form_of_invest': profile.form_of_invest ? profile.form_of_invest.name : '' ,
+                        'investor_name': profile.investor_name ? profile.investor_name : '' ,
+                        'contact_name' : profile.contact_person_name ? profile.contact_person_name : '' ,
+                        'contact_email' : profile.contact_person_email ? profile.contact_person_email : '' ,
+                        'contact_phone' : profile.contact_person_phone ? profile.contact_person_phone : '' ,
+                        "businesstype": profile.type_of_business ? profile.type_of_business : '' ,
+                        "sector": sectorName ? sectorName : '',
+                        "icon": sectorIcon ? sectorIcon : '',
+                        "icon_url": profile.sector ? profile.sector.icon : '' ,
+                        'country': profile.country ? profile.country.name : '' ,
+                        'region': profile.region ? profile.region.name : '' ,
+                        'district': profile.districts ? profile.districts.name : '',
+                        'township': profile.townships ? profile.townships.name : '',
+                        "TS": profile.townships ? profile.townships.id : '',
+                        "DT": profile.districts ? profile.districts.id : '',
+                        "RG": profile.region_id ? profile.region_id : '' ,
+                        "zone": profile.businesszone ? profile.businesszone.name : '',
+                        'land_area': profile.land_area ? profile.land_area : '',
+                        'land_plot_no': profile.land_plot_no ? profile.land_plot_no : '',
+                        'land_measure_no': profile.land_measure_no ? profile.land_measure_no : '',
+                        'street_no': profile.street_no ? profile.street_no : '',
+                        'street_name': profile.street_name ? profile.street_name : '',
+                        'land_type': profile.landtype ? profile.landtype.name : '',
+                        "image": profile.cover ? '/storage/' + profile.cover : '',
                     },
                     "geometry": {
                         "type": "Point",
@@ -857,6 +843,7 @@ $(".searchBtn").click(function () {
                 "type": "FeatureCollection",
                 features
             }
+            console.log(geojson);
             $('#area_checkbox').change();
             factoryGroup.clearLayers();
             clustermarkers.clearLayers();
@@ -971,8 +958,9 @@ $(document).on('click', '.show_all_details', function(e) {
         $('#map_permit_type').val(detail_factory.feature.properties.permit_type);
         $('#map_form_of_invest').val(detail_factory.feature.properties.form_of_invest);
         $('#map_investor_name').val(detail_factory.feature.properties.investor_name);
-        $('#map_investor_phone').val(detail_factory.feature.properties.investor_phone);
-        $('#map_investor_email').val(detail_factory.feature.properties.investor_email);
+        $('#map_contact_name').val(detail_factory.feature.properties.contact_name);
+        $('#map_contact_phone').val(detail_factory.feature.properties.contact_phone);
+        $('#map_contact_email').val(detail_factory.feature.properties.contact_email);
         $('#map_businesstype').val(detail_factory.feature.properties.businesstype);
         $('#map_sector').val(detail_factory.feature.properties.sector);
         $('#map_region').val(detail_factory.feature.properties.region);

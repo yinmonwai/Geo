@@ -55,7 +55,6 @@ return new class extends Migration
             $table->string('cover')->nullable();
             $table->string('frontcover')->nullable();
             $table->string('insidecover')->nullable();
-            $table->boolean('type')->default(false);
             $table->string('village')->nullable();
             //companydetail
             $table->text('environment_management_plan')->nullable();

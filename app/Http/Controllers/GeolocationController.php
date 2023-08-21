@@ -14,7 +14,7 @@ use App\Models\Sector;
 use App\Models\Status;
 use App\Models\Landtype;
 use App\Models\Township;
-use App\Models\Userdata;
+// use App\Models\Userdata;
 use App\Models\PlaceOfInvestment;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -64,8 +64,15 @@ class GeolocationController extends Controller
         }
         //for geolocation lat lng
         $geolocationvalue = $request->geolocation;
-        $geolocationArray = explode(',', $geolocationvalue);
-        $geolocation = array_map('floatval', $geolocationArray);
+
+        // Check if the geolocation value is in the correct format
+        if (preg_match('/^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/', $geolocationvalue)) {
+            $geolocationArray = explode(',', $geolocationvalue);
+            $geolocation = array_map('floatval', $geolocationArray);
+        } else {
+            $geolocation = null; // Set to null if the format is incorrect
+        }
+
         //for preview cover, front view and inside view
         if ($request->file('cover')) {
             $coverpath = Storage::disk('public')->put(('covers'), $request->file('cover'));
@@ -102,16 +109,16 @@ class GeolocationController extends Controller
         ]));
 
         //for Userdata table
-        $userdata = Userdata::where('user_id', auth()->id())->first();
-        if($userdata){
-            $userdata->update([
-                'land_area' => $request->land_area,
-                'country_id' => $request->country_id,
-                'sector_id' => $request->sector_id,
-                'geolocation' => $geolocation,
-                'type' => $request->type,
-            ]);
-        }
+        // $userdata = Userdata::where('user_id', auth()->id())->first();
+        // if($userdata){
+        //     $userdata->update([
+        //         'land_area' => $request->land_area,
+        //         'country_id' => $request->country_id,
+        //         'sector_id' => $request->sector_id,
+        //         'geolocation' => $geolocation,
+        //         // 'type' => $request->type,
+        //     ]);
+        // }
         return redirect()->route('geolocation')->with('message', __('alerts.info_add_success'));
     }
 

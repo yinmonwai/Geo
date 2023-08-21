@@ -117,12 +117,20 @@
                                         <x-input-error class="mt-1" :messages="$errors->get('country_id')" />
                                     </div>
                                     <div class="w-full md:w-1/2">
-                                        <x-input-label for="type" :value="__('investorlocation.i_type')" />
-                                        <select name="type" id="type" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
-                                            <option value="0" @if($profile->type == 0) selected @endif>Local</option>
-                                            <option value="1" @if($profile->type == 1) selected @endif>Foreign</option>
+                                        <x-input-label for="landtype_id" :value="__('investorlocation.l_type')" />
+                                        <select id="landtype_id" name="landtype_id" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
+                                            <option value="" @if (!$profile->landtype_id) selected @endif>Select an Option</option>
+                                            @foreach ($landtypes as $landtype)
+                                                <option value="{{$landtype->id}}" @if ($profile->landtype_id == $landtype->id) selected @endif>{{$landtype->name}}</option>
+                                            @endforeach
+                                            <option value="" class="otherlandtype">Other</option>
                                         </select>
-                                        <x-input-error class="mt-1" :messages="$errors->get('type')" />
+                                        <x-input-error class="mt-1" :messages="$errors->get('landtype_id')" />
+                                    </div>
+                                    <div class="w-full md:w-1/2 hidden" id="otherLandType">
+                                        <x-input-label for="other_land_type" :value="__('investorlocation.other_l_type')" />
+                                        <x-text-input type="text" class="mt-1 other_land_type validated_input" name="other_land_type" id="default_size" autofocus autocomplete="other_land_type" />
+                                        <x-input-error class="mt-1" :messages="$errors->get('other_land_type')" />
                                     </div>
                                 </div>
                                 <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
@@ -231,24 +239,6 @@
                                             <option value="1"  @if ($profile->land_lease_contract_register == 1) selected @endif>Yes</option>
                                         </select>
                                         <x-input-error class="mt-1" :messages="$errors->get('land_lease_contract_register')" />
-                                    </div>
-                                </div>
-                                <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
-                                    <div class="w-full md:w-1/2">
-                                        <x-input-label for="landtype_id" :value="__('investorlocation.l_type')" />
-                                        <select id="landtype_id" name="landtype_id" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
-                                            <option value="" @if (!$profile->landtype_id) selected @endif>Select an Option</option>
-                                            @foreach ($landtypes as $landtype)
-                                                <option value="{{$landtype->id}}" @if ($profile->landtype_id == $landtype->id) selected @endif>{{$landtype->name}}</option>
-                                            @endforeach
-                                            <option value="" class="otherlandtype">Other</option>
-                                        </select>
-                                        <x-input-error class="mt-1" :messages="$errors->get('landtype_id')" />
-                                    </div>
-                                    <div class="w-full md:w-1/2 hidden" id="otherLandType">
-                                        <x-input-label for="other_land_type" :value="__('investorlocation.other_l_type')" />
-                                        <x-text-input type="text" class="mt-1 other_land_type validated_input" name="other_land_type" id="default_size" autofocus autocomplete="other_land_type" />
-                                        <x-input-error class="mt-1" :messages="$errors->get('other_land_type')" />
                                     </div>
                                 </div>
                                 <div class="flex mt-5">

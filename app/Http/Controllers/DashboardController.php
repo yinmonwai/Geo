@@ -6,7 +6,7 @@ use App\Models\Status;
 use App\Models\Profile;
 use App\Http\Requests\InvestorInfoUpdateRequest;
 use App\Http\Requests\HRManagerUpdateRequest;
-use App\Models\Userdata;
+// use App\Models\Userdata;
 use App\Models\PermitType;
 use App\Models\CompanyName;
 use App\Models\InvestorInformation;
@@ -74,21 +74,21 @@ class DashboardController extends Controller
     public function update(DashboardUpdateRequest $request)
     {
         $validatedData = $request->validated();
-        $userdata = Userdata::where('user_id', auth()->id())->first();
-        if($userdata){
-            $userdata->update([
-                'investor_name' => $request->investor_name,
-                'company_name' => $request->company_name,
-                'company_reg_no' => $request->company_reg_no,
-                'permit_no' => $request->permit_no,
-                'permit_date' => $request->permit_date,
-                'contact_person_name' => $request->contact_person_name,
-                'contact_person_phone' => $request->contact_person_phone,
-                'contact_person_email' => $request->contact_person_email,
-                'bank_account_number' => $request->bank_account_number,
-                'bank_name' => $request->bank_name
-            ]);
-        }
+        // $userdata = Userdata::where('user_id', auth()->id())->first();
+        // if($userdata){
+        //     $userdata->update([
+        //         'investor_name' => $request->investor_name,
+        //         'company_name' => $request->company_name,
+        //         'company_reg_no' => $request->company_reg_no,
+        //         'permit_no' => $request->permit_no,
+        //         'permit_date' => $request->permit_date,
+        //         'contact_person_name' => $request->contact_person_name,
+        //         'contact_person_phone' => $request->contact_person_phone,
+        //         'contact_person_email' => $request->contact_person_email,
+        //         'bank_account_number' => $request->bank_account_number,
+        //         'bank_name' => $request->bank_name
+        //     ]);
+        // }
         if ($validatedData['form_of_invest_id'] == 1) {
             $validatedData['local_invest'] = 100;
             $validatedData['foreign_invest'] = 0;

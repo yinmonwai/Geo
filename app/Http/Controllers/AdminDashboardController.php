@@ -3,9 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Country;
+use App\Models\Profile;
 use App\Models\Sector;
 use App\Models\User;
-use App\Models\Userdata;
+// use App\Models\Userdata;
 
 class AdminDashboardController extends Controller
 {
@@ -15,19 +16,25 @@ class AdminDashboardController extends Controller
         $sectors = Sector::withCount('profiles')->get()->map(fn ($v) => [$v->name, $v->profiles_count]);
 
         // one time use relation
-        Country::resolveRelationUsing('userdatas', fn (Country $self) => $self->hasMany(Userdata::class));
+        Country::resolveRelationUsing('profiles', function ($own) {
+            return $own->hasMany(Profile::class);
+        });
 
-        $country_data = Country::withCount('userdatas')->get();
+        $country_data = Country::withCount('profiles')->get();
 
         $by_country = $country_data
-            ->filter(fn ($v) => $v->userdatas_count)
-            ->sortBy('userdatas_count')
-            ->map(fn ($v) => [$v->name, $v->userdatas_count])
+            ->filter(function ($value) {
+                return $value->profiles_count;
+            })
+            ->sortBy('profiles_count')
+            ->map(function ($value) {
+                return [$value->name, $value->profiles_count];
+            })
             ->values();
 
-        $year_data = Userdata::selectRaw('
+        $year_data = Profile::selectRaw('
             YEAR(permit_date) as permit_year,
-            COUNT(*) as userdatas_count,
+            COUNT(*) as profiles_count,
             COUNT(CASE WHEN form_of_invest_id = 1 THEN 1 END) as foi1_count,
             COUNT(CASE WHEN form_of_invest_id = 2 THEN 1 END) as foi2_count,
             COUNT(CASE WHEN form_of_invest_id = 4 THEN 1 END) as foi4_count

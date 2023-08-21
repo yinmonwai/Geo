@@ -36,7 +36,6 @@ class InvestorLocationUpdateRequest extends FormRequest
             'land_lease_contract_stamp'=>'required',
             'land_lease_contract_register'=>'required',
             'geolocation'=>'required',
-            'type'=>'required',
         ];
     }
 }

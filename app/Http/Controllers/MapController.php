@@ -39,6 +39,7 @@ class MapController extends Controller
         ->when($request->district, fn ($query, $value) => $query->whereIn('district_id', $value))
         ->when($request->township, fn ($query, $value) => $query->whereIn('township_id', $value))
         ->when($request->businesszone, fn($query, $value) => $query->whereIn('businesszone_id', $value))->with('permit_type', 'form_of_invest', 'country','region', 'districts', 'townships', 'businesszone', 'landtype', 'sector')
+        ->whereNotNull('geolocation')
         ->get();
     }
 

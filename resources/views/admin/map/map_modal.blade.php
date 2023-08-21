@@ -50,13 +50,17 @@
                     <x-input-label for="investor_name" :value="__('companyprofile.i_name')" />
                     <x-text-input id="map_investor_name" type="text" class="w-full" disabled/>
                 </div>
-                <div class="w-full md:w-1/4 px-2 mt-2">
-                    <x-input-label for="investor_phone" :value="__('companyprofile.ph_no')" />
-                    <x-text-input id="map_investor_phone" type="text" class="w-full" disabled/>
+                 <div class="w-full md:w-1/4 px-2 mt-2">
+                    <x-input-label for="contact_name" :value="__('companyprofile.contact_person_name')" />
+                    <x-text-input id="map_contact_name" type="text" class="w-full" disabled/>
                 </div>
                 <div class="w-full md:w-1/4 px-2 mt-2">
-                    <x-input-label for="investor_email" :value="__('companyprofile.email')" />
-                    <x-text-input id="map_investor_email" type="text" class="w-full" disabled/>
+                    <x-input-label for="contact_phone" :value="__('companyprofile.ph_no')" />
+                    <x-text-input id="map_contact_phone" type="text" class="w-full" disabled/>
+                </div>
+                <div class="w-full md:w-1/4 px-2 mt-2">
+                    <x-input-label for="contact_email" :value="__('companyprofile.email')" />
+                    <x-text-input id="map_contact_email" type="text" class="w-full" disabled/>
                 </div>
                 <div class="w-full md:w-1/4 px-2 mt-2">
                     <x-input-label for="businesstype" :value="__('companyprofile.business_detail')" />

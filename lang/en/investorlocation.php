@@ -8,7 +8,7 @@
         'country' => 'Country',
         'i_type' => 'Investment Type',
         'l_area' => 'Land Area',
-        'geo_latlng' => 'Geolocation (Latitude, Longitude)',
+        'geo_latlng' => 'Geolocation (Longitude, Latitude)',
         'l_plotno' => 'Plot No.',
         'l_plotmno' => 'Myay Taing Block No. / Kwin No.',
         's_no' => 'Street No.',
