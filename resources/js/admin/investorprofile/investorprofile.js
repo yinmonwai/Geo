@@ -311,7 +311,7 @@ $(document).ready(function(){
         }
     }
     // Add click event listeners to menu items
-    $('nav a').on('click', function(event) {
+    $('#popoverMenu a').on('click', function(event) {
         event.preventDefault();
         const target = $(this).attr('href');
         smoothScroll(target);
