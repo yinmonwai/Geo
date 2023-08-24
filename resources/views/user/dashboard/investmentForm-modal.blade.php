@@ -26,8 +26,6 @@
             <div class="m-auto w-3/4">
                 <div class="flex flex-wrap -mx-2 mt-2">
                     <input type="hidden" name="investmentId" id="investmentId" />
-                    {{-- <input type="hidden" name="myanmar_investment" id="myanmarOnlyInvestment" >
-                    <input type="hidden" name="foreign_investment" id="foreignOnlyInvestment" > --}}
 
                     <div class="w-full md:w-1/2  px-2 mt-2">
                         <x-input-label for="status_id" :value="__('companyprofile.status')" />

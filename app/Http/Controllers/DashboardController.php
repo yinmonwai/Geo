@@ -60,8 +60,8 @@ class DashboardController extends Controller
         ->orderBy('meeting_date', 'asc')
         ->paginate(5);
         $investFormData = InvestmentForm::where('profile_id', $profile->id)
-        ->orderBy('investment_id', 'asc')
         ->orderBy('status_id', 'asc')
+        ->orderBy('investment_id', 'asc')
         ->orderBy('meeting_date', 'asc')
         ->paginate(5);
 
@@ -273,61 +273,61 @@ class DashboardController extends Controller
     }
 
     //director
-    public function director_fetch(){
-        $directors = Director::with('nationality')->where('profile_id', auth()->user()->profile->id)->orderBy('meeting_date', 'asc')->paginate(5);
-        return view('user.dashboard.director_table', compact('directors'))->render();
-    }
+    // public function director_fetch(){
+    //     $directors = Director::with('nationality')->where('profile_id', auth()->user()->profile->id)->orderBy('meeting_date', 'asc')->paginate(5);
+    //     return view('user.dashboard.director_table', compact('directors'))->render();
+    // }
 
-    public function director_edit(Director $director){
-        return $director;
-    }
+    // public function director_edit(Director $director){
+    //     return $director;
+    // }
 
-    public function director_update(DirectorUpdateRequest $request, Director $director)
-    {
-        $director->update($request->validated());
+    // public function director_update(DirectorUpdateRequest $request, Director $director)
+    // {
+    //     $director->update($request->validated());
 
-        return Response::json(['message'=>__('alerts.dir_update_success'), 'director'=>$director]);
-    }
+    //     return Response::json(['message'=>__('alerts.dir_update_success'), 'director'=>$director]);
+    // }
 
-    public function director_destroy(Director $director)
-    {
-        $director->delete();
-        return response()->json(['message' => __('alerts.dir_delete_success')]);
-    }
+    // public function director_destroy(Director $director)
+    // {
+    //     $director->delete();
+    //     return response()->json(['message' => __('alerts.dir_delete_success')]);
+    // }
 
-    public function director_paginate(Request $request){
-        $directors = Director::with('nationality')->where('profile_id', auth()->user()->profile->id)->orderBy('meeting_date', 'asc')->paginate(5);
-        return view('user.dashboard.director_table', compact('directors'))->render();
-    }
+    // public function director_paginate(Request $request){
+    //     $directors = Director::with('nationality')->where('profile_id', auth()->user()->profile->id)->orderBy('meeting_date', 'asc')->paginate(5);
+    //     return view('user.dashboard.director_table', compact('directors'))->render();
+    // }
 
-    public function director_create(DirectorUpdateRequest $request){
-        $validatedData = $request->validated();
-        $director = Director::firstOrCreate($validatedData,[
-            'profile_id' => $request->user()->profile->id,
-            ]
-        );
-        return response()->json(['message' => __('alerts.dir_create_success'), 'director' => $director]);
-    }
+    // public function director_create(DirectorUpdateRequest $request){
+    //     $validatedData = $request->validated();
+    //     $director = Director::firstOrCreate($validatedData,[
+    //         'profile_id' => $request->user()->profile->id,
+    //         ]
+    //     );
+    //     return response()->json(['message' => __('alerts.dir_create_success'), 'director' => $director]);
+    // }
 
-    public function dir_search(Request $request){
-        $searchItem = $request->item;
-        $directors = Director::query()
-        ->with('nationality')->where('profile_id', auth()->user()->profile->id)
-        ->where('name', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('passport_nrc', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('address', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('f_address', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('email', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
-        ->orWhereHas('nationality', function ($query) use ($searchItem) {
-            $query->where('name', 'LIKE', '%' . $searchItem . '%');
-        })
-        ->orderBy('meeting_date', 'asc')
-        ->paginate(5);
-        return view('user.dashboard.director_table', compact('directors'))->render();
-    }
+    // public function dir_search(Request $request){
+    //     $searchItem = $request->item;
+    //     $directors = Director::query()
+    //     ->with('nationality')->where('profile_id', auth()->user()->profile->id)
+    //     ->where('name', 'LIKE', '%' . $searchItem . '%')
+    //     ->orWhere('passport_nrc', 'LIKE', '%' . $searchItem . '%')
+    //     ->orWhere('address', 'LIKE', '%' . $searchItem . '%')
+    //     ->orWhere('f_address', 'LIKE', '%' . $searchItem . '%')
+    //     ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
+    //     ->orWhere('email', 'LIKE', '%' . $searchItem . '%')
+    //     ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
+    //     ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
+    //     ->orWhereHas('nationality', function ($query) use ($searchItem) {
+    //         $query->where('name', 'LIKE', '%' . $searchItem . '%');
+    //     })
+    //     ->orderBy('meeting_date', 'asc')
+    //     ->paginate(5);
+    //     return view('user.dashboard.director_table', compact('directors'))->render();
+    // }
 
     //hrManager
     public function hrmanager_fetch(){
@@ -538,8 +538,8 @@ class DashboardController extends Controller
     // investment render
     public function investmentRender() {
         $investFormData = InvestmentForm::where('profile_id', auth()->user()->profile->id)
-        ->orderBy('investment_id', 'asc')
         ->orderBy('status_id', 'asc')
+        ->orderBy('investment_id', 'asc')
         ->orderBy('meeting_date', 'asc')
         ->paginate(5);
 
@@ -549,8 +549,8 @@ class DashboardController extends Controller
     // investment pagination
     public function investmentPagination() {
         $investFormData = InvestmentForm::where('profile_id', auth()->user()->profile->id)
-        ->orderBy('investment_id', 'asc')
         ->orderBy('status_id', 'asc')
+        ->orderBy('investment_id', 'asc')
         ->orderBy('meeting_date', 'asc')
         ->paginate(5);
 
@@ -572,6 +572,9 @@ class DashboardController extends Controller
                                         ->orWhereHas('investment', function ($query) use ($searchItem) {
                                             $query->where('name', 'LIKE', '%' . $searchItem . '%');
                                         })
+                                        ->orderBy('status_id', 'asc')
+                                        ->orderBy('investment_id', 'asc')
+                                        ->orderBy('meeting_date', 'asc')
                                         ->paginate(5);
 
         return view('user.dashboard.investmentForm_table', compact('investFormData'))->render();

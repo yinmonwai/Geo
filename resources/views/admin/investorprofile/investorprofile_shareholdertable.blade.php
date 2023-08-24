@@ -6,12 +6,10 @@
                 <tr>
                     <td class="py-3 w-16">No.</td>
                     <td>Name</td>
-                    <td>Designation</td>
                     <td>Passport/NRC</td>
-                    <td>Address</td>
-                    <td>Phone</td>
                     <td>Email</td>
                     <td>Nationality</td>
+                    <td>Action</td>
                 </tr>
             </thead>
             <tbody>
@@ -20,12 +18,12 @@
                         class="border-b h-12 bg-white border-gray-200 hover:bg-gray-100 text-gray-700">
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $shareholder->name }}</td>
-                        <td>{{ $shareholder->designation }}</td>
                         <td>{{ $shareholder->passport_nrc }}</td>
-                        <td>{{ $shareholder->address }}</td>
-                        <td>{{ $shareholder->phone }}</td>
                         <td>{{ $shareholder->email }}</td>
                         <td>{{ $shareholder->nationality->name }}</td>
+                        <td>
+                            <button type="button" id="shareholder_detail_btn" value="{{ $shareholder->id }}" class="text-white bg-[#2112ff] hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-3 py-1.5 mr-2 my-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">Detail</button>
+                        </td>
                     </tr>
                 @endforeach
             </tbody>

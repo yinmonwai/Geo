@@ -195,7 +195,36 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/investorprofile/{profile}',[InvestorprofileController::class, 'show'])->name('investorprofile.show');
     Route::get('/investorprofile_search', [InvestorprofileController::class, 'search']);
 
+    // admin investment form
+    Route::get('/admin/InvestmentForm/search/{profile_id}', [InvestorprofileController::class, 'investmentFormSearch']);
+    Route::get('/investmentForm/pagination', [InvestorprofileController::class, 'investmentFormPagination']);
+
+    // admin landarea
+    Route::get('/admin/landarea/search/{profile_id}', [InvestorprofileController::class, 'landAreaSearch']);
+    Route::get('/landArea/pagination', [InvestorprofileController::class, 'landAreaPagination']);
+
+    // admin investment place
+    Route::get('/admin/investmentplace/search/{profile_id}', [InvestorprofileController::class, 'investmentPlaceSearch']);
+    Route::get('/admin/investmentPlace/pagination', [InvestorprofileController::class, 'investmentPlacePagination']);
+
+    // admin appointed labour
+    Route::get('/appointedLabour/search/{profile_id}', [InvestorprofileControllser::class, 'appointedLabourSearch']);
+    Route::get('/appointedLabour/pagination', [InvestorprofileController::class, 'appointedLabourPagination']);
+
+    // admin general amend
+    Route::get('/admin/generalAmend/search/{profile_id}', [InvestorprofileController::class, 'generalAmendSearch']);
+    Route::get('/generalAmend/pagination', [InvestorprofileController::class, 'generalAmendPagination']);
+
     Route::post('/terminate/{profile}', [InvestorprofileController::class, 'terminate'])->name('terminate');
+
+    // admin shareholder modal
+    Route::get('/admin/shareholder/modal/{shareholder_id}', [InvestorprofileController::class, 'shareholderModal']);
+
+    // admin investment place modal
+    Route::get('/admin/investmentPlace/modal/{investmentplace_id}', [InvestorprofileController::class, 'investmentplaceModal']);
+
+    // admin appointed labour modal
+    Route::get('/admin/appointedLabour/modal/{appointedLabour_id}', [InvestorprofileController::class, 'appointedLabourModal']);
         //users
     Route::get('/users',[UserController::class, 'index'])->name('users');
     Route::patch('/users/{user}', [UserController::class, 'update'])->name('users.approve');
@@ -205,6 +234,13 @@ Route::middleware(['auth', 'admin'])->group(function () {
         //userdata
     Route::resource('userdata', UserdataController::class)->parameters(['userdata' => "userdata"]);
     Route::get('/userdata_search', [UserdataController::class, 'search']);
+    Route::post('/userdata/excel/export', [UserdataController::class, 'excelExport'])->name('userdata.excelExport');
+    Route::get('/getAllData', [UserdataController::class, 'getAllData']);
+    // Route::post('/userdata/excel/export', [UserdataController::class, 'excelExport'])->name('userdata.excelExport');
+    Route::post('/filterReport', [UserdataController::class, 'filterReportSearch']);
+    Route::get('/filterDistrictBusinessZone/{region_id}', [UserdataController::class, 'filterDistrictBusinesszone']);
+    Route::get('/filterTownship/{district_id}', [UserdataController::class, 'filterTownship']);
+    Route::get('/reportPagination', [UserdataController::class, 'reportPagination']);
         //sector
     Route::get('/sectors/{sector}',[SectorController::class, 'edit'])->name('sector.edit');
     Route::post('/sectors/{sector}',[SectorController::class, 'update'])->name('sector.update');

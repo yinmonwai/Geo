@@ -23,12 +23,13 @@ class BusinessDetailUpdateRequest extends FormRequest
     public function rules(): array
     {
         $businessDetailId = $this->business_detail_id;
+
         return [
             'status_id' => [
                 'required',
                 Rule::unique('business_type_details', 'status_id')
                     ->where(function ($query) {
-                        $query->whereIn('status_id', [1, 2, 3]);
+                        $query->whereIn('status_id', [1, 2, 3])->where('profile_id', auth()->user()->profile->id);
                     })
                     ->ignore($businessDetailId),
             ],

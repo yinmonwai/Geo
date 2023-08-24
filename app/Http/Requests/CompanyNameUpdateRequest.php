@@ -28,7 +28,7 @@ class CompanyNameUpdateRequest extends FormRequest
                 'required',
                 Rule::unique('company_names', 'status_id')
                     ->where(function ($query) {
-                        $query->whereIn('status_id', [1, 2, 3]);
+                        $query->whereIn('status_id', [1, 2, 3])->where('profile_id', auth()->user()->profile->id);
                     })
                     ->ignore($companyNameID),
             ],

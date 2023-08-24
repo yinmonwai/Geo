@@ -5,7 +5,7 @@
         <!-- Modal header -->
         <div class="flex items-start justify-between p-4 border-b rounded-t border-gray-200">
             <h3 class="text-xl font-semibold text-gray-700 font-arial">
-                {{__('companyprofile.investment_name')}}
+                {{__('investorlocation.place_of_investment')}}
             </h3>
             <button type="button" id="investment_location_close_btn"
                 class="bg-transparent rounded-lg text-sm p-1.5 ml-auto inline-flex items-center hover:bg-gray-300 hover:text-white">
@@ -77,7 +77,7 @@
                         <x-input-label for="districtId" :value="__('investorlocation.DT')" />
                         <select name="district_id" id="districtId" class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                             @foreach ($districts as $district)
-                                <option value="{{$district?->id}}">{{$district->name}}</option>
+                                <option value="{{$district?->id}}">{{$district->name_mm }}</option>
                             @endforeach
                         </select>
                         <x-input-error class="mt-2" :messages="$errors->get('district_id')" />

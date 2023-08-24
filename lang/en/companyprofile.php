@@ -67,6 +67,8 @@
         'contact_person_phone' => "Contact person's phone number",
         'contact_person_email' => "Contact person's email address",
         'bank_no' => "Bank account number",
-        'bank_name' => "Bank name"
+        'bank_name' => "Bank name",
+        'c_location' => "Location",
+        'c_report' => "Report"
     ]
 ?>

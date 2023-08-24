@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Exports;
+
+use App\Models\Profile;
+use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\WithHeadings;
+use Maatwebsite\Excel\Concerns\WithMapping;
+
+class CompanyReport implements FromCollection, WithHeadings, WithMapping
+{
+    /**
+    * @return \Illuminate\Support\Collection
+    */
+    protected $data;
+
+    public function __construct($data)
+    {
+        $this->data = $data;
+    }
+
+    public function collection()
+    {
+        return $this->data;
+    }
+
+    public function headings(): array
+    {
+        return ['ID', 'Company Name', 'Form Of Investment', 'Permit No', 'Permit Date', 'Permit Type', 'Company Registration No', 'Location', 'Type Of Business'];
+    }
+
+    public function map($profile): array
+    {
+        if ($profile->businesszone_id != null || $profile->township_id != null || $profile->district_id != null || $profile->region_id != null) {
+            $location = $profile->land_plot_no . '/' . $profile->land_measure_no . '/' . $profile->businesszone->name_mm . '/' . $profile->village . '/' . $profile->townships->name_mm . '/' . $profile->districts->name_mm . '/' . $profile->region->name_mm;
+        } else {
+            $location = null;
+        }
+
+        if ($profile->form_of_invest_id != null ) {
+            $investmentForm = $profile->form_of_invest->name;
+        } else {
+            $investmentForm = null;
+        }
+
+        return [
+            $profile->id,
+            $profile->company_name,
+            $investmentForm,
+            $profile->permit_no,
+            $profile->permit_date,
+            $profile->permit_type->name,
+            $profile->company_reg_no,
+            $location,
+            $profile->type_of_business
+        ];
+    }
+}

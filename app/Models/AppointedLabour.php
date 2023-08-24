@@ -17,4 +17,8 @@ class AppointedLabour extends Model
     public function honorific(){
         return $this->hasOne(Honorific::class, 'id', 'honorific_id');
     }
+
+    public function labourType() {
+        return $this->belongsTo(LabourType::class, 'labourtype_id');
+    }
 }

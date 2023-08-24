@@ -23,7 +23,6 @@ class InvestmentFormRequest extends FormRequest
     public function rules(): array
     {
         $investmentId = $this->investmentId;
-
         return [
             // investment form request
             'investment_id' => 'required',
@@ -31,7 +30,7 @@ class InvestmentFormRequest extends FormRequest
                 'required',
                 Rule::unique('investment_forms', 'status_id')
                     ->where(function ($query) {
-                        $query->whereIn('status_id', [1, 2, 3]);
+                        $query->whereIn('status_id', [1, 2, 3])->where('profile_id', auth()->user()->profile->id);
                     })
                     ->ignore($investmentId),
             ],

@@ -6,35 +6,193 @@
         <div>
             @vite('resources/js/admin/userdata/userdata.js')
             @if (session('message'))
-            <div id="userdata-msg" class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
-                <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
-                <span class="sr-only">Info</span>
-                <div class="ml-3 text-sm font-arial">
-                    {{session('message')}}
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" id="userdata-msg" role="alert">
+                    <svg class="flex-shrink-0 w-5 h-5" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                              d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                              clip-rule="evenodd"></path>
+                    </svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        {{ session('message') }}
+                    </div>
+                    <button class="ml-auto -mx-1.5 -my-1.5 rounded-lg focus:ring-2 p-1.5 inline-flex h-8 w-8 bg-green-50 text-green-500 hover:bg-green-200"
+                            id="userdata-close" data-dismiss-target="#dash-msg" type="button" aria-label="Close">
+                        <span class="sr-only">Close</span>
+                        <svg class="w-5 h-5" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                                  d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                                  clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
                 </div>
-                <button type="button" id="userdata-close" class="ml-auto -mx-1.5 -my-1.5 rounded-lg focus:ring-2 p-1.5 inline-flex h-8 w-8 bg-green-50 text-green-500 hover:bg-green-200" data-dismiss-target="#dash-msg" aria-label="Close">
-                    <span class="sr-only">Close</span>
-                    <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
-                </button>
-            </div>
             @endif
             @if (session('error'))
-            <div id="userdatadel-msg" class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
-                <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
-                <span class="sr-only">Info</span>
-                <div class="ml-3 text-sm font-arial">
-                    {{session('error')}}
+                <div class="flex p-4 rounded-lg bg-red-50 text-red-800" id="userdatadel-msg" role="alert">
+                    <svg class="flex-shrink-0 w-5 h-5" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                              d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                              clip-rule="evenodd"></path>
+                    </svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        {{ session('error') }}
+                    </div>
+                    <button class="ml-auto -mx-1.5 -my-1.5 rounded-lg focus:ring-2 p-1.5 inline-flex h-8 w-8 bg-red-50 text-red-500 hover:bg-red-200"
+                            id="userdatadel-close" data-dismiss-target="#dash-msg" type="button" aria-label="Close">
+                        <span class="sr-only">Close</span>
+                        <svg class="w-5 h-5" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                                  d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                                  clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
                 </div>
-                <button type="button" id="userdatadel-close" class="ml-auto -mx-1.5 -my-1.5 rounded-lg focus:ring-2 p-1.5 inline-flex h-8 w-8 bg-red-50 text-red-500 hover:bg-red-200" data-dismiss-target="#dash-msg" aria-label="Close">
-                    <span class="sr-only">Close</span>
-                    <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
-                </button>
-            </div>
             @endif
         </div>
     </x-slot>
 
+    {{-- Report --}}
     <div class="">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="p-4 sm:p-4 bg-white shadow sm:rounded-lg border-2 border-neutral-300">
+                <div class="p-6 text-gray-100">
+                    <section>
+                        <header>
+                            <h2 class="text-lg font-semibold text-gray-700 mb-1 font-arial">
+                                {{ __('companyprofile.c_report') }}
+                                {{-- <span class="w-5 h-5 bg-blue-600 inline-block rounded-full report-animation"></span> --}}
+                            </h2>
+                             <p class="mb-4 font-semibold font-arial text-sm text-greenprimary">
+                                {{ __('userdata.filter_info') }}
+                            </p>
+                        </header>
+
+                        <div class="w-full mb-5">
+                            <form class="report_form" id="report_form" action="{{ route('userdata.excelExport') }}" method="POST">
+                                @csrf
+                                <div class="inline-flex rounded-md shadow-sm" role="group">
+                                    <button class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-l-lg hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-blue-500 dark:focus:text-white"
+                                            id="allDataButton" type="submit">
+                                        <i class="fa-solid fa-magnifying-glass me-2"></i>
+                                        All Data</button>
+                                    <button class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-900 bg-white border-t border-b border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-blue-500 dark:focus:text-white"
+                                            id="filterButton" type="submit">
+                                        <i class="fa-solid fa-magnifying-glass me-2"></i>
+                                        Filter</button>
+                                    <button type="submit" id="excelExport" class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-r-md hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-blue-500 dark:focus:text-white"
+                                    >
+                                        <i class="fa-solid fa-arrow-down me-2"></i>
+                                        Excel</button>
+                                </div>
+                                <div class="flex">
+                                    <div class="w-1/4 mt-4">
+                                        <input id="companyName" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
+                                               name="companyName" type="text" placeholder="Search Company Name">
+                                    </div>
+                                    <div class="w-1/4 mt-4">
+                                        <select id="investmentForm" name="investmentForm" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary">
+                                            <option value="">Choose Investment Form</option>
+                                            @foreach ($investmentForm as $i_form)
+                                                <option value="{{ $i_form->id }}">{{ $i_form->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="w-1/4 mt-4">
+                                        <input id="permitNo" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
+                                               name="permitNo" type="text" placeholder="Search Permit Number">
+                                    </div>
+                                    <div class="w-1/4 mt-4">
+                                        <select id="permitType" name="permitType" id="" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary">
+                                            <option value="">Choose Permit Type</option>
+                                            @foreach ($permitTypes as $permitType)
+                                                <option value="{{ $permitType->name }}">{{ $permitType->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="flex">
+                                    <div class="w-1/4 mt-4">
+                                        <input id="businessType" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
+                                               name="businessType" type="text" placeholder="Search Business Type">
+                                    </div>
+                                    <div class="w-1/4 mt-4">
+                                        <input id="permitDate" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
+                                               name="permitDate" type="number" placeholder="Choose Permit Date">
+                                    </div>
+                                    <div class="w-1/4 mt-4">
+                                        <select id="permitMonth" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
+                                                id="permitMonth" name="permitMonth">
+                                            <option value="">Choose Permit Month</option>
+                                        </select>
+                                    </div>
+                                    <div class="w-1/4 mt-4">
+                                        <input id="permitYear" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
+                                               name="permitYear" type="number" min="0" placeholder="Choose Permit Year">
+                                    </div>
+                                </div>
+
+                                <div class="flex">
+                                    <div class="w-1/4 mt-4 hidden">
+                                        <select id="regionId" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary"
+                                                name="region">
+                                            <option value="{{ $region->id }}" selected>{{ $region->name_mm }}</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="w-1/4 mt-4">
+                                        <select id="districtId" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary"
+                                                name="district">
+                                            <option value="">Choose district</option>
+                                            @foreach ($districts as $district)
+                                                <option value="{{ $district->id }}">{{ $district->name_mm }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    <div class="w-1/4 mt-4">
+                                        <select id="townshipId" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary"
+                                                name="township">
+                                            <option value="">Choose township</option>
+                                            @foreach ($townships as $township)
+                                                <option value="{{ $township->id }}">{{ $township->name_mm }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    <div class="w-1/4 mt-4">
+                                        <input id="village" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
+                                               name="village" type="text" placeholder="Search Village">
+                                    </div>
+                                    <div class="w-1/4 mt-4">
+                                        <select id="industrialZone" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary"
+                                                name="industrialZone">
+                                            <option value="">Choose type industrial zone</option>
+                                            @foreach ($businessZones as $businesszone)
+                                                <option value="{{ $businesszone->id }}">{{ $businesszone->name_mm }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        @include('admin.userdata.reporttable')
+                        @include('rejectmodal.userdata_reject', [
+                            'message' => __('reject_approvemodal.dash_del'),
+                        ])
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- <div class="mt-5">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="p-4 sm:p-4 bg-white shadow sm:rounded-lg border-2 border-neutral-300">
                 <div class="p-6 text-gray-100">
@@ -49,21 +207,27 @@
                         </header>
                         <div class="relative w-72">
                             <form>
-                                <input type="search" name="searchInput" id="searchInput" class="validated_input block p-2.5 w-full font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary" placeholder="{{__('buttons.search')}}">
-                                <button type="submit" id="userDataSearch" class="absolute top-0 right-0 p-2.5 text-sm font-medium rounded-r-lg border focus:ring-1 focus:outline-none bg-greenprimary hover:bg-green-700 focus:ring-green-700">
-                                    <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                <input class="validated_input block p-2.5 w-full font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary"
+                                       id="searchInput" name="searchInput" type="search"
+                                       placeholder="{{ __('buttons.search') }}">
+                                <button class="absolute top-0 right-0 p-2.5 text-sm font-medium rounded-r-lg border focus:ring-1 focus:outline-none bg-greenprimary hover:bg-green-700 focus:ring-green-700"
+                                        id="userDataSearch" type="submit">
+                                    <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor"
+                                         viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                    </svg>
                                     <span class="sr-only">Search</span>
                                 </button>
                             </form>
                         </div>
                         @include('admin.userdata.companydatatable')
-                        @include('reject-modal',[
+                        @include('rejectmodal.userdata_reject', [
                             'message' => __('reject_approvemodal.dash_del'),
                         ])
                     </section>
-
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 </x-app-layout>

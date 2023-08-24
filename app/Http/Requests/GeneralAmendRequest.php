@@ -29,7 +29,7 @@ class GeneralAmendRequest extends FormRequest
                 'required',
                 Rule::unique('general_amends', 'status_id')
                 ->where(function ($query) {
-                    $query->whereIn('status_id', [1, 2, 3]);
+                    $query->whereIn('status_id', [1, 2, 3])->where('profile_id', auth()->user()->profile->id);
                 })
                 ->ignore($generalAmendId)
             ],

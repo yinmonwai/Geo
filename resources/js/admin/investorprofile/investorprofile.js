@@ -282,21 +282,16 @@ $(document).ready(function(){
     });
 
     // floating action menu button
-    const popoverButton = document.getElementById('popoverButton');
-    const popoverMenu = document.getElementById('popoverMenu');
+    $("#popoverMenu").hide();
 
-    popoverButton.addEventListener('click', () => {
-        popoverMenu.style.display = 'block';
-        const buttonRect = popoverButton.getBoundingClientRect();
-        popoverMenu.style.top = `${buttonRect.top + buttonRect.height -40}px`;
-        popoverMenu.style.left = `${buttonRect.right}px`;
+    $(".menuBtn").on('click', function (e) {
+        e.preventDefault();
+        $("#popoverMenu").show();
+        $("#popoverMenu").removeClass('remove-pop-menu-animation').addClass('pop-menu-animation')
     });
 
-    // Close the popover menu when clicking outside
-    document.addEventListener('click', (event) => {
-        if (!popoverMenu.contains(event.target) && event.target !== popoverButton) {
-            popoverMenu.style.display = 'none';
-        }
+    $("#closepopovermenu").on('click', function () {
+        $("#popoverMenu").hide();
     });
 
     // Smooth scroll function
@@ -310,12 +305,301 @@ $(document).ready(function(){
             });
         }
     }
+
     // Add click event listeners to menu items
     $('#popoverMenu a').on('click', function(event) {
         event.preventDefault();
         const target = $(this).attr('href');
         smoothScroll(target);
     });
-
     // end floating action menu button
+
+    // investment form search
+    $("#adminInvestmentSearch").on('click', function (e) {
+        e.preventDefault();
+        let profileId = $("#profileId").val();
+        let search = $("#adminInvestmentFormInput").val();
+
+        $.ajax({
+            type: "GET",
+            url: "/admin/InvestmentForm/search/" + profileId,
+            data: {item : search},
+            success: function (response) {
+                $(".admin_investform_table").html(response);
+            }
+        });
+    });
+
+    // investment form pagination
+    $(document).on('click', '.investment_form_pagination a', function (e) {
+        e.preventDefault();
+        let paginationPageNumber = $(this).attr('href').split('page=')[1];
+        let profileId = $("#profileId").val();
+
+        $.ajax({
+            type: "GET",
+            url: "/investmentForm/pagination?page="+paginationPageNumber,
+            data: {profileId : profileId},
+            success: function (response) {
+                $(".admin_investform_table").html(response);
+            }
+        });
+    });
+
+    // investment place search
+    $(document).on('click', '#adminInvestmentPlaceSearch', function (e) {
+        e.preventDefault();
+        let profileId = $("#profileId").val();
+        let investmentplaceInput = $("#adminInvestmentPlaceInput").val();
+
+        $.ajax({
+            type: "GET",
+            url: "/admin/investmentplace/search/" + profileId,
+            data: {item : investmentplaceInput},
+            success: function (response) {
+                $(".investment_place_table").html(response);
+            }
+        });
+    });
+
+    // investment place pagination
+    $(document).on('click', '.investment_place_pagination a', function (e) {
+        e.preventDefault();
+        let paginationPageNumber = $(this).attr('href').split('page=')[1];
+        let profileId = $("#profileId").val();
+
+        $.ajax({
+            type: "GET",
+            url: "/admin/investmentPlace/pagination?page=" + paginationPageNumber,
+            data: {profileId : profileId},
+            success: function (response) {
+                $(".investment_place_table").html(response);
+            }
+        });
+    });
+
+    // general amend search
+    $(document).on('click', '#adminGeneralAmendSearch', function (e) {
+        e.preventDefault();
+        let generalAmendInput = $("#adminGeneralAmendInput").val();
+        let profileId = $("#profileId").val();
+
+        $.ajax({
+            type: "GET",
+            url: "/admin/generalAmend/search/" + profileId,
+            data: {item : generalAmendInput},
+            success: function (response) {
+                $(".general_amend_table").html(response);
+            }
+        });
+    });
+
+    // general amend pagination
+    $(document).on('click', '.general_amend_pagination a', function (e) {
+        e.preventDefault();
+        let paginationPageNumber = $(this).attr('href').split('page=')[1];
+        let profileId = $("#profileId").val();
+
+        $.ajax({
+            type: "GET",
+            url: "/generalAmend/pagination?page=" + paginationPageNumber,
+            data: {profileId : profileId},
+            success: function (response) {
+                $(".general_amend_table").html(response);
+            }
+        });
+    });
+
+    // landarea search
+    $(document).on('click', '#adminLandAreaSearch', function (e) {
+        e.preventDefault();
+        let landAreaInput = $("#adminLandAreaInput").val();
+        let profileId = $("#profileId").val();
+
+        $.ajax({
+            type: "GET",
+            url: "/admin/landarea/search/" + profileId,
+            data: {item : landAreaInput},
+            success: function (response) {
+                $('.land_area_table').html(response);
+            }
+        });
+    });
+
+    // land area pagination
+    $(document).on('click', '.land_area_pagination a', function (e) {
+        e.preventDefault();
+        let paginationPageNumber = $(this).attr('href').split('page=')[1];
+        let profileId = $("#profileId").val();
+
+        $.ajax({
+            type: "GET",
+            url: "/landArea/pagination?page=" + paginationPageNumber,
+            data: {profileId : profileId},
+            success: function (response) {
+                $(".land_area_table").html(response);
+            }
+        });
+    });
+
+    // appointed labour search
+    $(document).on('click', '#adminAppointedLabourSearch', function (e) {
+        e.preventDefault();
+        let profileId = $("#profileId").val();
+        let labourInput = $("#adminAppointedLabourInput").val();
+
+        $.ajax({
+            type: "GET",
+            url: "/appointedLabour/search/" + profileId,
+            data: {item:labourInput},
+            success: function (response) {
+                $(".appointed_labour_table").html(response);
+            }
+        });
+    });
+
+    $(document).on('click', '.appointed_labour_pagination a', function (e) {
+        e.preventDefault();
+        let profileId = $("#profileId").val();
+        let paginationPageNumber = $(this).attr('href').split('page=')[1];
+
+        $.ajax({
+            type: "GET",
+            url: "/appointedLabour/pagination?page=" + paginationPageNumber,
+            data: {profileId : profileId},
+            success: function (response) {
+                $(".appointed_labour_table").html(response);
+            }
+        });
+    });
+
+    // shareholder view
+    $(document).on('click', '#shareholder_detail_btn', function () {
+        $("#admin_share_holder_modal").show();
+        let shareholderId = $(this).val();
+
+        $.ajax({
+            type: "GET",
+            url: "/admin/shareholder/modal/" + shareholderId,
+            success: function (response) {
+                $("#shareholder_name").val(response.name);
+                $("#shareholder_designation").val(response.designation)
+                $("#shareholder_passport_nrc").val(response.passport_nrc);
+                $("#shareholder_address").val(response.address);
+                $("#shareholder_phone").val(response.phone);
+                $("#shareholder_email").val(response.email);
+                $("#shareholder_meeting_no").val(response.meeting_number);
+                $("#shareholder_meeting_date").val(response.meeting_date);
+                $("#shareholder_nationality_id").val(response.nationality.name);
+            }
+        });
+    });
+
+
+    $("#admin_shareholder_close, #admin_shareholder_close_btn").on('click', function (e) {
+        e.preventDefault();
+        $("#admin_share_holder_modal").hide();
+    });
+
+    // investment place view
+    $(document).on('click', '#investment_place_detail_btn', function (e) {
+        e.preventDefault();
+        let investmentPlaceId = $(this).val();
+        $("#admin_investment_place_modal").show();
+
+        $.ajax({
+            type: "GET",
+            url: "/admin/investmentPlace/modal/" + investmentPlaceId,
+            success: function (response) {
+                $("#status_id").val(response.status.name);
+                $("#investment_street_no").val(response.investment_street_no);
+                $("#investment_street_name").val(response.investment_street_name);
+                $("#investment_plot_number").val(response.investment_plot_number);
+                $("#myay_tai_number").val(response.myay_tai_number);
+                $("#regionId").val(response.region.name_mm);
+                $("#districtId").val(response.district.name_mm);
+                $("#townshipId").val(response.township.name_mm);
+                $("#village").val(response.village);
+                $("#industrialZonId").val(response.industrial_zone.name_mm);
+                $("#meeting_number").val(response.meeting_number);
+                $("#meeting_date").val(response.meeting_date);
+            }
+        });
+    });
+
+    $("#admin_investment_place_close_btn, #investment_location_close").on('click', function (e) {
+        e.preventDefault();
+        $("#admin_investment_place_modal").hide();
+    });
+
+    // appointed labour modal
+    $(".foreign_skill_labour").hide();
+    $(".director_only").hide();
+    $(".dependent_only").hide();
+    $(document).on('click', '#appointed_labour_btn', function (e) {
+        e.preventDefault();
+        $("#admin_appointed_labour_modal").show();
+        let appointeLabourId = $(this).val();
+
+        $.ajax({
+            type: "GET",
+            url: "/admin/appointedLabour/modal/" + appointeLabourId,
+            success: function (response) {
+                let imageName = `http://127.0.0.1:8000/storage/${response.image}`;
+                let formCAttachment = `http://127.0.0.1:8000/storage/${response.formc}`;
+                let labourCard = `http://127.0.0.1:8000/storage/${response.labour_card}`;
+                let micAttachment = `http://127.0.0.1:8000/storage/${response.mic_approve_letter}`;
+                let extractAttachment = `http://127.0.0.1:8000/storage/${response.extract_form}`;
+
+                $("#labour_image").attr('src', imageName);
+                $("#form_c_attachment_view").attr('href', formCAttachment);
+                $("#appointedlabour_labourtype_id").val(response.labour_type.name);
+                $("#appointedlabour_honorific_id").val(response.honorific.name);
+                $("#appointedlabour_name").val(response.name);
+                $("#appointedlabour_rank").val(response.rank);
+                $("#appointedlabour_qualification").val(response.qualification);
+                $("#appointedlabour_passport").val(response.passport);
+                $("#appointedlabour_phone").val(response.phone);
+                $("#appointedlabour_dateofbirth").val(response.dateofbirth);
+                $("#appointedlabour_formcaddress").val(response.formcaddress);
+                $("#appointedlabour_permanent_address").val(response.permanent_address);
+
+                if (response.gender == 0) {
+                    $("#appointedlabour_gender").val('Male');
+                } else {
+                    $("#appointedlabour_gender").val('Female');
+                }
+
+                if (response.labourtype_id == 1) {
+                    $(".foreign_skill_labour").show();
+                    $(".director").hide();
+                    $(".dependent_only").hide();
+                    $("#labour_card_attachment_view").attr('href', labourCard);
+                    $("#mic_attachment_view").attr('href', micAttachment);
+
+                }
+
+                if (response.labourtype_id == 2) {
+                    $(".director_only").show();
+                    $(".foreign_skill_labour").hide();
+                    $(".dependent_only").hide();
+                    $("#extract_attachment_view").attr('href', extractAttachment);
+                    $("#appointedlabour_meeting_number").val(response.meeting_number);
+                    $("#appointedlabour_meeting_date").val(response.meeting_date);
+                }
+
+                if (response.labourtype_id == 3) {
+                    $(".dependent_only").show();
+                    $(".director_only").hide();
+                    $(".foreign_skill_labour").hide();
+                    $("#appointedlabour_relation").val(response.relation);
+                }
+            }
+        });
+    });
+
+    $("#admin_appointed_labour_close, #appointed_labour_close_btn").on('click', function (e) {
+        e.preventDefault();
+        $("#admin_appointed_labour_modal").hide();
+    })
 })

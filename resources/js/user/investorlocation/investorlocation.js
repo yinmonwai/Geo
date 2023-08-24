@@ -314,7 +314,7 @@ $(document).ready(function () {
         var regionId = $(this).val();
         if (regionId) {
             $.ajax({
-                url: "/districtBusinesszone/" + regionId,
+                url: "/filterDistrictBusinessZone/" + regionId,
                 type: "GET",
                 success: function (data) {
                     $('#districtId').empty();

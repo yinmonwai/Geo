@@ -162,3 +162,19 @@
 .detail{
     font-size: 13px;
 }
+.pop-menu-animation {
+    animation-name: popMenuAnimation;
+    animation-duration: 1000ms;
+    animation-timing-function: ease;
+    animation-fill-mode: forwards;
+}
+@keyframes popMenuAnimation {
+    from {
+        opacity: 0;
+        left: 0px;
+    }
+    to {
+        opacity: 1;
+        left: 75px;
+    }
+}

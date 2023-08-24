@@ -19,6 +19,8 @@
         <link rel="stylesheet" href="{{asset('/lib/Leaflet.markercluster-1.4.1/dist/MarkerCluster.Default.css')}}"/>
         <!-- bootstrap css -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+        {{-- jquery ui --}}
+        <link rel="stylesheet" href="{{asset('/lib/jqueryUi/jquery-ui-1.13.2/jquery-ui.css')}}">
         <!-- custom css -->
         <link rel="stylesheet" href="{{asset('/css/geolocation.css')}}">
         <!-- Scripts -->
@@ -136,6 +138,8 @@
         <script src="https://cdn.jsdelivr.net/npm/@turf/turf@latest"></script>
         {{-- <script src="https://unpkg.com/imask"></script> --}}
         {{-- <script src="{{asset('/lib/Leaflet.markercluster-1.4.1/src/MarkerCluster.js"></scri')}}pt> --}}
+        {{-- jquery ui  --}}
+        <script src="{{asset('/lib/jqueryUi/jquery-ui-1.13.2/jquery-ui.min.js')}}"></script>
         <script src="{{asset('/lib/multiselect-dropdown.js')}}"></script>
         <script src="{{asset('/lib/leaflet.browser.print.min.js')}}"></script>
         <script src="{{asset('/lib/leaflet-search-master/dist/leaflet-search.src.js')}}"></script>

@@ -104,7 +104,6 @@
                                         <x-input-error class="mt-1" :messages="$errors->get('insidecover')" />
                                     </div>
                                 </div>
-                                </div>
                                 <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="country_id" :value="__('investorlocation.country')" />

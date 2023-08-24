@@ -635,202 +635,202 @@ $(document).ready(function () {
     });
 
     //director
-    $('#director-del-close').click(function () {
-        $('#director-del-msg').slideUp(400);
-    });
-    //pagination
-    $(document).on('click', '.director_pagination a', function (e) {
-        e.preventDefault();
-        let directorpage = $(this).attr('href').split('page=')[1]
-        director_record(directorpage)
-    });
+    // $('#director-del-close').click(function () {
+    //     $('#director-del-msg').slideUp(400);
+    // });
+    // //pagination
+    // $(document).on('click', '.director_pagination a', function (e) {
+    //     e.preventDefault();
+    //     let directorpage = $(this).attr('href').split('page=')[1]
+    //     director_record(directorpage)
+    // });
 
-    function director_record(directorpage) {
-        $.ajax({
-            url: "/director-paginate?page=" + directorpage,
-            success: function (res) {
-                $('.director_table_data').html(res);
-            }
-        });
-    }
-    //Search
-    $(document).on('click', '#directorSearch', function (e) {
-        e.preventDefault();
-        let data = $('#directorInput').val();
-        $.ajax({
-            method: 'GET',
-            url: '/director_search',
-            data: {'item': data},
-            success:function(res){
-                $('.director_table_data').html(res);
-            }
-        })
-    });
-    //modal close
-    $('#director_close, #director-close-btn').on('click', function () {
-        $('#director-modal').hide();
-        $('.director_form')[0].reset();
-        $('#director_message, #director_error').html('');
-    });
-    //add
-    $(document).on('click', '#director_add', function () {
-        $('#director_save').removeClass('hidden');
-        $('#director_update').addClass('hidden');
-        $('#director-modal').show();
-    });
-    $('#director_save').on('click', function () {
-        var form = document.getElementById('director_form_id');
-        var formData = new FormData(form);
-        $.ajax({
-            method: 'POST',
-            url: '/director-create',
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function (response) {
-                $('#director_message').html(`
-                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
-                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
-                    <span class="sr-only">Info</span>
-                    <div class="ml-3 text-sm font-arial">
-                        ${response.message}
-                    </div>
-                </div>
-                `);
-                $('#director_error').html('');
-                $('.director_form')[0].reset();
-                directorRender();
-            },
-            error: function (jqXHR, textStatus, errorThrown) {
-                if (jqXHR.status == 422) {
-                    var errorResponse = JSON.parse(jqXHR.responseText);
-                    $('#director_message').html('');
-                    $('#director_error').html(`
-                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
-                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
-                            <span class="sr-only">Info</span>
-                            <div class="ml-3 text-sm font-arial">
-                                ${errorResponse.message}
-                            </div>
-                        </div>
-                    `);
-                }
-                else {
-                    console.log('Error occurred:', textStatus, errorThrown);
-                }
-            }
-        });
-    });
-    //edit
-    $(document).on('click', '.director_edit', function () {
-        $('#director_update').removeClass('hidden');
-        $('#director_save').addClass('hidden');
-        var director_id = $(this).val();
-        console.log(director_id);
-        $.ajax({
-            method: 'GET',
-            url: '/director/' + director_id,
-            success: function (res) { //res is the return value from controller
-                console.log(res);
-                $('#director_name').val(res.name);
-                $('#director_passport_nrc').val(res.passport_nrc);
-                $('#director_address').val(res.address);
-                $('#director_f_address').val(res.f_address);
-                $('#director_phone').val(res.phone);
-                $('#director_email').val(res.email);
-                $('#director_nationality_id').val(res.nationality_id);
-                $('#director_update').val(res.id);
-                $('#director_meeting_no').val(res.meeting_number);
-                $('#director_meeting_date').val(res.meeting_date);
-                $('#director-modal').show();
-            }
-        })
-    });
-    $('#director_update').on('click', function () {
-        var director_id = $(this).val();
-        var form = document.getElementById('director_form_id');
-        var formData = new FormData(form);
-        $.ajax({
-            method: 'POST',
-            url: '/director-update/' + director_id,
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function (response) {
-                $('#director_message').html(`
-                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
-                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
-                    <span class="sr-only">Info</span>
-                    <div class="ml-3 text-sm font-arial">
-                        ${response.message}
-                    </div>
-                </div>
-                `);
-                $('#director_error').html('');
-                $('#director_name').val(response.director.name);
-                $('#director_passport_nrc').val(response.director.passport_nrc);
-                $('#director_address').val(response.director.address);
-                $('#director_f_address').val(response.director.f_address);
-                $('#director_phone').val(response.director.phone);
-                $('#director_email').val(response.director.email);
-                $('#director_nationality_id').val(response.director.nationality_id);
-                $('#director_meeting_no').val(response.meeting_number);
-                $('#director_meeting_date').val(response.meeting_date);
-                directorRender();
-            },
-            error: function (jqXHR, textStatus, errorThrown) {
-                if (jqXHR.status == 422) {
-                    var errorResponse = JSON.parse(jqXHR.responseText);
-                    $('#director_message').html('');
-                    $('#director_error').html(`
-                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
-                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
-                            <span class="sr-only">Info</span>
-                            <div class="ml-3 text-sm font-arial">
-                                ${errorResponse.message}
-                            </div>
-                        </div>
-                    `);
-                }
-                else {
-                    console.log('Error occurred:', textStatus, errorThrown);
-                }
-            }
-        });
-    });
-    function directorRender() {
-        $.ajax({
-            method: 'GET',
-            url: '/fetch-directors',
-            success: function (res) {
-                $('.director_table_data').html(res);
-            }
-        });
-    };
-    //delete
-    $(document).on('click', '#director_delete', function (e) {
-        const d_id = $(this).val();
-        e.preventDefault()
-        $('#director_reject_modal').show();
-        $('#director_yes').val(d_id);
-    });
-    $('#director_yes').click(function () {
-        const delete_id = $(this).val();
-        $.ajax({
-            method: 'DELETE',
-            url: '/director-delete/' + delete_id,
-            success: function (res) {
-                $('#director-del-msg').show();
-                $('.director_del_alert').html(res.message);
-                $('#director_reject_modal').hide();
-                directorRender();
-            }
-        });
-    });
+    // function director_record(directorpage) {
+    //     $.ajax({
+    //         url: "/director-paginate?page=" + directorpage,
+    //         success: function (res) {
+    //             $('.director_table_data').html(res);
+    //         }
+    //     });
+    // }
+    // //Search
+    // $(document).on('click', '#directorSearch', function (e) {
+    //     e.preventDefault();
+    //     let data = $('#directorInput').val();
+    //     $.ajax({
+    //         method: 'GET',
+    //         url: '/director_search',
+    //         data: {'item': data},
+    //         success:function(res){
+    //             $('.director_table_data').html(res);
+    //         }
+    //     })
+    // });
+    // //modal close
+    // $('#director_close, #director-close-btn').on('click', function () {
+    //     $('#director-modal').hide();
+    //     $('.director_form')[0].reset();
+    //     $('#director_message, #director_error').html('');
+    // });
+    // //add
+    // $(document).on('click', '#director_add', function () {
+    //     $('#director_save').removeClass('hidden');
+    //     $('#director_update').addClass('hidden');
+    //     $('#director-modal').show();
+    // });
+    // $('#director_save').on('click', function () {
+    //     var form = document.getElementById('director_form_id');
+    //     var formData = new FormData(form);
+    //     $.ajax({
+    //         method: 'POST',
+    //         url: '/director-create',
+    //         data: formData,
+    //         processData: false,
+    //         contentType: false,
+    //         success: function (response) {
+    //             $('#director_message').html(`
+    //             <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+    //                 <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+    //                 <span class="sr-only">Info</span>
+    //                 <div class="ml-3 text-sm font-arial">
+    //                     ${response.message}
+    //                 </div>
+    //             </div>
+    //             `);
+    //             $('#director_error').html('');
+    //             $('.director_form')[0].reset();
+    //             directorRender();
+    //         },
+    //         error: function (jqXHR, textStatus, errorThrown) {
+    //             if (jqXHR.status == 422) {
+    //                 var errorResponse = JSON.parse(jqXHR.responseText);
+    //                 $('#director_message').html('');
+    //                 $('#director_error').html(`
+    //                     <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+    //                         <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+    //                         <span class="sr-only">Info</span>
+    //                         <div class="ml-3 text-sm font-arial">
+    //                             ${errorResponse.message}
+    //                         </div>
+    //                     </div>
+    //                 `);
+    //             }
+    //             else {
+    //                 console.log('Error occurred:', textStatus, errorThrown);
+    //             }
+    //         }
+    //     });
+    // });
+    // //edit
+    // $(document).on('click', '.director_edit', function () {
+    //     $('#director_update').removeClass('hidden');
+    //     $('#director_save').addClass('hidden');
+    //     var director_id = $(this).val();
+    //     console.log(director_id);
+    //     $.ajax({
+    //         method: 'GET',
+    //         url: '/director/' + director_id,
+    //         success: function (res) { //res is the return value from controller
+    //             console.log(res);
+    //             $('#director_name').val(res.name);
+    //             $('#director_passport_nrc').val(res.passport_nrc);
+    //             $('#director_address').val(res.address);
+    //             $('#director_f_address').val(res.f_address);
+    //             $('#director_phone').val(res.phone);
+    //             $('#director_email').val(res.email);
+    //             $('#director_nationality_id').val(res.nationality_id);
+    //             $('#director_update').val(res.id);
+    //             $('#director_meeting_no').val(res.meeting_number);
+    //             $('#director_meeting_date').val(res.meeting_date);
+    //             $('#director-modal').show();
+    //         }
+    //     })
+    // });
+    // $('#director_update').on('click', function () {
+    //     var director_id = $(this).val();
+    //     var form = document.getElementById('director_form_id');
+    //     var formData = new FormData(form);
+    //     $.ajax({
+    //         method: 'POST',
+    //         url: '/director-update/' + director_id,
+    //         data: formData,
+    //         processData: false,
+    //         contentType: false,
+    //         success: function (response) {
+    //             $('#director_message').html(`
+    //             <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+    //                 <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+    //                 <span class="sr-only">Info</span>
+    //                 <div class="ml-3 text-sm font-arial">
+    //                     ${response.message}
+    //                 </div>
+    //             </div>
+    //             `);
+    //             $('#director_error').html('');
+    //             $('#director_name').val(response.director.name);
+    //             $('#director_passport_nrc').val(response.director.passport_nrc);
+    //             $('#director_address').val(response.director.address);
+    //             $('#director_f_address').val(response.director.f_address);
+    //             $('#director_phone').val(response.director.phone);
+    //             $('#director_email').val(response.director.email);
+    //             $('#director_nationality_id').val(response.director.nationality_id);
+    //             $('#director_meeting_no').val(response.meeting_number);
+    //             $('#director_meeting_date').val(response.meeting_date);
+    //             directorRender();
+    //         },
+    //         error: function (jqXHR, textStatus, errorThrown) {
+    //             if (jqXHR.status == 422) {
+    //                 var errorResponse = JSON.parse(jqXHR.responseText);
+    //                 $('#director_message').html('');
+    //                 $('#director_error').html(`
+    //                     <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+    //                         <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+    //                         <span class="sr-only">Info</span>
+    //                         <div class="ml-3 text-sm font-arial">
+    //                             ${errorResponse.message}
+    //                         </div>
+    //                     </div>
+    //                 `);
+    //             }
+    //             else {
+    //                 console.log('Error occurred:', textStatus, errorThrown);
+    //             }
+    //         }
+    //     });
+    // });
+    // function directorRender() {
+    //     $.ajax({
+    //         method: 'GET',
+    //         url: '/fetch-directors',
+    //         success: function (res) {
+    //             $('.director_table_data').html(res);
+    //         }
+    //     });
+    // };
+    // //delete
+    // $(document).on('click', '#director_delete', function (e) {
+    //     const d_id = $(this).val();
+    //     e.preventDefault()
+    //     $('#director_reject_modal').show();
+    //     $('#director_yes').val(d_id);
+    // });
+    // $('#director_yes').click(function () {
+    //     const delete_id = $(this).val();
+    //     $.ajax({
+    //         method: 'DELETE',
+    //         url: '/director-delete/' + delete_id,
+    //         success: function (res) {
+    //             $('#director-del-msg').show();
+    //             $('.director_del_alert').html(res.message);
+    //             $('#director_reject_modal').hide();
+    //             directorRender();
+    //         }
+    //     });
+    // });
 
-    $('#director_no, #director_noIcon').click(function () {
-        $('#director_reject_modal').hide();
-    });
+    // $('#director_no, #director_noIcon').click(function () {
+    //     $('#director_reject_modal').hide();
+    // });
 
     //hrManager
     //Search
@@ -1462,7 +1462,6 @@ $(document).ready(function () {
 
             var con_endDate = dt.toISOString().split("T")[0];
             $("#end").val(con_endDate);
-            console.log(con_endDate);
         } else {
             $("#end").val("");
         }
@@ -1526,13 +1525,13 @@ $(document).ready(function () {
                 success: function (response) {
                     console.log(response);
                     $('#investment-message').html(`
-                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
-                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
-                    <span class="sr-only">Info</span>
-                    <div class="ml-3 text-sm font-arial">
-                        ${response.message}
+                    <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                        <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                        <span class="sr-only">Info</span>
+                        <div class="ml-3 text-sm font-arial">
+                            ${response.message}
+                        </div>
                     </div>
-                </div>
                 `);
                 $('#investment-error').html('');
                 $('.investment-form')[0].reset();
@@ -1776,9 +1775,6 @@ $(document).ready(function () {
                 $(this).val(100);
                 $("#local_investment").val(0);
             }
-
-            console.log("local" + $("#local_investment").val());
-            console.log("foreign" + $("#foreign_investment").val());
         });
     }
 

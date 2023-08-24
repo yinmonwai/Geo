@@ -2,14 +2,31 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AppointedLabour;
 use App\Models\BusinessTypeDetail;
+use App\Models\Businesszone;
 use App\Models\CompanyName;
 use App\Models\ConstructionPeriod;
+use App\Models\Country;
+use App\Models\Currency;
 use App\Models\Director;
+use App\Models\District;
+use App\Models\GeneralAmend;
+use App\Models\Honorific;
 use App\Models\HrManager;
+use App\Models\InvestmentForm;
 use App\Models\InvestorInformation;
+use App\Models\LabourType;
+use App\Models\LandArea;
+use App\Models\Landtype;
+use App\Models\Nationality;
+use App\Models\PlaceOfInvestment;
 use App\Models\Profile;
+use App\Models\Region;
+use App\Models\Sector;
 use App\Models\Shareholder;
+use App\Models\Status;
+use App\Models\Township;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -32,6 +49,7 @@ class InvestorprofileController extends Controller
         $users = User::where('is_admin', false)->where('active', true)->with('profile')->paginate(5);
         return view('admin.investorprofile.investorprofile_table', compact('users'))->render();
     }
+
     public function show(Profile $profile){
         $directors = Director::with('nationality')->where('profile_id', $profile->id)->paginate(5);
         $investornames = InvestorInformation::where('profile_id', $profile->id)->orderBy('status_id', 'asc')
@@ -51,8 +69,38 @@ class InvestorprofileController extends Controller
             ->orderBy('meeting_date', 'asc')
             ->paginate(5);
         $shareholders = Shareholder::with('nationality')->where('profile_id', $profile->id)->paginate(5);
+        $regions = Region::get();
+        $districts = District::get();
+        $townships = Township::get();
+        $sectors = Sector::get();
+        $landTypes = Landtype::get();
+        $businessZones = Businesszone::get();
+        $countries = Country::get();
+        $currencies = Currency::get();
+        $investmentForm = InvestmentForm::where('profile_id', $profile->id)
+                        ->orderBy('status_id', 'asc')
+                        ->orderBy('meeting_date', 'asc')
+                        ->paginate(5);
+        $investmentPlace = PlaceOfInvestment::where('profile_id', $profile->id)
+                        ->orderBy('status_id', 'asc')
+                        ->orderBy('meeting_date', 'asc')
+                        ->paginate(5);
+        $generalAmend = GeneralAmend::where('profile_id', $profile->id)
+                        ->orderBy('status_id', 'asc')
+                        ->orderBy('meeting_date', 'asc')
+                        ->paginate(5);
+        $landArea = LandArea::where('profile_id', $profile->id)
+                            ->orderBy('status_id', 'asc')
+                            ->orderBy('meeting_date', 'asc')
+                            ->paginate(5);
+        $appointedLabour = AppointedLabour::where('profile_id', $profile->id)
+                        ->orderBy('id', 'desc')
+                        ->paginate(5);
+
+        // dd(LabourType::all());
+
         return view('admin.investorprofile.investorprofile_show', compact(
-            'profile', 'shareholders', 'directors','investornames','businessdetails','companynames','hrmanagers','constructions'
+            'profile', 'shareholders', 'directors','investornames','businessdetails','companynames','hrmanagers','constructions', 'regions', 'districts', 'townships', 'sectors', 'landTypes', 'businessZones', 'countries', 'currencies', 'investmentForm', 'investmentPlace', 'generalAmend', 'landArea', 'appointedLabour'
         ));
     }
 
@@ -222,5 +270,180 @@ class InvestorprofileController extends Controller
         })
         ->paginate(5);
         return view('admin.investorprofile.investorprofile_shareholdertable', compact('shareholders'))->render();
+    }
+
+    // investment form search
+    public function investmentFormSearch($profile_id, Request $request) {
+        $searchItem = $request->item;
+
+        $investmentForm = InvestmentForm::query()
+                                        ->with('status')->where('profile_id', $profile_id)
+                                        ->with('investment')->where('profile_id', $profile_id)
+                                        ->where('meeting_number', 'LIKE', '%' . $searchItem . '%')
+                                        ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
+                                        ->orWhere('remark', 'LIKE', '%' . $searchItem . '%')
+                                        ->orWhereHas('status', function ($query) use ($searchItem) {
+                                            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+                                        })
+                                        ->orWhereHas('investment', function ($query) use ($searchItem) {
+                                            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+                                        })
+                                        ->orderBy('status_id', 'asc')
+                                        ->orderBy('meeting_date', 'asc')
+                                        ->paginate(5);
+
+        return view('admin.investorprofile.investorprofile_investmentformtable', compact('investmentForm'))->render();
+    }
+
+    // investment form pagination
+    public function investmentFormPagination(Request $request) {
+        $investmentForm = InvestmentForm::where('profile_id', $request->profileId)
+                        ->orderBy('status_id', 'asc')
+                        ->orderBy('meeting_date', 'asc')
+                        ->paginate(5);
+
+        return view('admin.investorprofile.investorprofile_investmentformtable', compact('investmentForm'))->render();
+    }
+
+    // land area search
+    public function landAreaSearch($profile_id, Request $request) {
+        $searchItem = $request->item;
+
+        $landArea = LandArea::query()
+                            ->with('status')->where('profile_id', $profile_id)
+                            ->where('area', 'LIKE', '%' . $searchItem . '%')
+                            ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
+                            ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
+                            ->orWhereHas('status', function ($query) use ($searchItem) {
+                                $query->where('name', 'LIKE', '%' . $searchItem . '%');
+                            })
+                            ->orderBy('status_id', 'asc')
+                            ->orderBy('meeting_date', 'asc')
+                            ->paginate(5);
+
+        return view('admin.investorprofile.investorprofile_landareatable', compact('landArea'))->render();
+    }
+
+    // land area pagination
+    public function landAreaPagination(Request $request) {
+        $landArea = LandArea::where('profile_id', $request->profileId)
+                            ->orderBy('status_id', 'asc')
+                            ->orderBy('meeting_date', 'asc')
+                            ->paginate(5);
+
+        return view('admin.investorprofile.investorprofile_landareatable', compact('landArea'))->render();
+    }
+
+    // investment place search
+    public function investmentPlaceSearch($profile_id, Request $request) {
+        $searchItem = $request->item;
+        $investmentPlace = PlaceOfInvestment::query()
+                                            ->with('status', 'district', 'township', 'industrial_zone')->where('profile_id', $profile_id)
+                                            ->where('village', 'LIKE', '%' . $searchItem . '%')
+                                            ->orWhere('meeting_date', 'LIKE' . $searchItem . '%')
+                                            ->orWhere('meeting_number', 'LIKE' . $searchItem . '%')
+                                            ->orWhereHas('status', function ($query) use ($searchItem) {
+                                                $query->where('name', 'LIKE', '%' . $searchItem . '%');
+                                            })
+                                            ->orWhereHas('district', function ($query) use ($searchItem) {
+                                                $query->where('name_mm', 'LIKE', '%' . $searchItem . '%');
+                                            })
+                                            ->orWhereHas('township', function ($query) use ($searchItem) {
+                                                $query->where('name_mm', 'LIKE', '%' . $searchItem . '%');
+                                            })
+                                            ->orWhereHas('industrial_zone', function($query) use ($searchItem) {
+                                                $query->where('name_mm', 'LIKE', '%' . $searchItem . '%');
+                                            })
+                                            ->paginate(5);
+
+        return view('admin.investorprofile.investorprofile_investmentplacetable', compact('investmentPlace'))->render();
+    }
+
+    // investment place pagination
+    public function investmentPlacePagination(Request $request) {
+        $investmentPlace = PlaceOfInvestment::where('profile_id', $request->profileId)
+                                            ->orderBy('status_id', 'asc')
+                                            ->orderBy('meeting_date', 'asc')
+                                            ->paginate(5);
+        return view('admin.investorprofile.investorprofile_investmentplacetable', compact('investmentPlace'))->render();
+    }
+
+    // appointed labour search
+    public function appointedLabourSearch($profile_id, Request $request) {
+        $searchItem = $request->item;
+
+        $appointedLabour = AppointedLabour::query()
+                                        ->with('honorific')->where('profile_id', $profile_id)
+                                        ->where('name', 'LIKE', '%' . $searchItem . '%')
+                                        ->orWhere('passport', 'LIKE', '%' . $searchItem . '%')
+                                        ->orWhere('gender', 'LIKE', '%' . $searchItem . '%')
+                                        ->orWhereHas('honorific', function ($query) use ($searchItem) {
+                                            $query->where('name', 'LIKE', '%' . $searchItem . '%');
+                                        })
+                                        ->orderBy('id', 'desc')
+                                        ->paginate(5);
+
+        return view('admin.investorprofile.investorprofile_appointedlabourtable', compact('appointedLabour'))->render();
+    }
+
+    // appointed labour pagination
+    public function appointedLabourPagination(Request $request) {
+        $appointedLabour = AppointedLabour::where('profile_id', $request->profileId)
+                                        ->orderBy('id', 'desc')
+                                        ->paginate(5);
+
+        return view('admin.investorprofile.investorprofile_appointedlabourtable', compact('appointedLabour'))->render();
+    }
+
+    // general amend search
+    public function generalAmendSearch($profile_id, Request $request) {
+        $searchItem = $request->item;
+
+        $generalAmend = GeneralAmend::query()
+                                    ->with('status')
+                                    ->where('profile_id', $profile_id)
+                                    ->orWhere('general_amend_information', 'LIKE', '%' . $searchItem . '%')
+                                    ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
+                                    ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
+                                    ->orWhereHas('status', function($query) use ($searchItem) {
+                                        $query->where('name', 'LIKE', '%' . $searchItem . '%');
+                                    })
+                                    ->orderBy('status_id', 'asc')
+                                    ->orderBy('meeting_date', 'asc')
+                                    ->paginate(5);
+
+        return view('admin.investorprofile.investorprofile_generalamend', compact('generalAmend'))->render();
+    }
+
+    // general amend pagination
+    public function generalAmendPagination(Request $request) {
+        $generalAmend = GeneralAmend::where('profile_id', $request->profileId)
+                                    ->orderBy('status_id', 'asc')
+                                    ->orderBy('meeting_date', 'asc')
+                                    ->paginate(5);
+
+        return view('admin.investorprofile.investorprofile_generalamend', compact('generalAmend'))->render();
+    }
+
+    // shareholder modal
+    public function shareholderModal($shareholder_id) {
+        $shareholderdata = Shareholder::where('id', $shareholder_id)->with('nationality')->first();
+        return $shareholderdata;
+    }
+
+    // investment place modal
+    public function investmentplaceModal($investmentplace_id) {
+        $investmentPlaceData = PlaceOfInvestment::where('id', $investmentplace_id)
+                                                ->with('industrial_zone', 'status', 'region', 'district', 'township')
+                                                ->first();
+        return $investmentPlaceData;
+    }
+
+    // appointed labour modal
+    public function appointedLabourModal($appointedLabour_id) {
+        $appointedLabourData = AppointedLabour::where('id', $appointedLabour_id)
+                                                ->with('honorific', 'labourType')
+                                                ->first();
+        return $appointedLabourData;
     }
 }

@@ -101,4 +101,8 @@ class Profile extends Model
     {
         return $this->hasMany(HrManager::class);
     }
+
+    public function investment_form () {
+        return $this->hasOne(InvestmentForm::class, 'profile_id');
+    }
 }
