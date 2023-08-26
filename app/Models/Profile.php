@@ -105,4 +105,8 @@ class Profile extends Model
     public function investment_form () {
         return $this->hasOne(InvestmentForm::class, 'profile_id');
     }
+
+    // public function investment_type () {
+    //     return $this->belongsTo(Invest)
+    // }
 }

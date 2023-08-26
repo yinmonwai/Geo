@@ -78,6 +78,7 @@ $focus.last()" x-data="{
                                         <th valign="top" class="-md left-[-0.5px] z-10 border-x border-t bg-white p-2"
                                             :rowspan="types.length - 1">
                                             <span class="capitalize font-arial" x-text="contribution_types[ct]"></span>
+
                                         </th>
                                     </template>
                                     <template x-if="index === types.length - 1">

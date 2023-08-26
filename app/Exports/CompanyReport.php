@@ -14,6 +14,7 @@ class CompanyReport implements FromCollection, WithHeadings, WithMapping
     */
     protected $data;
 
+
     public function __construct($data)
     {
         $this->data = $data;

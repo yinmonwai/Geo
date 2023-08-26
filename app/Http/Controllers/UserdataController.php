@@ -132,71 +132,39 @@ class UserdataController extends Controller
 
     // excel export
     public function excelExport(Request $request) {
-            $profiles = Profile::select('profiles.*', 'form_of_invests.name as investment_form_name', 'regions.name_mm as region_name', 'districts.name_mm as district_name', 'townships.name_mm as township_name', 'businesszones.name_mm as businesszone_name', 'permit_types.name as permit_name')
-                        ->join('form_of_invests', 'profiles.form_of_invest_id', 'form_of_invests.id')
-                        ->join('regions', 'profiles.region_id', 'regions.id')
-                        ->join('districts', 'profiles.district_id', 'districts.id')
-                        ->join('townships', 'profiles.township_id', 'townships.id')
-                        ->join('businesszones', 'profiles.businesszone_id', 'businesszones.id')
-                        ->join('permit_types', 'profiles.permit_type_id', 'permit_types.id')
-                        ->get();
+        $filterResult = Profile::query()
+            ->when($request->companyName, fn($query, $value) => $query->where('company_name', 'LIKE' , '%' . $value . '%'))
+            ->when($request->investmentForm, fn($query, $value) => $query->where('form_of_invest_id',$value))
+            ->when($request->permitNo, fn($query, $value) => $query->where('permit_no', 'LIKE' , '%' . $value . '%'))
+            ->when($request->permitDate, fn($query, $value) => $query->where('permit_date', 'LIKE' , '%' . $value . '%'))
+            ->when($request->permitMonth, fn($query, $value) => $query->where('permit_date', 'LIKE' , '%' . $value . '%'))
+            ->when($request->permitYear, fn($query, $value) => $query->where('permit_date', 'LIKE' , '%' . $value . '%'))
+            ->when($request->permitType, fn($query, $value) => $query->where('permit_type_id', $value))
+            ->when($request->district, fn ($query, $value) => $query->where('district_id', $value))
+            ->when($request->township, fn ($query, $value) => $query->where('township_id', $value))
+            ->when($request->village, fn($query, $value) => $query->where('village', 'LIKE' , '%' . $value . '%'))
+            ->when($request->industrialZone, fn($query, $value) => $query->where('businesszone_id', $value))
+            ->get();
+        $export = new CompanyReport($filterResult);
 
-            foreach ($profiles as $profile) {
-                if ($profile->company_name != null || $profile->investment_form_name != null || $profile->permit_no != null ||
-                    $profile->permit_date != null || $profile->permit_name != null || $profile->businesszone_name != null ||
-                    $profile->district_name != null || $profile->township_name != null || $profile->township_name != null ||
-                    $profile->village != null ) {
-
-                        $filterResult = Profile::select('profiles.*', 'form_of_invests.name as investment_form_name', 'regions.name_mm as region_name', 'districts.name_mm as district_name', 'townships.name_mm as township_name', 'businesszones.name_mm as businesszone_name', 'permit_types.name as permit_name')
-                            ->join('form_of_invests', 'profiles.form_of_invest_id', 'form_of_invests.id')
-                            ->join('regions', 'profiles.region_id', 'regions.id')
-                            ->join('districts', 'profiles.district_id', 'districts.id')
-                            ->join('townships', 'profiles.township_id', 'townships.id')
-                            ->join('businesszones', 'profiles.businesszone_id', 'businesszones.id')
-                            ->join('permit_types', 'profiles.permit_type_id', 'permit_types.id')
-                            ->where('profiles.company_name', 'LIKE', '%' . $request->companyName . '%')
-                            ->where('profiles.company_name', 'LIKE', '%' . $request->companyName . '%')
-                            ->where('form_of_invests.id', 'LIKE', '%' . $request->investmentForm . '%')
-                            ->where('profiles.permit_no', 'LIKE', '%' . $request->permitNo . '%')
-                            ->where('profiles.permit_date', 'LIKE', '%' . $request->permitDate . '%')
-                            ->where('profiles.permit_date', 'LIKE', '%' . $request->permitMonth . '%')
-                            ->where('profiles.permit_date', 'LIKE', '%' . $request->permitYear . '%')
-                            ->where('permit_types.name', 'LIKE', '%' . $request->permitType . '%')
-                            ->where('businesszones.id', 'LIKE' , '%' . $request->industrialZone . '%')
-                            ->where('districts.id', 'LIKE', '%' . $request->district . '%')
-                            ->where('townships.id', 'LIKE', '%' . $request->township . '%')
-                            ->where('profiles.village', 'LIKE', '%' . $request->village . '%')
-                            ->get();
-
-                    $export = new CompanyReport($filterResult);
-                    return Excel::download($export, 'company_report.xlsx');
-                }
-            }
-            $export = new CompanyReport(Profile::all());
-            return Excel::download($export, 'company_report.xlsx');
+        return Excel::download($export, 'company_report.xlsx');
     }
 
     // filter report search
     public function filterReportSearch(Request $request) {
-        $profiles = Profile::select('profiles.*', 'form_of_invests.name as investment_form_name', 'regions.name_mm as region_name', 'districts.name_mm as district_name', 'townships.name_mm as township_name', 'businesszones.name_mm as businesszone_name', 'permit_types.name as permit_name')
-                        ->join('form_of_invests', 'profiles.form_of_invest_id', 'form_of_invests.id')
-                        ->join('regions', 'profiles.region_id', 'regions.id')
-                        ->join('districts', 'profiles.district_id', 'districts.id')
-                        ->join('townships', 'profiles.township_id', 'townships.id')
-                        ->join('businesszones', 'profiles.businesszone_id', 'businesszones.id')
-                        ->join('permit_types', 'profiles.permit_type_id', 'permit_types.id')
-                        ->where('profiles.company_name', 'LIKE', '%' . $request->companyName . '%')
-                        ->where('form_of_invests.id', 'LIKE', '%' . $request->investmentForm . '%')
-                        ->where('profiles.permit_no', 'LIKE', '%' . $request->permitNo . '%')
-                        ->where('profiles.permit_date', 'LIKE', '%' . $request->permitDate . '%')
-                        ->where('profiles.permit_date', 'LIKE', '%' . $request->permitMonth . '%')
-                        ->where('profiles.permit_date', 'LIKE', '%' . $request->permitYear . '%')
-                        ->where('permit_types.name', 'LIKE', '%' . $request->permitType . '%')
-                        ->where('businesszones.id', 'LIKE' , '%' . $request->industrialZone . '%')
-                        ->where('districts.id', 'LIKE', '%' . $request->district . '%')
-                        ->where('townships.id', 'LIKE', '%' . $request->township . '%')
-                        ->where('profiles.village', 'LIKE', '%' . $request->village . '%')
-                        ->paginate(20);
+        $profiles = Profile::query()
+            ->when($request->companyName, fn($query, $value) => $query->where('company_name', 'LIKE' , '%' . $value . '%'))
+            ->when($request->investmentForm, fn($query, $value) => $query->where('form_of_invest_id',$value))
+            ->when($request->permitNo, fn($query, $value) => $query->where('permit_no', 'LIKE' , '%' . $value . '%'))
+            ->when($request->permitDate, fn($query, $value) => $query->where('permit_date', 'LIKE' , '%' . $value . '%'))
+            ->when($request->permitMonth, fn($query, $value) => $query->where('permit_date', 'LIKE' , '%' . $value . '%'))
+            ->when($request->permitYear, fn($query, $value) => $query->where('permit_date', 'LIKE' , '%' . $value . '%'))
+            ->when($request->permitType, fn($query, $value) => $query->where('permit_type_id', $value))
+            ->when($request->district, fn ($query, $value) => $query->where('district_id', $value))
+            ->when($request->township, fn ($query, $value) => $query->where('township_id', $value))
+            ->when($request->village, fn($query, $value) => $query->where('village', 'LIKE' , '%' . $value . '%'))
+            ->when($request->industrialZone, fn($query, $value) => $query->where('businesszone_id', $value))
+            ->paginate(20);
 
         return view('admin.userdata.reporttable', compact('profiles'))->render();
     }

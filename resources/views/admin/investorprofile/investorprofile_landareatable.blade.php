@@ -17,11 +17,17 @@
                     <tr
                         class="border-b h-12 bg-white border-gray-200 hover:bg-gray-100 text-gray-700">
                         <td>{{ $loop->iteration }}</td>
-                        <td>{{ $l_area->status->name}}</td>
-                        <td>{{ $l_area->area }}</td>
-                        <td>{{ $l_area->condition == "1" ? "Increase" : "Decrease" }}
+                        <td>{{ $l_area->status->name}}
                             <input type="hidden" id="profileId" value="{{ $l_area->profile_id }}">
                         </td>
+                        <td>{{ $l_area->area }}</td>
+                        @if ($l_area->condition == '1')
+                            <td>Increase</td>
+                        @elseif ($l_area->condition == '0')
+                            <td>Decrease</td>
+                        @elseif ($l_area->condition == null)
+                            <td>-</td>
+                        @endif
                         <td>{{ $l_area->meeting_date }}</td>
                         <td>{{ $l_area->meeting_number}}</td>
                     </tr>

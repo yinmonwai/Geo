@@ -25,7 +25,7 @@
         </div>
     </x-slot>
     {{-- floating action menu button --}}
-    <div class="fixed top-16 left-10 w-10 mt-1 rounded-full">
+    <div class="fixed top-16 left-10 w-10 mt-1 rounded-full z-30">
         <button class="menuBtn bg-[#2112ff] rounded-md w-full h-full align-middle hover:shadow-lg hover:scale-110">
             <i class="fa-solid fa-bars text-sm -translate-y-1/4" id="popoverButton"></i>
         </button>
@@ -557,45 +557,27 @@
                         </div>
 
                         <div class="flex flex-col mt-6 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
-                            <div class="w-full md:w-1/2">
-                                <x-input-label for="country_id" :value="__('investorlocation.country')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="country_id" name="country_id">
-                                    <option value="" @if (!$profile->country_id) selected @endif>Select an
-                                        Option</option>
-                                    @foreach ($countries as $country)
-                                        <option value="{{ $country->id }}"
-                                                @if ($profile->country_id == $country->id) selected @endif>{{ $country->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('country_id')" />
-                            </div>
+                            @if ($profile->country_id)
+                                <div class="w-full md:w-1/2">
+                                    <x-input-label for="country_id" :value="__('investorlocation.country')" />
+                                    <x-text-input class="mt-1" type="text" :value="$profile->country->name" readonly />
+                                </div>
+                            @endif
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="type" :value="__('investorlocation.i_type')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="type" name="type">
-                                    <option value="0" @if ($profile->type == 0) selected @endif>Local
-                                    </option>
-                                    <option value="1" @if ($profile->type == 1) selected @endif>Foreign
-                                    </option>
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('type')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->type == 0 ? 'Local' : 'Foreign'" readonly />
                             </div>
                         </div>
 
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="land_area" :value="__('investorlocation.l_area')" />
-                                <x-text-input class="mt-1 validated_input" id="land_area" id="default_size"
-                                              name="land_area" type="text" :value="old('land_area', $profile->land_area)" readonly />
-                                <x-input-error class="mt-1" :messages="$errors->get('land_area')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->land_area" readonly />
                             </div>
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="geolocation" :value="__('investorlocation.geo_latlng')" />
-                                <x-text-input class="mt-1 validated_input" id="geolocation" id="default_size"
-                                              name="geolocation" type="text" :value="old('geolocation', implode(',', $profile->geolocation ?? []))" readonly />
-                                <x-input-error class="mt-1" :messages="$errors->get('geolocation')" />
+                                <x-text-input class="mt-1" id="geolocation" id="default_size"
+                                              name="geolocation" type="text" :value="implode(',', $profile->geolocation ?? [])" readonly />
                             </div>
                         </div>
 
@@ -603,156 +585,80 @@
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="land_plot_no" :value="__('investorlocation.l_plotno')" />
                                 <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
-                                <x-text-input class="mt-1 validated_input" id="land_plot_no" id="default_size"
-                                              name="land_plot_no" type="text" :value="old('land_plot_no', $profile->land_plot_no)" readonly />
-                                <x-input-error class="mt-1" :messages="$errors->get('land_plot_no')" />
+                                <x-text-input class="mt-1" id="land_plot_no" id="default_size"
+                                              name="land_plot_no" type="text" :value="$profile->land_plot_no" readonly />
                             </div>
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="land_measure_no" :value="__('investorlocation.l_plotmno')" />
                                 <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
-                                <x-text-input class="mt-1 validated_input" id="land_measure_no" id="default_size"
-                                              name="land_measure_no" type="text" :value="old('land_measure_no', $profile->land_measure_no)" readonly />
-                                <x-input-error class="mt-1" :messages="$errors->get('land_measure_no')" />
+                                <x-text-input class="mt-1" id="land_measure_no" id="default_size"
+                                              name="land_measure_no" type="text" :value="$profile->land_measure_no" readonly />
                             </div>
                         </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="street_no" :value="__('investorlocation.s_no')" />
                                 <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
-                                <x-text-input class="mt-1 validated_input" id="street_no" id="default_size"
-                                              name="street_no" type="text" :value="old('street_no', $profile->street_no)" readonly />
-                                <x-input-error class="mt-1" :messages="$errors->get('street_no')" />
+                                <x-text-input class="mt-1" id="street_no" id="default_size"
+                                              name="street_no" type="text" :value="$profile->street_no" readonly />
                             </div>
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="street_name" :value="__('investorlocation.s_name')" />
                                 <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
-                                <x-text-input class="mt-1 validated_input" id="street_name" id="default_size"
-                                              name="street_name" type="text" :value="old('street_name', $profile->street_name)" readonly />
-                                <x-input-error class="mt-1" :messages="$errors->get('street_name')" />
+                                <x-text-input class="mt-1" id="street_name" id="default_size"
+                                              name="street_name" type="text" :value="$profile->street_name" readonly />
                             </div>
                         </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
-                            <div class="w-full md:w-1/2">
-                                <x-input-label for="region_id" :value="__('investorlocation.RG')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="region_id" name="region_id">
-                                    @foreach ($regions as $region)
-                                        <option value="{{ $region->id }}"
-                                                @if ($profile->region_id == $region->id) selected @endif readonly>
-                                            {{ $region->name_mm }}</option>
-                                    @endforeach
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('region_id')" />
-                            </div>
+                                <div class="w-full md:w-1/2">
+                                    <x-input-label for="region_id" :value="__('investorlocation.RG')" />
+                                    <x-text-input class="mt-1" type="text" :value="$profile->region?->name_mm" readonly />
+                                </div>
 
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="district_id" :value="__('investorlocation.DT')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="district_id" name="district_id">
-                                    @foreach ($districts as $district)
-                                        <option value="{{ $district->id }}"
-                                                @if ($profile->district_id == $district->id) selected @endif readonly>
-                                            {{ $district->name_mm }}
-                                    @endforeach
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('district_id')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->districts?->name_mm" readonly />
                             </div>
+
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="township_id" :value="__('investorlocation.TS')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="township_id" name="township_id">
-                                    @foreach ($townships as $township)
-                                        <option value="{{ $township->id }}"
-                                                @if ($profile->township_id == $township->id) selected @endif readonly>
-                                            {{ $township->name_mm }}</option>
-                                    @endforeach
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('township_id')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->townships?->name_mm" readonly />
                             </div>
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="village" :value="__('investorlocation.village')" />
                                 <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
-                                <x-text-input class="mt-1 validated_input" id="village" id="default_size"
-                                              name="village" type="text" :value="old('village', $profile->village)" readonly />
-                                <x-input-error class="mt-1" :messages="$errors->get('village')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->village" readonly />
                             </div>
                         </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="businesszone_id" :value="__('investorlocation.BZ')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="businesszone_id" name="businesszone_id">
-                                    @foreach ($businessZones as $businesszone)
-                                        <option value="" @if ($profile->businesszone_id == $businesszone->id) selected @endif>
-                                            {{ $businesszone->name_mm }}</option>
-                                    @endforeach
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('businesszone_id')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->businesszone?->name_mm" readonly />
                             </div>
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="sector_id" :value="__('investorlocation.sec')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="sector_id" name="sector_id">
-                                    <option value="" @if (!$profile->sector_id) selected @endif>Select an
-                                        Option</option>
-                                    @foreach ($sectors as $sector)
-                                        <option value="{{ $sector->id }}"
-                                                @if ($profile->sector_id == $sector->id) selected @endif>{{ $sector->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('sector_id')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->sector?->name" readonly />
                             </div>
                         </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="land_lease_contract_stamp" :value="__('investorlocation.LLCS')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="land_lease_contract_stamp" name="land_lease_contract_stamp">
-                                    <option value="0" @if ($profile->land_lease_contract_stamp == 0) selected @endif>No
-                                    </option>
-                                    <option value="1" @if ($profile->land_lease_contract_stamp == 1) selected @endif>Yes
-                                    </option>
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('land_lease_contract_stamp')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->land_lease_contract_stamp == 0 ? 'No' : 'Yes'" readonly />
                             </div>
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="land_lease_contract_register" :value="__('investorlocation.LLCR')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="land_lease_contract_register" name="land_lease_contract_register">
-                                    <option value="0" @if ($profile->land_lease_contract_register == 0) selected @endif>No
-                                    </option>
-                                    <option value="1" @if ($profile->land_lease_contract_register == 1) selected @endif>Yes
-                                    </option>
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('land_lease_contract_register')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->land_lease_contract_register == 0 ? 'No' : 'Yes'" readonly />
                             </div>
                         </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="landtype_id" :value="__('investorlocation.l_type')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="landtype_id" name="landtype_id">
-                                    <option value="" @if (!$profile->landtype_id) selected @endif>Select
-                                        an
-                                        Option</option>
-                                    @foreach ($landTypes as $landtype)
-                                        <option value="{{ $landtype->id }}"
-                                                @if ($profile->landtype_id == $landtype->id) selected @endif>
-                                            {{ $landtype->name }}</option>
-                                    @endforeach
-                                    <option class="otherlandtype" value="">Other</option>
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('landtype_id')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->landtype?->name" readonly />
                             </div>
                             @if ($profile->landtype)
                                 <div class="w-full md:w-1/2" id="otherLandType">
                                     <x-input-label for="other_land_type" :value="__('investorlocation.other_l_type')" />
-
-                                    <x-text-input class="mt-1 other_land_type validated_input" id="village"
-                                                  id="default_size" name="other_land_type" type="text"
-                                                  :value="old('other_land_type', $profile->landtype->name)" readonly />
-                                    <x-input-error class="mt-1" :messages="$errors->get('other_land_type')" />
+                                    <x-text-input class="mt-1" type="text" :value="$profile->landtype?->name" readonly />
                                 </div>
                             @endif
                         </div>
@@ -857,40 +763,20 @@
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
                                 <x-input-label for="environment_management_plan" :value="__('detail.e_plan_label')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="environment_management_plan" name="environment_management_plan">
-                                    <option value="IEE" @if ($profile->environment_management_plan == 'IEE') selected @endif>IEE
-                                    </option>
-                                    <option value="EMP" @if ($profile->environment_management_plan == 'EMP') selected @endif>EMP
-                                    </option>
-                                    <option value="EIA" @if ($profile->environment_management_plan == 'EIA') selected @endif>EIA
-                                    </option>
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('environment_management_plan')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->environment_management_plan" readonly />
                             </div>
 
                             <div class="w-full md:w-1/2 px-2 mt-2">
                                 <x-input-label for="environment_plan" :value="__('detail.completion')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="environment_plan" name="environment_plan">
-                                    <option value="0" @if ($profile->environment_plan == 0) selected @endif>No
-                                    </option>
-                                    <option value="1" @if ($profile->environment_plan == 1) selected @endif>Yes
-                                    </option>
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('environment_plan')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->environment_plan == 0 ? 'No' : 'Yes'" readonly />
                             </div>
 
                             @if ($profile->environment_letterNo)
                                 <div class="w-full md:w-1/3 px-2 mt-2 enplan_letterno">
                                     <x-input-label for="environment_letterNo" :value="__('detail.letter_no')" />
-                                    <x-text-input class="w-full validated_input" id="environment_letterNo"
-                                                  name="environment_letterNo" type="text" :value="old(
-                                                      'environment_letterNo',
-                                                      $profile?->environment_letterNo,
-                                                  )"
+                                    <x-text-input class="w-full" id="environment_letterNo"
+                                                  name="environment_letterNo" type="text" :value="$profile?->environment_letterNo"
                                                   readonly />
-                                    <x-input-error class="mt-2" :messages="$errors->get('environment_letterNo')" />
                                 </div>
                             @endif
 
@@ -898,17 +784,12 @@
                                 <div class="w-full md:w-1/3 px-2 mt-2 hidden enplan_date">
                                     <x-input-label for="environment_plan_date" :value="__('detail.e_plan_date')" />
                                     <x-text-input class="w-full" id="environment_plan_date"
-                                                  name="environment_plan_date" type="date" :value="old(
-                                                      'environment_plan_date',
-                                                      $profile?->environment_plan_date,
-                                                  )"
+                                                  name="environment_plan_date" type="date" :value="$profile?->environment_plan_date"
                                                   readonly />
-                                    <x-input-error class="mt-2" :messages="$errors->get('environment_plan_date')" />
                                 </div>
                             @endif
 
                             <div class="px-2 w-full md:w-1/3 mt-2" id="enviromental_manage_plan_div">
-                                {{-- <x-input-label for="enviromental_manage_plan_attach" :value="__('detail.attachment')" /> --}}
                                 <br>
                                 <div class="flex items-center">
                                     <input class="w-full hidden text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"
@@ -925,7 +806,6 @@
                                         </a>
                                     @endif
                                 </div>
-                                <x-input-error class="mt-2" :messages="$errors->get('enviromental_manage_plan_attach')" />
                             </div>
 
                             <div class="w-full md:w-full px-2 mt-5">
@@ -937,19 +817,11 @@
                             @if ($profile->industry_reg_no)
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="industry_reg" :value="__('detail.indus_reg_label')" />
-                                    <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                            id="industry_reg" name="industry_reg">
-                                        <option value="0" @if ($profile->industry_reg == 0) selected @endif>No
-                                        </option>
-                                        <option value="1" @if ($profile->industry_reg == 1) selected @endif>Yes
-                                        </option>
-                                    </select>
-                                    <x-input-error class="mt-1" :messages="$errors->get('industry_reg')" />
+                                    <x-text-input class="mt-1" type="text" :value="$profile->industry_reg == 0 ? 'No' : 'Yes'" readonly />
                                 </div>
                             @endif
 
                             <div class="w-full md:w-1/2 px-2 mt-2" id="industry_reg_attach_div">
-                                {{-- <x-input-label for="indusry_reg_attach" :value="__('detail.attachment')" /> --}}
                                 <br>
                                 <div class="flex items-center">
                                     <input class="hidden w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"
@@ -965,15 +837,13 @@
                                         </a>
                                     @endif
                                 </div>
-                                <x-input-error class="mt-2" :messages="$errors->get('indusry_reg_attach')" />
                             </div>
 
                             @if ($profile->industry_reg_no)
                                 <div class="w-full md:w-1/2 px-2 mt-2 hidden ind_reg_no">
                                     <x-input-label for="industry_reg_no" :value="__('detail.indus_reg_no')" />
                                     <x-text-input class="w-full validated_input" id="industry_reg_no"
-                                                  name="industry_reg_no" type="text" :value="old('industry_reg_no', $profile?->industry_reg_no)" readonly />
-                                    <x-input-error class="mt-2" :messages="$errors->get('industry_reg_no')" />
+                                                  name="industry_reg_no" type="text" :value="$profile?->industry_reg_no" readonly />
                                 </div>
                             @endif
 
@@ -981,8 +851,7 @@
                                 <div class="w-full md:w-1/2 px-2 mt-2 hidden ind_reg_date">
                                     <x-input-label for="industry_reg_date" :value="__('detail.indus_reg_date')" />
                                     <x-text-input class="w-full" id="industry_reg_date" name="industry_reg_date"
-                                                  type="date" :value="old('industry_reg_date', $profile?->industry_reg_date)" readonly />
-                                    <x-input-error class="mt-2" :messages="$errors->get('industry_reg_date')" />
+                                                  type="date" :value="$profile?->industry_reg_date" readonly />
                                 </div>
                             @endif
 
@@ -994,18 +863,10 @@
 
                             <div class="w-full md:w-1/2 px-2 mt-2">
                                 <x-input-label for="construct_BBC" :value="__('detail.cons_permit_bcc_label')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="construct_BBC" name="construct_BBC">
-                                    <option value="0" @if ($profile->construct_BBC == 0) selected @endif>No
-                                    </option>
-                                    <option value="1" @if ($profile->construct_BBC == 1) selected @endif>Yes
-                                    </option>
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('construct_BBC')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->construct_BBC == 0 ? 'No' : 'Yes'" readonly />
                             </div>
 
                             <div class="w-full md:w-1/2 px-2 mt-2" id="construct_attach_div">
-                                {{-- <x-input-label for="construct_attach" :value="__('detail.attachment')" /> --}}
                                 <br>
                                 <div class="flex items-center">
                                     <input class="hidden w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"
@@ -1030,18 +891,10 @@
 
                             <div class="w-full md:w-1/2 px-2 mt-2">
                                 <x-input-label for="fire_insurance" :value="__('detail.fire_ins_label')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="fire_insurance" name="fire_insurance">
-                                    <option value="0" @if ($profile->fire_insurance == 0) selected @endif>No
-                                    </option>
-                                    <option value="1" @if ($profile->fire_insurance == 1) selected @endif>Yes
-                                    </option>
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('fire_insurance')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->fire_insurance == 0 ? 'No' : 'Yes'" readonly />
                             </div>
 
                             <div class="w-full md:w-1/2 px-2 mt-2" id="fire_insu_attach_div">
-                                {{-- <x-input-label for="fire_insu_attach" :value="__('detail.attachment')" /> --}}
                                 <br>
                                 <div class="flex items-center">
                                     <input class="hidden w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"
@@ -1057,13 +910,11 @@
                                         </a>
                                     @endif
                                 </div>
-                                <x-input-error class="mt-2" :messages="$errors->get('fire_insu_attach')" />
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2 hidden fire_ins">
                                 <x-input-label for="fire_insurance_com" :value="__('detail.fire_ins_com')" />
                                 <x-text-input class="mt-1 validated_input" id="fire_insurance_com"
-                                              name="fire_insurance_com" type="text" :value="old('fire_insurance_com', $profile?->fire_insurance_com)" readonly />
-                                <x-input-error class="mt-1" :messages="$errors->get('fire_insurance_com')" />
+                                              name="fire_insurance_com" type="text" :value="$profile?->fire_insurance_com" readonly />
                             </div>
                             <div class="w-full md:w-full px-2 mt-5">
                                 <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
@@ -1072,18 +923,10 @@
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
                                 <x-input-label for="municipal_business_license" :value="__('detail.muni_license_label')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="municipal_business_license" name="municipal_business_license">
-                                    <option value="0" @if ($profile->municipal_business_license == 0) selected @endif>No
-                                    </option>
-                                    <option value="1" @if ($profile->municipal_business_license == 1) selected @endif>Yes
-                                    </option>
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('municipal_business_license')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->municipal_business_license == 0 ? 'No' : 'Yes'" readonly />
                             </div>
 
                             <div class="w-full md:w-1/2 px-2 mt-2" id="municipal_attach_div">
-                                {{-- <x-input-label for="municipal_attach" :value="__('detail.attachment')" /> --}}
                                 <br>
                                 <div class="flex items-center">
                                     <input class="hidden w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"
@@ -1099,7 +942,6 @@
                                         </a>
                                     @endif
                                 </div>
-                                <x-input-error class="mt-1" :messages="$errors->get('municipal_attach')" />
                             </div>
 
                             <div class="w-full md:w-full px-2 mt-5">
@@ -1110,19 +952,11 @@
 
                             <div class="w-full md:w-1/2 px-2 mt-2">
                                 <x-input-label for="export_import_license" :value="__('detail.ex/im_license_label')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="export_import_license" name="export_import_license">
-                                    <option value="0" @if ($profile->export_import_license == 0) selected @endif>No
-                                    </option>
-                                    <option value="1" @if ($profile->export_import_license == 1) selected @endif>Yes
-                                    </option>
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('export_import_license')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->export_import_license == 0 ? 'No' : 'Yes'" readonly />
                             </div>
 
                             <div class="export_inport_attach_div w-full md:w-1/2 px-2 mt-2"
                                  id="export_inport_attach_div">
-                                {{-- <x-input-label for="export_inport_attach" :value="__('detail.attachment')" /> --}}
                                 <br>
                                 <div class="flex items-center">
                                     <input class="hidden w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"
@@ -1138,7 +972,6 @@
                                         </a>
                                     @endif
                                 </div>
-                                <x-input-error class="mt-1" :messages="$errors->get('export_inport_attach')" />
                             </div>
 
                             <div class="w-full md:w-full px-2 mt-5">
@@ -1148,18 +981,10 @@
                             </div>
                             <div class="w-full md:w-1/2 px-2 mt-2">
                                 <x-input-label for="fire_recommendation" :value="__('detail.fire_s_rec')" />
-                                <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                        id="fire_recommendation" name="fire_recommendation">
-                                    <option value="0" @if ($profile->fire_recommendation == 0) selected @endif>No
-                                    </option>
-                                    <option value="1" @if ($profile->fire_recommendation == 1) selected @endif>Yes
-                                    </option>
-                                </select>
-                                <x-input-error class="mt-1" :messages="$errors->get('fire_recommendation')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->fire_recommendation == 0 ? 'No' : 'Yes'" readonly />
                             </div>
 
                             <div class="w-full md:w-1/2 px-2 mt-2" id="recommendation_attach_div">
-                                {{-- <x-input-label for="recommendation_attach" :value="__('detail.attachment')" /> --}}
                                 <br>
                                 <div class="flex items-center">
                                     <input class="hidden w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"
@@ -1175,7 +1000,6 @@
                                         </a>
                                     @endif
                                 </div>
-                                <x-input-error class="mt-1" :messages="$errors->get('recommendation_attach')" />
                             </div>
                         </div>
 
@@ -1186,91 +1010,48 @@
                             <div class="flex flex-wrap -mx-2">
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="commercial_last_date" :value="__('detail.l_c_date')" />
-                                    <x-text-input class="w-full" id="commercial_last_date"
-                                                  name="commercial_last_date" type="date" :value="old(
-                                                      'commercial_last_date',
-                                                      $profile?->commercial_last_date,
-                                                  )"
-                                                  required autocomplete="commercial_last_date" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('commercial_last_date')" />
+                                        <x-text-input class="w-full" id="commercial_last_date"
+                                                    name="commercial_last_date" type="date" :value="$profile?->commercial_last_date"
+                                                    readonly />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="export_price" :value="__('detail.e_price')" />
-                                    <x-text-input class="w-full validated_input" id="export_price"
-                                                  name="export_price" type="number" :value="old('export_price', $profile?->export_price)" required
-                                                  autocomplete="export_price" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('export_price')" />
+                                    <x-text-input class="w-full" id="export_price"
+                                                  name="export_price" type="number" :value="$profile?->export_price" readonly />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="import_price" :value="__('detail.i_price')" />
-                                    <x-text-input class="w-full validated_input" id="import_price"
-                                                  name="import_price" type="number" :value="old('import_price', $profile?->import_price)" required
-                                                  autocomplete="import_price" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('import_price')" />
+                                    <x-text-input class="w-full" id="import_price"
+                                                  name="import_price" type="number" :value="$profile?->import_price" readonly />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="currency_id" :value="__('detail.currency')" />
-                                    <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                            id="currency_id" name="currency_id">
-                                        <option value="">Select Currency</option>
-                                        @foreach ($currencies as $currency)
-                                            <option value="{{ $currency->id }}"
-                                                    @if ($profile->currency_id == $currency->id) selected @endif>
-                                                {{ $currency->name }}</option>
-                                        @endforeach
-                                    </select>
-                                    <x-input-error class="mt-1" :messages="$errors->get('currency_id')" />
+                                    <x-text-input class="mt-1" type="text" :value="$profile->currency->name" readonly />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="business_system_type" :value="__('detail.bs_type')" />
-                                    <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                            id="business_system_type" name="business_system_type">
-                                        <option value="0" @if ($profile->business_system_type == 0) selected @endif>
-                                            Direct</option>
-                                        <option value="1" @if ($profile->business_system_type == 1) selected @endif>
-                                            Sub-Contract</option>
-                                    </select>
-                                    <x-input-error class="mt-1" :messages="$errors->get('business_system_type')" />
+                                    <x-text-input class="mt-1" type="text" :value="$profile->business_system_type == 0 ? 'Direct' : 'Contract'" readonly />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="export_type" :value="__('detail.product_type')" />
-                                    <x-text-input class="w-full validated_input" id="export_type" name="export_type"
-                                                  type="text" :value="old('export_type', $profile?->export_type)" required
-                                                  autocomplete="export_type" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('export_type')" />
+                                    <x-text-input class="w-full" id="export_type" name="export_type"
+                                                  type="text" :value="$profile?->export_type" readonly />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="received_letter_brandname" :value="__('detail.brand')" />
-                                    <x-text-input class="w-full validated_input" id="received_letter_brandname"
-                                                  name="received_letter_brandname" type="text" :value="old(
-                                                      'received_letter_brandname',
-                                                      $profile?->received_letter_brandname,
-                                                  )"
-                                                  required autocomplete="received_letter_brandname" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('received_letter_brandname')" />
+                                    <x-text-input class="w-full" id="received_letter_brandname"
+                                                  name="received_letter_brandname" type="text" :value="$profile?->received_letter_brandname"
+                                                   readonly />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="commercial_company_name" :value="__('detail.buyer_com_name')" />
-                                    <x-text-input class="w-full validated_input" id="commercial_company_name"
-                                                  name="commercial_company_name" type="text" :value="old(
-                                                      'commercial_company_name',
-                                                      $profile?->commercial_company_name,
-                                                  )"
-                                                  required autocomplete="commercial_company_name" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('commercial_company_name')" />
+                                    <x-text-input class="w-full" id="commercial_company_name"
+                                                  name="commercial_company_name" type="text" :value="$profile?->commercial_company_name"
+                                                readonly />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="commercial_country_id" :value="__('detail.buyer_coun_name')" />
-                                    <select class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm pointer-events-none"
-                                            id="commercial_country_id" name="commercial_country_id">
-                                        <option value="">Select your Country</option>
-                                        @foreach ($countries as $country)
-                                            <option value="{{ $country->id }}"
-                                                    @if ($profile->commercial_country_id == $country->id) selected @endif>
-                                                {{ $country->name }}</option>
-                                        @endforeach
-                                    </select>
-                                    <x-input-error class="mt-1" :messages="$errors->get('commercial_country_id')" />
+                                    <x-text-input class="mt-1" type="text" :value="$profile->country->name" readonly />
                                 </div>
                             </div>
                         @endif
@@ -1359,9 +1140,6 @@
                                     <x-input-error class="mt-2" :messages="$errors->get('foreign_dependent_total')" />
                                 </div>
                             </div> --}}
-                        <div class="flex mt-5">
-                            <x-primary-button>{{ __('buttons.save') }}</x-primary-button>
-                        </div>
                     </div>
                 </section>
             </div>
@@ -1449,13 +1227,6 @@
 </x-app-layout>
 <style>
     .menuBtn {
-        /* position: fixed; */
-        /* top: 80px;
-        left: 20px; */
-        z-index: 3;
-        /* padding: 10px; */
-        /* border: 1px solid blue; */
-        /* background-color: #0ab20d; */
         color: #fff;
         font-size: 25px;
         cursor: pointer;

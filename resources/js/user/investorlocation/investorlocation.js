@@ -314,7 +314,7 @@ $(document).ready(function () {
         var regionId = $(this).val();
         if (regionId) {
             $.ajax({
-                url: "/filterDistrictBusinessZone/" + regionId,
+                url: "/districtBusinesszone/" + regionId,
                 type: "GET",
                 success: function (data) {
                     $('#districtId').empty();
@@ -488,7 +488,6 @@ $(document).ready(function () {
                     url: "/districtBusinesszone/" + regionId,
                     type: "GET",
                     success: function(data) {
-                        console.log(data);
                         $('#districtId').empty();
                         $("#districtId").append(`<option>Select a District</option>`)
                         var option = '';
@@ -511,7 +510,6 @@ $(document).ready(function () {
                         $("#townshipId").append(`<option>Select a Township</option>`)
                         var option = ``;
                         $.each(data, function (key, value) {
-                            console.log(data);
                             if (value.id == town) {
                                 option = `<option selected value=${value.id}>${value.name}</option>`
                             } else {
@@ -521,7 +519,6 @@ $(document).ready(function () {
                         });
                     }
                 });
-                console.log(response.investment_street_no);
                 $("#investmentPlaceId").val(response.id);
                 $("#status_id").val(response.status_id);
                 $("#investment_plot_number").val(response.investment_plot_number);

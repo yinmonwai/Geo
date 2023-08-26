@@ -208,7 +208,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/investmentPlace/pagination', [InvestorprofileController::class, 'investmentPlacePagination']);
 
     // admin appointed labour
-    Route::get('/appointedLabour/search/{profile_id}', [InvestorprofileControllser::class, 'appointedLabourSearch']);
+    Route::get('/appointedLabour/search/{profile_id}', [InvestorprofileController::class, 'appointedLabourSearch']);
     Route::get('/appointedLabour/pagination', [InvestorprofileController::class, 'appointedLabourPagination']);
 
     // admin general amend

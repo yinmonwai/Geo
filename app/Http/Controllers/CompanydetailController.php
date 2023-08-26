@@ -118,27 +118,23 @@ class CompanydetailController extends Controller
     //AppointedLabour List
     public function appointedlabour_search(Request $request){
         $searchItem = $request->item;
-        $genderSearch = null;
-            if ($searchItem === 'male') {
-                $genderSearch = 0;
-            } elseif ($searchItem === 'female') {
-                $genderSearch = 1;
-            }
+        $id = auth()->user()->profile->id;
+
+        $genderSearch = $searchItem == 'male' || $searchItem == 'Male' || $searchItem == 'MALE' ? 0 : 1;
+
         $appointedlabours = AppointedLabour::query()
-        ->when($genderSearch !== null, function ($query) use ($genderSearch) {
-            $query->where('gender', $genderSearch);
-        })
-        ->orwhereHas('honorific', function ($query) use ($searchItem) {
-            $query->where('name', 'LIKE', '%' . $searchItem . '%');
-        })
-        ->orwhere('name', 'LIKE', '%' . $searchItem . '%')
-        ->orwhere('rank', 'LIKE', '%' . $searchItem . '%')
-        ->orwhere('qualification', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('passport', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('formcaddress', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('permanent_address', 'LIKE', '%' . $searchItem . '%')
-        ->paginate(5);
+                            ->with('honorific')->where('profile_id', $id)
+                            ->where(function ($query) use ($searchItem, $genderSearch) {
+                                $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                                    ->orWhere('passport', 'LIKE', '%' . $searchItem . '%')
+                                    ->orWhere('gender', 'LIKE', '%' . $genderSearch . '%');
+                            })
+                            ->orWhereHas('honorific', function ($query) use ($searchItem, $id) {
+                                $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                                    ->where('profile_id', $id);
+                            })
+                            ->orderBy('id', 'desc')
+                            ->paginate(5);
         return view('user.detail.appointedlabour_table', compact('appointedlabours'))->render();
     }
 
@@ -307,15 +303,21 @@ class CompanydetailController extends Controller
 
     public function generalAmendSearch(Request $request) {
         $searchKey = $request->item;
+        $id = auth()->user()->profile->id;
 
         $generalAmendData = GeneralAmend::query()
-                        ->with('status')->where('profile_id', auth()->user()->profile->id)
-                        ->where('general_amend_information', 'LIKE', '%' . $searchKey . '%')
-                        ->orWhere('meeting_number', 'LIKE', '%' . $searchKey . '%')
-                        ->orWhere('meeting_date', 'LIKE', '%' . $searchKey . '%')
-                        ->orWhereHas('status', function($query) use ($searchKey) {
-                            $query->where('name', 'LIKE', '%' . $searchKey . '%');
+                        ->with('status')->where('profile_id', $id)
+                        ->where(function ($query) use ($searchKey) {
+                            $query->where('general_amend_information', 'LIKE', '%' . $searchKey . '%')
+                                ->orWhere('meeting_number', 'LIKE', '%' . $searchKey . '%')
+                                ->orWhere('meeting_date', 'LIKE', '%' . $searchKey . '%');
                         })
+                        ->orWhereHas('status', function($query) use ($searchKey, $id) {
+                            $query->where('name', 'LIKE', '%' . $searchKey . '%')
+                                ->where('profile_id', $id);
+                        })
+                        ->orderBy('status_id', 'asc')
+                        ->orderBy('meeting_date', 'asc')
                         ->paginate(5);
 
         return view('user.detail.generalAmend_table', compact('generalAmendData'))->render();

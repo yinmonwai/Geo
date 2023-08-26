@@ -162,16 +162,24 @@ class GeolocationController extends Controller
 
     public function landarea_search(Request $request){
         $searchItem = $request->item;
+        $id = auth()->user()->profile->id;
+        $conditionSearch = $searchItem == 'Increase' || $searchItem == 'INCREASE' || $searchItem == 'increase' ? '1' : '0';
+
         $landAreas = LandArea::query()
-        ->with('status')->where('profile_id', auth()->user()->profile->id)
-        ->where('area', 'LIKE', '%' . $searchItem . '%')
-        ->orwhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
-        ->orwhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('condition', 'LIKE', '%' . $searchItem . '%')
-        ->orWhereHas('status', function ($query) use ($searchItem) {
-            $query->where('name', 'LIKE', '%' . $searchItem . '%');
-        })
-        ->paginate(5);
+                    ->with('status')->where('profile_id', auth()->user()->profile->id)
+                    ->where(function ($query) use ($searchItem, $conditionSearch) {
+                        $query->where('area', 'LIKE', '%' . $searchItem . '%')
+                            ->orwhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
+                            ->orwhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
+                            ->orWhere('condition', 'LIKE', '%' . $conditionSearch . '%');
+                    })
+                    ->orWhereHas('status', function ($query) use ($searchItem, $id) {
+                        $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                            ->where('profile_id', $id);
+                    })
+                    ->orderBy('status_id', 'asc')
+                    ->orderBy('meeting_date', 'asc')
+                    ->paginate(5);
         return view('user.geolocation.landarea_table', compact('landAreas'))->render();
     }
 
@@ -238,24 +246,32 @@ class GeolocationController extends Controller
     // investment place search
     public function search(Request $request) {
         $searchItem = $request->item;
+        $id = auth()->user()->profile->id;
+
         $placeOfInvestmentData = PlaceOfInvestment::query()
-        ->with('status', 'district', 'township', 'industrial_zone')->where('profile_id', auth()->user()->profile->id)
-        ->where('village', 'LIKE', '%' . $searchItem . '%')
-        ->orWhereHas('status', function($query) use ($searchItem) {
-            $query->where('name', 'LIKE', '%' . $searchItem . '%');
-        })
-        ->orWhereHas('district', function($query) use ($searchItem) {
-            $query->where('name', 'LIKE', '%' . $searchItem . '%');
-        })
-        ->orWhereHas('township', function($query) use ($searchItem) {
-            $query->where('name', 'LIKE', '%' . $searchItem . '%');
-        })
-        ->orWhereHas('industrial_zone', function($query) use ($searchItem) {
-            $query->where('name', 'LIKE', '%' . $searchItem . '%');
-        })
-        ->orderBy('status_id', 'asc')
-        ->orderBy('meeting_date', 'asc')
-        ->paginate(5);
+                            ->with('status', 'district', 'township', 'industrial_zone')->where('profile_id', $id)
+                            ->where(function ($query) use ($searchItem) {
+                                $query->where('village', 'LIKE', '%' . $searchItem . '%');
+                            })
+                            ->orWhereHas('status', function($query) use ($searchItem, $id) {
+                                $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                                    ->where('profile_id', $id);
+                            })
+                            ->orWhereHas('district', function($query) use ($searchItem, $id) {
+                                $query->where('name_mm', 'LIKE', '%' . $searchItem . '%')
+                                    ->where('profile_id', $id);
+                            })
+                            ->orWhereHas('township', function($query) use ($searchItem, $id) {
+                                $query->where('name_mm', 'LIKE', '%' . $searchItem . '%')
+                                    ->where('profile_id', $id);
+                            })
+                            ->orWhereHas('industrial_zone', function($query) use ($searchItem, $id) {
+                                $query->where('name_mm', 'LIKE', '%' . $searchItem . '%')
+                                    ->where('profile_id', $id);
+                            })
+                            ->orderBy('status_id', 'asc')
+                            ->orderBy('meeting_date', 'asc')
+                            ->paginate(5);
 
         return view('user.geolocation.investmentPlace_table', compact('placeOfInvestmentData'))->render();
     }

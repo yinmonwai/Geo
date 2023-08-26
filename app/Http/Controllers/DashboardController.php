@@ -112,17 +112,24 @@ class DashboardController extends Controller
     //investorname
     public function investorname_search(Request $request){
         $searchItem = $request->item;
+        $id = auth()->user()->profile->id;
+
         $investornames = InvestorInformation::query()
-        ->with('status')->where('profile_id', auth()->user()->profile->id)
-        ->where('name', 'LIKE', '%' . $searchItem . '%')
-        ->orwhere('email', 'LIKE', '%' . $searchItem . '%')
-        ->orwhere('phone', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
-        ->orWhereHas('status', function ($query) use ($searchItem) {
-            $query->where('name', 'LIKE', '%' . $searchItem . '%');
-        })
-        ->paginate(5);
+                        ->with('status')->where('profile_id', $id)
+                        ->where(function($query) use ($searchItem) {
+                            $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                                ->orwhere('email', 'LIKE', '%' . $searchItem . '%')
+                                ->orwhere('phone', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%');
+                        })
+                        ->orWhereHas('status', function ($query) use ($searchItem, $id) {
+                            $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                                ->where('profile_id', $id);
+                        })
+                        ->orderBy('status_id', 'asc')
+                        ->orderBy('meeting_date', 'asc')
+                        ->paginate(5);
         return view('user.dashboard.investorname_table', compact('investornames'))->render();
     }
 
@@ -167,15 +174,22 @@ class DashboardController extends Controller
     //businessdetail
     public function businessdetail_search(Request $request){
         $searchItem = $request->item;
+        $id = auth()->user()->profile->id;
+
         $businessdetails = BusinessTypeDetail::query()
-        ->with('status')->where('profile_id', auth()->user()->profile->id)
-        ->where('name', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
-        ->orWhereHas('status', function ($query) use ($searchItem) {
-            $query->where('name', 'LIKE', '%' . $searchItem . '%');
-        })
-        ->paginate(5);
+            ->with('status')->where('profile_id', $id)
+            ->where(function($query) use ($searchItem) {
+                $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                    ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
+                    ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%');
+            })
+            ->orWhereHas('status', function ($query) use ($searchItem, $id) {
+                $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                    ->where('profile_id', $id);
+            })
+            ->orderBy('status_id', 'asc')
+            ->orderBy('meeting_number', 'asc')
+            ->paginate(5);
         return view('user.dashboard.businessdetail_table', compact('businessdetails'))->render();
     }
 
@@ -260,15 +274,22 @@ class DashboardController extends Controller
 
     public function com_search(Request $request){
         $searchItem = $request->item;
+        $id = auth()->user()->profile->id;
+
         $companynames = CompanyName::query()
-        ->with('status')->where('profile_id', auth()->user()->profile->id)
-        ->where('name', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
-        ->orWhereHas('status', function ($query) use ($searchItem) {
-            $query->where('name', 'LIKE', '%' . $searchItem . '%');
-        })
-        ->get();
+                    ->with('status')->where('profile_id', $id)
+                    ->where(function($query) use ($searchItem) {
+                        $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                            ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
+                            ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%');
+                    })
+                    ->orWhereHas('status', function ($query) use ($searchItem, $id) {
+                        $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                            ->where('profile_id', $id);
+                    })
+                    ->orderBy('status_id', 'asc')
+                    ->orderBy('meeting_date', 'asc')
+                    ->paginate(5);
         return view('user.dashboard.companyname_table', compact('companynames'))->render();
     }
 
@@ -368,10 +389,15 @@ class DashboardController extends Controller
 
     public function hr_search(Request $request){
         $searchItem = $request->item;
+        $id = auth()->user()->profile->id;
+
         $hrmanagers = HrManager::query()
-        ->where('name', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('email', 'LIKE', '%' . $searchItem . '%')
+        ->where('profile_id', $id)
+        ->where(function($query) use ($searchItem) {
+            $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
+                ->orWhere('email', 'LIKE', '%' . $searchItem . '%');
+        })
         ->paginate(5);
         return view('user.dashboard.hrmanager_table', compact('hrmanagers'))->render();
     }
@@ -415,21 +441,26 @@ class DashboardController extends Controller
 
     public function share_search(Request $request){
         $searchItem = $request->item;
+        $id = auth()->user()->profile->id;
+
         $shareholders = Shareholder::query()
-        ->with('nationality')->where('profile_id', auth()->user()->profile->id)
-        ->where('name', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('designation', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('passport_nrc', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('address', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('email', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
-        ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
-        ->orWhereHas('nationality', function ($query) use ($searchItem) {
-            $query->where('name', 'LIKE', '%' . $searchItem . '%');
-        })
-        ->orderBy('meeting_date', 'asc')
-        ->paginate(5);
+                        ->with('nationality')->where('profile_id', $id)
+                        ->where(function ($query) use ($searchItem) {
+                            $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('designation', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('passport_nrc', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('address', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('phone', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('email', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%');
+                        })
+                        ->orWhereHas('nationality', function ($query) use ($searchItem, $id) {
+                            $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                                ->where('profile_id', $id);
+                        })
+                        ->orderBy('meeting_date', 'asc')
+                        ->paginate(5);
         return view('user.dashboard.shareholder_table', compact('shareholders'))->render();
     }
 
@@ -484,17 +515,24 @@ class DashboardController extends Controller
     // construction search
     public function construction_search(Request $request) {
         $searchItem = $request->item;
+        $id = auth()->user()->profile->id;
 
         $constructionData = ConstructionPeriod::query()
-                            ->with('status')->where('profile_id', auth()->user()->profile->id)
-                            ->where('meeting_number', 'LIKE', '%' . $searchItem . '%')
-                            ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
-                            ->orWhere('construction_start', 'LIKE', '%' . $searchItem . '%')
-                            ->orWhere('construction_end', 'LIKE', '%' . $searchItem . '%')
-                            ->orWhereHas('status', function ($query) use ($searchItem) {
-                                $query->where('name', 'LIKE', '%' . $searchItem . '%');
+                            ->with('status')->where('profile_id', $id)
+                            ->where(function ($query) use ($searchItem) {
+                                $query->where('meeting_number', 'LIKE', '%' . $searchItem . '%')
+                                    ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
+                                    ->orWhere('construction_start', 'LIKE', '%' . $searchItem . '%')
+                                    ->orWhere('construction_end', 'LIKE', '%' . $searchItem . '%');
                             })
+                            ->orWhereHas('status', function ($query) use ($searchItem, $id) {
+                                $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                                    ->where('profile_id', $id);
+                            })
+                            ->orderBy('status_id', 'asc')
+                            ->orderBy('meeting_date', 'asc')
                             ->paginate(5);
+
 
         return view('user.dashboard.constructionPeriod_table', compact('constructionData'))->render();
     }
@@ -560,22 +598,27 @@ class DashboardController extends Controller
     // investment search
     public function investmentSearch(Request $request) {
         $searchItem = $request->item;
-        $investFormData = InvestmentForm::query()
-                                        ->with('status')->where('profile_id', auth()->user()->profile->id)
-                                        ->with('investment')->where('profile_id', auth()->user()->profile->id)
-                                        ->where('meeting_number', 'LIKE', '%' . $searchItem . '%')
-                                        ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
-                                        ->orWhere('remark', 'LIKE', '%' . $searchItem . '%')
-                                        ->orWhereHas('status', function($query) use ($searchItem) {
-                                            $query->where('name', 'LIKE', '%' . $searchItem . '%');
-                                        })
-                                        ->orWhereHas('investment', function ($query) use ($searchItem) {
-                                            $query->where('name', 'LIKE', '%' . $searchItem . '%');
-                                        })
-                                        ->orderBy('status_id', 'asc')
-                                        ->orderBy('investment_id', 'asc')
-                                        ->orderBy('meeting_date', 'asc')
-                                        ->paginate(5);
+        $id = auth()->user()->profile->id;
+
+            $investFormData = InvestmentForm::query()
+                            ->with('status', 'investment')->where('profile_id', $id)
+                            ->where(function ($query) use ($searchItem) {
+                                $query->where('meeting_number', 'LIKE', '%' . $searchItem . '%')
+                                    ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
+                                    ->orWhere('remark', 'LIKE', '%' . $searchItem . '%');
+                            })
+                            ->orWhereHas('status', function($query) use ($searchItem, $id) {
+                                $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                                    ->where('profile_id', $id);
+                            })
+                            ->orWhereHas('investment', function ($query) use ($searchItem, $id) {
+                                $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                                    ->where('profile_id', $id);
+                            })
+                            ->orderBy('status_id', 'asc')
+                            ->orderBy('investment_id', 'asc')
+                            ->orderBy('meeting_date', 'asc')
+                            ->paginate(5);
 
         return view('user.dashboard.investmentForm_table', compact('investFormData'))->render();
     }

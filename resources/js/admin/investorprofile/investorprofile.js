@@ -83,6 +83,7 @@ $(document).ready(function(){
 
     $(document).on('click', '#admininvestorSearch', function(e){
         e.preventDefault();
+        
         let profile_info = JSON.parse(document.getElementById('profile_info').textContent);
         let profile_id = profile_info.id;
         let data = $('#admininvestorInput').val();
