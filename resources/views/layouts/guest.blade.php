@@ -45,9 +45,30 @@
                 animation: borderAnimation 5s infinite;
                 border-style: solid;
             }
+
+            /* similar marquee */
+            .scrolling-text {
+                white-space: nowrap;
+                overflow: hidden;
+                animation: scrollText 10s linear infinite;
+            }
+
+            @keyframes scrollText {
+                0% {
+                transform: translateX(100%);
+                }
+                100% {
+                transform: translateX(-100%);
+                }
+            }
         </style>
         {{-- <script src="https://unpkg.com/imask"></script> --}}
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+            $(document).ready(function() {
+
+            });
+        </script>
         {{-- <script>
            $(document).ready(function() {
             var inputElements = document.getElementsByClassName('validated_input');

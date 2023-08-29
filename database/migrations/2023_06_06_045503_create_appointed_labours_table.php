@@ -27,7 +27,7 @@ return new class extends Migration
             $table->text('permanent_address')->nullable();
             $table->boolean('gender')->nullable();
             $table->unsignedBigInteger('labourtype_id')->nullable();
-            $table->foreign('labourtype_id')->references('id')->on('labourtypes');
+            $table->foreign('labourtype_id')->references('id')->on('labour_types');
             $table->unsignedBigInteger('profile_id')->nullable();
             $table->foreign('profile_id')->references('id')->on('profiles');
             $table->string('labour_card')->nullable();

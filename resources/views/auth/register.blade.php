@@ -56,8 +56,24 @@
                         </div>
                     </div>
                     <div class="mb-4 sm:flex">
+                        <div class="w-full">
+                            <x-input-label for="permit_type_id" :value="__('companyprofile.p_type')" />
+                            <select id="permit_type_id" name="permit_type_id"
+                                class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm"
+                                required>
+                                <option value="" selected>Select an Option
+                                </option>
+                                @foreach ($permit_types as $permit_type)
+                                    <option value="{{ $permit_type?->id }}">{{ $permit_type?->name }}</option>
+                                @endforeach
+                            </select>
+                            <x-input-error class="mt-2" :messages="$errors->get('permit_type_id')" />
+                        </div>
+                    </div>
+                    <div class="mb-4 sm:flex">
                         <div class="mr-1 w-full sm:w-1/2">
                             <x-input-label for="permit_no" :value="__('companyprofile.p_no')" />
+                            <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
                             <div class="relative">
                                 <x-text-input class="validated_input" id="permit_no" type="text" name="permit_no" :value="old('permit_no')" required
                                     autocomplete="company" />
@@ -71,21 +87,6 @@
                                     autocomplete="company" />
                                 <x-input-error :messages="$errors->get('permit_date')" class="mt-1" />
                             </div>
-                        </div>
-                    </div>
-                    <div class="mb-4 sm:flex">
-                        <div class="w-full">
-                            <x-input-label for="permit_type_id" :value="__('companyprofile.p_type')" />
-                            <select id="permit_type_id" name="permit_type_id"
-                                class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm"
-                                required>
-                                <option value="" selected>Select an Option
-                                </option>
-                                @foreach ($permit_types as $permit_type)
-                                    <option value="{{ $permit_type?->id }}">{{ $permit_type?->name }}</option>
-                                @endforeach
-                            </select>
-                            <x-input-error class="mt-2" :messages="$errors->get('permit_type_id')" />
                         </div>
                     </div>
                     <!-- Password -->
