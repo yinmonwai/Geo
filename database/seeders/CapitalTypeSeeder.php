@@ -14,21 +14,27 @@ class CapitalTypeSeeder extends Seeder
     public function run(): void
     {
         $types = [
-            ContributionTypeEnum::capital()->value => [
-                'capital a',
-                'capital b',
-            ],
+
             ContributionTypeEnum::noncapital()->value => [
-                'noncapital c',
-                'noncapital d',
+                'Machinery Equipment (To be imported)',
+                'Construction Materials (To be imported)',
+                'Vehicle (To be imported)',
                 ],
+            ContributionTypeEnum::capital()->value => [
+                'Cash',
+                'Machinery Equipment (Local Purchased)',
+                'Factory Accessories (Local Purchased)',
+                'Furniture and Office Equipments (Local Purchased)',
+                'Vehicle (Local Purchased)',
+                'Building Construction Costs/ Rennovation Costs',
+            ],
         ];
 
         foreach ($types as $type => $names) {
             foreach ($names as $name) {
                 CapitalType::create([
                     'type' => $type,
-                    'name' => "Contribution $name",
+                    'name' => $name,
                 ]);
             }
         }

@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 
 export default defineConfig({
-    base: 'http://150.95.31.88/yric-geolocation/',
+    base: 'http://103.89.50.148/',
     plugins: [
         laravel({
             input: [

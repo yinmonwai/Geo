@@ -1,5 +1,6 @@
 <?php
     return [
+        'con' => 'Contribution',
         'contributions' => 'Contributions',
         'type' => 'Type',
         'invest' => 'Investment',
@@ -9,5 +10,6 @@
         'to' => 'To',
         'noncapital' => 'Non-Capital',
         'capital' => 'Capital',
+        'no' => 'No',
     ]
 ?>

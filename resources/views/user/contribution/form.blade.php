@@ -38,10 +38,11 @@ $focus.last()" x-data="{
                 <table id="capital_table" class="table-auto text-sm text-gray-800">
                     <thead class="bg-white text-gray-700">
                         <tr class="border">
+                            <th class="min-w-[5rem] border p-2 font-arial" rowspan="2">{{__('contribution.no')}}</th>
                             <th class="-md left-[-0.5px] z-10 min-w-[5rem] border bg-white p-2 font-arial" rowspan="2">
-                                {{__('contribution.type')}}
+                                {{__('contribution.con')}}
                             </th>
-                            <th class="min-w-[12rem] border p-2 font-arial" rowspan="2"> {{__('contribution.invest')}}</th>
+                            <th class="min-w-[21rem] border p-2 font-arial" rowspan="2"> {{__('contribution.type')}}</th>
                             <th class="min-w-[5rem] border p-2 font-arial" rowspan="2">{{__('contribution.proposal')}}</th>
                             <th class="border p-2" :colspan="budget_periods.length">
                                 <div class="inline-flex w-full items-center">
@@ -74,6 +75,9 @@ $focus.last()" x-data="{
                         <template x-for="(types, ct) in capital_types" :key="ct">
                             <template x-for="(type, index) in types" :key="type.id">
                                 <tr>
+                                    <template x-if="index === 0">
+                                        <th valign="top" class="-md left-[-0.5px] z-10 border-x border-t bg-white p-2" x-text="" :rowspan="types.length"></th>
+                                    </template>
                                     <template x-if="index === 0">
                                         <th valign="top" class="-md left-[-0.5px] z-10 border-x border-t bg-white p-2"
                                             :rowspan="types.length - 1">
@@ -123,6 +127,7 @@ $focus.last()" x-data="{
                     </tbody>
                     <tfoot>
                         <tr>
+                            <th class="-md left-[-0.5px] z-10 border bg-white"></th>
                             <th class="-md left-[-0.5px] z-10 border bg-white"></th>
                             <th class="border p-2 text-center font-arial">{{__('buttons.total')}}</th>
                             <th class="border p-2 text-right tabular-nums">

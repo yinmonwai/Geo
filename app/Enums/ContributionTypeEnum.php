@@ -13,8 +13,8 @@ final class ContributionTypeEnum extends Enum
     protected static function labels()
     {
         return [
-            'capital' => __('contribution.capital'),
             'noncapital' => __('contribution.noncapital'),
+            'capital' => __('contribution.capital'),
         ];
     }
 }

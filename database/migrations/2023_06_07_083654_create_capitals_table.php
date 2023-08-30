@@ -21,6 +21,7 @@ return new class extends Migration
             $table->boolean('is_proposal')->default(false);
             $table->foreignIdFor(BudgetPeriod::class)->nullable()->constrained()->cascadeOnDelete();
             $table->decimal('amount', 10, 4)->default(0);
+            $table->decimal('amount_usd', 10, 4)->default(0);
             $table->timestamps();
         });
     }
