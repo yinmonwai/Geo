@@ -59,13 +59,22 @@ class CompanydetailController extends Controller
             $industry_reg_attach_path = $userProfile->indusry_reg_attach;
         }
 
-        if ($request->file('construct_attach')) {
-            $construct_path = Storage::disk('public')->put(('construct_attach'), $request->file('construct_attach'));
-            if ($old = $userProfile->construct_attach) {
+        if ($request->file('construct_bcc_attach')) {
+            $construct_bcc_path = Storage::disk('public')->put(('construct_bcc_attach'), $request->file('construct_bcc_attach'));
+            if ($old = $userProfile->construct_bcc_attach) {
                 Storage::disk('public')->delete($old);
             }
         } else {
-            $construct_path = $userProfile->construct_attach;
+            $construct_bcc_path = $userProfile->construct_bcc_attach;
+        }
+
+        if($request->file('construct_permit_attach')) {
+            $construct_permit_path = Storage::disk('public')->put(('construct_permit_attach'), $request->file('construct_permit_attach'));
+            if ($old = $userProfile->construct_permit_attach) {
+                Storage::disk('public')->delete($old);
+            }
+        } else {
+            $construct_permit_path = $userProfile->construct_permit_attach;
         }
 
         if ($request->file('fire_insu_attach')) {
@@ -104,7 +113,8 @@ class CompanydetailController extends Controller
             $recommand_path = $userProfile->recommendation_attach;
         }
         $profile->update(array_merge($request->validated(), [
-                'construct_attach' => $construct_path,
+                'construct_bcc_attach' => $construct_bcc_path,
+                'construct_permit_attach' => $construct_permit_path,
                 'fire_insu_attach' => $fire_path,
                 'municipal_attach' => $muni_path,
                 'export_inport_attach' => $ei_path,

@@ -67,6 +67,17 @@ $(document).ready(function(){
         $('#foreign_appointed_total').val(f_appoint_sum);
     }).trigger('input');
 
+      $('#proposal_local, #local_increased, #proposal_foreign, #foreign_increased').on('input', function() {
+        const proposal_local = parseInt($('#proposal_local').val()) || 0;
+        const local_increased = parseInt($('#local_increased').val()) || 0;
+        const proposal_foreign = parseInt($('#proposal_foreign').val()) || 0;
+        const foreign_increased = parseInt($('#foreign_increased').val()) || 0;
+        const l_sum = proposal_local + local_increased;
+        const f_sum = proposal_foreign + foreign_increased;
+        $('#proposal_total').val(l_sum);
+        $('#foreign_proposal_total').val(f_sum);
+    }).trigger('input');
+
     //AppointedLabour List
     //alert
     $('#appointedlabour-del-close').click(function () {
@@ -355,9 +366,14 @@ $(document).ready(function(){
         preview.prop('src', url);
     });
 
-    $("#construct_BBC").change(function (e) {
+    $("#construct_BCC").change(function (e) {
         e.preventDefault();
         $(this).val() == 1 ? $("#construct_attach_div").show() : $("#construct_attach_div").hide();
+    }).change();
+
+    $("#construct_permit").change(function (e) {
+        e.preventDefault();
+        $(this).val() == 1 ? $("#construct_permit_attach").show() : $("#construct_permit_attach").hide();
     }).change();
 
     $('#fire_insurance').change(function (e) {

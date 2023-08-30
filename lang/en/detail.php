@@ -14,7 +14,7 @@
         'ex/im_license' => 'Export/Import License',
         'ex/im_license_label' => 'Export/Import License',
         'cons_permit_bcc' => 'Construction Permit and BCC',
-        'cons_permit_bcc_label' => 'Construction Permit and BCC',
+        // 'cons_permit_bcc_label' => 'Construction Permit and BCC',
         'fire_ins' => 'Fire Insurance',
         'fire_ins_label' => 'Fire Insurance',
         'fire_ins_com' => 'Fire Insurance Company Name',
@@ -69,5 +69,9 @@
         'image_preview' => 'Preview Labour Image',
         'rank' => 'Rank',
         'qualification' => 'Qualification',
+        'cons_permit_label' => 'Construction Permit',
+        'cons_bcc_label' => 'Construction BCC',
+        'cons_permit_attach' => 'Construction Permit Attachment',
+        'cons_bcc_attach' => 'Cnstruction BCC Attachment',
     ]
 ?>

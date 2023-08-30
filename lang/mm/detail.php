@@ -70,6 +70,9 @@
         'image_preview' => 'အလုပ်သမားပုံ အစမ်းကြည့်',
         'rank' => 'ရာထူး',
         'qualification' => 'အရည်အချင်း',
-
+        'cons_permit_label' => 'အဆောက်အဦးဆောက်လုပ်ခွင့်',
+        'cons_bcc_label' => 'BCC',
+        'cons_permit_attach' => 'အဆောက်အဦးဆောက်လုပ်ခွင့်ဖိုင်တွဲ',
+        'cons_bcc_attach' => 'BCCဖိုင်တွဲ',
     ]
 ?>

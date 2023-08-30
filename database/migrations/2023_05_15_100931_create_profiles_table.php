@@ -64,7 +64,8 @@ return new class extends Migration
             $table->boolean('industry_reg')->default(false);
             $table->text('industry_reg_no')->nullable();
             $table->date('industry_reg_date')->nullable();
-            $table->boolean('construct_BBC')->default(false);
+            $table->boolean('construct_BCC')->default(false);
+            $table->boolean('construct_permit')->default(false);
             $table->boolean('fire_insurance')->default(false);
             $table->text('fire_insurance_com')->nullable();
             $table->boolean('municipal_business_license')->default(false);
@@ -94,7 +95,8 @@ return new class extends Migration
             $table->string('contact_person_phone')->nullable();
             $table->string('bank_account_number')->nullable();
             $table->string('bank_name')->nullable();
-            $table->string('construct_attach')->nullable();
+            $table->string('construct_bcc_attach')->nullable();
+            $table->string('construct_permit_attach')->nullable();
             $table->string('fire_insu_attach')->nullable();
             $table->string('municipal_attach')->nullable();
             $table->string('export_inport_attach')->nullable();
