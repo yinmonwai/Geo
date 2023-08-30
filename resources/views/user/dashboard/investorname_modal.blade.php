@@ -52,6 +52,7 @@
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="meeting_no" :value="__('companyprofile.meeting_no')" />
+                        <span class="text-red-600 text-xs">({{ __('alerts.eg') }})</span>
                         <x-text-input name="meeting_number" type="text" id="investorname_meeting_no" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('meeting_no')" />
                     </div>

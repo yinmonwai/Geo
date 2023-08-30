@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Shareholder;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ShareholderUpdateRequest extends FormRequest
@@ -21,6 +22,7 @@ class ShareholderUpdateRequest extends FormRequest
      */
     public function rules(): array
     {
+
         return [
             'name' => 'required',
             'designation' => 'required',
@@ -31,6 +33,17 @@ class ShareholderUpdateRequest extends FormRequest
             'nationality_id' => 'required',
             'meeting_number' => 'required',
             'meeting_date' => 'required',
+            'share_ratio' => [
+                'required', function($a, $v, $f){
+                    $profile_id = auth()->user()->profile->id;
+                    $share_ratios = Shareholder::query()
+                    ->where('profile_id', $profile_id)
+                    ->when($this->shareholder, fn ($query, $value) => $query->where('id', '!=', $value))
+                    ->pluck('share_ratio');
+                    $t = $share_ratios->sum() + $v;
+                    $t > 100 ? $f("Total share ratio can't exceed 100.") : null;
+                }
+            ],
         ];
     }
 }

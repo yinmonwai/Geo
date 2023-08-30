@@ -168,6 +168,7 @@
                     </div>
                     <div class="w-full md:w-1/3 px-2 mt-2 director_only hidden">
                         <x-input-label for="meeting_number" :value="__('companyprofile.meeting_no')" />
+                        <span class="text-red-600 text-xs">({{ __('alerts.eg') }})</span>
                         <x-text-input name="meeting_number" type="text" id="appointedlabour_meeting_number" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('meeting_number')" />
                     </div>

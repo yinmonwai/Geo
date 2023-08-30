@@ -75,8 +75,9 @@
                             <x-input-label for="permit_no" :value="__('companyprofile.p_no')" />
                             <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
                             <div class="relative">
-                                <x-text-input class="validated_input" id="permit_no" type="text" name="permit_no" :value="old('permit_no')" required
-                                    autocomplete="company" />
+                                <div class="marquee-placeholder text-yellow-600 text-xs">
+                                    <x-text-input class="validated_input" id="permit_no" type="text" name="permit_no" :value="old('permit_no')" required />
+                                </div>
                                 <x-input-error :messages="$errors->get('permit_no')" class="mt-1" />
                             </div>
                         </div>

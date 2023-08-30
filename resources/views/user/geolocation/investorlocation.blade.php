@@ -90,17 +90,17 @@
                                 <div class="flex mt-3 w-full justify-center">
                                     <div class="">
                                         <x-input-label for="cover" :value="__('investorlocation.cv')" />
-                                        <input id="cover" name="cover" type="file" class="block w-11/12 text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" id="default_size" :value="old('cover', $profiles->cover)" autofocus autocomplete="cover"/>
+                                        <input id="cover" name="cover" type="file" class="block w-11/12 text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" :value="old('cover', $profiles->cover)" autofocus autocomplete="cover"/>
                                         <x-input-error class="mt-1" :messages="$errors->get('cover')" />
                                     </div>
                                     <div class="">
                                         <x-input-label for="frontcover" :value="__('investorlocation.fc')" />
-                                        <input id="frontcover" name="frontcover" type="file" class="block w-11/12 text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" id="default_size" :value="old('frontcover', $profiles->frontcover)" autofocus autocomplete="frontcover"/>
+                                        <input id="frontcover" name="frontcover" type="file" class="block w-11/12 text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" :value="old('frontcover', $profiles->frontcover)" autofocus autocomplete="frontcover"/>
                                         <x-input-error class="mt-1" :messages="$errors->get('frontcover')" />
                                     </div>
                                     <div class="">
                                         <x-input-label for="insidecover" :value="__('investorlocation.bc')" />
-                                        <input id="insidecover" name="insidecover" type="file" class="block w-11/12 text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" id="default_size" :value="old('insidecover', $profiles->insidecover)" autofocus autocomplete="insidecover"/>
+                                        <input id="insidecover" name="insidecover" type="file" class="block w-11/12 text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" :value="old('insidecover', $profiles->insidecover)" autofocus autocomplete="insidecover"/>
                                         <x-input-error class="mt-1" :messages="$errors->get('insidecover')" />
                                     </div>
                                 </div>
@@ -128,19 +128,27 @@
                                     </div>
                                     <div class="w-full md:w-1/2 hidden" id="otherLandType">
                                         <x-input-label for="other_land_type" :value="__('investorlocation.other_l_type')" />
-                                        <x-text-input type="text" class="mt-1 other_land_type validated_input" name="other_land_type" id="default_size" autofocus autocomplete="other_land_type" />
+                                        <x-text-input type="text" class="mt-1 other_land_type validated_input" name="other_land_type" autofocus autocomplete="other_land_type" />
                                         <x-input-error class="mt-1" :messages="$errors->get('other_land_type')" />
                                     </div>
                                 </div>
                                 <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="land_area" :value="__('investorlocation.l_area')" />
-                                        <x-text-input id="land_area" name="land_area" type="text" class="mt-1 validated_input" id="default_size" :value="old('land_area', $profile->land_area)" required autofocus autocomplete="land_area" />
+                                        <x-text-input id="land_area" name="land_area" type="text" class="mt-1 validated_input" :value="old('land_area', $profile->land_area)" required autofocus autocomplete="land_area" />
                                         <x-input-error class="mt-1" :messages="$errors->get('land_area')" />
                                     </div>
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="geolocation" :value="__('investorlocation.geo_latlng')" />
-                                        <x-text-input id="geolocation" name="geolocation" type="text" class="mt-1 validated_input" id="default_size" :value="old('geolocation', implode(',', $profile->geolocation ?? []))" required autofocus autocomplete="geolocation" />
+                                        <span class="text-red-600 text-xs">
+                                            <a href="https://www.gps-coordinates.net/gps-coordinates-converter"
+                                               class="text-blue-500 hover:underline transition duration-300">
+                                                ({{ __('investorlocation.gps_coordinate_converter') }})
+                                            </a>
+                                        </span>
+                                        <div class="marquee-placeholder-geolocation text-yellow-600 text-xs">
+                                            <x-text-input id="geolocation" name="geolocation" type="text" class="mt-1 validated_input" :value="old('geolocation', implode(',', $profile->geolocation ?? []))" required autofocus autocomplete="geolocation" />
+                                        </div>
                                         <x-input-error class="mt-1" :messages="$errors->get('geolocation')" />
                                     </div>
                                 </div>
@@ -148,13 +156,13 @@
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="land_plot_no" :value="__('investorlocation.l_plotno')" />
                                         <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
-                                        <x-text-input id="land_plot_no" name="land_plot_no" type="text" class="mt-1 validated_input" id="default_size" :value="old('land_plot_no', $profile->land_plot_no)" required autofocus autocomplete="land_plot_no" />
+                                        <x-text-input id="land_plot_no" name="land_plot_no" type="text" class="mt-1 validated_input" :value="old('land_plot_no', $profile->land_plot_no)" required autofocus autocomplete="land_plot_no" />
                                         <x-input-error class="mt-1" :messages="$errors->get('land_plot_no')" />
                                     </div>
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="land_measure_no" :value="__('investorlocation.l_plotmno')" />
                                         <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
-                                        <x-text-input id="land_measure_no" name="land_measure_no" type="text" class="mt-1 validated_input" id="default_size" :value="old('land_measure_no', $profile->land_measure_no)" required autofocus autocomplete="land_measure_no" />
+                                        <x-text-input id="land_measure_no" name="land_measure_no" type="text" class="mt-1 validated_input" :value="old('land_measure_no', $profile->land_measure_no)" required autofocus autocomplete="land_measure_no" />
                                         <x-input-error class="mt-1" :messages="$errors->get('land_measure_no')" />
                                     </div>
                                 </div>
@@ -162,13 +170,13 @@
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="street_no" :value="__('investorlocation.s_no')" />
                                         <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
-                                        <x-text-input id="street_no" name="street_no" type="text" class="mt-1 validated_input" id="default_size" :value="old('street_no', $profile->street_no)" required autofocus autocomplete="street_no" />
+                                        <x-text-input id="street_no" name="street_no" type="text" class="mt-1 validated_input" :value="old('street_no', $profile->street_no)" required autofocus autocomplete="street_no" />
                                         <x-input-error class="mt-1" :messages="$errors->get('street_no')" />
                                     </div>
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="street_name" :value="__('investorlocation.s_name')" />
                                         <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
-                                        <x-text-input id="street_name" name="street_name" type="text" class="mt-1 validated_input" id="default_size" :value="old('street_name', $profile->street_name)" required autofocus autocomplete="street_name" />
+                                        <x-text-input id="street_name" name="street_name" type="text" class="mt-1 validated_input" :value="old('street_name', $profile->street_name)" required autofocus autocomplete="street_name" />
                                         <x-input-error class="mt-1" :messages="$errors->get('street_name')" />
                                     </div>
                                 </div>
@@ -199,7 +207,7 @@
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="village" :value="__('investorlocation.village')" />
                                         <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
-                                        <x-text-input id="village" name="village" type="text" class="mt-1 validated_input" id="default_size" :value="old('village', $profile->village)" required autofocus autocomplete="village" />
+                                        <x-text-input id="village" name="village" type="text" class="mt-1 validated_input" :value="old('village', $profile->village)" required autofocus autocomplete="village" />
                                         <x-input-error class="mt-1" :messages="$errors->get('village')" />
                                     </div>
                                 </div>

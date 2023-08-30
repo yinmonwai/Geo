@@ -50,5 +50,6 @@
         'g_amend_delete' => 'General Amend deleted successfully!',
         'terminate_alert' => 'Your profile has been terminated!',
         'assistance' => 'Please contact support for further assistance.',
+        'eg' => 'Example',
     ]
 ?>

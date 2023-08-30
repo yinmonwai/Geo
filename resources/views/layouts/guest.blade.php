@@ -61,12 +61,50 @@
                 transform: translateX(-100%);
                 }
             }
+
+            /* marquee effect placeholder  */
+            .marquee-placeholder {
+                position: relative;
+                display: flex;
+                text-align: center;
+                align-items: center;
+                overflow: hidden;
+            }
+
+            .marquee-placeholder::before {
+                content: attr(data-placeholder);
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                display: flex;
+                align-items: center; /* Center vertically */
+                animation: marquee 10s linear infinite;
+                white-space: nowrap;
+                pointer-events: none;
+            }
+
+            @keyframes marquee {
+                from {
+                    transform: translateX(100%);
+                }
+                to {
+                    transform: translateX(-100%);
+                }
+            }
         </style>
         {{-- <script src="https://unpkg.com/imask"></script> --}}
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script>
             $(document).ready(function() {
-
+                const  placeholder = 'ဥပမာ - ရန်ကုန်တိုင်း (ရ.က.တ)';
+                const inputElement = $("#permit_no");
+                const marqueePlaceholder = $(".marquee-placeholder");
+                marqueePlaceholder.attr("data-placeholder", placeholder);
+                inputElement.on("input", function() {
+                    inputElement.val() ? marqueePlaceholder.removeAttr("data-placeholder") : marqueePlaceholder.attr("data-placeholder", placeholder);
+                });
             });
         </script>
         {{-- <script>

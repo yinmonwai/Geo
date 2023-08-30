@@ -42,5 +42,6 @@
         'industrial_zone' => 'စက်မှုဇုန်',
         'village' => 'ရွာ',
         'fill_myanmar' => 'မြန်မာဘာသာဖြင့်',
+        'gps_coordinate_converter' => 'GPS Coordinate ပြောင်းလဲခြင်း',
     ]
 ?>

@@ -113,6 +113,35 @@
             font-weight: 300;
             animation: lights 5s 750ms linear infinite;
         }
+        /* marquee effect placeholder  */
+        .marquee-placeholder, .marquee-placeholder-geolocation {
+            position: relative;
+            display: flex;
+            text-align: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .marquee-placeholder::before, .marquee-placeholder-geolocation::before {
+            content: attr(data-placeholder);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center; /* Center vertically */
+            animation: marquee 15s linear infinite;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        @keyframes marquee {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(-100%);
+            }
+        }
         </style>
         {{-- <script src="https://unpkg.com/imask"></script> --}}
         <script src="https://code.jquery.com/jquery-3.6.4.js" integrity="sha256-a9jBBRygX1Bh5lt8GZjXDzyOB+bWve9EiO7tROUtj/E=" crossorigin="anonymous"></script>
@@ -128,6 +157,22 @@
 
                 $('#scrollToTopButton').click(function() {
                     $('html, body').animate({ scrollTop: 0 }, 'slow');
+                });
+
+                const placeholder = 'ဥပမာ - ရန်ကုန်တိုင်း (ရ.က.တ)';
+                const inputElement = $("#permit_no");
+                const marqueePlaceholder = $(".marquee-placeholder");
+                marqueePlaceholder.attr("data-placeholder", placeholder);
+                inputElement.on("input", function() {
+                    inputElement.val() ? marqueePlaceholder.removeAttr("data-placeholder") : marqueePlaceholder.attr("data-placeholder", placeholder);
+                });
+
+                const geolocation_placeholder = 'Example Format - 96.15280422424587, 16.806082002226475';
+                const geolocationInput = $('#geolocation');
+                const geolocaitonMarqueePlaceholder = $('.marquee-placeholder-geolocation');
+                geolocaitonMarqueePlaceholder.attr("data-placeholder", geolocation_placeholder);
+                geolocationInput.on('input', function() {
+                    geolocationInput.val() ? geolocaitonMarqueePlaceholder.removeAttr("data-placeholder") : geolocaitonMarqueePlaceholder.attr('data-placeholder', geolocation_placeholder);
                 });
                 //for inputs prevent
                 // var inputElements = document.getElementsByClassName('validated_input');

@@ -45,6 +45,7 @@
         'myay_taing_block' => 'Myay Taing Block',
         'industrial_zone' => 'Industrial Zone',
         'village' => 'Village',
-        'fill_myanmar' => 'With Myanmar'
+        'fill_myanmar' => 'With Myanmar',
+        'gps_coordinate_converter' => 'GPS Coordinate Converter',
     ]
 ?>

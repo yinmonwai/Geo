@@ -69,6 +69,7 @@
         'bank_no' => "Bank account number",
         'bank_name' => "Bank name",
         'c_location' => "Location",
-        'c_report' => "Report"
+        'c_report' => "Report",
+        'share_ratio' => 'Share Ratio',
     ]
 ?>

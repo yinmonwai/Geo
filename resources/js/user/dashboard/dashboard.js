@@ -1119,7 +1119,6 @@ $(document).ready(function () {
             method: 'GET',
             url: '/shareholder/' + shareholder_id,
             success: function (res) { //res is the return value from controller
-                console.log(res);
                 $('#shareholder_name').val(res.name);
                 $('#shareholder_designation').val(res.designation);
                 $('#shareholder_passport_nrc').val(res.passport_nrc);
@@ -1130,6 +1129,7 @@ $(document).ready(function () {
                 $('#shareholder_update').val(res.id);
                 $('#shareholder_meeting_no').val(res.meeting_number);
                 $('#shareholder_meeting_date').val(res.meeting_date);
+                $('#share_ratio').val(res.share_ratio);
                 $('#shareholder-modal').show();
             }
         })
@@ -1162,15 +1162,16 @@ $(document).ready(function () {
                 $('#shareholder_phone').val(response.shareholder.phone);
                 $('#shareholder_email').val(response.shareholder.email);
                 $('#shareholder_nationality_id').val(response.shareholder.nationality_id);
-                $('#shareholder_meeting_no').val(response.meeting_number);
-                $('#shareholder_meeting_date').val(response.meeting_date);
+                $('#shareholder_meeting_no').val(response.shareholder.meeting_number);
+                $('#shareholder_meeting_date').val(response.shareholder.meeting_date);
+                $('#share_ratio').val(response.shareholder.share_ratio);
                 shareholderRender();
             },
             error: function (jqXHR, textStatus, errorThrown) {
                 if (jqXHR.status == 422) {
                     var errorResponse = JSON.parse(jqXHR.responseText);
-                    $('#director_message').html('');
-                    $('#director_error').html(`
+                    $('#shareholder_message').html('');
+                    $('#shareholder_error').html(`
                         <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
                             <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
                             <span class="sr-only">Info</span>
