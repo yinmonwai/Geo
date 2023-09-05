@@ -42,9 +42,9 @@
             Data</a>
         <a class="block px-4 py-2.5 text-white text-sm font-semibold hover:bg-[#594dff] hover:!text-white font-arial"
            href="#contribution">Contribution</a>
-        <span class="px-2 flex items-center"><i
+        {{-- <span class="px-2 flex items-center"><i
                class="fa-solid fa-xmark text-sm text-white px-2 rounded-full cursor-pointer hover:bg-[#594dff] hover:!text-white"
-               id="closepopovermenu"></i></span>
+               id="closepopovermenu"></i></span> --}}
     </nav>
 
     {{-- Investor Profile --}}
