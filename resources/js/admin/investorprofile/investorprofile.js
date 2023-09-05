@@ -333,7 +333,7 @@ $(document).ready(function(){
 
     $(".menuBtn").on('click', function (e) {
         e.preventDefault();
-        $("#popoverMenu").show();
+        $("#popoverMenu").toggle();
         $("#popoverMenu").removeClass('remove-pop-menu-animation').addClass('pop-menu-animation')
     });
 
