@@ -2,46 +2,66 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AppointedLabour;
-use App\Models\BusinessTypeDetail;
-use App\Models\Businesszone;
-use App\Models\CompanyName;
-use App\Models\ConstructionPeriod;
+use App\Models\User;
+use App\Models\Region;
+use App\Models\Sector;
+use App\Models\Status;
+use App\Models\Capital;
 use App\Models\Country;
+use App\Models\Profile;
 use App\Models\Currency;
 use App\Models\Director;
 use App\Models\District;
-use App\Models\GeneralAmend;
-use App\Models\Honorific;
-use App\Models\HrManager;
-use App\Models\InvestmentForm;
-use App\Models\InvestorInformation;
-use App\Models\LabourType;
 use App\Models\LandArea;
 use App\Models\Landtype;
-use App\Models\Nationality;
-use App\Models\PlaceOfInvestment;
-use App\Models\Profile;
-use App\Models\Region;
-use App\Models\Sector;
-use App\Models\Shareholder;
-use App\Models\Status;
 use App\Models\Township;
-use App\Models\User;
+use App\Models\Honorific;
+use App\Models\HrManager;
+use App\Models\LabourType;
+use App\Models\CapitalType;
+use App\Models\CompanyName;
+use App\Models\Nationality;
+use App\Models\Shareholder;
+use App\Models\BudgetPeriod;
+use App\Models\Businesszone;
+use App\Models\GeneralAmend;
 use Illuminate\Http\Request;
+use App\Models\InvestmentForm;
+use App\Models\AppointedLabour;
+use App\Models\PlaceOfInvestment;
+use App\Models\BusinessTypeDetail;
+use App\Models\ConstructionPeriod;
+use Illuminate\Support\Facades\DB;
+use App\Enums\ContributionTypeEnum;
+use App\Http\Requests\TerminateCompanyRequest;
+use App\Models\InvestorInformation;
+use App\Models\TerminateList;
 
 class InvestorprofileController extends Controller
 {
     public function index(){
         $users = User::where('is_admin', false)->where('active', true)->with('profile')->paginate(5);
+
         return view('admin.investorprofile.investorprofile', compact('users'));
     }
 
-    public function terminate(Profile $profile){
+    public function terminate(Profile $profile, TerminateCompanyRequest $request){
+        $validateData = $request->validated();
+
+        $terminateList = TerminateList::firstOrCreate(array_merge($validateData, [
+            'profile_id' => $profile->id
+        ]));
+
         $profile->update([
             'terminate' => 1,
         ]);
-        return response()->json(['message' => 'This company has been terminated!']);
+
+        return response()->json(['message' => 'This company has been terminated!', 'terminateList' => $terminateList]);
+    }
+
+    // terminate list render
+    public function terminateList(TerminateList $terminateList) {
+        return $terminateList;
     }
 
     public function paginate(Request $request)
@@ -96,9 +116,58 @@ class InvestorprofileController extends Controller
         $appointedLabour = AppointedLabour::where('profile_id', $profile->id)
                         ->orderBy('id', 'desc')
                         ->paginate(5);
+        $terminateList = TerminateList::where('profile_id', $profile->id)->first();
+        // dd($terminateList->toArray());
+
+        $budgetPeriods = BudgetPeriod::where('budget_periods.profile_id', $profile->id)->get();
+        $capitals = Capital::select('*')
+                    ->leftJoin('capital_types', 'capitals.capital_type_id', 'capital_types.id')
+                    ->where('capital_types.type', 'capital')
+                    ->where('capitals.profile_id', $profile->id)
+                    ->orWhere('capitals.profile_id', null)
+                    ->orderBy('capital_types.type', 'asc')
+                    ->orderBy('capital_types.id', 'asc')
+                    ->get();
+        $nonCapitals = Capital::select('*')
+                    ->leftJoin('capital_types', 'capitals.capital_type_id', 'capital_types.id')
+                    ->where('capital_types.type', 'noncapital')
+                    ->where('capitals.profile_id', $profile->id)
+                    ->orWhere('capitals.profile_id', null)
+                    ->orderBy('capital_types.type', 'asc')
+                    ->orderBy('capital_types.id', 'asc')
+                    ->get();
+        $capitalTypes = CapitalType::select('*')
+                        ->where('profile_id', $profile->id)
+                        ->orWhere('profile_id', null)
+                        ->orderBy('type', 'asc')
+                        ->orderBy('id', 'asc')
+                        ->get();
+
+        $proposalTotal = Capital::where('is_proposal', 1)->where('profile_id', $profile->id)->sum('amount');
+        $totalByPeriod = BudgetPeriod::select('capitals.budget_period_id as budget_period_id', DB::raw('SUM(capitals.amount) as total_amount_by_period'))
+                    ->leftJoin('capitals', 'budget_periods.id', 'capitals.budget_period_id')
+                    ->whereNotNull('capitals.budget_period_id')
+                    ->where('capitals.profile_id', $profile->id)
+                    ->groupBy('capitals.budget_period_id')
+                    ->orderBy('capitals.budget_period_id', 'asc')
+                    ->get();
+
+        $total = Capital::select('capitals.capital_type_id', DB::raw('SUM(capitals.amount) as total'),'capital_types.type')
+                ->leftJoin('capital_types', 'capitals.capital_type_id', 'capital_types.id')
+                ->where('capitals.is_proposal', 0)
+                ->where('capitals.profile_id', $profile->id)
+                ->groupBy('capitals.capital_type_id')
+                ->orderBy('capital_types.type', 'asc')
+                ->orderBy('capital_types.id', 'asc')
+                ->get();
+
+        $finaltotal = 0;
+        foreach ($total as $item) {
+            $finaltotal += $item['total'];
+        }
 
         return view('admin.investorprofile.investorprofile_show', compact(
-            'profile', 'shareholders', 'directors','investornames','businessdetails','companynames','hrmanagers','constructions', 'regions', 'districts', 'townships', 'sectors', 'landTypes', 'businessZones', 'countries', 'currencies', 'investmentForm', 'investmentPlace', 'generalAmend', 'landArea', 'appointedLabour'
+            'profile', 'shareholders', 'directors','investornames','businessdetails','companynames','hrmanagers','constructions', 'regions', 'districts', 'townships', 'sectors', 'landTypes', 'businessZones', 'countries', 'currencies', 'investmentForm', 'investmentPlace', 'generalAmend', 'landArea', 'appointedLabour',  'budgetPeriods', 'capitals','capitalTypes', 'terminateList', 'nonCapitals', 'proposalTotal', 'totalByPeriod', 'total', 'finaltotal', 
         ));
     }
 
@@ -168,8 +237,10 @@ class InvestorprofileController extends Controller
                             ->orWhere('permit_date', 'LIKE', '%' . $searchItem . '%');
                     })
                     ->paginate(5);
+
         return view('admin.investorprofile.investorprofile_table', compact('users'))->render();
     }
+
     public function investor_search(Request $request){
         $searchItem = $request->item;
         $id = $request->id;
@@ -191,6 +262,7 @@ class InvestorprofileController extends Controller
                         ->paginate(5);
         return view('admin.investorprofile.investorprofile_investortable', compact('investornames'))->render();
     }
+
     public function business_search(Request $request){
         $searchItem = $request->item;
         $id = $request->id;

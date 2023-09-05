@@ -5,37 +5,83 @@ $(document).ready(function(){
         }
     });
     //terminate
-    $(document).on('click', '#terminate_trigger', function(){
+    $(document).on('click', '#terminate_trigger', function(){;
         let profile_id = $(this).val();
-        $('#investorprofile_reject_modal').show();
-        $('#investorprofile_yes').val(profile_id);
+        $('#terminate_modal').show();
+        $('#terminate_btn').val(profile_id);
     });
 
-    $('#investorprofile_noIcon, #investorprofile_no').click(function(){
-        $('#investorprofile_reject_modal').hide();
-        $('#investorprofile_yes').val('');
+    $('#terminate_delete, #terminate_close_btn').click(function(){
+        $('#terminate_modal').hide();
+        $('#terminate_btn').val('');
     });
 
-    $('#investorprofile_yes').click(function(e){
+    $('#terminate_btn').click(function(e){
         e.preventDefault();
         let profile_id = $(this).val();
+        let form = document.getElementById('terminate_company_form');
+        let formData = new FormData(form);
+
         $.ajax({
             method: 'POST',
             url: '/terminate/' + profile_id,
+            data: formData,
+            contentType: false,
+            processData: false,
             success: function(res){
-                $('#investorprofile_reject_modal').hide();
-                $('#terminate-msg').show();
-                $('#terminate_wrapper').removeClass('hidden');
-                $('#terminate_success_alert').html(res.message);
+                $('#terminate_msg').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${res.message}
+                    </div>
+                </div>
+                `);
+                $("#terminateListId").val(res.terminateList.id);
+                $('#terminate_modal').hide();
+                $('#terminate_msg').show();
+                $('#terminate_wrapper').removeClass('hidden');;
+                $("#terminate_meeting_date").val('');
+                $("#terminate_meeting_number").val('');
+                $("#terminate_trigger").attr('disabled', '');
+                terminateRender();
             },
-            error: function(jqXHR, textStatus, errorThrown){
-                console.log(textStatus ,errorThrown);
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#terminate_msg').html('');
+                    $('#terminate_error').html(`
+                    <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                        <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                        <span class="sr-only">Info</span>
+                        <div class="ml-3 text-sm font-arial">
+                            ${errorResponse.message}
+                        </div>
+                    </div>
+                `);
+                } else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
             }
-        })
+        });
     });
 
+    function terminateRender() {
+        let terminateLisId = $("#terminateListId").val();
+
+        $.ajax({
+            type: "GET",
+            url: "/terminateCompany/render/" + terminateLisId,
+            success: function (response) {
+                $("#terminate_meeting_number").text(response.terminate_meeting_number);
+                $("#terminate_meeting_date").text(response.terminate_meeting_date);
+            }
+        });
+    }
+
     $('#terminate-close').click(function(){
-        $('#terminate-msg').slideUp(400);
+        $('#terminate_msg').slideUp(400);
     });
 
     $(document).on('click','.investorprofile_paginate a', function(e){
@@ -83,7 +129,7 @@ $(document).ready(function(){
 
     $(document).on('click', '#admininvestorSearch', function(e){
         e.preventDefault();
-        
+
         let profile_info = JSON.parse(document.getElementById('profile_info').textContent);
         let profile_id = profile_info.id;
         let data = $('#admininvestorInput').val();
@@ -489,6 +535,7 @@ $(document).ready(function(){
                 $("#shareholder_address").val(response.address);
                 $("#shareholder_phone").val(response.phone);
                 $("#shareholder_email").val(response.email);
+                $("#share_ratio").val(response.share_ratio);
                 $("#shareholder_meeting_no").val(response.meeting_number);
                 $("#shareholder_meeting_date").val(response.meeting_date);
                 $("#shareholder_nationality_id").val(response.nationality.name);

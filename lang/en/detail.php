@@ -73,5 +73,7 @@
         'cons_bcc_label' => 'Construction BCC',
         'cons_permit_attach' => 'Construction Permit Attachment',
         'cons_bcc_attach' => 'Cnstruction BCC Attachment',
+        'cons_permit' => 'construction Permit',
+        'cons_bcc' => 'construction BCC'
     ]
 ?>

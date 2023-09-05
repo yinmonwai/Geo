@@ -69,4 +69,33 @@ $(document).ready(function(){
     $('#no1_btn, #no1_icon').click(function(){
         $('#reject_modal').hide();
     });
+
+    // terminate Search
+    $(document).on('click', '#terminateSearch', function (e) {
+        e.preventDefault();
+        let searchInput = $("#termnateSearchInput").val();
+        
+        $.ajax({
+            type: "GET",
+            url: "/terminateCompany/search",
+            data: {item: searchInput},
+            success: function (response) {
+                $(".terminate_list_table").html(response);
+            }
+        });
+    });
+
+    // terminate pagination
+    $(document).on('click', '.terminate_list_pagination a', function (e) {
+        e.preventDefault();
+        let paginationPageNumber = $(this).attr('href').split('page=')[1];
+        
+        $.ajax({
+            type: "GET",
+            url: "/terminateCompany/pagination?page=" + paginationPageNumber,
+            success: function (response) {
+                $(".terminate_list_table").html(response);
+            }
+        });
+    });
 })

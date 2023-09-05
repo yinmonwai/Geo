@@ -106,7 +106,11 @@ class Profile extends Model
         return $this->hasOne(InvestmentForm::class, 'profile_id');
     }
 
-    // public function investment_type () {
-    //     return $this->belongsTo(Invest)
-    // }
+    public function share_holder() {
+        return $this->hasOne(Shareholder::class, 'profile_id');
+    }
+
+    public function terminate_company() {
+        return $this->hasOne(TerminateList::class, 'profile_id');
+    }
 }

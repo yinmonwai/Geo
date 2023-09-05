@@ -31,7 +31,9 @@ $focus.last()" x-data="{
     capitals: @js($capitals),
     proposal_capitals: @js($proposal_capitals),
     contribution_types: @js($contribution_types),
+    contributionValues: @js($contributionValues)
 }" @submit.prevent="refresh">
+
     <fieldset class="contents" :disabled="loading">
         <div class="capital_table_data">
             <div class="relative mt-1 space-y-6 overflow-x-auto">
@@ -72,6 +74,7 @@ $focus.last()" x-data="{
                         </tr>
                     </thead>
                     <tbody>
+
                         <template x-for="(types, ct) in capital_types" :key="ct">
                             <template x-for="(type, index) in types" :key="type.id">
                                 <tr>

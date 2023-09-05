@@ -2,12 +2,14 @@
 
 namespace App\Exports;
 
-use App\Models\Profile;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
+use Maatwebsite\Excel\Concerns\WithStyles;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class CompanyReport implements FromCollection, WithHeadings, WithMapping
+class CompanyReport implements FromCollection, WithHeadings, WithMapping, WithStyles, ShouldAutoSize
 {
     /**
     * @return \Illuminate\Support\Collection
@@ -28,6 +30,13 @@ class CompanyReport implements FromCollection, WithHeadings, WithMapping
     public function headings(): array
     {
         return ['ID', 'Company Name', 'Form Of Investment', 'Permit No', 'Permit Date', 'Permit Type', 'Company Registration No', 'Location', 'Type Of Business'];
+    }
+
+    public function styles(Worksheet $sheet)
+    {
+        return [
+            1 => ['font' => ['bold' => true]],
+        ];
     }
 
     public function map($profile): array

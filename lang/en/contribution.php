@@ -11,5 +11,6 @@
         'noncapital' => 'Non-Capital',
         'capital' => 'Capital',
         'no' => 'No',
+        'con_detail' => 'Details Of Contributions'
     ]
 ?>

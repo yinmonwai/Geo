@@ -8,8 +8,6 @@
         <title>Geolocation</title>
 
         <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -165,7 +163,7 @@
                 marqueePlaceholder.attr("data-placeholder", placeholder);
                 inputElement.on("input", function() {
                     inputElement.val() ? marqueePlaceholder.removeAttr("data-placeholder") : marqueePlaceholder.attr("data-placeholder", placeholder);
-                });
+                }).trigger('input');
 
                 const geolocation_placeholder = 'Example Format - 96.15280422424587, 16.806082002226475';
                 const geolocationInput = $('#geolocation');
@@ -173,7 +171,7 @@
                 geolocaitonMarqueePlaceholder.attr("data-placeholder", geolocation_placeholder);
                 geolocationInput.on('input', function() {
                     geolocationInput.val() ? geolocaitonMarqueePlaceholder.removeAttr("data-placeholder") : geolocaitonMarqueePlaceholder.attr('data-placeholder', geolocation_placeholder);
-                });
+                }).trigger('input');
                 //for inputs prevent
                 // var inputElements = document.getElementsByClassName('validated_input');
                 // Array.from(inputElements).forEach(function(inputElement) {

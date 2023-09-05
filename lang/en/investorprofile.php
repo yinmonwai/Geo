@@ -18,6 +18,7 @@
         'place_of_i_detail' => "Details of Place of Investment",
         'g_amend' => 'Details of General Amend',
         'l_detail' => 'Details of Land Area',
-        'a_l_detail' => 'Details of Appointed Labour'
+        'a_l_detail' => 'Details of Appointed Labour',
+        'terminate' => 'Terminate',
     ]
 ?>

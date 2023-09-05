@@ -185,7 +185,6 @@ class UserdataController extends Controller
     // report pagination
     public function reportPagination() {
         $profiles = Profile::paginate(20);
-
         return view('admin.userdata.reporttable', compact('profiles'))->render();
     }
 }

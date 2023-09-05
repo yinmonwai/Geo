@@ -215,7 +215,12 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/generalAmend/search/{profile_id}', [InvestorprofileController::class, 'generalAmendSearch']);
     Route::get('/generalAmend/pagination', [InvestorprofileController::class, 'generalAmendPagination']);
 
+    // terminate list
     Route::post('/terminate/{profile}', [InvestorprofileController::class, 'terminate'])->name('terminate');
+    Route::get('/terminateCompany/render/{terminateList}', [InvestorprofileController::class, 'terminateList']);
+    // terminate company search
+    Route::get('/terminateCompany/search', [UserController::class, 'terminateCompanySearch']);
+    Route::get('/terminateCompany/pagination', [UserController::class, 'terminateCompanyPagination']);
 
     // admin shareholder modal
     Route::get('/admin/shareholder/modal/{shareholder_id}', [InvestorprofileController::class, 'shareholderModal']);
@@ -231,6 +236,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::delete('/users/{user}',[UserController::class, 'destroy'])->name('users.reject');
     Route::get('/users-paginate',[UserController::class, 'paginate'])->name('users.paginate');
     Route::get('/users_search', [UserController::class, 'search']);
+
         //userdata
     Route::resource('userdata', UserdataController::class)->parameters(['userdata' => "userdata"]);
     Route::get('/userdata_search', [UserdataController::class, 'search']);

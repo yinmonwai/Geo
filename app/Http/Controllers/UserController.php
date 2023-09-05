@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Mail\UserApproved;
 use App\Mail\UserRejected;
 use App\Models\ApproveRejectHistory;
+use App\Models\Profile;
+use App\Models\TerminateList;
 use App\Models\User;
 use App\Models\Userdata;
 use Illuminate\Http\Request;
@@ -15,7 +17,8 @@ class UserController extends Controller
     public function index()
     {
         $users = User::where('is_admin', false)->where('active', false)->with('profile')->paginate(5);
-        return view('admin.users.users', compact('users'));
+        $terminateList = TerminateList::orderBy('terminate_meeting_date', 'asc')->paginate(5);
+        return view('admin.users.users', compact('users', 'terminateList'));
     }
     public function update(User $user)
     {
@@ -75,5 +78,24 @@ class UserController extends Controller
         })
         ->paginate(5);
         return view('admin.users.companyregistertable', compact('users'))->render();
+    }
+
+    // terminate company search
+    public function terminateCompanySearch(Request $request) {
+        $searchItems = $request->item;
+        $terminateList = TerminateList::query()
+                        ->where('terminate_company_name', 'LIKE', '%' . $searchItems . '%')
+                        ->orWhere('terminate_meeting_number', 'LIKE', '%' . $searchItems . '%')
+                        ->orWhere('terminate_meeting_date', 'LIKE', '%' . $searchItems . '%')
+                        ->orderBy('terminate_meeting_date', 'asc')
+                        ->paginate(5);
+
+        return view('admin.users.terminatelisttable', compact('terminateList'))->render();
+    }
+
+    // terminate company pagination
+    public function terminateCompanyPagination() {
+        $terminateList = TerminateList::orderBy('terminate_meeting_date', 'asc')->paginate(5);
+        return view('admin.users.terminatelisttable', compact('terminateList'))->render();
     }
 }

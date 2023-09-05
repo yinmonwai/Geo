@@ -55,7 +55,10 @@ class ContributionController extends Controller
             'proposal_capitals' => $proposal_capitals,
             'profile' => $profile,
             'contribution_types' => ContributionTypeEnum::toArray(),
+            'contributionValues' => ContributionTypeEnum::toValues()
         ];
+
+        // dd($data);
 
         return $request->ajax() ? $data : view('user.contribution.contribution', $data);
     }

@@ -28,6 +28,6 @@ class Capital extends Model
 
     public function capital_type()
     {
-        return $this->belongsTo(CapitalType::class);
+        return $this->belongsTo(CapitalType::class, 'capital_type_id');
     }
 }

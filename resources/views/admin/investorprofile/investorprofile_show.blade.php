@@ -66,24 +66,44 @@
                             <div>
                                 <button class="text-white font-arial bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 rounded-lg text-sm items-center px-5 py-2.5 text-center mr-2"
                                         id="terminate_trigger" type="button"
-                                        value="{{ $profile->id }}">{{ __('buttons.terminate') }}</button>
+                                        value="{{ $profile->id }}" {{ $profile->terminate == 1 ? 'disabled' : ''}}>{{ __('buttons.terminate') }}</button>
                                 <a class="text-white font-arial bg-greenprimary hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2"
                                    href="{{ route('investorprofile') }}">{{ __('buttons.back') }}</a>
                             </div>
+
+                            @push('adminmodal')
+                                @include('admin.investorprofile.investorprofile_terminatelistmodal')
+                            @endpush
                         </header>
                         <div class="{{ $profile->terminate == 0 ? 'hidden' : '' }}" id="terminate_wrapper">
-                            <div class="flex p-2 rounded-lg bg-yellow-400 text-white w-1/6" role="alert">
-                                <svg class="flex-shrink-0 w-5 h-5" aria-hidden="true" fill="currentColor"
-                                     viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd"
-                                          d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
-                                          clip-rule="evenodd"></path>
-                                </svg>
-                                <span class="sr-only">Info</span>
-                                <div class="ml-1 text-sm font-arial font-semibold">
-                                    <p>{{ __('investorprofile.already_terminate') }}</p>
+                            <div class="flex">
+                                <div class="flex p-2 rounded-lg bg-yellow-400 text-white w-1/6" role="alert">
+                                    <svg class="flex-shrink-0 w-5 h-5" aria-hidden="true" fill="currentColor"
+                                         viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd"
+                                              d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                                              clip-rule="evenodd"></path>
+                                    </svg>
+                                    <span class="sr-only">Info</span>
+                                    <div class="ml-1 text-sm font-arial font-semibold">
+                                        <p>{{ __('investorprofile.already_terminate') }}</p>
+                                    </div>
+                                </div>
+                                <div class="p-2 mx-3 rounded-lg bg-red-600 text-white font-arial text-sm">
+                                    <span class="font-bold">Meeting Number</span> -
+                                    <span id="terminate_meeting_number">
+                                        {{$terminateList?->terminate_meeting_number}}
+                                    </span>
+                                </div>
+                                <div class="p-2 rounded-lg bg-red-600 text-white font-arial text-sm">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                    <span class="font-bold"> Meeting Date </span> -
+                                    <span id="terminate_meeting_date">
+                                        {{$terminateList?->terminate_meeting_date}}
+                                    </span>
                                 </div>
                             </div>
+
                         </div>
                         <div class="max-w-full mx-auto">
                             <div class="flex flex-wrap -mx-2">
@@ -557,16 +577,20 @@
                         </div>
 
                         <div class="flex flex-col mt-6 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
-                            @if ($profile->country_id)
-                                <div class="w-full md:w-1/2">
-                                    <x-input-label for="country_id" :value="__('investorlocation.country')" />
-                                    <x-text-input class="mt-1" type="text" :value="$profile->country->name" readonly />
+                            <div class="w-full md:w-1/2">
+                                <x-input-label for="country_id" :value="__('investorlocation.country')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->country?->name" readonly />
+                            </div>
+                            <div class="w-full md:w-1/2">
+                                <x-input-label for="type" :value="__('investorlocation.l_type')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->type" readonly />
+                            </div>
+                            @if ($profile->landtype)
+                                <div class="w-full md:w-1/2" id="otherLandType">
+                                    <x-input-label for="other_land_type" :value="__('investorlocation.other_l_type')" />
+                                    <x-text-input class="mt-1" type="text" :value="$profile->landtype?->name" readonly />
                                 </div>
                             @endif
-                            <div class="w-full md:w-1/2">
-                                <x-input-label for="type" :value="__('investorlocation.i_type')" />
-                                <x-text-input class="mt-1" type="text" :value="$profile->type == 0 ? 'Local' : 'Foreign'" readonly />
-                            </div>
                         </div>
 
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
@@ -649,18 +673,6 @@
                                 <x-input-label for="land_lease_contract_register" :value="__('investorlocation.LLCR')" />
                                 <x-text-input class="mt-1" type="text" :value="$profile->land_lease_contract_register == 0 ? 'No' : 'Yes'" readonly />
                             </div>
-                        </div>
-                        <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
-                            <div class="w-full md:w-1/2">
-                                <x-input-label for="landtype_id" :value="__('investorlocation.l_type')" />
-                                <x-text-input class="mt-1" type="text" :value="$profile->landtype?->name" readonly />
-                            </div>
-                            @if ($profile->landtype)
-                                <div class="w-full md:w-1/2" id="otherLandType">
-                                    <x-input-label for="other_land_type" :value="__('investorlocation.other_l_type')" />
-                                    <x-text-input class="mt-1" type="text" :value="$profile->landtype?->name" readonly />
-                                </div>
-                            @endif
                         </div>
                     </div>
                 </section>
@@ -814,12 +826,10 @@
                                 </h4>
                             </div>
 
-                            @if ($profile->industry_reg_no)
-                                <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="industry_reg" :value="__('detail.indus_reg_label')" />
-                                    <x-text-input class="mt-1" type="text" :value="$profile->industry_reg == 0 ? 'No' : 'Yes'" readonly />
-                                </div>
-                            @endif
+                            <div class="w-full md:w-1/2 px-2 mt-2">
+                                <x-input-label for="industry_reg" :value="__('detail.indus_reg_label')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->industry_reg == 0 ? 'No' : 'Yes'" readonly />
+                            </div>
 
                             <div class="w-full md:w-1/2 px-2 mt-2" id="industry_reg_attach_div">
                                 <br>
@@ -857,13 +867,12 @@
 
                             <div class="w-full md:w-full px-2 mt-5">
                                 <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
-                                    {{ __('detail.cons_permit_bcc') }}
+                                    {{ __('detail.cons_permit') }}
                                 </h4>
                             </div>
-
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="construct_BBC" :value="__('detail.cons_permit_bcc_label')" />
-                                <x-text-input class="mt-1" type="text" :value="$profile->construct_BBC == 0 ? 'No' : 'Yes'" readonly />
+                                <x-input-label for="construct_permit" :value="__('detail.cons_permit')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->construct_permit == 0 ? 'No' : 'Yes'" readonly />
                             </div>
 
                             <div class="w-full md:w-1/2 px-2 mt-2" id="construct_attach_div">
@@ -871,9 +880,9 @@
                                 <div class="flex items-center">
                                     <input class="hidden w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"
                                            id="construct_attach" name="construct_attach" type="file">
-                                    @if ($profile->construct_attach)
+                                    @if ($profile->construct_permit_attach)
                                         <a class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out"
-                                           href="{{ asset('/storage/' . $profile->construct_attach) }}">
+                                           href="{{ asset('/storage/' . $profile->construct_permit_attach) }}">
                                             <svg class="w-5 h-6" xmlns="http://www.w3.org/2000/svg" fill="none"
                                                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -883,6 +892,36 @@
                                     @endif
                                 </div>
                             </div>
+
+                            <div class="w-full md:w-full px-2 mt-5">
+                                <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
+                                    {{ __('detail.cons_bcc') }}
+                                </h4>
+                            </div>
+
+                            <div class="w-full md:w-1/2 px-2 mt-2">
+                                <x-input-label for="construct_bcc" :value="__('detail.cons_permit')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->construct_BCC == 0 ? 'No' : 'Yes'" readonly />
+                            </div>
+
+                            <div class="w-full md:w-1/2 px-2 mt-2" id="construct_attach_div">
+                                <br>
+                                <div class="flex items-center">
+                                    <input class="hidden w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial"
+                                           id="construct_attach" name="construct_attach" type="file">
+                                    @if ($profile->construct_bcc_attach)
+                                        <a class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out"
+                                           href="{{ asset('/storage/' . $profile->construct_bcc_attach) }}">
+                                            <svg class="w-5 h-6" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                 viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                      d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                            </svg>
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
+
                             <div class="w-full md:w-full px-2 mt-5">
                                 <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
                                     {{ __('detail.fire_ins') }}
@@ -1017,20 +1056,20 @@
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="export_price" :value="__('detail.e_price')" />
                                     <x-text-input class="w-full" id="export_price"
-                                                  name="export_price" type="number" :value="$profile?->export_price" readonly />
+                                                  name="export_price" type="text" :value="$profile?->export_price" readonly />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="import_price" :value="__('detail.i_price')" />
                                     <x-text-input class="w-full" id="import_price"
-                                                  name="import_price" type="number" :value="$profile?->import_price" readonly />
+                                                  name="import_price" type="text" :value="$profile?->import_price" readonly />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="currency_id" :value="__('detail.currency')" />
-                                    <x-text-input class="mt-1" type="text" :value="$profile->currency->name" readonly />
+                                    <x-text-input class="mt-1" type="text" :value="$profile->currency?->name" readonly />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="business_system_type" :value="__('detail.bs_type')" />
-                                    <x-text-input class="mt-1" type="text" :value="$profile->business_system_type == 0 ? 'Direct' : 'Contract'" readonly />
+                                    <x-text-input class="mt-1" type="text" :value="$profile?->business_system_type == 0 ? 'Direct' : 'Contract'" readonly />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="export_type" :value="__('detail.product_type')" />
@@ -1051,95 +1090,71 @@
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="commercial_country_id" :value="__('detail.buyer_coun_name')" />
-                                    <x-text-input class="mt-1" type="text" :value="$profile->country->name" readonly />
+                                    <x-text-input class="mt-1" type="text" :value="$profile->commercial_country?->name" readonly />
                                 </div>
                             </div>
                         @endif
-                        {{-- <p class="mt-5 font-arial mb-4 font-semibold text-sm text-greenprimary">
-                                {{ __("detail.l_f_labour") }}
-                            </p> --}}
-                        {{-- <div class="flex flex-wrap -mx-2">
-                                <div class="w-full md:w-full px-2 mt-2">
-                                    <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
-                                        {{__('detail.l_labour')}}
-                                    </h4>
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="local_labour_male" :value="__('detail.male')" />
-                                    <x-text-input name="local_labour_male" type="number" id="local_labour_male" class="w-full validated_input" :value="old('name', $profile?->local_labour_male)" required autocomplete="local_labour_male" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('local_labour_male')" />
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="local_labour_female" :value="__('detail.female')" />
-                                    <x-text-input name="local_labour_female" type="number" id="local_labour_female" class="w-full validated_input" :value="old('local_labour_female', $profile?->local_labour_female)" required autocomplete="local_labour_female" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('local_labour_female')" />
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="local_labour_total" :value="__('detail.total')" />
-                                    <x-text-input type="text" id="local_labour_total" class="w-full bg-gray-300 validated_input" :value="old('local_labour_total', $profile?->local_labour_female + $profile?->local_labour_male)" disabled autocomplete="local_labour_total" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('local_labour_total')" />
-                                </div>
-                                <div class="w-full md:w-full px-2 mt-5">
-                                    <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
-                                       {{__('detail.fd_labour')}}
-                                    </h4>
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_director_male" :value="__('detail.male')" />
-                                    <x-text-input name="foreign_director_male" type="number" id="foreign_director_male" class="w-full validated_input" :value="old('name', $profile?->foreign_director_male)" required autocomplete="foreign_director_male" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_director_male')" />
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_director_female" :value="__('detail.female')" />
-                                    <x-text-input name="foreign_director_female" type="number" id="foreign_director_female" class="w-full validated_input" :value="old('foreign_director_female', $profile?->foreign_director_female)" required autocomplete="foreign_director_female" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_director_female')" />
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_director_total" :value="__('detail.total')" />
-                                    <x-text-input type="text" id="foreign_director_total" class="w-full bg-gray-300 validated_input" :value="old('foreign_director_total', $profile?->foreign_director_female + $profile?->foreign_director_male)" disabled autocomplete="foreign_director_total" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_director_total')" />
-                                </div>
-                                <div class="w-full md:w-full px-2 mt-5">
-                                    <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
-                                       {{__('detail.ft_labour')}}
-                                    </h4>
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_technician_male" :value="__('detail.male')" />
-                                    <x-text-input name="foreign_technician_male" type="number" id="foreign_technician_male" class="w-full validated_input" :value="old('name', $profile?->foreign_technician_male)" required autocomplete="foreign_technician_male" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_technician_male')" />
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_technician_female" :value="__('detail.female')" />
-                                    <x-text-input name="foreign_technician_female" type="number" id="foreign_technician_female" class="w-full validated_input" :value="old('foreign_technician_female', $profile?->foreign_technician_female)" required autocomplete="foreign_technician_female" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_technician_female')" />
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_technician_total" :value="__('detail.total')" />
-                                    <x-text-input type="text" id="foreign_technician_total" class="w-full bg-gray-300 validated_input" :value="old('foreign_technician_total', $profile?->foreign_technician_female + $profile?->foreign_technician_male)" disabled autocomplete="foreign_technician_total" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_technician_total')" />
-                                </div>
-                                <div class="w-full md:w-full px-2 mt-5">
-                                    <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
-                                        {{__('detail.fde_labour')}}
-                                    </h4>
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_dependent_male" :value="__('detail.male')" />
-                                    <x-text-input name="foreign_dependent_male" type="number" id="foreign_dependent_male" class="w-full validated_input" :value="old('name', $profile?->foreign_dependent_male)" required autocomplete="foreign_dependent_male" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_dependent_male')" />
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_dependent_female" :value="__('detail.female')" />
-                                    <x-text-input name="foreign_dependent_female" type="number" id="foreign_dependent_female" class="w-full validated_input" :value="old('foreign_dependent_female', $profile?->foreign_dependent_female)" required autocomplete="foreign_dependent_female" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_dependent_female')" />
-                                </div>
-                                <div class="w-full md:w-1/3 px-2 mt-1">
-                                    <x-input-label for="foreign_dependent_total" :value="__('detail.total')" />
-                                    <x-text-input type="text" id="foreign_dependent_total" class="w-full bg-gray-300 validated_input" :value="old('foreign_dependent_total', $profile?->foreign_dependent_female + $profile?->foreign_dependent_male)" disabled autocomplete="foreign_dependent_total" />
-                                    <x-input-error class="mt-2" :messages="$errors->get('foreign_dependent_total')" />
-                                </div>
-                            </div> --}}
+
+                        <div class="flex flex-wrap -mx-2 mt-2">
+                            <div class="w-full md:w-full px-2 mt-2">
+                                <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
+                                    {{__('detail.number_local')}}
+                                </h4>
+                            </div>
+                            <div class="w-full md:w-1/6 px-2 mt-1">
+                                <x-input-label for="proposal_local" :value="__('detail.proposal')" />
+                                <x-text-input name="proposal_local" type="text" id="proposal_local" class="w-full" :value="old('name', $profile?->proposal_local)" readonly />
+                            </div>
+                            <div class="w-full md:w-1/6 px-2 mt-1">
+                                <x-input-label for="local_increased" :value="__('detail.increase')" />
+                                <x-text-input name="local_increased" type="text" id="local_increased" class="w-full" :value="old('local_increased', $profile?->local_increased)" readonly />
+                            </div>
+                            <div class="w-full md:w-1/6 px-2 mt-1">
+                                <x-input-label for="proposal_total" :value="__('detail.total')" />
+                                <x-text-input name="proposal_total" type="text" id="proposal_total" disabled class="w-full" :value="old('proposal_total', $profile?->proposal_local + $profile?->local_increased)" readonly />
+                            </div>
+                            <div class="w-full md:w-1/6 px-2 mt-1">
+                                <x-input-label for="local_appointed_male" :value="__('detail.a_male')" />
+                                <x-text-input name="local_appointed_male" type="text" id="local_appointed_male" class="w-full" :value="old('name', $profile?->local_appointed_male)" readonly/>
+                            </div>
+                            <div class="w-full md:w-1/6 px-2 mt-1">
+                                <x-input-label for="local_appointed_female" :value="__('detail.a_female')" />
+                                <x-text-input name="local_appointed_female" type="text" id="local_appointed_female" class="w-full" :value="old('local_appointed_female', $profile?->local_appointed_female)" readonly />
+                            </div>
+                            <div class="w-full md:w-1/6 px-2 mt-1">
+                                <x-input-label for="local_appointed_total" :value="__('detail.a_total')" />
+                                <x-text-input type="text" id="local_appointed_total" class="w-full bg-gray-300" :value="old('local_appointed_total', $profile?->local_appointed_male + $profile?->local_appointed_female)" readonly />
+                            </div>
+                            <div class="w-full md:w-full px-2 mt-5">
+                                <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
+                                    {{__('detail.number_foreign')}}
+                                </h4>
+                            </div>
+                            <div class="w-full md:w-1/6 px-2 mt-1">
+                                <x-input-label for="proposal_foreign" :value="__('detail.proposal')" />
+                                <x-text-input name="proposal_foreign" type="text" id="proposal_foreign" class="w-full" :value="old('name', $profile?->proposal_foreign)" readonly />
+                            </div>
+                            <div class="w-full md:w-1/6 px-2 mt-1">
+                                <x-input-label for="foreign_increased" :value="__('detail.increase')" />
+                                <x-text-input name="foreign_increased" type="text" id="foreign_increased" class="w-full" :value="old('foreign_increased', $profile?->foreign_increased)" readonly />
+                            </div>
+                            <div class="w-full md:w-1/6 px-2 mt-1">
+                                <x-input-label for="foreign_proposal_total" :value="__('detail.total')" />
+                                <x-text-input name="foreign_proposal_total" type="text" id="foreign_proposal_total" disabled class="w-full" :value="old('foreign_proposal_total', $profile?->proposal_foreign + $profile?->foreign_increased)" readonly />
+                            </div>
+                            <div class="w-full md:w-1/6 px-2 mt-1">
+                                <x-input-label for="foreign_appointed_male" :value="__('detail.a_male')" />
+                                <x-text-input name="foreign_appointed_male" type="text" id="foreign_appointed_male" class="w-full" :value="old('name', $profile?->foreign_appointed_male)" readonly />
+                            </div>
+                            <div class="w-full md:w-1/6 px-2 mt-1">
+                                <x-input-label for="foreign_appointed_female" :value="__('detail.a_female')" />
+                                <x-text-input name="foreign_appointed_female" type="text" id="foreign_appointed_female" class="w-full" :value="old('foreign_appointed_female', $profile?->foreign_appointed_female)" readonly />
+                            </div>
+                            <div class="w-full md:w-1/6 px-2 mt-1">
+                                <x-input-label for="foreign_appointed_total" :value="__('detail.a_total')" />
+                                <x-text-input type="text" id="foreign_appointed_total" class="w-full bg-gray-300" :value="old('foreign_appointed_total', $profile?->foreign_appointed_male + $profile?->foreign_appointed_female)" readonly />
+                            </div>
+                        </div>
                     </div>
                 </section>
             </div>
@@ -1223,7 +1238,26 @@
             'message' => __('reject_approvemodal.user_terminate'),
         ])
     @endpush
+
     {{-- Contribution --}}
+    <div id="contribution" class="max-w-7xl mx-auto sm:px-6 lg:px-8 p-4">
+        <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg border-2 border-neutral-300">
+            <div class="p-6 text-gray-100">
+                <section>
+                    <header>
+                        <h2 class="text-lg font-semibold font-arial text-gray-700 mb-1">
+                            {{ __('contribution.contributions') }}
+                        </h2>
+                        <p class="mb-4 font-arial font-semibold text-sm text-greenprimary">
+                            {{ __('contribution.con_detail') }}
+                        </p>
+                    </header>
+                    @include('admin.investorprofile.investorprofile_contribution')
+                </section>
+            </div>
+        </div>
+    </div>
+
 </x-app-layout>
 <style>
     .menuBtn {

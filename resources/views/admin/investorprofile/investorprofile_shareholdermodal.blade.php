@@ -44,15 +44,19 @@
                         <x-input-label for="email" :value="__('companyprofile.email')" />
                         <x-text-input id="shareholder_email" name="email" type="text" class="w-full" readonly/>
                     </div>
-                    <div class="w-full md:w-full px-2 mt-2">
+                    <div class="w-full md:w-1/3 px-2 mt-2">
+                        <x-input-label for="share_ratio" :value="__('companyprofile.share_ratio')" />
+                        <x-text-input max="100" min="0" id="share_ratio" name="share_ratio" type="number" class="w-full" readonly />
+                    </div>
+                    <div class="w-full md:w-1/3 px-2 mt-2">
                         <x-input-label for="nationality_id" :value="__('companyprofile.nation')" />
                         <x-text-input id="shareholder_nationality_id" name="nationality" type="text" class="w-full" readonly/>
                     </div>
-                    <div class="w-full md:w-1/2 px-2 mt-2">
+                    <div class="w-full md:w-1/3 px-2 mt-2">
                         <x-input-label for="meeting_no" :value="__('companyprofile.meeting_no')" />
                         <x-text-input name="meeting_number" type="text" id="shareholder_meeting_no" class="w-full" readonly/>
                     </div>
-                    <div class="w-full md:w-1/2 px-2 mt-2">
+                    <div class="w-full md:w-1/3 px-2 mt-2">
                         <x-input-label for="meeting_date" :value="__('companyprofile.meeting_date')" />
                         <x-text-input name="meeting_date" type="date" id="shareholder_meeting_date" class="w-full" readonly/>
                     </div>

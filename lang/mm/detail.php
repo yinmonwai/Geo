@@ -74,5 +74,7 @@
         'cons_bcc_label' => 'BCC',
         'cons_permit_attach' => 'အဆောက်အဦးဆောက်လုပ်ခွင့်ဖိုင်တွဲ',
         'cons_bcc_attach' => 'BCCဖိုင်တွဲ',
+        'cons_permit' => 'အဆောက်အဦးဆောက်လုပ်ခွင့်',
+        'cons_bcc' => 'အဆောက်အဦး BCC'
     ]
 ?>

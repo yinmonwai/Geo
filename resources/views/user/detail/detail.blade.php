@@ -140,7 +140,33 @@
                                 </div>
                                 <div class="w-full md:w-full px-2 mt-5">
                                     <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
-                                        {{__('detail.cons_permit_bcc')}}
+                                        {{__('detail.cons_permit')}}
+                                    </h4>
+                                </div>
+                                <div class="w-full md:w-1/2 px-2 mt-2">
+                                    <x-input-label for="construct_permit" :value="__('detail.cons_permit_label')" />
+                                        <select id="construct_permit" name="construct_permit" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
+                                            <option value="0"  @if ($profile->construct_permit == 0) selected @endif>No</option>
+                                            <option value="1"  @if ($profile->construct_permit == 1) selected @endif>Yes</option>
+                                        </select>
+                                    <x-input-error class="mt-1" :messages="$errors->get('construct_permit')" />
+                                </div>
+                                <div id="construct_permit_attach" class="w-full md:w-1/2 px-2 mt-2">
+                                    <x-input-label for="construct_permit_attach" :value="__('detail.cons_permit_attach')" />
+                                    <div class="flex items-center">
+                                        <input id="construct_permit_attach" name="construct_permit_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        @if ($profile->construct_permit_attach)
+                                            <a href="{{asset('/storage/'.$profile->construct_permit_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                </svg>
+                                            </a>
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="w-full md:w-full px-2 mt-5">
+                                    <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
+                                        {{__('detail.cons_bcc')}}
                                     </h4>
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
@@ -151,33 +177,12 @@
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('construct_BCC')" />
                                 </div>
-                                <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="construct_permit" :value="__('detail.cons_permit_label')" />
-                                        <select id="construct_permit" name="construct_permit" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
-                                            <option value="0"  @if ($profile->construct_permit == 0) selected @endif>No</option>
-                                            <option value="1"  @if ($profile->construct_permit == 1) selected @endif>Yes</option>
-                                        </select>
-                                    <x-input-error class="mt-1" :messages="$errors->get('construct_permit')" />
-                                </div>
                                 <div id="construct_attach_div" class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="construct_bcc_attach" :value="__('detail.cons_bcc_attach')" />
                                     <div class="flex items-center">
                                         <input id="construct_bcc_attach" name="construct_bcc_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
                                         @if ($profile->construct_bcc_attach)
                                             <a href="{{asset('/storage/'.$profile->construct_bcc_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
-                                                </svg>
-                                            </a>
-                                        @endif
-                                    </div>
-                                </div>
-                                <div id="construct_permit_attach" class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="construct_permit_attach" :value="__('detail.cons_permit_attach')" />
-                                    <div class="flex items-center">
-                                        <input id="construct_permit_attach" name="construct_permit_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
-                                        @if ($profile->construct_permit_attach)
-                                            <a href="{{asset('/storage/'.$profile->construct_permit_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                                                 </svg>
