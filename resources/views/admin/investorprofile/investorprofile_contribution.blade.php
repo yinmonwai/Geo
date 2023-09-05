@@ -2,7 +2,7 @@
     <fieldset class="contents" :disabled="loading">
         <div class="capital_table_data">
             <div class="relative mt-1 space-y-6 overflow-x-auto whitespace-nowrap">
-                <table id="capital_table" class="table-auto text-sm text-gray-800 min-w-full">
+                <table id="capital_table" class="table-auto text-sm border border-collapse text-gray-800 min-w-full">
                     <thead class="bg-white text-gray-700">
                         <tr>
                             <th class="min-w-[5rem] border p-2 font-arial" rowspan="2">{{ __('contribution.no') }}</th>
@@ -16,7 +16,7 @@
                         </tr>
                         <tr>
                         @foreach ($budgetPeriods as $budgetPeriod)
-                            <td class="min-w-[8rem] space-y-0.5 border text-right">
+                            <td class="min-w-[7rem] space-y-0.5 border text-right">
                                 <div class="block w-full min-w-[8rem] px-2 py-1.5 text-right text-xs font-arial">
                                     {{ $budgetPeriod->from->format('d-M-Y') }}
                                 </div>
@@ -29,7 +29,7 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="min-w-[5rem] border p-2 font-arial">1</td>
+                            <td class="min-w-[5rem] border p-2 font-arial text-center">1</td>
                             <td class="-md left-[-0.5px] z-10 min-w-[5rem] border bg-white p-2 font-arial">
                                 <div class="font-bold text-center">Capital</div>
                             </td>
@@ -51,7 +51,7 @@
                             </td>
 
                             @foreach ($budgetPeriods as $b_period)
-                                <td class="w-[8rem] border text-right">
+                                <td class="w-[7rem] border text-right">
                                     @foreach ($capitals as $c)
                                         @if ($b_period->id == $c->budget_period_id && $c->is_proposal == 0)
                                             <div class="bg-green-200 py-2 pe-2 @if (!$loop->first) border-t @endif">{{ $c->amount }}</div>
@@ -71,7 +71,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <td class="min-w-[5rem] border p-2 font-arial">2</td>
+                            <td class="min-w-[5rem] border p-2 font-arial text-center">2</td>
                             <td class="-md left-[-0.5px] z-10 min-w-[5rem] border bg-white p-2 font-arial">
                                 <div class="font-bold text-center">Non Capital</div>
                             </td>
@@ -90,7 +90,7 @@
                                 @endforeach
                             </td>
                             @foreach ($budgetPeriods as $b_period)
-                                <td class="w-[8rem] border text-right">
+                                <td class="w-[7rem] border text-right">
                                     @foreach ($nonCapitals as $non_c)
                                         @if ($b_period->id == $non_c->budget_period_id && $non_c->is_proposal == 0)
                                             <div class="bg-green-200 py-2 pe-2 @if (!$loop->last) border-b @endif">{{ $non_c->amount }}</div>

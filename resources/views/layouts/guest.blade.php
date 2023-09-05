@@ -96,13 +96,13 @@
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script>
             $(document).ready(function() {
-                const  placeholder = 'ဥပမာ - ရန်ကုန်တိုင်း (ရ.က.တ)';
+                const  placeholder = 'ဥပမာ - ရန်ကုန်တိုင်း (ရကတ - ၀၀၀၁/၂၀၁၇)';
                 const inputElement = $("#permit_no");
                 const marqueePlaceholder = $(".marquee-placeholder");
                 marqueePlaceholder.attr("data-placeholder", placeholder);
                 inputElement.on("input", function() {
                     inputElement.val() ? marqueePlaceholder.removeAttr("data-placeholder") : marqueePlaceholder.attr("data-placeholder", placeholder);
-                });
+                }).trigger('input');
             });
         </script>
         {{-- <script>
