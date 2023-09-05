@@ -64,9 +64,9 @@
                                 </p>
                             </div>
                             <div>
-                                <button class="text-white font-arial bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 rounded-lg text-sm items-center px-5 py-2.5 text-center mr-2"
+                                <button class="text-white font-arial bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 rounded-lg text-sm items-center px-5 py-2.5 text-center mr-2 {{ $profile->terminate == 1 ? 'hidden' : '' }}"
                                         id="terminate_trigger" type="button"
-                                        value="{{ $profile->id }}" {{ $profile->terminate == 1 ? 'disabled' : ''}}>{{ __('buttons.terminate') }}</button>
+                                        value="{{ $profile->id }}">{{ __('buttons.terminate') }}</button>
                                 <a class="text-white font-arial bg-greenprimary hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2"
                                    href="{{ route('investorprofile') }}">{{ __('buttons.back') }}</a>
                             </div>
