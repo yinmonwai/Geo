@@ -122,17 +122,17 @@
                                     </div>
                                     <div class="w-1/4 mt-4 flex justify-center">
                                         <input id="permitDate" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
-                                               name="permitDate" type="number" placeholder="Choose Permit Date">
+                                               name="permitDate" type="number" placeholder="Permit Day">
                                     </div>
                                     <div class="w-1/4 mt-4 flex justify-center">
                                         <select id="permitMonth" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
                                                 id="permitMonth" name="permitMonth">
-                                            <option value="">Choose Permit Month</option>
+                                            <option value="">Permit Month</option>
                                         </select>
                                     </div>
                                     <div class="w-1/4 mt-4 flex justify-center">
                                         <input id="permitYear" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
-                                               name="permitYear" type="number" min="0" placeholder="Choose Permit Year">
+                                               name="permitYear" type="number" min="0" placeholder="Permit Year">
                                     </div>
                                 </div>
 

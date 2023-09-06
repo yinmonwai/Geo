@@ -35,7 +35,7 @@ class UserdataController extends Controller
             $districts = District::get();
             $townships = Township::get();
             $businessZones = Businesszone::get();
-            $permitTypes = PermitType::get();
+            $permitTypes = PermitType::whereIn('id', [1,2,16])->get();
             $investmentForm = FormOfInvest::get();
 
             return view('admin.userdata.userdata', compact('userdatas', 'profiles', 'region', 'districts', 'townships', 'businessZones', 'permitTypes', 'investmentForm'));
