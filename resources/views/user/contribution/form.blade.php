@@ -1,9 +1,16 @@
-<form x-init="_.mixin({ sumAll: (v) => Number(_(v).map('amount').map(_.toNumber).filter().sum().toFixed(4)) });
-proposalSum = () => _($data.proposal_capitals).sumAll();
-sumByType = (t) => _($data.capitals[t.id]).sumAll();
-sumByPeriod = (p) => _($data.capitals).map(p.id).sumAll();
-total = () => _($data.capitals).map(_.values).flatten().sumAll();
+<form x-init="_.mixin({
+    sumUSD: (v) => Number(_(v).map('amount').map(_.toNumber).filter().sum().toFixed(4)),
+    sumMMK: (v) => Number(_(v).map('amount_mmk').map(_.toNumber).filter().sum().toFixed(4))
+});
 
+proposalSumUSD = () => _($data.proposal_capitals).sumUSD();
+proposalSumMMK = () => _($data.proposal_capitals).sumMMK();
+sumByTypeUSD = (t) => _($data.capitals[t.id]).sumUSD();
+sumByTypeMMK = (t) => _($data.capitals[t.id]).sumMMK();
+sumByPeriodUSD = (p) => _($data.capitals).map(p.id).sumUSD();
+sumByPeriodMMK = (p) => _($data.capitals).map(p.id).sumMMK();
+totalUSD = () => _($data.capitals).map(_.values).flatten().sumUSD();
+totalMMK = () => _($data.capitals).map(_.values).flatten().sumMMK();
 newPeriod = async () => refresh(() => axios.post(route('budget_period.store')));
 removePeriod = (period) => refresh(() => axios.delete(route('budget_period.destroy', period)));
 newType = (type) => refresh(() => axios.post(route('capital_type.store', { type })));
@@ -40,12 +47,12 @@ $focus.last()" x-data="{
                 <table id="capital_table" class="table-auto text-sm text-gray-800">
                     <thead class="bg-white text-gray-700">
                         <tr class="border">
-                            <th class="min-w-[5rem] border p-2 font-arial" rowspan="2">{{__('contribution.no')}}</th>
-                            <th class="-md left-[-0.5px] z-10 min-w-[5rem] border bg-white p-2 font-arial" rowspan="2">
+                            <th class="min-w-[5rem] border p-2 font-arial" rowspan="3">{{__('contribution.no')}}</th>
+                            <th class="-md left-[-0.5px] z-10 min-w-[5rem] border bg-white p-2 font-arial" rowspan="3">
                                 {{__('contribution.con')}}
                             </th>
-                            <th class="min-w-[21rem] border p-2 font-arial" rowspan="2"> {{__('contribution.type')}}</th>
-                            <th class="min-w-[5rem] border p-2 font-arial" rowspan="2">{{__('contribution.proposal')}}</th>
+                            <th class="min-w-[21rem] border p-2 font-arial" rowspan="3"> {{__('contribution.type')}}</th>
+                            <th class="min-w-[5rem] border p-2 font-arial" rowspan="2" colspan="2">{{__('contribution.proposal')}}</th>
                             <th class="border p-2" :colspan="budget_periods.length">
                                 <div class="inline-flex w-full items-center">
                                     <span class="flex-1 font-arial">{{__('contribution.actual')}}</span>
@@ -54,8 +61,8 @@ $focus.last()" x-data="{
                                         @click="newPeriod">{{__('buttons.add_p')}}</button>
                                 </div>
                             </th>
-                            <th class="min-w-[8rem] border p-2" rowspan="2">{{__('buttons.total')}}</th>
-                            <th class="right-[-0.5px] z-10 min-w-[6rem] border bg-white p-2 font-arial" rowspan="2">
+                            <th class="min-w-[8rem] border p-2" rowspan="2" colspan="2">{{__('buttons.total')}}</th>
+                            <th class="right-[-0.5px] z-10 min-w-[6rem] border bg-white p-2 font-arial" rowspan="3">
                                 {{__('buttons.action')}}
                             </th>
                         </tr>
@@ -72,14 +79,37 @@ $focus.last()" x-data="{
                                 </th>
                             </template>
                         </tr>
+                        <tr>
+                            <th class="min-w-[5rem] border p-1 font-arial">
+                                USD
+                            </th>
+                            <th class="min-w-[5rem] border p-1 font-arial">
+                                MMK
+                            </th>
+                            <template x-for="(period, index) in budget_periods">
+                                <th class="min-w-[5rem] border p-1 font-arial">
+                                    <span class="w-1/2 border-r-2 px-3 text-center text-sm font-arial">
+                                        USD
+                                    </span>
+                                    <span class="w-1/2 px-3 text-center text-sm font-arial">
+                                        MMK
+                                    </span>
+                                </th>
+                            </template>
+                            <th class="min-w-[5rem] border p-1 font-arial">
+                                USD
+                            </th>
+                            <th class="min-w-[5rem] border p-1 font-arial">
+                                MMK
+                            </th>
+                        </tr>
                     </thead>
                     <tbody>
-
                         <template x-for="(types, ct) in capital_types" :key="ct">
                             <template x-for="(type, index) in types" :key="type.id">
                                 <tr>
                                     <template x-if="index === 0">
-                                        <th valign="top" class="-md left-[-0.5px] z-10 border-x border-t bg-white p-2" x-text="" :rowspan="types.length"></th>
+                                        <th valign="top" class="-md left-[-0.5px] z-10 border-x border-t bg-white p-2" x-text="ct === 'capital' ? 1 : 2" :rowspan="types.length"></th>
                                     </template>
                                     <template x-if="index === 0">
                                         <th valign="top" class="-md left-[-0.5px] z-10 border-x border-t bg-white p-2"
@@ -106,16 +136,31 @@ $focus.last()" x-data="{
                                             class="absolute inset-0 w-full border-none bg-green-200/50 px-2 text-right text-sm tabular-nums invalid:bg-red-200 invalid:!ring-red-500 focus:outline-none focus:ring-1 focus:ring-inset disabled:brightness-95 font-arial"
                                             x-mask:dynamic="$money($input, '.', '', 4)" />
                                     </td>
+                                    <td class="relative border">
+                                        <input @input="proposal_capitals[type.id].amount_mmk = $el.value"
+                                            :value="proposal_capitals[type.id]?.amount_mmk ?? 0" type="text"
+                                            class="absolute inset-0 w-full border-none bg-green-200/50 px-2 text-right text-sm tabular-nums invalid:bg-red-200 invalid:!ring-red-500 focus:outline-none focus:ring-1 focus:ring-inset disabled:brightness-95 font-arial"
+                                            x-mask:dynamic="$money($input, '.', '', 4)" />
+                                    </td>
                                     <template x-for="period in budget_periods" :key="period.id">
                                         <td class="relative border">
-                                            <input @input="capitals[type.id][period.id].amount = $el.value"
-                                                :value="capitals[type.id]?.[period.id]?.amount ?? 0" type="text"
-                                                class="absolute inset-0 w-full border-none bg-green-200/50 px-2 text-right text-sm tabular-nums invalid:bg-red-200 invalid:!ring-red-500 focus:outline-none focus:ring-1 focus:ring-inset disabled:brightness-95 font-arial"
-                                                x-mask:dynamic="$money($input, '.', '', 4)" />
+                                            <div class="flex">
+                                                <input @input="capitals[type.id][period.id].amount = $el.value"
+                                                    :value="capitals[type.id]?.[period.id]?.amount ?? 0" type="text"
+                                                    class="w-1/2 border-none bg-green-200/50 px-2 text-right text-sm tabular-nums invalid:bg-red-200 invalid:!ring-red-500 focus:outline-none focus:ring-1 focus:ring-inset disabled:brightness-95 font-arial"
+                                                    x-mask:dynamic="$money($input, '.', '', 4)" />
+                                                <input @input="capitals[type.id][period.id].amount_mmk = $el.value"
+                                                    :value="capitals[type.id]?.[period.id]?.amount_mmk ?? 0" type="text"
+                                                    class="w-1/2 border-none bg-green-200/50 px-2 text-right text-sm tabular-nums invalid:bg-red-200 invalid:!ring-red-500 focus:outline-none focus:ring-1 focus:ring-inset disabled:brightness-95 font-arial"
+                                                    x-mask:dynamic="$money($input, '.', '', 4)" />
+                                            </div>
                                         </td>
                                     </template>
                                     <td class="border p-2 text-right tabular-nums">
-                                        <span x-text="sumByType(type)" class="font-arial"></span>
+                                        <span x-text="sumByTypeUSD(type)" class="font-arial"></span>
+                                    </td>
+                                    <td class="border p-2 text-right tabular-nums">
+                                        <span x-text="sumByTypeMMK(type)" class="font-arial"></span>
                                     </td>
                                     <td class="right-[-0.5px] z-10 border bg-white text-center">
                                         <template x-if="type.profile_id !== null">
@@ -134,15 +179,24 @@ $focus.last()" x-data="{
                             <th class="-md left-[-0.5px] z-10 border bg-white"></th>
                             <th class="border p-2 text-center font-arial">{{__('buttons.total')}}</th>
                             <th class="border p-2 text-right tabular-nums">
-                                <span x-text="proposalSum()" class="font-arial"></span>
+                                <span x-text="proposalSumUSD()" class="font-arial"></span>
+                            </th>
+                            <th class="border p-2 text-right tabular-nums">
+                                <span x-text="proposalSumMMK()" class="font-arial"></span>
                             </th>
                             <template x-for="period in budget_periods">
                                 <th class="border p-2 text-right tabular-nums">
-                                    <span x-text="sumByPeriod(period)" class="font-arial"></span>
+                                    <div class="flex">
+                                        <span x-text="sumByPeriodUSD(period)" class="w-1/2 border-none px-2 text-right text-sm font-arial"></span>
+                                        <span x-text="sumByPeriodMMK(period)" class="w-1/2 border-none text-right text-sm font-arial"></span>
+                                    </div>
                                 </th>
                             </template>
                             <th class="border p-2 text-right tabular-nums">
-                                <span x-text="total()" class="font-arial"></span>
+                                <span x-text="totalUSD()" class="font-arial"></span>
+                            </th>
+                            <th class="border p-2 text-right tabular-nums">
+                                <span x-text="totalMMK()" class="font-arial"></span>
                             </th>
                             <th class="right-[-0.5px] z-10 border bg-white">
                             </th>

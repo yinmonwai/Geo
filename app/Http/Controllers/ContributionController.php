@@ -84,12 +84,12 @@ class ContributionController extends Controller
         }
 
         foreach ($request->proposal_capitals as $capital_type_id => $capital) {
-            Capital::where(Arr::only($capital, 'id'))->update(Arr::only($capital, 'amount'));
+            Capital::where(Arr::only($capital, 'id'))->update(Arr::only($capital, ['amount', 'amount_mmk']));
         }
 
         foreach ($request->capitals as $capital_type_id => $capitals) {
             foreach ($capitals as $budget_period_id => $capital) {
-                Capital::where(Arr::only($capital, 'id'))->update(Arr::only($capital, 'amount'));
+                Capital::where(Arr::only($capital, 'id'))->update(Arr::only($capital, ['amount', 'amount_mmk']));
             }
         }
 

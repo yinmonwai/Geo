@@ -15,10 +15,12 @@ class Capital extends Model
         'is_proposal',
         'budget_period_id',
         'amount',
+        'amount_mmk'
     ];
 
     protected $casts = [
         'amount' => 'float',
+        'amount_mmk' => 'float',
     ];
 
     public function profile()
