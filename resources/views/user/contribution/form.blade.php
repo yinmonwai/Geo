@@ -40,7 +40,6 @@ $focus.last()" x-data="{
     contribution_types: @js($contribution_types),
     contributionValues: @js($contributionValues)
 }" @submit.prevent="refresh">
-
     <fieldset class="contents" :disabled="loading">
         <div class="capital_table_data">
             <div class="relative mt-1 space-y-6 overflow-x-auto">
