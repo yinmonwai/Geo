@@ -26,8 +26,8 @@
     </x-slot>
     {{-- floating action menu button --}}
     <div class="fixed top-16 left-10 w-10 mt-1 rounded-full z-30">
-        <button class="menuBtn bg-[#2112ff] rounded-md w-full h-full align-middle hover:shadow-lg hover:scale-110">
-            <i class="fa-solid fa-bars text-sm -translate-y-1/4" id="popoverButton"></i>
+        <button class="menuBtn bg-[#2112ff] rounded-md w-full h-full align-middle hover:shadow-lg hover:scale-110" data-hide="hideBtn">
+            <i class="fa-solid fa-bars text-sm -translate-y-1/4" id="popoverButton" data-hide="hideBtn"></i>
         </button>
     </div>
     <nav class="fixed ms-2 top-16 mt-1 popover-menu bg-[#2112ff] w-fit shadow-lg z-50 flex opacity-1 rounded-md pop-menu-animation"

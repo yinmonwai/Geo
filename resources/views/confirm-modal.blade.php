@@ -1,4 +1,4 @@
-<div id="confirm_modal" tabindex="-1" class="fixed hidden inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+<div id="confirm_modal" tabindex="-1" class="fixed hidden inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-[2]">
     <div class="relative top-40 mx-auto p-5 w-full max-w-md max-h-full">
         <div class="relative bg-white rounded-lg shadow-l">
             <button type="button" id="no_icon" class="absolute top-3 right-2.5 bg-transparent hover:bg-gray-200 hover:text-gray-700 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center">

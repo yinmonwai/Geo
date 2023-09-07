@@ -44,7 +44,7 @@ $(document).ready(function(){
                 $('#terminate_wrapper').removeClass('hidden');;
                 $("#terminate_meeting_date").val('');
                 $("#terminate_meeting_number").val('');
-                $("#terminate_trigger").attr('disabled', '');
+                $("#terminate_trigger").addClass('hidden');
                 terminateRender();
             },
             error: function (jqXHR, textStatus, errorThrown) {
@@ -340,6 +340,8 @@ $(document).ready(function(){
     $("#closepopovermenu").on('click', function () {
         $("#popoverMenu").hide();
     });
+
+    $(document).click((e) => $(e.target).data('hide') != 'hideBtn' ? $("#popoverMenu").hide() : '' );
 
     // Smooth scroll function
     function smoothScroll(target) {

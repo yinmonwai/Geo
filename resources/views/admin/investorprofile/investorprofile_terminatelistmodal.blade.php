@@ -29,7 +29,7 @@
                         <input type="hidden" id="terminateListId">
                         <div id="investment_street_number_div" class="px-2 mt-2 w-full">
                             <label for="terminate_company_name" class="text-gray-600 text-sm font-arial font-semibold">Company Name</label>
-                            <x-text-input id="terminate_company_name" name="terminate_company_name" :value="old('terminate_company_name', $profile?->company_name)" type="text" class="mt-1 validated_input" required autofocus autocomplete="terminate_company_name" />
+                            <x-text-input id="terminate_company_name" name="terminate_company_name" :value="old('terminate_company_name', $profile?->company_name)" type="text" class="mt-1 validated_input" required autofocus autocomplete="terminate_company_name" readonly/>
                             <x-input-error class="mt-2" :messages="$errors->get('terminate_company_name')" />
                         </div>
                     </div>

@@ -59,7 +59,7 @@ class CompanyReport implements FromCollection, WithHeadings, WithMapping, WithSt
             $investmentForm,
             $profile->permit_no,
             $profile->permit_date,
-            $profile->permit_type->name,
+            $profile->permit_type?->name,
             $profile->company_reg_no,
             $location,
             $profile->type_of_business

@@ -1,5 +1,5 @@
 <div class="adminshareholder_table_data">
-    <div class="relative overflow-x-auto sm:rounded-lg mt-1 space-y-6">
+    <div class="relative overflow-x-auto whitespace-nowrap sm:rounded-lg mt-1 space-y-6">
         <table id="adminshareholder_table" class="w-full font-arial text-sm text-white-200 text-center">
             <thead
                 class="bg-white text-gray-700 font-semibold border-b-2">
@@ -10,6 +10,8 @@
                     <td>Email</td>
                     <td>Ratio</td>
                     <td>Nationality</td>
+                    <td>Meeting Number</td>
+                    <td>Meeting Date</td>
                     <td>Action</td>
                 </tr>
             </thead>
@@ -23,6 +25,8 @@
                         <td>{{ $shareholder->email }}</td>
                         <td>{{ $shareholder->share_ratio }}</td>
                         <td>{{ $shareholder->nationality->name }}</td>
+                        <td>{{ $shareholder->meeting_number }}</td>
+                        <td>{{ $shareholder->meeting_date }}</td>
                         <td>
                             <button type="button" id="shareholder_detail_btn" value="{{ $shareholder->id }}" class="text-white bg-[#2112ff] hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-3 py-1.5 mr-2 my-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">Detail</button>
                         </td>

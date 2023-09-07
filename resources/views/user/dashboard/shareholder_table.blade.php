@@ -1,16 +1,14 @@
 <div class="shareholder_table_data">
-    <div class="relative overflow-x-auto sm:rounded-lg mt-1 space-y-6">
+    <div class="relative overflow-x-auto whitespace-nowrap sm:rounded-lg mt-1 space-y-6">
         <table id="shareholder_table" class="w-full font-arial text-sm text-white-200 text-center">
             <thead
                 class="bg-white text-gray-700 font-semibold border-b-2">
                 <tr>
                     <td class="py-3 w-16">{{__('companyprofile.no')}}</td>
                     <td>{{__('companyprofile.name')}}</td>
-                    {{-- <td>{{__('companyprofile.design')}}</td> --}}
                     <td>{{__('companyprofile.passport')}}</td>
-                    {{-- <td>{{__('companyprofile.address')}}</td> --}}
-                    {{-- <td>{{__('companyprofile.ph_no')}}</td>
-                    <td>{{__('companyprofile.email')}}</td> --}}
+                    <td>{{__('companyprofile.email') }}</td>
+                    <td>{{__('companyprofile.share_ratio') }}</td>
                     <td>{{__('companyprofile.nation')}}</td>
                     <td>{{__('companyprofile.meeting_no')}}</td>
                     <td>{{__('companyprofile.meeting_date')}}</td>
@@ -30,11 +28,9 @@
                         class="border-b h-12 bg-white border-gray-200 hover:bg-gray-100 text-gray-700">
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $shareholder->name }}</td>
-                        {{-- <td>{{ $shareholder->designation }}</td> --}}
                         <td>{{ $shareholder->passport_nrc }}</td>
-                        {{-- <td>{{ $shareholder->address }}</td> --}}
-                        {{-- <td>{{ $shareholder->phone }}</td>
-                        <td>{{ $shareholder->email }}</td> --}}
+                        <td>{{ $shareholder->email }}</td>
+                        <td>{{ $shareholder->share_ratio }}</td>
                         <td>{{ $shareholder->nationality->name }}</td>
                         <td>{{ $shareholder->meeting_number}}</td>
                         <td>{{ $shareholder->meeting_date }}</td>
