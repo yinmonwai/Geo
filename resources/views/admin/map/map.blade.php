@@ -6,7 +6,7 @@
         <input type="hidden" value="{{ $townships->toJson() }}" id="township_info">
         <div class="h-screen flex flex-col justify-between items-center p-2">
             <div class="leaflet-control p-12 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-11/12 mx-auto hidden flex justify-center items-start">
-                <div class="selectContainer absolute top-5 w-4/5 grid grid-cols-3 justify-center transform -translate-x-1/2" style="left: 46%;">
+                <div class="selectContainer absolute top-[22%] w-4/5 grid grid-cols-3 justify-center transform -translate-x-1/2" style="left: 46%;">
                     <div class="grid grid-cols-3">
                         <label class="mx-1 font-semibold text-sm font-arial text-gray-700 col-span-1" for="">{{__('map.type')}}</label>
                         <select class="multiSelect" id="sel1" multiple
