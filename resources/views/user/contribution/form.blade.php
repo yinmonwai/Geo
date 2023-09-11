@@ -42,8 +42,8 @@ $focus.last()" x-data="{
 }" @submit.prevent="refresh">
     <fieldset class="contents" :disabled="loading">
         <div class="capital_table_data">
-            <div class="relative mt-1 space-y-6 overflow-x-auto">
-                <table id="capital_table" class="table-auto text-sm text-gray-800">
+            <div class="relative mt-1 space-y-6 overflow-x-auto overflow-y-auto whitespace-nowrap">
+                <table id="capital_table" class="table-auto border-collapse min-h-full text-sm text-gray-800">
                     <thead class="bg-white text-gray-700">
                         <tr class="border">
                             <th class="min-w-[5rem] border p-2 font-arial" rowspan="3">{{__('contribution.no')}}</th>
@@ -79,27 +79,25 @@ $focus.last()" x-data="{
                             </template>
                         </tr>
                         <tr>
-                            <th class="min-w-[5rem] border p-1 font-arial">
-                                USD
+                            <th class="min-w-[9rem] border p-1 font-arial">
+                                {{ __('contribution.con_actual_usd') }}
                             </th>
-                            <th class="min-w-[5rem] border p-1 font-arial">
-                                MMK
+                            <th class="min-w-[9rem] border p-1 font-arial">
+                                {{ __('contribution.con_actual_mmk') }}
                             </th>
                             <template x-for="(period, index) in budget_periods">
-                                <th class="min-w-[5rem] border p-1 font-arial">
-                                    <span class="w-1/2 border-r-2 px-3 text-center text-sm font-arial">
-                                        USD
-                                    </span>
-                                    <span class="w-1/2 px-3 text-center text-sm font-arial">
-                                        MMK
-                                    </span>
+                                <th class="min-w-[9rem] border p-1 font-arial">
+                                    <div class="flex">
+                                        <div class="border-r-2 px-3 text-center text-sm font-arial w-[10rem]">{{ __('contribution.con_actual_usd') }}</div>
+                                        <div class="px-3 text-center text-sm font-arial w-[10rem]">{{ __('contribution.con_actual_mmk') }}</div>
+                                    </div>
                                 </th>
                             </template>
-                            <th class="min-w-[5rem] border p-1 font-arial">
-                                USD
+                            <th class="min-w-[9rem] border p-1 font-arial">
+                               {{ __('contribution.con_actual_usd') }}
                             </th>
-                            <th class="min-w-[5rem] border p-1 font-arial">
-                                MMK
+                            <th class="min-w-[9rem] border p-1 font-arial">
+                                {{ __('contribution.con_actual_mmk') }}
                             </th>
                         </tr>
                     </thead>

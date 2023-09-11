@@ -11,6 +11,8 @@
         'noncapital' => 'Non-Capital',
         'capital' => 'Capital',
         'no' => 'No',
-        'con_detail' => 'Details Of Contributions'
+        'con_detail' => 'Details Of Contributions',
+        'con_actual_usd' => 'USD(Million)',
+        'con_actual_mmk' => 'MMK(Million)'
     ]
 ?>

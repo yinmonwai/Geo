@@ -165,7 +165,7 @@
                     inputElement.val() ? marqueePlaceholder.removeAttr("data-placeholder") : marqueePlaceholder.attr("data-placeholder", placeholder);
                 }).trigger('input');
 
-                const geolocation_placeholder = 'Example Format - 96.15280422424587, 16.806082002226475';
+                const geolocation_placeholder = 'Example Format - 96.15280422424587,16.806082002226475';
                 const geolocationInput = $('#geolocation');
                 const geolocaitonMarqueePlaceholder = $('.marquee-placeholder-geolocation');
                 geolocaitonMarqueePlaceholder.attr("data-placeholder", geolocation_placeholder);
