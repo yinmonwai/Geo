@@ -109,7 +109,7 @@
                                         <select id="permitType" name="permitType" id="" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary">
                                             <option value="">Choose Permit Type</option>
                                             @foreach ($permitTypes as $permitType)
-                                                <option value="{{ $permitType->name }}">{{ $permitType->name }}</option>
+                                                <option value="{{ $permitType->id }}">{{ $permitType->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>

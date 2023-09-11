@@ -152,6 +152,8 @@ class UserdataController extends Controller
 
     // filter report search
     public function filterReportSearch(Request $request) {
+        // dd($request->permitType);
+
         $profiles = Profile::query()
             ->when($request->companyName, fn($query, $value) => $query->where('company_name', 'LIKE' , '%' . $value . '%'))
             ->when($request->investmentForm, fn($query, $value) => $query->where('form_of_invest_id',$value))
