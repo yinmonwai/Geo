@@ -36,6 +36,18 @@ class InvestorLocationUpdateRequest extends FormRequest
             'land_lease_contract_stamp'=>'required',
             'land_lease_contract_register'=>'required',
             'geolocation'=>'required',
+            'cover' => 'max:5600',
+            'frontcover' => 'max:5600',
+            'insidecover' => 'max:5600',
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'cover.max' => 'File size should be less than 5MB',
+            'frontcover.max' => 'File size should be less than 5MB',
+            'insidecover.max' => 'File size should be less than 5MB',
         ];
     }
 }
