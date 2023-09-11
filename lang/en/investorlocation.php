@@ -16,7 +16,7 @@
         'RG' => 'Region',
         'DT' => 'District',
         'TS' => 'Township',
-        'BZ' => 'Business Zone',
+        'BZ' => 'Businesszone',
         'sec' => 'Sector',
         'LLCS' => 'Land Lease Contract Stamp (Yes/No)',
         'LLCR' => 'Land Lease Contract Register (Yes/No)',
