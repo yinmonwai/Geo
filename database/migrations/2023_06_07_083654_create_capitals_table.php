@@ -20,8 +20,8 @@ return new class extends Migration
             $table->foreignIdFor(Profile::class)->constrained();
             $table->boolean('is_proposal')->default(false);
             $table->foreignIdFor(BudgetPeriod::class)->nullable()->constrained()->cascadeOnDelete();
-            $table->integer('amount')->default(0);
-            $table->integer('amount_mmk')->default(0);
+            $table->decimal('amount', 12, 4)->default(0);
+            $table->decimal('amount_mmk', 12, 4)->default(0);
             $table->timestamps();
         });
     }
