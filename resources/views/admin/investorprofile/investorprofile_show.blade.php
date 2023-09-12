@@ -583,16 +583,9 @@
                             </div>
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="type" :value="__('investorlocation.l_type')" />
-                                <x-text-input class="mt-1" type="text" :value="$profile->type" readonly />
+                                <x-text-input class="mt-1" type="text" :value="$profile->landtype?->name" readonly />
                             </div>
-                            @if ($profile->landtype)
-                                <div class="w-full md:w-1/2" id="otherLandType">
-                                    <x-input-label for="other_land_type" :value="__('investorlocation.other_l_type')" />
-                                    <x-text-input class="mt-1" type="text" :value="$profile->landtype?->name" readonly />
-                                </div>
-                            @endif
                         </div>
-
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="land_area" :value="__('investorlocation.l_area')" />
