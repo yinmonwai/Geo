@@ -35,10 +35,10 @@
                                 {{ __('contribution.con_actual_mmk') }}
                             </th>
 
-                            <th class="min-w-[5rem] border p-1 font-arial {{ count($budgetPeriods) != 0 ? 'hidden' : ''}}">
+                            <th class="min-w-[5rem] border font-arial {{ count($budgetPeriods) != 0 ? 'hidden' : ''}}">
                                 <div class="w-full flex">
                                     <span class="inline-block border-r w-[10rem] px-3 text-sm font-arial">{{ __('contribution.con_actual_usd') }}</span>
-                                    <span class="inline-block w-[100rem] px-3 text-sm font-arial">{{ __('contribution.con_actual_mmk') }}</span>
+                                    <span class="inline-block w-[10rem] px-3 text-sm font-arial">{{ __('contribution.con_actual_mmk') }}</span>
                                 </div>
                             </th>
                             @foreach ($budgetPeriods as $budgetPeriod)
@@ -143,14 +143,14 @@
                                 <td class="min-w-[5rem] border text-right">
                                     @foreach ($total as $usdTotal)
                                         @if ($usdTotal->type == 'capital')
-                                            <div class="py-2 pe-2 {{ !$loop->first ? 'border-t' : 'border-none' }}">{{ (int)$usdTotal->usd_total }}</div>
+                                            <div class="py-2 pe-2 {{ !$loop->first ? 'border-t' : 'border-none' }}">{{ $usdTotal->usd_total }}</div>
                                         @endif
                                     @endforeach
                                 </td>
                                 <td class="min-w-[5rem] border text-right">
                                     @foreach ($total as $mmkTotal)
                                         @if ($mmkTotal->type == 'capital')
-                                            <div class="py-2 pe-2 {{ !$loop->first ? 'border-t' : 'border-none'}}">{{ (int)$mmkTotal->mmk_total }}</div>
+                                            <div class="py-2 pe-2 {{ !$loop->first ? 'border-t' : 'border-none'}}">{{ $mmkTotal->mmk_total }}</div>
                                         @endif
                                     @endforeach
                                 </td>
@@ -178,7 +178,7 @@
                                 @endfor
                                 <td class="min-w-[8rem] border font-arial text-right">
                                     <div class="w-full flex">
-                                        <span class="inline-block border-r w-[100rem] text-sm font-arial">
+                                        <span class="inline-block border-r w-[10rem] text-sm font-arial">
                                             @foreach ($capitalTypes as $capitalType)
                                                 @if ($capitalType->type == 'noncapital')
                                                     <div class="bg-green-200/50 py-2 pe-2 {{ !$loop->last ? 'border-b' : 'border-none' }}">
@@ -249,14 +249,14 @@
                                 <td class="min-w-[5rem] border text-right">
                                     @foreach ($total as $usdTotal)
                                         @if ($usdTotal->type == 'noncapital')
-                                            <div class="py-2 pe-2 {{ !$loop->last ? 'border-b' : 'border-none'}}">{{ (int)$usdTotal->usd_total }}</div>
+                                            <div class="py-2 pe-2 {{ !$loop->last ? 'border-b' : 'border-none'}}">{{ $usdTotal->usd_total }}</div>
                                         @endif
                                     @endforeach
                                 </td>
                                 <td class="min-w-[5rem] border text-right">
                                     @foreach ($total as $mmkTotal)
                                         @if ($mmkTotal->type == 'noncapital')
-                                            <div class="py-2 pe-2 {{ !$loop->last ? 'border-b' : 'border-none'}}">{{ (int)$mmkTotal->mmk_total }}</div>
+                                            <div class="py-2 pe-2 {{ !$loop->last ? 'border-b' : 'border-none'}}">{{ $mmkTotal->mmk_total }}</div>
                                         @endif
                                     @endforeach
                                 </td>
@@ -269,19 +269,19 @@
                             <th class="-md left-[-0.5px] z-10 border bg-white"></th>
                             <th class="border p-2 text-center font-arial">{{__('buttons.total')}}</th>
                             <th class="border p-2 text-right tabular-nums">
-                                <span>{{ (int)$usdProposalTotal }}</span>
+                                <span>{{ $usdProposalTotal }}</span>
                             </th>
                             <th class="border p-2 text-right tabular-nums">
-                                <span>{{ (int)$mmkProposalTotal }}</span>
+                                <span>{{ $mmkProposalTotal }}</span>
                             </th>
 
                            @if (count($capitals) == 0)
                                 <th class="min-w-[8rem] border font-arial text-right">
                                     <div class="w-full flex">
-                                        <span class="inline-block border-r w-[100rem] text-sm font-arial">
+                                        <span class="inline-block border-r w-[10rem] text-sm font-arial">
                                             <div class="pe-2">0</div>
                                         </span>
-                                        <span class="inline-block w-[100rem] text-sm font-arial">
+                                        <span class="inline-block w-[10rem] text-sm font-arial">
                                             <div class="pe-2">0</div>
                                         </span>
                                     </div>
@@ -292,12 +292,12 @@
                                         <div class="w-full flex">
                                             <span class="inline-block border-r w-[10rem] text-sm font-arial">
                                                 @foreach ($totalByPeriod as $usdTotalPeriod)
-                                                    <div class="pe-2">{{ $budgetPeriod->id == $usdTotalPeriod->budget_period_id ? (int)$usdTotalPeriod->total_usd_amount_by_period : '' }}</div>
+                                                    <div class="pe-2">{{ $budgetPeriod->id == $usdTotalPeriod->budget_period_id ? $usdTotalPeriod->total_usd_amount_by_period : '' }}</div>
                                                 @endforeach
                                             </span>
                                             <span class="inline-block w-[10rem] text-sm font-arial">
                                                 @foreach ($totalByPeriod as $usdTotalPeriod)
-                                                    <div class="pe-2">{{ $budgetPeriod->id == $usdTotalPeriod->budget_period_id ? (int)$usdTotalPeriod->total_mmk_amount_by_period : '' }}</div>
+                                                    <div class="pe-2">{{ $budgetPeriod->id == $usdTotalPeriod->budget_period_id ? $usdTotalPeriod->total_mmk_amount_by_period : '' }}</div>
                                                 @endforeach
                                             </span>
                                         </div>
