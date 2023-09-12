@@ -24,7 +24,7 @@ class AppointedLabourUpdateRequest extends FormRequest
         if ($this->appointedlabour) {
             return [
                 //all 3 labour types has those fields
-                'image' => '',
+                'image' => 'max:5120',
                 'honorific_id' => 'required',
                 'name' => 'required',
                 'rank' => 'required',
@@ -49,7 +49,7 @@ class AppointedLabourUpdateRequest extends FormRequest
         } else {
             return [
                 //all 3 labour types has those fields
-                'image' => 'required',
+                'image' => 'required|max:5120',
                 'honorific_id' => 'required',
                 'name' => 'required',
                 'rank' => 'required',
@@ -72,5 +72,13 @@ class AppointedLabourUpdateRequest extends FormRequest
                 'relation' => 'required_if:labourtype_id,3',
             ];
         }
+    }
+
+    public function messages()
+    {
+        $validationMessages = [
+            "image.max" => "Labour image's file size should be less than 5MB."
+        ];
+        return $validationMessages;
     }
 }
