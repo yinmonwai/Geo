@@ -21,6 +21,7 @@ class RegionSeeder extends Seeder
         DB::table('townships')->truncate();
         DB::table('districts')->truncate();
         DB::table('regions')->truncate();
+        DB::table('businesszones')->truncate();
 
         Schema::enableForeignKeyConstraints();
 

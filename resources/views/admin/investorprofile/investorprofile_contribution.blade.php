@@ -22,8 +22,8 @@
                         <tr>
                             @foreach ($budgetPeriods as $budgetPeriod)
                                 <td class="w-[10rem] space-y-0.5 border text-right">
-                                    <div class="font-bold text-xs font-arial p-1">{{ $budgetPeriod->from->format('d-M-y') }}</div>
-                                    <div class="font-bold text-xs font-arial p-1">{{ $budgetPeriod->to->format('d-M-y') }}</div>
+                                    <div class="font-bold text-xs font-arial p-1">{{ $budgetPeriod->from?->format('d-M-y') }}</div>
+                                    <div class="font-bold text-xs font-arial p-1">{{ $budgetPeriod->to?->format('d-M-y') }}</div>
                                 </td>
                             @endforeach
                         </tr>

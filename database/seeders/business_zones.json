@@ -41,13 +41,28 @@
     "ရန်ကုန်တိုင်း": [
         {
             "region": "ရန်ကုန်တိုင်း",
-            "name": "Dagon Seikkan Industrial Zone",
-            "nameMM": "ဒဂုံဆိပ်ကမ်းစက်မှုဇုန်"
+            "name": "Dagon Seikkan (1,2) Industrial Zone",
+            "nameMM": "ဒဂုံဆိပ်ကမ်း(၁,၂)စက်မှုဇုန်"
         },
         {
             "region": "ရန်ကုန်တိုင်း",
             "name": "East Dagon Industrial Zone",
-            "nameMM": "ရန်ကုန်တိုင်းအရှေ့ပိုင်းစက်မှုဇုန်"
+            "nameMM": "ဒဂုံမြို့သစ်အရှေ့ပိုင်းစက်မှုဇုန်"
+        },
+        {
+            "region": "ရန်ကုန်တိုင်း",
+            "name": "East Dagon Ywar Thar Gyi Industrial Zone (2) (Big)",
+            "nameMM": "ဒဂုံအရှေ့(၂)ရွာသာကြီးစက်မှုဇုန်(အကြီး)"
+        },
+        {
+            "region": "ရန်ကုန်တိုင်း",
+            "name": "East Dagon Ywar Thar Gyi Industrial Zone (2) (Normal)",
+            "nameMM": "ဒဂုံအရှေ့(၂)ရွာသာကြီးစက်မှုဇုန်(အလတ်စား)"
+        },
+        {
+            "region": "ရန်ကုန်တိုင်း",
+            "name": "East Dagon Ywar Thar Gyi Industrial Zone (2) (Small)",
+            "nameMM": "ဒဂုံမြို့သစ်အ‌ရှေ့ပိုင်းတိုးချဲ့(အသံ+အနံ)ရွာသာကြီးစက်မှုဇုန်(အသေးစား)"
         },
         {
             "region": "ရန်ကုန်တိုင်း",
@@ -72,7 +87,7 @@
         {
             "region": "ရန်ကုန်တိုင်း",
             "name": "North Dagon Industrial Zone",
-            "nameMM": "မြောက်ဒဂုံ စက်မှုဇုန်"
+            "nameMM": "ဒဂုံမြို့သစ်မြောက်ပိုင်းစက်မှုဇုန်"
         },
         {
             "region": "ရန်ကုန်တိုင်း",
@@ -91,8 +106,18 @@
         },
         {
             "region": "ရန်ကုန်တိုင်း",
+            "name": "Ngwe Pin Lal",
+            "nameMM": "ငွေပင်လယ်စက်မှုဇုန်"
+        },
+        {
+            "region": "ရန်ကုန်တိုင်း",
+            "name": "Shwe Than Lwin",
+            "nameMM": "‌‌ရွှေသံလွင်စက်မှုဇုန်"
+        },
+        {
+            "region": "ရန်ကုန်တိုင်း",
             "name": "Shwe Poukkan Industrial Zone",
-            "nameMM": "‌ ‌ရွှေပေါက်ကံစက်မှုဇုန်"
+            "nameMM": "‌ရွှေပေါက်ကံစက်မှုဇုန်"
         },
         {
             "region": "ရန်ကုန်တိုင်း",
@@ -131,8 +156,38 @@
         },
         {
             "region": "ရန်ကုန်တိုင်း",
+            "name": "Thilawa Industrial Zone",
+            "nameMM": "သီလဝါစက်မှုဇုန်"
+        },
+        {
+            "region": "ရန်ကုန်တိုင်း",
+            "name": "A Naw Ya Htar Industrial Zone",
+            "nameMM": "အနော်ရထာစက်မှုဇုန်"
+        },
+        {
+            "region": "ရန်ကုန်တိုင်း",
+            "name": "Mya Sein Yaung Industrial Zone",
+            "nameMM": "မြစိမ်းရောင်စက်မှုဇုန်"
+        },
+        {
+            "region": "ရန်ကုန်တိုင်း",
+            "name": "Mway Myuu Yayy Industrial Zone",
+            "nameMM": "မွေးမြူရေးစက်မှုဇုန်"
+        },
+        {
+            "region": "ရန်ကုန်တိုင်း",
             "name": "Wartayar Woodbase",
             "nameMM": "ဝါးတရာသစ်အခြေခံစက်မှုလုပ်ငန်း"
+        },
+        {
+            "region": "ရန်ကုန်တိုင်း",
+            "name": "Thardukan Industrial Zone",
+            "nameMM": "သာဓုကန်စက်မှုဇုန်"
+        },
+        {
+            "region": "ရန်ကုန်တိုင်း",
+            "name": "Woodbase Industrial Zone",
+            "nameMM": "သစ်အခြေခံစက်မှုဇုန်"
         },
         {
             "region": "ရန်ကုန်တိုင်း",
