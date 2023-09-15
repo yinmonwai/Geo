@@ -34,7 +34,7 @@ class UserdataController extends Controller
             $region = Region::where('id', 13)->first();
             $districts = District::get();
             $townships = Township::get();
-            $businessZones = Businesszone::get();
+            $businessZones = Businesszone::where('region_id', 13)->get();
             $permitTypes = PermitType::whereIn('id', [1,2,16])->get();
             $investmentForm = FormOfInvest::get();
 
@@ -144,6 +144,8 @@ class UserdataController extends Controller
             ->when($request->township, fn ($query, $value) => $query->where('township_id', $value))
             ->when($request->village, fn($query, $value) => $query->where('village', 'LIKE' , '%' . $value . '%'))
             ->when($request->industrialZone, fn($query, $value) => $query->where('businesszone_id', $value))
+            ->when($request->proposal_local, fn($query, $value) => $query->where('proposal_local', 'LIKE', '%' . $value . '%'))
+            ->when($request->proposal_foreign, fn($query, $value) => $query->where('proposal_foreign', 'LIKE', '%' . $value . '%'))
             ->get();
         $export = new CompanyReport($filterResult);
 
@@ -166,6 +168,8 @@ class UserdataController extends Controller
             ->when($request->township, fn ($query, $value) => $query->where('township_id', $value))
             ->when($request->village, fn($query, $value) => $query->where('village', 'LIKE' , '%' . $value . '%'))
             ->when($request->industrialZone, fn($query, $value) => $query->where('businesszone_id', $value))
+            ->when($request->proposal_local, fn($query, $value) => $query->where('proposal_local', 'LIKE', '%' . $value . '%'))
+            ->when($request->proposal_foreign, fn($query, $value) => $query->where('proposal_foreign', 'LIKE', '%' . $value . '%'))
             ->paginate(20);
 
         return view('admin.userdata.reporttable', compact('profiles'))->render();

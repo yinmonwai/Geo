@@ -179,6 +179,16 @@
                                         </select>
                                     </div>
                                 </div>
+                                <div class="flex">
+                                    <div class="w-1/4 mt-4 flex justify-center">
+                                        <input id="proposal_local" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
+                                               name="proposal_local" type="number" placeholder="Search Local Employee List">
+                                    </div>
+                                    <div class="w-1/4 mt-4 flex justify-center">
+                                        <input id="proposal_foreign" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
+                                               name="proposal_foreign" type="number" placeholder="Search Foreign Employee List">
+                                    </div>
+                                </div>
                             </form>
                         </div>
                         @include('admin.userdata.reporttable')

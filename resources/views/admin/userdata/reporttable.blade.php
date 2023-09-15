@@ -15,7 +15,8 @@
                         <td>{{__('companyprofile.c_reg_no')}}</td>
                         <td class="w-1/4">{{__('companyprofile.c_location')}}</td>
                         <td>{{__('companyprofile.business_detail') }}</td>
-
+                        <td>{{__('companyprofile.p_local')}}</td>
+                        <td>{{__('companyprofile.p_foreign')}}</td>
                     </tr>
                 </thead>
                 <tbody>
@@ -35,6 +36,8 @@
                                 <td class="w-1/4">{{ $profile->land_plot_no }} / {{ $profile->land_measure_no }} / {{ $profile->businesszone->name_mm }} / {{ $profile->village }} / {{ $profile->townships->name_mm }} / {{ $profile->districts->name_mm }} / {{ $profile->region->name_mm }}</td>
                             @endif
                             <td>{{ $profile->type_of_business == null ? '-' : $profile->type_of_business }}</td>
+                            <td>{{ $profile->proposal_local ? $profile->proposal_local : '-' }}</td>
+                            <td>{{ $profile->proposal_foreign ? $profile->proposal_foreign : '-' }}</td>
                     @endforeach
                 </tbody>
             </table>

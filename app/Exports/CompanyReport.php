@@ -29,7 +29,7 @@ class CompanyReport implements FromCollection, WithHeadings, WithMapping, WithSt
 
     public function headings(): array
     {
-        return ['ID', 'Company Name', 'Form Of Investment', 'Permit No', 'Permit Date', 'Permit Type', 'Company Registration No', 'Location', 'Type Of Business'];
+        return ['ID', 'Company Name', 'Form Of Investment', 'Permit No', 'Permit Date', 'Permit Type', 'Company Registration No', 'Location', 'Type Of Business', 'Proposal Employee(Local)', 'Proposal Employee(Foreign)'];
     }
 
     public function styles(Worksheet $sheet)
@@ -62,7 +62,9 @@ class CompanyReport implements FromCollection, WithHeadings, WithMapping, WithSt
             $profile->permit_type?->name,
             $profile->company_reg_no,
             $location,
-            $profile->type_of_business
+            $profile->type_of_business,
+            $profile->proposal_local,
+            $profile->proposal_foreign,
         ];
     }
 }
