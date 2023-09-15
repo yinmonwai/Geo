@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('profile_id')->nullable();
             $table->foreign('profile_id')->references('id')->on('profiles');
-            $table->string('terminate_company_name')->nullable();
             $table->string('terminate_meeting_number')->nullable();
             $table->string('terminate_meeting_date')->nullable();
             $table->timestamps();

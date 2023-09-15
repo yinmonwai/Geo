@@ -22,7 +22,6 @@ class TerminateCompanyRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'terminate_company_name' => 'required',
             'terminate_meeting_date' => 'required',
             'terminate_meeting_number' => 'required'
         ];

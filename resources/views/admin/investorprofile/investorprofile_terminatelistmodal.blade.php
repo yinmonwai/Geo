@@ -25,7 +25,7 @@
             </div>
             <div class="m-auto w-3/4">
                 <div class="md:w-full flex">
-                    <div class="flex flex-wrap  mt-2 w-1/3">
+                    <div class="flex flex-wrap  mt-2 w-1/2">
                         <input type="hidden" id="terminateListId">
                         <div id="investment_street_number_div" class="px-2 mt-2 w-full">
                             <label for="terminate_company_name" class="text-gray-600 text-sm font-arial font-semibold">Company Name</label>
@@ -33,14 +33,58 @@
                             <x-input-error class="mt-2" :messages="$errors->get('terminate_company_name')" />
                         </div>
                     </div>
-                    <div class="flex flex-wrap  mt-2 w-1/3">
+                    <div class="flex flex-wrap  mt-2 w-1/2">
+                        <div id="terminate_permit_number" class="px-2 mt-2 w-full">
+                            <label for="terminate_permit_number" class="text-gray-600 text-sm font-arial font-semibold">Permit Number</label>
+                            <x-text-input id="terminate_permit_number" name="terminate_permit_number" :value="old('terminate_permit_number', $profile?->permit_no)" type="text" class="mt-1 validated_input" required autofocus autocomplete="terminate_permit_number" readonly/>
+                            <x-input-error class="mt-2" :messages="$errors->get('terminate_permit_number')" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="m-auto w-3/4">
+                <div class="md:w-full flex">
+                    <div class="flex flex-wrap  mt-2 w-1/2">
+                        <div id="terminate_business_type" class="px-2 mt-2 w-full">
+                            <label for="terminate_business_type" class="text-gray-600 text-sm font-arial font-semibold">Business Type</label>
+                            <x-text-input id="terminate_business_type" name="terminate_business_type" :value="old('terminate_business_type', $profile?->type_of_business)" type="text" class="mt-1 validated_input" required autofocus autocomplete="terminate_business_type" readonly/>
+                            <x-input-error class="mt-2" :messages="$errors->get('terminate_business_type')" />
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap  mt-2 w-1/2">
+                        <div id="terminate_location" class="px-2 mt-2 w-full">
+                            <label for="terminate_location" class="text-gray-600 text-sm font-arial font-semibold">Location</label>
+                            @php
+                                $address = [
+                                    $profile->businesszone?->name_mm,
+                                    $profile->region?->name_mm,
+                                    $profile->districts?->name_mm,
+                                    $profile->townships?->name_mm,
+                                    $profile->village
+                                ];
+
+                                // Remove empty or null values from the array
+                                $address = array_filter($address);
+
+                                // Use implode only if there are non-empty values
+                                $location = implode('၊ ', $address) ?: '';
+                            @endphp
+                            <x-text-input id="terminate_location" name="terminate_location" :value="old('terminate_location', $location)" type="text" class="mt-1 validated_input" required autofocus autocomplete="terminate_location" readonly/>
+                            <x-input-error class="mt-2" :messages="$errors->get('terminate_location')" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="m-auto w-3/4">
+                <div class="md:w-full flex">
+                    <div class="flex flex-wrap  mt-2 w-1/2">
                         <div id="terminate_meeting_date" class="px-2 mt-2 w-full">
                             <x-input-label for="terminate_meeting_date" :value="__('companyprofile.meeting_date')" />
                                 <x-text-input id="terminate_meeting_date" name="terminate_meeting_date" type="date" class="mt-1 validated_input" :value="old('terminate_meeting_date')" required autofocus autocomplete="terminate_meeting_date" />
                            <x-input-error class="mt-2" :messages="$errors->get('terminate_meeting_date')" />
                         </div>
                     </div>
-                    <div class="flex flex-wrap  mt-2 w-1/3">
+                    <div class="flex flex-wrap  mt-2 w-1/2">
                         <div id="terminate_meeting_number" class="px-2 mt-2 w-full">
                             <x-input-label for="terminate_meeting_number" :value="__('companyprofile.meeting_no')" />
                             <x-text-input id="terminate_meeting_number" name="terminate_meeting_number" type="text" class="mt-1 validated_input" :value="old('terminate_meeting_number')" required autofocus autocomplete="terminate_meeting_number" />
@@ -48,8 +92,8 @@
                         </div>
                     </div>
                 </div>
-
             </div>
+
             <!-- Modal footer -->
             <div class="flex mt-4 items-center p-3 space-x-2 border-t rounded-b border-gray-200">
                 <button type="button" id="terminate_btn"

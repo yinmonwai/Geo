@@ -162,14 +162,20 @@ class InvestorprofileController extends Controller
                     ->get();
         // dd($totalByPeriod->toArray());
 
-        $total = Capital::select('capitals.capital_type_id', DB::raw('SUM(capitals.amount) as usd_total'), DB::raw('SUM(capitals.amount_mmk) as mmk_total'),'capital_types.type')
-                ->leftJoin('capital_types', 'capitals.capital_type_id', 'capital_types.id')
-                ->where('capitals.is_proposal', 0)
-                ->where('capitals.profile_id', $profile->id)
-                ->groupBy('capitals.capital_type_id')
-                ->orderBy('capital_types.type', 'asc')
-                ->orderBy('capital_types.id', 'asc')
-                ->get();
+        $total = Capital::select(
+            'capitals.capital_type_id',
+            DB::raw('SUM(capitals.amount) as usd_total'),
+            DB::raw('SUM(capitals.amount_mmk) as mmk_total'),
+            'capital_types.type'
+        )
+        ->leftJoin('capital_types', 'capitals.capital_type_id', '=', 'capital_types.id')
+        ->where('capitals.is_proposal', 0)
+        ->where('capitals.profile_id', $profile->id)
+        ->groupBy('capitals.capital_type_id', 'capital_types.type') // Include capital_types.type in the GROUP BY clause
+        ->orderBy('capital_types.type', 'asc')
+        ->orderBy('capital_types.id', 'asc')
+        ->get();
+
         // dd($total->toArray());
 
         $usdFinalTotal = 0;

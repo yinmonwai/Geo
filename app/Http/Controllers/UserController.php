@@ -83,12 +83,29 @@ class UserController extends Controller
     // terminate company search
     public function terminateCompanySearch(Request $request) {
         $searchItems = $request->item;
-        $terminateList = TerminateList::query()
-                        ->where('terminate_company_name', 'LIKE', '%' . $searchItems . '%')
-                        ->orWhere('terminate_meeting_number', 'LIKE', '%' . $searchItems . '%')
-                        ->orWhere('terminate_meeting_date', 'LIKE', '%' . $searchItems . '%')
-                        ->orderBy('terminate_meeting_date', 'asc')
-                        ->paginate(5);
+        $terminateList = TerminateList::with('profile')
+        ->where(function ($query) use ($searchItems) {
+            $query->whereHas('profile', function ($subQuery) use ($searchItems) {
+                $subQuery->with('districts', 'businesszone', 'townships')
+                    ->where('company_name', 'LIKE', '%' . $searchItems . '%')
+                    ->orWhere('permit_no', 'LIKE', '%' . $searchItems . '%')
+                    ->orWhere('type_of_business', 'LIKE', '%' . $searchItems . '%')
+                    ->orwhere('village', 'LIKE', '%' . $searchItems . '%')
+                    ->orWhereHas('districts', function ($districtQuery) use ($searchItems) {
+                        $districtQuery->where('name_mm', 'LIKE', '%' . $searchItems . '%');
+                    })
+                    ->orWhereHas('businesszone', function ($zoneQuery) use ($searchItems) {
+                        $zoneQuery->where('name_mm', 'LIKE', '%' . $searchItems . '%');
+                    })
+                    ->orWhereHas('townships', function ($townShipQuery) use ($searchItems) {
+                        $townShipQuery->where('name_mm', 'LIKE', '%' . $searchItems . '%');
+                    });
+            })
+            ->orWhere('terminate_meeting_number', 'LIKE', '%' . $searchItems . '%')
+            ->orWhere('terminate_meeting_date', 'LIKE', '%' . $searchItems . '%');
+        })
+        ->orderBy('terminate_meeting_date', 'asc')
+        ->paginate(5);
 
         return view('admin.users.terminatelisttable', compact('terminateList'))->render();
     }
