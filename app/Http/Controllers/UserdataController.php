@@ -146,6 +146,9 @@ class UserdataController extends Controller
             ->when($request->industrialZone, fn($query, $value) => $query->where('businesszone_id', $value))
             ->when($request->proposal_local, fn($query, $value) => $query->where('proposal_local', 'LIKE', '%' . $value . '%'))
             ->when($request->proposal_foreign, fn($query, $value) => $query->where('proposal_foreign', 'LIKE', '%' . $value . '%'))
+            ->when(is_numeric($request->terminate), function($query) use($request){
+                $query->where('terminate', 'LIKE', '%' . $request->terminate . '%');
+            })
             ->get();
         $export = new CompanyReport($filterResult);
 
@@ -155,7 +158,7 @@ class UserdataController extends Controller
     // filter report search
     public function filterReportSearch(Request $request) {
         // dd($request->permitType);
-
+        // dd($request->terminate);
         $profiles = Profile::query()
             ->when($request->companyName, fn($query, $value) => $query->where('company_name', 'LIKE' , '%' . $value . '%'))
             ->when($request->investmentForm, fn($query, $value) => $query->where('form_of_invest_id',$value))
@@ -170,6 +173,9 @@ class UserdataController extends Controller
             ->when($request->industrialZone, fn($query, $value) => $query->where('businesszone_id', $value))
             ->when($request->proposal_local, fn($query, $value) => $query->where('proposal_local', 'LIKE', '%' . $value . '%'))
             ->when($request->proposal_foreign, fn($query, $value) => $query->where('proposal_foreign', 'LIKE', '%' . $value . '%'))
+            ->when(is_numeric($request->terminate), function($query) use($request){
+                $query->where('terminate', 'LIKE', '%' . $request->terminate . '%');
+            })
             ->paginate(20);
 
         return view('admin.userdata.reporttable', compact('profiles'))->render();

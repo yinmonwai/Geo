@@ -17,6 +17,7 @@
                         <td>{{__('companyprofile.business_detail') }}</td>
                         <td>{{__('companyprofile.p_local')}}</td>
                         <td>{{__('companyprofile.p_foreign')}}</td>
+                        <td>{{__('buttons.terminate')}}</td>
                     </tr>
                 </thead>
                 <tbody>
@@ -38,6 +39,7 @@
                             <td>{{ $profile->type_of_business == null ? '-' : $profile->type_of_business }}</td>
                             <td>{{ $profile->proposal_local ? $profile->proposal_local : '-' }}</td>
                             <td>{{ $profile->proposal_foreign ? $profile->proposal_foreign : '-' }}</td>
+                            <td>{{ $profile->terminate == 1 ? 'Yes' : 'No' }}</td>
                     @endforeach
                 </tbody>
             </table>

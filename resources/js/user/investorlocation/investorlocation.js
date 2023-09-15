@@ -320,7 +320,7 @@ $(document).ready(function () {
                     $('#districtId').empty();
                     $('#districtId').append('<option value="">Select a District</option>');
                     $('#industrialZonId').empty();
-                    $('#industrialZonId').append('<option value="">Select a Business Zone</option>');
+                    $('#industrialZonId').append('<option value="">Select an Option</option>');
 
                     $.each(data.district, function (key, value) {
                             var option = `<option value="${value.id}">${value.name_mm}</option>`
