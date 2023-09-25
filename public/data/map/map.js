@@ -119,7 +119,11 @@ factoryGroup
     .on('popupopen', function (e) {
         $('.detail').on('click', function () {
             slideMenu.setContents(`
-                <img class="w-full h-auto" src="${e.layer.feature.properties.image}">
+                <div class="relative w-full h-auto">
+                    <div class="cursor-pointer" onclick="openFullScreen(this)">
+                        <img class="w-full h-auto" src="${e.layer.feature.properties.image}">
+                    </div>
+                </div>
                 <div class="container content">
                     <h3 class="uppercase font-arial mb-2 mt-2 font-semibold text-blue-600 text-lg">${e.layer.feature.properties.company_name}</h3>
                     <p1 class= "font-arial mb-1 font-semibold text-gray-900 text-sm">${e.layer.feature.properties.sector} Sector</p1>
@@ -173,6 +177,23 @@ factoryGroup
             slideMenu.show();
         });
     });
+    function openFullScreen(element) {
+        const imageSrc = $(element).find('img').attr('src');
+
+        const fullscreenContainer = $('<div class="fixed top-0 left-0 right-0 bottom-0 flex items-center justify-center bg-white" style="z-index: 9999;"></div>');
+        const fullscreenImage = $('<img class="max-w-full max-h-full">');
+
+        fullscreenImage.attr('src', imageSrc);
+
+        (fullscreenContainer || fullscreenImage).click(function (e) {
+            e.stopPropagation();
+            fullscreenContainer.remove();
+        });
+
+        fullscreenContainer.append(fullscreenImage);
+
+        $('#map').append(fullscreenContainer);
+      }
 
 //layerController
 var layers = {
@@ -555,7 +576,11 @@ $(document).on('click', '.specificDetail', function () {
         return marker.feature.properties.id == clickedId;
     });
     slideMenu.setContents(`
-        <img class="w-full h-auto" src="${matchedMarker.feature.properties.image}">
+                <div class="relative w-full h-auto">
+                    <div class="cursor-pointer" onclick="openFullScreen(this)">
+                        <img class="w-full h-auto" src="${matchedMarker.feature.properties.image}">
+                    </div>
+                </div>
                 <div class="container content">
                     <h3 class="uppercase font-arial mb-2 mt-2 font-semibold text-blue-600 text-xl">${matchedMarker.feature.properties.company_name}</h3>
                     <p1 class= "font-arial mb-1 font-semibold text-gray-900 text-sm">${matchedMarker.feature.properties.sector} Sector</p1>
@@ -832,6 +857,8 @@ $(".searchBtn").click(function () {
                         'street_name': profile.street_name ? profile.street_name : '',
                         'land_type': profile.landtype ? profile.landtype.name : '',
                         "image": profile.cover ? '/storage/' + profile.cover : '',
+                        "frontimage": profile.frontcover ? '/storage/' + profile.frontcover : '',
+                        "insideimage": profile.insidecover ? '/storage/' + profile.insidecover : '',
                     },
                     "geometry": {
                         "type": "Point",

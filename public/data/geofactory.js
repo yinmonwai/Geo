@@ -54,6 +54,8 @@ function geoajax() {
                         'street_name': profile.street_name ? profile.street_name : '',
                         'land_type': profile.landtype ? profile.landtype.name : '',
                         "image": profile.cover ? '/storage/' + profile.cover : '',
+                        "frontimage": profile.frontcover ? '/storage/' + profile.frontcover : '',
+                        "insideimage": profile.insidecover ? '/storage/' + profile.insidecover : '',
                     },
                     "geometry": {
                         "type": "Point",
