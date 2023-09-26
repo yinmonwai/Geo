@@ -118,11 +118,39 @@ factoryGroup
     .on('click', L.DomEvent.stopPropagation)
     .on('popupopen', function (e) {
         $('.detail').on('click', function () {
+            // Initialize variables
+            let currentIndex = 0;
+            const images = [
+                e.layer.feature.properties.image,
+                e.layer.feature.properties.frontimage,
+                e.layer.feature.properties.insideimage,
+            ];
             slideMenu.setContents(`
                 <div class="relative w-full h-auto">
-                    <div class="cursor-pointer" onclick="openFullScreen(this)">
-                        <img class="w-full h-auto" src="${e.layer.feature.properties.image}">
+                    <div class="slider overflow-hidden">
+                        <div class="slider-inner flex transition-transform duration-500 ease-in-out">
+                            ${images
+                            .map(
+                                (image, index) => `
+                                    <div class="cursor-pointer" onclick="openFullScreen(this)">
+                                        <img class="w-full h-auto" src="${image}">
+                                    </div>
+                                `
+                            ).join('')}
+                        </div>
+                        <div class="image-count absolute bottom-4 left-4 text-white text-sm font-arial font-bold border border-white bg-gray-900 rounded px-2 py-1">
+                        </div>
                     </div>
+                    <button class="slider-back absolute top-1/2 left-4 border border-white rounded transform -translate-y-1/2 bg-blue-700 text-white px-1 py-1 rounded-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                        </svg>
+                    </button>
+                    <button class="slider-next absolute top-1/2 right-4 border border-white rounded transform -translate-y-1/2 bg-blue-700 text-white px-1 py-1 rounded-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                        </svg>
+                    </button>
                 </div>
                 <div class="container content">
                     <h3 class="uppercase font-arial mb-2 mt-2 font-semibold text-blue-600 text-lg">${e.layer.feature.properties.company_name}</h3>
@@ -173,28 +201,67 @@ factoryGroup
                     </table>
                     <button type="button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-3 mt-4 rounded show_all_details" value=${e.layer.feature.properties.id}>Show All Details</button>
                 </div>`)
-            // console.log('got clicked');
-            slideMenu.show();
+                function updateImageCount() {
+                    $('.image-count').text(`${currentIndex + 1} of ${images.length}`);
+                    if (e.layer.feature.properties.image == '' && e.layer.feature.properties.frontimage == '' && e.layer.feature.properties.insideimage == '') {
+                        $('.slider-back, .slider-next, .image-count').hide();
+                    } else {
+                        $('.slider-back, .slider-next, .image-count').show();
+                    }
+                }
+
+                // Function to display the current image
+                function displayImage() {
+                    console.log('click');
+                    const currentImage = images[currentIndex];
+                    $('.slider-inner').html(`
+                        <div class="cursor-pointer" onclick="openFullScreen(this)">
+                            <img class="w-full h-auto" src="${currentImage}">
+                        </div>
+                    `);
+                    updateImageCount();
+                }
+
+                // Function to go to the next image
+                function slideNext() {
+                    currentIndex = (currentIndex + 1) % images.length;
+                    displayImage();
+                }
+
+                // Function to go back to the previous image
+                function slideBack() {
+                    currentIndex = (currentIndex - 1 + images.length) % images.length;
+                    displayImage();
+                }
+
+                // Initial display
+                displayImage();
+
+                // Attach click events to Next and Back buttons
+                $('.slider-next').click(slideNext);
+                $('.slider-back').click(slideBack);
+
+                // Function to open an image in full screen
+                // Show the slider
+                slideMenu.show();
+            });
         });
-    });
-    function openFullScreen(element) {
-        const imageSrc = $(element).find('img').attr('src');
+        function openFullScreen(element) {
+            const imageSrc = $(element).find('img').attr('src');
 
-        const fullscreenContainer = $('<div class="fixed top-0 left-0 right-0 bottom-0 flex items-center justify-center bg-white" style="z-index: 9999;"></div>');
-        const fullscreenImage = $('<img class="max-w-full max-h-full">');
+            const fullscreenContainer = $('<div class="fixed top-0 left-0 right-0 bottom-0 flex items-center justify-center bg-white" style="z-index: 9999;"></div>');
+            const fullscreenImage = $('<img class="max-w-full max-h-full">');
 
-        fullscreenImage.attr('src', imageSrc);
+            fullscreenImage.attr('src', imageSrc);
 
-        (fullscreenContainer || fullscreenImage).click(function (e) {
-            e.stopPropagation();
-            fullscreenContainer.remove();
-        });
+            fullscreenContainer.click(function (e) {
+                e.stopPropagation();
+                fullscreenContainer.remove();
+            });
 
-        fullscreenContainer.append(fullscreenImage);
-
-        $('#map').append(fullscreenContainer);
-      }
-
+            fullscreenContainer.append(fullscreenImage);
+            $('#map').append(fullscreenContainer);
+        }
 //layerController
 var layers = {
     "Map View": osm,
@@ -575,11 +642,39 @@ $(document).on('click', '.specificDetail', function () {
     var matchedMarker = filteredMarkers.find(function (marker) {
         return marker.feature.properties.id == clickedId;
     });
+    // Initialize variables
+    let currentIndex = 0;
+    const images = [
+        matchedMarker.feature.properties.image,
+        matchedMarker.feature.properties.frontimage,
+        matchedMarker.feature.properties.insideimage,
+    ];
     slideMenu.setContents(`
                 <div class="relative w-full h-auto">
-                    <div class="cursor-pointer" onclick="openFullScreen(this)">
-                        <img class="w-full h-auto" src="${matchedMarker.feature.properties.image}">
+                    <div class="slider overflow-hidden">
+                        <div class="slider-inner flex transition-transform duration-500 ease-in-out">
+                            ${images
+                            .map(
+                                (image, index) => `
+                                    <div class="cursor-pointer" onclick="openFullScreen(this)">
+                                        <img class="w-full h-auto" src="${image}">
+                                    </div>
+                                `
+                            ).join('')}
+                        </div>
+                        <div class="image-count absolute bottom-4 left-4 text-white text-sm font-arial font-bold border border-white bg-gray-900 rounded px-2 py-1">
+                        </div>
                     </div>
+                    <button class="slider-back absolute top-1/2 left-4 border border-white rounded transform -translate-y-1/2 bg-blue-700 text-white px-1 py-1 rounded-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                        </svg>
+                    </button>
+                    <button class="slider-next absolute top-1/2 right-4 border border-white rounded transform -translate-y-1/2 bg-blue-700 text-white px-1 py-1 rounded-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                        </svg>
+                    </button>
                 </div>
                 <div class="container content">
                     <h3 class="uppercase font-arial mb-2 mt-2 font-semibold text-blue-600 text-xl">${matchedMarker.feature.properties.company_name}</h3>
@@ -632,6 +727,47 @@ $(document).on('click', '.specificDetail', function () {
                     <button type="button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-3 mt-1 rounded back">Back</button>
                 </div>
         `);
+        function updateImageCount() {
+            $('.image-count').text(`${currentIndex + 1} of ${images.length}`);
+            if (matchedMarker.feature.properties.image == '' && matchedMarker.feature.properties.frontimage == '' && matchedMarker.feature.properties.insideimage == '') {
+                $('.slider-back, .slider-next, .image-count').hide();
+            } else {
+                $('.slider-back, .slider-next, .image-count').show();
+            }
+        }
+        // Function to display the current image
+        function displayImage() {
+            console.log('click');
+            const currentImage = images[currentIndex];
+            $('.slider-inner').html(`
+                <div class="cursor-pointer" onclick="openFullScreen(this)">
+                    <img class="w-full h-auto" src="${currentImage}">
+                </div>
+            `);
+            updateImageCount();
+        }
+
+        // Function to go to the next image
+        function slideNext() {
+            currentIndex = (currentIndex + 1) % images.length;
+            displayImage();
+        }
+
+        // Function to go back to the previous image
+        function slideBack() {
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            displayImage();
+        }
+
+        // Initial display
+        displayImage();
+
+        // Attach click events to Next and Back buttons
+        $('.slider-next').click(slideNext);
+        $('.slider-back').click(slideBack);
+
+        // Function to open an image in full screen
+        // Show the slider
 });
 
 $(document).on('click', '.back', function () {
