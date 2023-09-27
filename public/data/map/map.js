@@ -138,15 +138,15 @@ factoryGroup
                                 `
                             ).join('')}
                         </div>
-                        <div class="image-count absolute bottom-4 left-4 text-white text-sm font-arial font-bold border border-white bg-gray-900 rounded px-2 py-1">
+                        <div class="image-count absolute bottom-0 left-0 text-white text-sm font-arial font-bold border border-white bg-gray-900 rounded px-2 py-1 ml-2 mb-2">
                         </div>
                     </div>
-                    <button class="slider-back absolute top-1/2 left-4 border border-white rounded transform -translate-y-1/2 bg-blue-700 text-white px-1 py-1 rounded-md">
+                    <button class="transition ease-in-out delay-150 hover:-translate-y-1 hover:scale-110 slider-back absolute top-1/2 left-0 border border-white bg-blue-700 text-white px-1 py-1 rounded-md ml-2">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
                         </svg>
                     </button>
-                    <button class="slider-next absolute top-1/2 right-4 border border-white rounded transform -translate-y-1/2 bg-blue-700 text-white px-1 py-1 rounded-md">
+                    <button class="transition ease-in-out delay-150 hover:-translate-y-1 hover:scale-110 slider-next absolute top-1/2 right-0 border border-white bg-blue-700 text-white px-1 py-1 rounded-md mr-2">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                         </svg>
@@ -662,15 +662,15 @@ $(document).on('click', '.specificDetail', function () {
                                 `
                             ).join('')}
                         </div>
-                        <div class="image-count absolute bottom-4 left-4 text-white text-sm font-arial font-bold border border-white bg-gray-900 rounded px-2 py-1">
+                        <div class="image-count absolute bottom-0 left-0 text-white text-sm font-arial font-bold border border-white bg-gray-900 rounded px-2 py-1 ml-2 mb-2">
                         </div>
                     </div>
-                    <button class="slider-back absolute top-1/2 left-4 border border-white rounded transform -translate-y-1/2 bg-blue-700 text-white px-1 py-1 rounded-md">
+                    <button class="transition ease-in-out delay-150 hover:-translate-y-1 hover:scale-110 slider-back absolute top-1/2 left-0 border border-white bg-blue-700 text-white px-1 py-1 rounded-md ml-2">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
                         </svg>
                     </button>
-                    <button class="slider-next absolute top-1/2 right-4 border border-white rounded transform -translate-y-1/2 bg-blue-700 text-white px-1 py-1 rounded-md">
+                    <button class="transition ease-in-out delay-150 hover:-translate-y-1 hover:scale-110 slider-next absolute top-1/2 right-0 border border-white bg-blue-700 text-white px-1 py-1 rounded-md mr-2">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                         </svg>
