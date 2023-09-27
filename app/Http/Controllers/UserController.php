@@ -25,13 +25,13 @@ class UserController extends Controller
         $user->update([
             'active' => true,
         ]);
-        Userdata::create([
-            'user_id' => $user->id,
-            'company_name' => $user->profile->company_name,
-            'company_reg_no' => $user->profile->company_reg_no,
-            'permit_no' => $user->profile->permit_no,
-            'permit_date' => $user->profile->permit_date,
-        ]);
+        // Userdata::create([
+        //     'user_id' => $user->id,
+        //     'company_name' => $user->profile->company_name,
+        //     'company_reg_no' => $user->profile->company_reg_no,
+        //     'permit_no' => $user->profile->permit_no,
+        //     'permit_date' => $user->profile->permit_date,
+        // ]);
         ApproveRejectHistory::create([
             'name' => $user->name,
             'email' => $user->email,

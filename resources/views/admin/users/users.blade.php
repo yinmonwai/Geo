@@ -60,9 +60,9 @@
                         @include('confirm-modal', [
                                 'message' => __('reject_approvemodal.users_approve'),
                         ])
-                        {{-- @include('reject-modal', [
+                        @include('rejectmodal.users_reject', [
                                 'message' => __('reject_approvemodal.users_resubmit'),
-                        ]) --}}
+                        ])
                     </section>
                 </div>
             </div>

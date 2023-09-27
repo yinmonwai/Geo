@@ -23,11 +23,11 @@
                         <td>{{ $user->profile->permit_date }}</td>
                         <td>
                             <div class="inline-flex gap-2">
-                                <form method="post" id="approve_mail"
+                                <form method="post" id="approve_mail_{{$user->id}}"
                                     action="{{ route('users.approve', $user) }}">
                                     @csrf
                                     @method('patch')
-                                    <button id="company_approve" class="font-medium text-blue-500 hover:underline">
+                                    <button value="{{$user->id}}" class="company_approve font-medium text-blue-500 hover:underline">
                                         {{__('buttons.approve')}}
                                         {{-- <svg xmlns="http://www.w3.org/2000/svg" width="16"
                                             height="16" fill="white"
@@ -38,11 +38,11 @@
                                     </button>
                                 </form>
                                 <p>|</p>
-                                <form method="post" id="reject_mail"
+                                <form method="post" id="reject_mail_{{$user->id}}"
                                     action="{{ route('users.reject', $user) }}">
                                     @csrf
                                     @method('delete')
-                                    <button id="company_reject" class="font-medium text-blue-500 hover:underline">
+                                    <button class="company_reject font-medium text-blue-500 hover:underline" value="{{$user->id}}">
                                         {{__('buttons.reject')}}
                                         {{-- <svg xmlns="http://www.w3.org/2000/svg" width="16"
                                             height="16" fill="white" class="bi bi-x"

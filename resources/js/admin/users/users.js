@@ -41,13 +41,17 @@ $(document).ready(function(){
         })
     });
     //approve modal
-    $(document).on('click', '#company_approve', function(e){
+    $(document).on('click', '.company_approve', function(e){
         e.preventDefault()
+        var userID = $(this).val();
         $('#confirm_modal').show();
+        $('#yes_btn').val(userID);
     });
 
     $('#yes_btn').click(function(){
-        $('#approve_mail').submit();
+        var userId = $(this).val();
+        var formId = '#approve_mail_' + userId;
+        $(formId).submit();
         $('#confirm_modal').hide();
     });
 
@@ -56,25 +60,29 @@ $(document).ready(function(){
     });
 
     //reject modal
-    $(document).on('click', '#company_reject', function(e){
+    $(document).on('click', '.company_reject', function(e){
         e.preventDefault()
-        $('#reject_modal').show();
+        var user_id = $(this).val();
+        $('#users_reject_modal').show();
+        $('#users_yes').val(user_id);
     });
 
-    $('#yes1_btn').click(function(){
-        $('#reject_mail').submit();
-        $('#reject_modal').hide();
+    $('#users_yes').click(function(){
+        var userId = $(this).val();
+        var formId = '#reject_mail_' + userId;
+        $(formId).submit();
+        $('#users_reject_modal').hide();
     });
 
-    $('#no1_btn, #no1_icon').click(function(){
-        $('#reject_modal').hide();
+    $('#users_no, #users_noIcon').click(function(){
+        $('#users_reject_modal').hide();
     });
 
     // terminate Search
     $(document).on('click', '#terminateSearch', function (e) {
         e.preventDefault();
         let searchInput = $("#termnateSearchInput").val();
-        
+
         $.ajax({
             type: "GET",
             url: "/terminateCompany/search",
@@ -89,7 +97,7 @@ $(document).ready(function(){
     $(document).on('click', '.terminate_list_pagination a', function (e) {
         e.preventDefault();
         let paginationPageNumber = $(this).attr('href').split('page=')[1];
-        
+
         $.ajax({
             type: "GET",
             url: "/terminateCompany/pagination?page=" + paginationPageNumber,
