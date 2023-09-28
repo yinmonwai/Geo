@@ -90,17 +90,17 @@
                                 <div class="flex mt-3 w-full justify-center">
                                     <div class="">
                                         <x-input-label for="cover" :value="__('investorlocation.cv')" />
-                                        <input id="cover" name="cover" type="file" class="block w-11/12 text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" :value="old('cover', $profiles->cover)" autofocus autocomplete="cover"/>
+                                        <input accept=".jpg, .jpeg, .png" id="cover" name="cover" type="file" class="block w-11/12 text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" :value="old('cover', $profiles->cover)" autofocus autocomplete="cover"/>
                                         <x-input-error class="mt-1" :messages="$errors->get('cover')" />
                                     </div>
                                     <div class="">
                                         <x-input-label for="frontcover" :value="__('investorlocation.fc')" />
-                                        <input id="frontcover" name="frontcover" type="file" class="block w-11/12 text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" :value="old('frontcover', $profiles->frontcover)" autofocus autocomplete="frontcover"/>
+                                        <input accept=".jpg, .jpeg, .png" id="frontcover" name="frontcover" type="file" class="block w-11/12 text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" :value="old('frontcover', $profiles->frontcover)" autofocus autocomplete="frontcover"/>
                                         <x-input-error class="mt-1" :messages="$errors->get('frontcover')" />
                                     </div>
                                     <div class="">
                                         <x-input-label for="insidecover" :value="__('investorlocation.bc')" />
-                                        <input id="insidecover" name="insidecover" type="file" class="block w-11/12 text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" :value="old('insidecover', $profiles->insidecover)" autofocus autocomplete="insidecover"/>
+                                        <input accept=".jpg, .jpeg, .png" id="insidecover" name="insidecover" type="file" class="block w-11/12 text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" :value="old('insidecover', $profiles->insidecover)" autofocus autocomplete="insidecover"/>
                                         <x-input-error class="mt-1" :messages="$errors->get('insidecover')" />
                                     </div>
                                 </div>

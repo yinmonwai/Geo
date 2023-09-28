@@ -30,7 +30,7 @@
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="image" :value="__('detail.image')" />
-                        <input id="image" name="image" type="file"
+                        <input accept=".jpg, .jpeg, .png" id="image" name="image" type="file"
                             class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
                             required autofocus/>
                         <x-input-error class="mt-2" :messages="$errors->get('image')" />
