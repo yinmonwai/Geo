@@ -200,9 +200,9 @@
                             </form>
                         </div>
                         @include('admin.userdata.reporttable')
-                        @include('rejectmodal.userdata_reject', [
+                        {{-- @include('rejectmodal.userdata_reject', [
                             'message' => __('reject_approvemodal.dash_del'),
-                        ])
+                        ]) --}}
                     </section>
                 </div>
             </div>
