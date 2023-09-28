@@ -133,7 +133,7 @@ factoryGroup
                             .map(
                                 (image, index) => `
                                     <div class="cursor-pointer" onclick="openFullScreen(this)">
-                                        <img class="w-full h-auto" src="${image}">
+                                        <img class="w-full" style="height: 20rem;" src="${image}">
                                     </div>
                                 `
                             ).join('')}
@@ -216,7 +216,7 @@ factoryGroup
                     const currentImage = images[currentIndex];
                     $('.slider-inner').html(`
                         <div class="cursor-pointer" onclick="openFullScreen(this)">
-                            <img class="w-full h-auto" src="${currentImage}">
+                            <img class="w-full" style="height: 20rem;" src="${currentImage}">
                         </div>
                     `);
                     updateImageCount();
@@ -240,9 +240,6 @@ factoryGroup
                 // Attach click events to Next and Back buttons
                 $('.slider-next').click(slideNext);
                 $('.slider-back').click(slideBack);
-
-                // Function to open an image in full screen
-                // Show the slider
                 slideMenu.show();
             });
         });
@@ -657,7 +654,7 @@ $(document).on('click', '.specificDetail', function () {
                             .map(
                                 (image, index) => `
                                     <div class="cursor-pointer" onclick="openFullScreen(this)">
-                                        <img class="w-full h-auto" src="${image}">
+                                        <img class="w-full" style="height: 20rem;" src="${image}">
                                     </div>
                                 `
                             ).join('')}
@@ -741,7 +738,7 @@ $(document).on('click', '.specificDetail', function () {
             const currentImage = images[currentIndex];
             $('.slider-inner').html(`
                 <div class="cursor-pointer" onclick="openFullScreen(this)">
-                    <img class="w-full h-auto" src="${currentImage}">
+                    <img class="w-full" style="height: 20rem;" src="${currentImage}">
                 </div>
             `);
             updateImageCount();
@@ -765,9 +762,6 @@ $(document).on('click', '.specificDetail', function () {
         // Attach click events to Next and Back buttons
         $('.slider-next').click(slideNext);
         $('.slider-back').click(slideBack);
-
-        // Function to open an image in full screen
-        // Show the slider
 });
 
 $(document).on('click', '.back', function () {
