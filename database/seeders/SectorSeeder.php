@@ -92,5 +92,12 @@ class SectorSeeder extends Seeder
             'name_mm' => 'အခြားဝန်ဆောင်မှုများ',
             'icon' => Storage::disk('public')->put('icons', new File(public_path('img/icons/other-service.png'))),
         ]);
+
+        Sector::create([
+            'name' => 'Education Services',
+            'name_mm' => 'ပညာရေးဝန်ဆောင်မှုလုပ်ငန်းများ',
+            'icon' => Storage::disk('public')->put('icons', new File(public_path('img/icons/education.png'))),
+        ]);
+
     }
 }
