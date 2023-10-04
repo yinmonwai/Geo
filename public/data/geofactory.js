@@ -66,6 +66,7 @@ function geoajax() {
                         "insideimage": profile.insidecover ? '/storage/' + profile.insidecover : '',
                         "contribution_usd": totalAmountUSD,
                         "contribution_mmk": totalAmountMMK,
+                        "terminate" : profile.terminate,
                     },
                     "geometry": {
                         "type": "Point",

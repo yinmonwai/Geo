@@ -199,6 +199,9 @@ factoryGroup
                             <td class="font-arial font-medium text-gray-900 text-sm px-4 py-2">${e.layer._latlng.lat}, ${e.layer._latlng.lng}</td>
                         </tr>
                     </table>
+                    <div class="flex flex-row items-center justify-center mt-4">
+                        <p class="font-arial font-semibold text-gray-900 text-md">Terminate : <span class="bg-greenprimary text-white text-xs font-medium px-3 py-0.5 rounded">${e.layer.feature.properties.terminate == 0 ? 'No' : 'Yes'}</span></p>
+                    </div>
                     <button type="button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-3 mt-4 rounded show_all_details" value=${e.layer.feature.properties.id}>Show All Details</button>
                 </div>`)
                 function updateImageCount() {
@@ -743,6 +746,9 @@ $(document).on('click', '.specificDetail', function () {
                             <td class="font-arial font-medium text-gray-900 text-sm px-4 py-2">${matchedMarker._latlng.lat}, ${matchedMarker._latlng.lng}</td>
                         </tr>
                     </table>
+                    <div class="flex flex-row items-center justify-center mt-4">
+                        <p class="font-arial font-semibold text-gray-900 text-md">Terminate : <span class="bg-greenprimary text-white text-xs font-medium px-3 py-0.5 rounded">${matchedMarker.feature.properties.terminate == 0 ? 'No' : 'Yes'}</span></p>
+                    </div>
                     <button type="button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-3 mt-4 rounded show_all_details" value=${matchedMarker.feature.properties.id}>Show All Details</button>
                     <button type="button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-3 mt-1 rounded back">Back</button>
                 </div>
@@ -1032,6 +1038,7 @@ $(".searchBtn").click(function () {
                         "insideimage": profile.insidecover ? '/storage/' + profile.insidecover : '',
                         "contribution_usd": totalAmountUSD,
                         "contribution_mmk": totalAmountMMK,
+                        "terminate": profile.terminate,
                     },
                     "geometry": {
                         "type": "Point",
