@@ -383,6 +383,8 @@ $('#Country').on('click', function (event) {
         let localCount = 0;
         let foreignCount = 0;
         let jointVentureCount = 0;
+        let contribution_mmk = 0;
+        let contribution_usd = 0;
         factoryGroup.eachLayer(function(factoryLayer){
             factorymarkers = factoryLayer.toGeoJSON();
             if(turf.booleanPointInPolygon(factorymarkers,countrypolygon)){
@@ -395,6 +397,8 @@ $('#Country').on('click', function (event) {
                 }else if(property.formOfInvest == 4){
                     jointVentureCount++
                 }
+                contribution_mmk += property.contribution_mmk;
+                contribution_usd += property.contribution_usd;
             }
         });
         let popupContent = `<div class="font-arial"><b>${layer.feature.properties.Name}</b><br>`
@@ -403,7 +407,9 @@ $('#Country').on('click', function (event) {
             <b>Factories: </b>${factoryCount}<br>
             <b>Local: </b>${localCount}<br>
             <b>Foreign: </b>${foreignCount}<br>
-            <b>Joint Venture: </b>${jointVentureCount}<br>`
+            <b>Joint Venture: </b>${jointVentureCount}<br>
+            <b>Investment (In Million): </b>${contribution_mmk} MMK<br>
+            <b>Investment (In Million): </b>${contribution_usd} USD<br>`
         }else{
             popupContent += `No factories found in this district`;
         }
@@ -425,7 +431,8 @@ $('#District').on('click', function (event) {
         let localCount = 0;
         let foreignCount = 0;
         let jointVentureCount = 0;
-
+        let contribution_mmk = 0;
+        let contribution_usd = 0;
         factoryGroup.eachLayer(function (factoryLayer) {
             let factoryPoint = factoryLayer.toGeoJSON();
 
@@ -440,6 +447,8 @@ $('#District').on('click', function (event) {
                 } else if (property.formOfInvest == 4) {
                     jointVentureCount++;
                 }
+                contribution_mmk += property.contribution_mmk;
+                contribution_usd += property.contribution_usd;
             }
         });
 
@@ -449,6 +458,8 @@ $('#District').on('click', function (event) {
             popupContent += `<b>Local:</b> ${localCount}<br>`;
             popupContent += `<b>Foreign:</b> ${foreignCount}<br>`;
             popupContent += `<b>Joint Venture:</b> ${jointVentureCount}<br>`;
+            popupContent += `<b>Investment (In Million): </b>${contribution_mmk} MMK<br>`;
+            popupContent += `<b>Investment (In Million): </b>${contribution_usd} USD<br>`;
         } else {
             popupContent += `No factories found in this district`;
         }
@@ -471,6 +482,8 @@ $('#State').on('click', function (event) {
         let localCount = 0;
         let foreignCount = 0;
         let jointVentureCount = 0;
+        let contribution_mmk = 0;
+        let contribution_usd = 0;
         factoryGroup.eachLayer(function(factoryLayer){
             factorymarkers = factoryLayer.toGeoJSON();
             if(turf.booleanPointInPolygon(factorymarkers,stateandregionpolygon)){
@@ -483,6 +496,8 @@ $('#State').on('click', function (event) {
                 }else if(property.formOfInvest == 4){
                     jointVentureCount++
                 }
+                contribution_mmk += property.contribution_mmk;
+                contribution_usd += property.contribution_usd;
             }
         });
         let popupContent = `<div class="font-arial"><b>${layer.feature.properties.ST}</b><br>`
@@ -491,7 +506,9 @@ $('#State').on('click', function (event) {
             <b>Factories: </b>${factoryCount}<br>
             <b>Local: </b>${localCount}<br>
             <b>Foreign: </b>${foreignCount}<br>
-            <b>Joint Venture: </b>${jointVentureCount}<br>`
+            <b>Joint Venture: </b>${jointVentureCount}<br>
+            <b>Investment (In Million): </b>${contribution_mmk} MMK<br>
+            <b>Investment (In Million): </b>${contribution_usd} USD<br>`
         }else{
             popupContent += `No factories found in this district`;
         }
@@ -513,6 +530,8 @@ $('#Township').on('click', function (event) {
         let localCount = 0;
         let foreignCount = 0;
         let jointVentureCount = 0;
+        let contribution_mmk = 0;
+        let contribution_usd = 0;
         factoryGroup.eachLayer(function(factoryLayer){
             factorymarkers = factoryLayer.toGeoJSON();
             if(turf.booleanPointInPolygon(factorymarkers,townshippolygon)){
@@ -525,6 +544,8 @@ $('#Township').on('click', function (event) {
                 }else if(property.formOfInvest == 4){
                     jointVentureCount++
                 }
+                contribution_mmk += property.contribution_mmk;
+                contribution_usd += property.contribution_usd;
             }
         });
         let popupContent = `<div class="font-arial"><b>${layer.feature.properties.TS}</b><br>`
@@ -533,7 +554,9 @@ $('#Township').on('click', function (event) {
             <b>Factories: </b>${factoryCount}<br>
             <b>Local: </b>${localCount}<br>
             <b>Foreign: </b>${foreignCount}<br>
-            <b>Joint Venture: </b>${jointVentureCount}<br>`
+            <b>Joint Venture: </b>${jointVentureCount}<br>
+            <b>Investment (In Million): </b>${contribution_mmk} MMK<br>
+            <b>Investment (In Million): </b>${contribution_usd} USD<br>`
         }else{
             popupContent += `No factories found in this township`;
         }
@@ -561,8 +584,8 @@ $('#Reset').on('click', function(event) {
     geoajax();
 
     $('#sel1, #sel2, #sel3, #sel4, #sel5').val('');
-    $('#sel4').empty();
-    sel4.loadOptions();
+    // $('#sel4').empty();
+    // sel4.loadOptions();
     $('.multiselect-dropdown span.optext').html('').css('background-color', 'transparent');
     $('.multiselect-dropdown-all-selector, .multiselect-dropdown-list input, #area_checkbox').prop('checked', false);
 
@@ -817,7 +840,6 @@ $('.multisearch').on('click', function (event) {
 });
 var selectedDTLayer;
 var selectedTSLayer;
-console.log(selectedDTLayer, selectedTSLayer);
 $(".searchBtn").click(function () {
     var fformOfInvest = $('#sel1').val()
     var fsector = $('#sel2').val()
@@ -859,7 +881,8 @@ $(".searchBtn").click(function () {
                 let localCount = 0;
                 let foreignCount = 0;
                 let jointVentureCount = 0;
-
+                let contribution_mmk = 0;
+                let contribution_usd = 0;
                 factoryGroup.eachLayer(function (factoryLayer) {
                     let factoryPoint = factoryLayer.toGeoJSON();
 
@@ -874,6 +897,8 @@ $(".searchBtn").click(function () {
                         } else if (property.formOfInvest == 4) {
                             jointVentureCount++;
                         }
+                        contribution_mmk += property.contribution_mmk;
+                        contribution_usd += property.contribution_usd;
                     }
                 });
 
@@ -883,6 +908,8 @@ $(".searchBtn").click(function () {
                     popupContent += `<b>Local:</b> ${localCount}<br>`;
                     popupContent += `<b>Foreign:</b> ${foreignCount}<br>`;
                     popupContent += `<b>Joint Venture:</b> ${jointVentureCount}<br>`;
+                    popupContent += `<b>Investment (In Million): </b>${contribution_mmk} MMK<br>`;
+                    popupContent += `<b>Investment (In Million): </b>${contribution_usd} USD<br>`;
                 } else {
                     popupContent += `No factories found in this district`;
                 }
@@ -911,6 +938,8 @@ $(".searchBtn").click(function () {
                 let localCount = 0;
                 let foreignCount = 0;
                 let jointVentureCount = 0;
+                let contribution_mmk = 0;
+                let contribution_usd = 0;
                 factoryGroup.eachLayer(function(factoryLayer){
                     factorymarkers = factoryLayer.toGeoJSON();
                     if(turf.booleanPointInPolygon(factorymarkers,townshippolygon)){
@@ -923,6 +952,8 @@ $(".searchBtn").click(function () {
                         }else if(property.formOfInvest == 4){
                             jointVentureCount++
                         }
+                        contribution_mmk += property.contribution_mmk;
+                        contribution_usd += property.contribution_usd;
                     }
                 });
                 let popupContent = `<div class="font-arial"><b>${layer.feature.properties.TS}</b><br>`
@@ -931,7 +962,9 @@ $(".searchBtn").click(function () {
                     <b>Factories: </b>${factoryCount}<br>
                     <b>Local: </b>${localCount}<br>
                     <b>Foreign: </b>${foreignCount}<br>
-                    <b>Joint Venture: </b>${jointVentureCount}<br>`
+                    <b>Joint Venture: </b>${jointVentureCount}<br>
+                    <b>Investment (In Million): </b>${contribution_mmk} MMK<br>
+                    <b>Investment (In Million): </b>${contribution_usd} USD<br>`
                 }else{
                     popupContent += `No factories found in this township`;
                 }
@@ -950,6 +983,14 @@ $(".searchBtn").click(function () {
                     iconSize: JSON.parse(selectedSize1),
                     iconUrl: '/storage/' + profile.sector.icon,
                     iconAnchor: [25, 25],
+                });
+                var totalAmountUSD = 0;
+                var totalAmountMMK = 0;
+                profile.capitals.forEach(item => {
+                    if (item.is_proposal == 1) {
+                        totalAmountUSD += item.amount;
+                        totalAmountMMK += item.amount_mmk;
+                    }
                 });
                 return {
                     "type": "Feature",
@@ -989,6 +1030,8 @@ $(".searchBtn").click(function () {
                         "image": profile.cover ? '/storage/' + profile.cover : '',
                         "frontimage": profile.frontcover ? '/storage/' + profile.frontcover : '',
                         "insideimage": profile.insidecover ? '/storage/' + profile.insidecover : '',
+                        "contribution_usd": totalAmountUSD,
+                        "contribution_mmk": totalAmountMMK,
                     },
                     "geometry": {
                         "type": "Point",
@@ -1023,8 +1066,8 @@ $('#area_checkbox').change(function () {
 });
 $(".remove").click(function () {
     $('#sel1, #sel2, #sel3, #sel4, #sel5').val('');
-    $('#sel4').empty();
-    sel4.loadOptions();
+    // $('#sel4').empty();
+    // sel4.loadOptions();
     $('.multiselect-dropdown span.optext').html('').css('background-color', 'transparent');
     $('.multiselect-dropdown-all-selector, .multiselect-dropdown-list input, #area_checkbox').prop('checked', false);
     $(".multisearch").addClass('hidden');
@@ -1062,24 +1105,19 @@ geoajax();
 //ajax for district and townships
 $('#sel3').change(function () {
     var dt = $(this).val();
-    if (dt.length > 0) {
-        $.ajax({
-            url: "/tsp",
-            type: "GET",
-            data: {"district":dt},
-            success: function (data) {
-                $('#sel4').empty();
-                $.each(data, function (index, value) {
-                    var option = `<option value="${value.id}"}>${value.name}</option>`
-                    $('#sel4').append(option);
-                    sel4.loadOptions();
-                });
-            }
-        });
-    } else {
-        $('#sel4').empty();
-        sel4.loadOptions();
-    }
+    $.ajax({
+        url: "/tsp",
+        type: "GET",
+        data: {"district":dt},
+        success: function (data) {
+            $('#sel4').empty();
+            $.each(data, function (index, value) {
+                var option = `<option value="${value.id}"}>${value.name}</option>`
+                $('#sel4').append(option);
+                sel4.loadOptions();
+            });
+        }
+    });
 });
 
 //detail modal for factories

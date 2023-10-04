@@ -50,6 +50,9 @@
                             multiselect-select-all="true"
                             multiselect-max-items="1"
                         >
+                        @foreach ($townships as $township)
+                            <option value="{{$township->id}}">{{$township->name}}</option>
+                        @endforeach
                         </select>
                     </div>
                     <div class="mt-1 grid grid-cols-3">

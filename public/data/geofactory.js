@@ -18,6 +18,14 @@ function geoajax() {
                     iconUrl: '/storage/' + profile.sector.icon,
                     iconAnchor: [25, 25],
                 });
+                var totalAmountUSD = 0;
+                var totalAmountMMK = 0;
+                profile.capitals.forEach(item => {
+                    if (item.is_proposal == 1) {
+                        totalAmountUSD += item.amount;
+                        totalAmountMMK += item.amount_mmk;
+                    }
+                });
                 return {
                     "type": "Feature",
                     "properties": {
@@ -56,6 +64,8 @@ function geoajax() {
                         "image": profile.cover ? '/storage/' + profile.cover : '',
                         "frontimage": profile.frontcover ? '/storage/' + profile.frontcover : '',
                         "insideimage": profile.insidecover ? '/storage/' + profile.insidecover : '',
+                        "contribution_usd": totalAmountUSD,
+                        "contribution_mmk": totalAmountMMK,
                     },
                     "geometry": {
                         "type": "Point",

@@ -15,7 +15,7 @@ class MapController extends Controller
 {
     public function index(Request $request){
         if ($request->ajax()) {
-            $profiles = Profile::with('sector', 'townships', 'districts', 'country', 'region', 'landtype', 'businesszone', 'commercial_country', 'currency', 'permit_type', 'form_of_invest')->whereNotNull('geolocation')->get();
+            $profiles = Profile::with('sector', 'townships', 'districts', 'country', 'region', 'landtype', 'businesszone', 'commercial_country', 'currency', 'permit_type', 'form_of_invest', 'capitals')->whereNotNull('geolocation')->get();
             return $profiles;
         }
         $user = User::where('id', auth()->id())->where('is_admin', true)->first();
@@ -28,7 +28,11 @@ class MapController extends Controller
     }
 
     public function township(Request $request){
-        $townships = Township::whereIn('district_id', $request->district)->get();
+        if(count($request->all()) == 0){
+            $townships = Township::whereIn('district_id', [80,81,82,83,84,85,86,87,88,89,90,91,92,93])->orderby('name')->get();
+        } else {
+            $townships = Township::whereIn('district_id', $request->district)->get();
+        }
         return $townships;
     }
 
