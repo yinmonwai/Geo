@@ -41,6 +41,9 @@ class RegisteredUserController extends Controller
             'permit_date' => ['required'],
             'permit_type_id' => ['required'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'captcha' => ['required', 'captcha'],
+        ], [
+            'captcha.captcha' => 'The captcha verification failed. Please try again.', //if captcha field triggered the validation of captcha, custom msg will show
         ]);
 
         $user = User::create([
@@ -61,5 +64,10 @@ class RegisteredUserController extends Controller
 
         // return redirect(RouteServiceProvider::HOME);
         return redirect(route('login'));
+    }
+
+    public function reloadCaptcha()
+    {
+        return response()->json(['captcha'=> captcha_img()]);
     }
 }

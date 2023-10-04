@@ -204,9 +204,9 @@ factoryGroup
                 function updateImageCount() {
                     $('.image-count').text(`${currentIndex + 1} of ${images.length}`);
                     if (e.layer.feature.properties.image == '' && e.layer.feature.properties.frontimage == '' && e.layer.feature.properties.insideimage == '') {
-                        $('.slider-back, .slider-next, .image-count').hide();
+                        $('.slider-back, .slider-next, .image-count, .slider').hide();
                     } else {
-                        $('.slider-back, .slider-next, .image-count').show();
+                        $('.slider-back, .slider-next, .image-count, .slider').show();
                     }
                 }
 
@@ -727,9 +727,9 @@ $(document).on('click', '.specificDetail', function () {
         function updateImageCount() {
             $('.image-count').text(`${currentIndex + 1} of ${images.length}`);
             if (matchedMarker.feature.properties.image == '' && matchedMarker.feature.properties.frontimage == '' && matchedMarker.feature.properties.insideimage == '') {
-                $('.slider-back, .slider-next, .image-count').hide();
+                $('.slider-back, .slider-next, .image-count, .slider').hide();
             } else {
-                $('.slider-back, .slider-next, .image-count').show();
+                $('.slider-back, .slider-next, .image-count, .slider').show();
             }
         }
         // Function to display the current image

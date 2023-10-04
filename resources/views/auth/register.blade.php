@@ -110,6 +110,24 @@
                             </div>
                         </div>
                     </div>
+                    <div class="mt-4 w-full mb-4">
+                        <div class="flex items-center captcha">
+                            <div class="mr-2">
+                                <span>{!! captcha_img() !!}</span>
+                            </div>
+                            <button type="button" class="bg-red-500 hover:bg-red-700 py-2 px-3 rounded" id="reload">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="white" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <x-text-input id="captcha" type="text" placeholder="Enter Captcha" name="captcha" required />
+                        <x-input-error :messages="$errors->get('captcha')" class="mt-1" />
+                    </div>
+
                     <div class="flex flex-col sm:flex-row items-center justify-center mt-4">
                         <a class="underline text-sm text-gray-700 hover:text-blue-600 dark:hover:text-blue-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800"
                             href="{{ route('login') }}">

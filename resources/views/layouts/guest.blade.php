@@ -103,6 +103,16 @@
                 inputElement.on("input", function() {
                     inputElement.val() ? marqueePlaceholder.removeAttr("data-placeholder") : marqueePlaceholder.attr("data-placeholder", placeholder);
                 }).trigger('input');
+
+                $('#reload').click(function () {
+                    $.ajax({
+                        type: 'GET',
+                        url: 'reload-captcha',
+                        success: function (data) {
+                            $(".captcha span").html(data.captcha);
+                        }
+                    });
+                });
             });
         </script>
         {{-- <script>
