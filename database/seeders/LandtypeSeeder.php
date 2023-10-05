@@ -18,7 +18,7 @@ class LandtypeSeeder extends Seeder
         Landtype::truncate();
         Schema::enableForeignKeyConstraints();
         Landtype::create([
-            'name' => 'Grand',
+            'name' => 'Grant',
             'name_mm' => 'ဂရမ်',
         ]);
         Landtype::create([
