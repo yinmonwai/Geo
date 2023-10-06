@@ -70,6 +70,13 @@ class InvestorprofileController extends Controller
         return view('admin.investorprofile.investorprofile_table', compact('users'))->render();
     }
 
+    public function remove_remark(Profile $profile){
+       $profile->update([
+        'admin_remark' => null,
+       ]);
+       return redirect()->route('investorprofile.show', $profile->id)->with('success', 'Admin remark removed successfully.');
+    }
+
     public function show(Profile $profile){
         $directors = Director::with('nationality')->where('profile_id', $profile->id)->paginate(5);
         $investornames = InvestorInformation::where('profile_id', $profile->id)->orderBy('status_id', 'asc')

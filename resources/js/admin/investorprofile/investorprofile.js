@@ -4,6 +4,19 @@ $(document).ready(function(){
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     });
+
+    //remark
+    $(document).on('click', '#admin_remark_trigger', function(){
+        $('#investorprofile_confirm_modal').show();
+    });
+
+    $('#investorprofile_no_btn, #investorprofile_no_icon').click(function(){
+        $('#investorprofile_confirm_modal').hide();
+    });
+
+    $('#remarkdelsuccess-close').click(function(){
+        $('#remarkdelsuccess-msg').slideUp(400);
+    });
     //terminate
     $(document).on('click', '#terminate_trigger', function(){;
         let profile_id = $(this).val();

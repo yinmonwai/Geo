@@ -16,7 +16,7 @@
             <tbody>
                 @foreach ($users as $user)
                     <tr
-                        class="border-b h-12 bg-white border-gray-200 hover:bg-gray-100 text-gray-700">
+                        class="border-b h-12 border-gray-200 text-gray-700 {{$user->profile->admin_remark ? 'bg-yellow-200 hover:bg-yellow-300' :  'bg-white hover:bg-gray-100'}}">
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $user->profile->company_name }}</td>
                         <td>{{ $user->profile->company_reg_no }}</td>

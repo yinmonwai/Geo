@@ -20,5 +20,6 @@
         'l_detail' => 'Details of Land Area',
         'a_l_detail' => 'Details of Appointed Labour',
         'terminate' => 'Terminate',
+        'remove_remark' => 'Are you sure you want to remove the remark?'
     ]
 ?>

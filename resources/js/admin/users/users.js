@@ -44,19 +44,24 @@ $(document).ready(function(){
     $(document).on('click', '.company_approve', function(e){
         e.preventDefault()
         var userID = $(this).val();
-        $('#confirm_modal').show();
-        $('#yes_btn').val(userID);
+        $('#users_confirm_modal').show();
+        $('#admin_remark_textarea').val('');
+        $('#users_yes_btn').val(userID);
     });
 
-    $('#yes_btn').click(function(){
+    $('#users_yes_btn').click(function(){
         var userId = $(this).val();
         var formId = '#approve_mail_' + userId;
+        var remark = $('#admin_remark_textarea').val();
+        $(formId).find('input[name="admin_remark"]').val(remark);
         $(formId).submit();
-        $('#confirm_modal').hide();
+        $('#admin_remark_textarea').val('');
+        $('#users_confirm_modal').hide();
     });
 
-    $('#no_btn, #no_icon').click(function(){
-        $('#confirm_modal').hide();
+    $('#users_no_btn, #users_no_icon').click(function(){
+        $('#admin_remark_textarea').val('');
+        $('#users_confirm_modal').hide();
     });
 
     //reject modal

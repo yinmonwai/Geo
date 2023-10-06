@@ -57,7 +57,7 @@
                             </form>
                         </div>
                         @include('admin.users.companyregistertable')
-                        @include('confirm-modal', [
+                        @include('admin.users.users_confirm_modal', [
                                 'message' => __('reject_approvemodal.users_approve'),
                         ])
                         @include('rejectmodal.users_reject', [

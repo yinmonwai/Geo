@@ -20,11 +20,16 @@ class UserController extends Controller
         $terminateList = TerminateList::orderBy('terminate_meeting_date', 'asc')->paginate(5);
         return view('admin.users.users', compact('users', 'terminateList'));
     }
-    public function update(User $user)
+    public function update(Request $request, User $user)
     {
         $user->update([
             'active' => true,
         ]);
+        
+        Profile::where('user_id', $user->id)->update([
+            'admin_remark' => $request->admin_remark,
+        ]);
+
         // Userdata::create([
         //     'user_id' => $user->id,
         //     'company_name' => $user->profile->company_name,
@@ -32,6 +37,7 @@ class UserController extends Controller
         //     'permit_no' => $user->profile->permit_no,
         //     'permit_date' => $user->profile->permit_date,
         // ]);
+
         ApproveRejectHistory::create([
             'name' => $user->name,
             'email' => $user->email,
@@ -40,6 +46,7 @@ class UserController extends Controller
             'active' => $user->active,
             'is_admin' => $user->is_admin,
         ]);
+
         // Mail::to($user->email)->send(new UserApproved($user));
         return back()->with('message', __('alerts.approve_success'));
     }

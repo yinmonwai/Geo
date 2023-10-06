@@ -19,5 +19,6 @@
         'add_p' => 'Add Period',
         'total' => 'Total',
         'terminate' => 'Terminate',
+        'remark' => 'Remark',
         ]
 ?>

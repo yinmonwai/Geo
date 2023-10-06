@@ -145,6 +145,15 @@
         <script src="https://code.jquery.com/jquery-3.6.4.js" integrity="sha256-a9jBBRygX1Bh5lt8GZjXDzyOB+bWve9EiO7tROUtj/E=" crossorigin="anonymous"></script>
         <script>
             $(document).ready(function() {
+                //navigation remark
+                $(document).on('click', '#remark_btn', () => {
+                    $('#remarkinfo_modal').show();
+                });
+
+                $('#remarkinfo_no_btn, #remarkinfo_no_icon').on('click', () => {
+                    $('#remarkinfo_modal').hide();
+                })
+                //
                 $(window).scroll(function() {
                     if ($(this).scrollTop() > 200) {
                        $('#scrollToTopButton').fadeIn();
@@ -205,6 +214,9 @@
                         <p class="text-xl font-semibold">{{__('alerts.terminate_alert')}}</p>
                         <p class="mt-2">{{__('alerts.assistance')}}</p>
                     </div>
+                @endif
+                @if (auth()->user()->profile->admin_remark)
+                    @include('user.admin_remarkshow')
                 @endif
                 <button id="scrollToTopButton" aria-label="{{__('buttons.top')}}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" class="bi bi-arrow-up-short" viewBox="0 0 16 16">

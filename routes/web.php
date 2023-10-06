@@ -172,6 +172,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
         //investorprofile
     Route::get('/investorprofile',[InvestorprofileController::class, 'index'])->name('investorprofile');
     Route::get('/investorprofile-paginate',[InvestorprofileController::class, 'paginate'])->name('investorprofile.paginate');
+    Route::post('/invstorprofile-remark/{profile}', [InvestorprofileController::class, 'remove_remark'])->name('investorprofile_remark');
 
     Route::get('/admininvestor-paginate',[InvestorprofileController::class, 'investorpaginate']);
     Route::get('/admininvestor_search',[InvestorprofileController::class, 'investor_search']);
