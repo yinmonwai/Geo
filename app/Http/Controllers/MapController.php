@@ -42,7 +42,7 @@ class MapController extends Controller
         ->when($request->sector, fn($query, $value) => $query->whereIn('sector_id', $value))
         ->when($request->district, fn ($query, $value) => $query->whereIn('district_id', $value))
         ->when($request->township, fn ($query, $value) => $query->whereIn('township_id', $value))
-        ->when($request->businesszone, fn($query, $value) => $query->whereIn('businesszone_id', $value))->with('permit_type', 'form_of_invest', 'country','region', 'districts', 'townships', 'businesszone', 'landtype', 'sector', 'capitals')
+        ->when($request->businesszone, fn($query, $value) => $query->whereIn('businesszone_id', $value))->with('sector', 'townships', 'districts', 'country', 'region', 'landtype', 'businesszone', 'commercial_country', 'currency', 'permit_type', 'form_of_invest', 'capitals')
         ->whereNotNull('geolocation')
         ->get();
     }
