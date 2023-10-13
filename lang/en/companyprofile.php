@@ -73,5 +73,6 @@
         'share_ratio' => 'Share Ratio',
         'p_local' => 'Proposal Employee (Local)',
         'p_foreign' => 'Proposal Employee (Foreign)',
+        'username' => 'Username',
     ]
 ?>
