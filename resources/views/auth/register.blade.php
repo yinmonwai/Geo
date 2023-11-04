@@ -56,7 +56,15 @@
                         </div>
                     </div>
                     <div class="mb-4 sm:flex">
-                        <div class="w-full">
+                        <div class="mr-1 w-full sm:w-1/2">
+                            <x-input-label for="contact_person_phone" :value="__('companyprofile.contact_person_phone')" />
+                            <div class="relative">
+                                <x-text-input class="validated_input" id="contact_person_phone" type="text" name="contact_person_phone" :value="old('contact_person_phone')" required
+                                    autofocus autocomplete="contact_person_phone" />
+                                <x-input-error :messages="$errors->get('contact_person_phone')" class="mt-1" />
+                            </div>
+                        </div>
+                        <div class="mt-4 sm:mt-0 sm:ml-2 w-full sm:w-1/2">
                             <x-input-label for="permit_type_id" :value="__('companyprofile.p_type')" />
                             <select id="permit_type_id" name="permit_type_id"
                                 class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm"

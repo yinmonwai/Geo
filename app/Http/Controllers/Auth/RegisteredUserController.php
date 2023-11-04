@@ -40,6 +40,7 @@ class RegisteredUserController extends Controller
             'permit_no' => ['required', 'unique:profiles,permit_no'],
             'permit_date' => ['required'],
             'permit_type_id' => ['required'],
+            'contact_person_phone' => ['required'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'captcha' => ['required', 'captcha'],
         ], [
@@ -56,7 +57,8 @@ class RegisteredUserController extends Controller
             'company_reg_no' => $request->company_reg_no,
             'permit_no' => $request->permit_no,
             'permit_date' => $request->permit_date,
-            'permit_type_id' => $request->permit_type_id
+            'permit_type_id' => $request->permit_type_id,
+            'contact_person_phone' => $request->contact_person_phone,
         ]);
         event(new Registered($user));
 
