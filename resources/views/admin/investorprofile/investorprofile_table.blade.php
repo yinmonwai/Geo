@@ -16,8 +16,18 @@
             </thead>
             <tbody>
                 @foreach ($users as $user)
-                    <tr
-                        class="border-b h-12 border-gray-200 text-gray-700 {{$user->profile->admin_remark ? 'bg-yellow-200 hover:bg-yellow-300' :  'bg-white hover:bg-gray-100'}}">
+                    @php
+                        if (($user->profile->admin_remark && $user->profile->remark_status == 0) || $user->profile->admin_remark) {
+                            $bgColorClass = 'bg-yellow-200 hover:bg-yellow-300';
+                        }
+                        elseif ($user->profile->admin_remark && $user->profile->remark_status == 1) {
+                            $bgColorClass = 'bg-green-200 hover:bg-green-300';
+                        }
+                        elseif ($user->profile->admin_remark == null) {
+                            $bgColorClass = 'bg-white hover:bg-gray-100';
+                        }
+                    @endphp
+                    <tr class="border-b h-12 border-gray-200 text-gray-700 {{ $bgColorClass }}">
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $user->profile->company_name }}</td>
                         <td>{{ $user->profile->company_reg_no }}</td>

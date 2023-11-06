@@ -15,6 +15,7 @@ use App\Http\Controllers\GeolocationController;
 use App\Http\Controllers\InvestorprofileController;
 use App\Http\Controllers\LocalizationController;
 use App\Http\Controllers\MapController;
+use App\Http\Controllers\RemarkStatusController;
 use App\Http\Controllers\SectorController;
 use Illuminate\Support\Facades\Route;
 use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
@@ -35,9 +36,13 @@ Route::get('/', function () {
 });
 Route::post('/localization', [LocalizationController::class, 'locale'])->name('localization');
 Route::middleware(['auth', 'user'])->group(function () {
+    //Remark Status
+    Route::post('/remarkStatus',[RemarkStatusController::class,'index'])->name('remarkStatus');
+
     //Company Profile
     Route::get('/dashboard',[DashboardController::class,'index'])->middleware(['auth', 'verified'])->name('dashboard');
     Route::patch('/dashboard',[DashboardController::class, 'update'])->name('dashboard.update');
+
         //investorname
     Route::get('/investorname-paginate',[DashboardController::class, 'investorname_paginate'])->name('investornames.paginate');
     Route::post('/investorname-create',[DashboardController::class, 'investorname_create']);
@@ -167,6 +172,7 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'admin'])->group(function () {
     // Admin
+
         //admindashboard
     Route::get('/admindashboard',[AdminDashboardController::class, 'index'])->name('admindashboard');
         //investorprofile

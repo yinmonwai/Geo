@@ -152,8 +152,50 @@
 
                 $('#remarkinfo_no_btn, #remarkinfo_no_icon').on('click', () => {
                     $('#remarkinfo_modal').hide();
-                })
-                //
+                });
+
+                $('#remarkinfo_submit_btn').on('click', () => {
+                    var select = $('#remark_status').val();
+                    $.ajax({
+                        method : 'POST',
+                        url : '/remarkStatus',
+                        data : {'select': select},
+                        success : function(res){
+                            $('#remark_message').html(`
+                            <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                                <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                                <span class="sr-only">Info</span>
+                                <div class="ml-3 text-sm font-arial">
+                                    ${res.message}
+                                </div>
+                            </div>
+                            `);
+                            $('#remark_error').html('');
+                            $('.remark_div')[0].reset();
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            if (jqXHR.status == 422) {
+                                var errorResponse = JSON.parse(jqXHR.responseText);
+                                console.log(errorResponse.message);
+                                $('#remark_message').html('');
+                                $('#remark_error').html(`
+                                    <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                                        <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                                        <span class="sr-only">Info</span>
+                                        <div class="ml-3 text-sm font-arial">
+                                            ${errorResponse.message}
+                                        </div>
+                                    </div>
+                                `);
+                            }
+                            else {
+                                console.log('Error occurred:', textStatus, errorThrown);
+                            }
+                        }
+                    });
+                });
+
+                //scroll button
                 $(window).scroll(function() {
                     if ($(this).scrollTop() > 200) {
                        $('#scrollToTopButton').fadeIn();

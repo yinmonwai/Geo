@@ -20,5 +20,7 @@
         'total' => 'Total',
         'terminate' => 'Terminate',
         'remark' => 'Remark',
+        'submit' => 'Submit',
+        'status' => 'Status',
         ]
 ?>
