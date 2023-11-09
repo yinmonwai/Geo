@@ -152,6 +152,11 @@
         <script src="{{asset('/data/factory.js')}}"></script>
         <script>
             $(document).ready(function() {
+                $.ajaxSetup({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    }
+                });
                 $(window).scroll(function() {
                     if ($(this).scrollTop() > 200) {
                        $('#scrollToTopButton').fadeIn();
@@ -163,7 +168,41 @@
                 $('#scrollToTopButton').click(function() {
                    $('html, body').animate({ scrollTop: 0 }, 'slow');
                 });
+                //user_remark_show
+                $('#alert_btn').on('click', function(){
+                    $('#user_remarkinfo_modal').show();
+                    $('#user_remark_search_input').val('');
+                });
 
+                $('#user_remarkinfo_no_icon, #user_remarkinfo_no_btn').on('click', function(){
+                    $('#user_remarkinfo_modal').hide();
+                });
+
+                $(document).on('click', '.submitted_remarks_pagination a', function (e) {
+                    e.preventDefault();
+                    let paginationPageNumber = $(this).attr('href').split('page=')[1];
+
+                    $.ajax({
+                        type: "GET",
+                        url: "/user_remark_show/pagination?page=" + paginationPageNumber,
+                        success: function (response) {
+                            $(".user_remarkinfo_table_data").html(response);
+                        }
+                    });
+                });
+
+                $(document).on('click', '#user_remark_search', function (e){
+                    e.preventDefault();
+                    let searchItem = $('#user_remark_search_input').val();
+                    $.ajax({
+                        method: 'GET',
+                        url: "/user_remark/search",
+                        data: {item: searchItem},
+                        success: function (response) {
+                            $(".user_remarkinfo_table_data").html(response);
+                        }
+                    });
+                })
                 // var inputElements = document.getElementsByClassName('validated_input');
                 // Array.from(inputElements).forEach(function(inputElement) {
                 //     var digitsMask = IMask(inputElement, {
@@ -192,6 +231,7 @@
         {{-- <div class="main"></div> --}}
         <div class="admin-container">
             @include('layouts.adnavigation')
+            @include('admin.user_remark_show')
 
             <!-- Page Heading -->
             @if (isset($header))

@@ -17,6 +17,7 @@ use App\Http\Controllers\LocalizationController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\RemarkStatusController;
 use App\Http\Controllers\SectorController;
+use App\Http\Controllers\UserRemarkShowController;
 use Illuminate\Support\Facades\Route;
 use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 
@@ -172,7 +173,8 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'admin'])->group(function () {
     // Admin
-
+    Route::get('/user_remark_show/pagination', [UserRemarkShowController::class, 'index']);
+    Route::get('/user_remark/search', [UserRemarkShowController::class, 'search']);
         //admindashboard
     Route::get('/admindashboard',[AdminDashboardController::class, 'index'])->name('admindashboard');
         //investorprofile

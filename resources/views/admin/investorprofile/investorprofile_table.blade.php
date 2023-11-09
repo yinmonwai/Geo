@@ -17,7 +17,7 @@
             <tbody>
                 @foreach ($users as $user)
                     @php
-                        if (($user->profile->admin_remark && $user->profile->remark_status == 0) || $user->profile->admin_remark) {
+                        if (($user->profile->admin_remark && $user->profile->remark_status == 0) && $user->profile->admin_remark) {
                             $bgColorClass = 'bg-yellow-200 hover:bg-yellow-300';
                         }
                         elseif ($user->profile->admin_remark && $user->profile->remark_status == 1) {
