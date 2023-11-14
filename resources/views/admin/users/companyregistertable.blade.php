@@ -9,6 +9,7 @@
                     <td>{{__('companyprofile.c_reg_no')}}</td>
                     <td>{{__('companyprofile.p_no')}}</td>
                     <td>{{__('companyprofile.p_date')}}</td>
+                    <td>{{__('companyprofile.contact_person_name')}}</td>
                     <td>{{__('companyprofile.contact_person_phone')}}</td>
                     <td>{{__('buttons.action')}}</td>
                 </tr>
@@ -22,6 +23,7 @@
                         <td>{{ $user->profile->company_reg_no }}</td>
                         <td>{{ $user->profile->permit_no }}</td>
                         <td>{{ $user->profile->permit_date }}</td>
+                        <td>{{ $user->profile->contact_person_name}}</td>
                         <td>{{ $user->profile->contact_person_phone }}</td>
                         <td>
                             <div class="inline-flex gap-2">
