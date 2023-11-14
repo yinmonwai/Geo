@@ -111,4 +111,33 @@ $(document).ready(function(){
             }
         });
     });
+
+    // history Search
+     $(document).on('click', '#history_search', function (e) {
+        e.preventDefault();
+        let searchInput = $("#history_search_input").val();
+
+        $.ajax({
+            type: "GET",
+            url: "/history/search",
+            data: {item: searchInput},
+            success: function (response) {
+                $(".history-table-data").html(response);
+            }
+        });
+    });
+
+    // history pagination
+    $(document).on('click', '.history_paginate a', function (e) {
+        e.preventDefault();
+        let paginationPageNumber = $(this).attr('href').split('page=')[1];
+
+        $.ajax({
+            type: "GET",
+            url: "/history/pagination?page=" + paginationPageNumber,
+            success: function (response) {
+                $(".history-table-data").html(response);
+            }
+        });
+    });
 })

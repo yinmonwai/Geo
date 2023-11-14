@@ -18,14 +18,16 @@ class UserController extends Controller
     {
         $users = User::where('is_admin', false)->where('active', false)->with('profile')->paginate(5);
         $terminateList = TerminateList::orderBy('terminate_meeting_date', 'asc')->paginate(5);
-        return view('admin.users.users', compact('users', 'terminateList'));
+        $companies = ApproveRejectHistory::paginate(5);
+        return view('admin.users.users', compact('users', 'terminateList', 'companies'));
     }
+
     public function update(Request $request, User $user)
     {
         $user->update([
             'active' => true,
         ]);
-        
+
         Profile::where('user_id', $user->id)->update([
             'admin_remark' => $request->admin_remark,
         ]);
@@ -41,6 +43,11 @@ class UserController extends Controller
         ApproveRejectHistory::create([
             'name' => $user->name,
             'email' => $user->email,
+            'company_name' => $user->profile->company_name,
+            'company_reg_no' => $user->profile->company_reg_no,
+            'permit_no' => $user->profile->permit_no,
+            'permit_date' => $user->profile->permit_date,
+            'user_id' => $user->id,
             'email_verified_at' => $user->email_verified_at,
             'password' => $user->password,
             'active' => $user->active,
@@ -62,6 +69,11 @@ class UserController extends Controller
         ApproveRejectHistory::create([
             'name' => $user->name,
             'email' => $user->email,
+            'company_name' => $user->profile->company_name,
+            'company_reg_no' => $user->profile->company_reg_no,
+            'permit_no' => $user->profile->permit_no,
+            'permit_date' => $user->profile->permit_date,
+            'user_id' => $user->id,
             'email_verified_at' => $user->email_verified_at,
             'password' => $user->password,
             'active' => $user->active,
@@ -121,5 +133,28 @@ class UserController extends Controller
     public function terminateCompanyPagination() {
         $terminateList = TerminateList::orderBy('terminate_meeting_date', 'asc')->paginate(5);
         return view('admin.users.terminatelisttable', compact('terminateList'))->render();
+    }
+
+    // history search
+    public function historySearch(Request $request) {
+        $searchItems = $request->item;
+        $companies = ApproveRejectHistory::with('user')
+        ->where(function ($query) use ($searchItems) {
+            $query->Where('name', 'LIKE', '%' . $searchItems . '%')
+                ->orWhere('email', 'LIKE', '%' . $searchItems . '%')
+                ->orWhere('company_name', 'LIKE', '%' . $searchItems . '%')
+                ->orWhere('company_reg_no', 'LIKE', '%' . $searchItems . '%')
+                ->orWhere('permit_no', 'LIKE', '%' . $searchItems . '%')
+                ->orWhere('permit_date', 'LIKE', '%' . $searchItems . '%');
+        })
+        ->paginate(5);
+
+        return view('admin.users.history_table', compact('companies'))->render();
+    }
+
+    // history pagination
+    public function historyPagination() {
+        $companies = ApproveRejectHistory::paginate(5);
+        return view('admin.users.history_table', compact('companies'))->render();
     }
 }

@@ -227,9 +227,14 @@ Route::middleware(['auth', 'admin'])->group(function () {
     // terminate list
     Route::post('/terminate/{profile}', [InvestorprofileController::class, 'terminate'])->name('terminate');
     Route::get('/terminateCompany/render/{terminateList}', [InvestorprofileController::class, 'terminateList']);
-    // terminate company search
+
+    // terminate
     Route::get('/terminateCompany/search', [UserController::class, 'terminateCompanySearch']);
     Route::get('/terminateCompany/pagination', [UserController::class, 'terminateCompanyPagination']);
+
+    // history
+    Route::get('/history/search', [UserController::class, 'historySearch']);
+    Route::get('/history/pagination', [UserController::class, 'historyPagination']);
 
     // admin shareholder modal
     Route::get('/admin/shareholder/modal/{shareholder_id}', [InvestorprofileController::class, 'shareholderModal']);
