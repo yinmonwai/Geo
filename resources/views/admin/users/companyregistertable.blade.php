@@ -19,8 +19,8 @@
                     <tr
                         class="border-b h-12 bg-white border-gray-200 hover:bg-gray-100 text-gray-700">
                         <td>{{ $loop->iteration }}</td>
-                        <td>{{ $user->profile->company_name }}</td>
-                        <td>{{ $user->profile->company_reg_no }}</td>
+                        <td>{{ $user->profile->company_name ?? '-' }}</td>
+                        <td>{{ $user->profile->company_reg_no ?? '-' }}</td>
                         <td>{{ $user->profile->permit_no }}</td>
                         <td>{{ $user->profile->permit_date }}</td>
                         <td>{{ $user->profile->contact_person_name}}</td>
