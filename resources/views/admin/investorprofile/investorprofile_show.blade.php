@@ -168,11 +168,27 @@
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="local_invest" :value="__('companyprofile.l_invest')" />
-                                    <x-text-input class="w-full" type="text" readonly :value="old('local_invest', $profile?->local_invest)" />
+                                    {{-- <x-text-input class="w-full" type="text" readonly :value="old('local_invest', $profile?->local_invest)" /> --}}
+                                    <div class="flex mt-1">
+                                        <span class="inline-flex items-center px-3 text-sm bg-gray-900  border border-gray-300 rounded-l-lg focus:border-greenprimary focus:ring-lime-600 shadow-sm">
+                                            <p class="text-white font-bold">
+                                                %
+                                            </p>
+                                            </span>
+                                            <input type="number" class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-r-md" value={{old('local_invest', $profile?->local_invest)}}>
+                                    </div>
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="foreign_invest" :value="__('companyprofile.f_invest')" />
-                                    <x-text-input class="w-full" type="text" readonly :value="old('foreign_invest', $profile?->foreign_invest)" />
+                                    {{-- <x-text-input class="w-full" type="text" readonly :value="old('foreign_invest', $profile?->foreign_invest)" /> --}}
+                                    <div class="flex mt-1">
+                                        <span class="inline-flex items-center px-3 text-sm bg-gray-900  border border-gray-300 rounded-l-lg focus:border-greenprimary focus:ring-lime-600 shadow-sm">
+                                            <p class="text-white font-bold">
+                                                %
+                                            </p>
+                                            </span>
+                                            <input type="number" class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-r-md" value={{old('foreign_invest', $profile?->foreign_invest)}}>
+                                    </div>
                                 </div>
 
                                 <div class="w-full md:w-1/2 px-2 mt-2 " id="contact_person_name_div">

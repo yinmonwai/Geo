@@ -212,7 +212,7 @@
                     $('html, body').animate({ scrollTop: 0 }, 'slow');
                 });
 
-                const placeholder = 'ဥပမာ - ရန်ကုန်တိုင်း (ရကတ - ၀၀၀၁/၂၀၁၇)';
+                const placeholder = 'ဥပမာ - ရကတ - ၀၀၀၁/၂၀၁၇';
                 const inputElement = $("#permit_no");
                 const marqueePlaceholder = $(".marquee-placeholder");
                 marqueePlaceholder.attr("data-placeholder", placeholder);

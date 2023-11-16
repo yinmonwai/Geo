@@ -11,6 +11,7 @@
                     <td>{{__('companyprofile.c_reg_no')}}</td>
                     <td>{{__('companyprofile.p_no')}}</td>
                     <td>{{__('companyprofile.p_date')}}</td>
+                    <td>{{__('companyprofile.action')}}</td>
                 </tr>
             </thead>
             <tbody>
@@ -24,6 +25,9 @@
                         <td>{{ $company->company_reg_no ?? '-' }}</td>
                         <td>{{ $company->permit_no ?? '-' }}</td>
                         <td>{{ $company->permit_date ?? '-' }}</td>
+                        <td>
+                            {!! $company->active == 1 ? '<span class="bg-green-500 text-white text-xs font-medium me-2 px-2.5 py-1 rounded-full">Approve</span>' : '<span class="bg-red-500 text-white text-xs font-medium me-2 px-2.5 py-1 rounded-full">Reject</span>' !!}
+                        </td>
                     </tr>
                 @endforeach
             </tbody>

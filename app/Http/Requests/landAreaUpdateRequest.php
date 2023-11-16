@@ -35,6 +35,15 @@ class landAreaUpdateRequest extends FormRequest
             'area'=>'required',
             'meeting_number'=>'required',
             'meeting_date'=>'required',
+            'area_square'=>'required',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'area.required' => 'Land Area Acre field is required',
+            'area_square.required' => 'Land Area Square Meter field is required',
         ];
     }
 

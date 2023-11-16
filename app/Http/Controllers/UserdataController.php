@@ -144,8 +144,8 @@ class UserdataController extends Controller
             ->when($request->township, fn ($query, $value) => $query->where('township_id', $value))
             ->when($request->village, fn($query, $value) => $query->where('village', 'LIKE' , '%' . $value . '%'))
             ->when($request->industrialZone, fn($query, $value) => $query->where('businesszone_id', $value))
-            ->when($request->proposal_local, fn($query, $value) => $query->where('proposal_local', 'LIKE', '%' . $value . '%'))
-            ->when($request->proposal_foreign, fn($query, $value) => $query->where('proposal_foreign', 'LIKE', '%' . $value . '%'))
+            // ->when($request->proposal_local, fn($query, $value) => $query->where('proposal_local', 'LIKE', '%' . $value . '%'))
+            // ->when($request->proposal_foreign, fn($query, $value) => $query->where('proposal_foreign', 'LIKE', '%' . $value . '%'))
             ->when(is_numeric($request->terminate), function($query) use($request){
                 $query->where('terminate', 'LIKE', '%' . $request->terminate . '%');
             })
@@ -171,8 +171,8 @@ class UserdataController extends Controller
             ->when($request->township, fn ($query, $value) => $query->where('township_id', $value))
             ->when($request->village, fn($query, $value) => $query->where('village', 'LIKE' , '%' . $value . '%'))
             ->when($request->industrialZone, fn($query, $value) => $query->where('businesszone_id', $value))
-            ->when($request->proposal_local, fn($query, $value) => $query->where('proposal_local', 'LIKE', '%' . $value . '%'))
-            ->when($request->proposal_foreign, fn($query, $value) => $query->where('proposal_foreign', 'LIKE', '%' . $value . '%'))
+            // ->when($request->proposal_local, fn($query, $value) => $query->where('proposal_local', 'LIKE', '%' . $value . '%'))
+            // ->when($request->proposal_foreign, fn($query, $value) => $query->where('proposal_foreign', 'LIKE', '%' . $value . '%'))
             ->when(is_numeric($request->terminate), function($query) use($request){
                 $query->where('terminate', 'LIKE', '%' . $request->terminate . '%');
             })

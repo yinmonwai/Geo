@@ -104,14 +104,30 @@
                                     </select>
                                     <x-input-error class="mt-2" :messages="$errors->get('form_of_invest_id')" />
                                 </div>
-                                <div id="local_invest_div" class="w-full md:w-1/2 px-2 mt-2 hidden">
+                                <div id="local_invest_div" class="w-full md:w-1/2 px-2 mt-2 hidden relative">
                                     <x-input-label for="local_invest" :value="__('companyprofile.l_invest')" />
-                                    <x-text-input id="local_invest" name="local_invest" type="number" min='0' max='100' class="w-full validated_input" :value="old('local_invest', $profile?->local_invest)" required autofocus autocomplete="local_invest" />
+                                    <div class="flex mt-1">
+                                        <span class="inline-flex items-center px-3 text-sm bg-gray-900  border border-gray-300 rounded-l-lg focus:border-greenprimary focus:ring-lime-600 shadow-sm">
+                                            <p class="text-white font-bold">
+                                                %
+                                            </p>
+                                          </span>
+                                        {{-- <x-text-input id="local_invest" name="local_invest" type="number" min='0' max='100' class="w-full validated_input" :value="old('local_invest', $profile?->local_invest)" required autofocus autocomplete="local_invest" /> --}}
+                                            <input type="number" class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-r-md">
+                                    </div>
                                     <x-input-error class="mt-2" :messages="$errors->get('local_invest')" />
                                 </div>
                                 <div id="foreign_invest_div" class="w-full md:w-1/2 px-2 mt-2 hidden">
                                     <x-input-label for="foreign_invest" :value="__('companyprofile.f_invest')" />
-                                    <x-text-input id="foreign_invest" name="foreign_invest" type="number" min='0' max='100' class="w-full validated_input" :value="old('foreign_invest', $profile?->foreign_invest)" required autofocus autocomplete="foreign_invest" />
+                                    <div class="flex mt-1">
+                                        <span class="inline-flex items-center px-3 text-sm bg-gray-900  border border-gray-300 rounded-l-lg focus:border-greenprimary focus:ring-lime-600 shadow-sm">
+                                            <p class="text-white font-bold">
+                                                %
+                                            </p>
+                                          </span>
+                                          {{-- <x-text-input id="foreign_invest" name="foreign_invest" type="number" min='0' max='100' class="w-full validated_input" :value="old('foreign_invest', $profile?->foreign_invest)" required autofocus autocomplete="foreign_invest" /> --}}
+                                            <input type="number" class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-r-md">
+                                    </div>
                                     <x-input-error class="mt-2" :messages="$errors->get('foreign_invest')" />
                                 </div>
                                 <div id="contact_person_name_div" class="w-full md:w-1/2 px-2 mt-2 ">

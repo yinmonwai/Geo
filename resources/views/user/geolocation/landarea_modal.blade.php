@@ -36,9 +36,14 @@
                         <x-input-error class="mt-2" :messages="$errors->get('status_id')" />
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
-                        <x-input-label for="area" :value="__('investorlocation.l_area')" />
+                        <x-input-label for="area" :value="__('investorlocation.l_a_area')" />
                         <x-text-input name="area" type="text" id="landArea_area" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('area')" />
+                    </div>
+                    <div class="w-full md:w-1/2 px-2 mt-2">
+                        <x-input-label for="area_square" :value="__('investorlocation.l_s_area')" />
+                        <x-text-input name="area_square" type="text" id="landArea_area_square" class="w-full validated_input" required autofocus />
+                        <x-input-error class="mt-2" :messages="$errors->get('area_square')" />
                     </div>
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="meeting_no" :value="__('investorlocation.meeting_no')" />

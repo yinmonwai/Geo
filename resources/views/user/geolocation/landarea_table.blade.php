@@ -6,7 +6,8 @@
                 <tr>
                     <td class="py-3 w-16">{{__('companyprofile.no')}}</td>
                     <td>{{__('investorlocation.status')}}</td>
-                    <td>{{__('investorlocation.l_area')}}</td>
+                    <td>{{__('investorlocation.l_a_area')}}</td>
+                    <td>{{__('investorlocation.l_s_area')}}</td>
                     <td>{{__('investorlocation.condition')}}</td>
                     <td>{{__('investorlocation.meeting_no')}}</td>
                     <td>{{__('investorlocation.meeting_date')}}</td>
@@ -27,6 +28,7 @@
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $landArea->status->name }}</td>
                         <td>{{ $landArea->area }}</td>
+                        <td>{{ $landArea->area_square }}</td>
                         @if ($landArea->condition==null)
                             <td> - </td>
                         @else

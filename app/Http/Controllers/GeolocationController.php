@@ -171,7 +171,8 @@ class GeolocationController extends Controller
                         $query->where('area', 'LIKE', '%' . $searchItem . '%')
                             ->orwhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
                             ->orwhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
-                            ->orWhere('condition', 'LIKE', '%' . $conditionSearch . '%');
+                            ->orWhere('condition', 'LIKE', '%' . $conditionSearch . '%')
+                            ->orwhere('area_square', 'LIKE', '%' . $searchItem . '%');
                     })
                     ->orWhereHas('status', function ($query) use ($searchItem, $id) {
                         $query->where('name', 'LIKE', '%' . $searchItem . '%')

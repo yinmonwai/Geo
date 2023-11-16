@@ -205,6 +205,7 @@ $(document).ready(function () {
                 $('#landArea_condition').val(res.condition);
                 $('#landArea_meeting_no').val(res.meeting_number);
                 $('#landArea_meeting_date').val(res.meeting_date);
+                $('landArea_area_square').val(res.area_square);
                 $('#landArea_update').val(res.id);
                 $('#landArea-modal').show();
             }

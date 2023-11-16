@@ -337,24 +337,28 @@ $(document).ready(function(){
         let labourtype = $(this).val();
         if (labourtype == 1) {
             $('.foreigntech_only').show();
+            $('.foreigntech_director').show();
             $('.director_only').hide();
             $('.dependent_only').hide();
             $('#extract_form, #appointedlabour_meeting_number, #appointedlabour_meeting_date, #appointedlabour_relation').val('');
         } else if (labourtype == 2) {
             $('.foreigntech_only').hide();
+            $('.foreigntech_director').show();
             $('.director_only').show();
             $('.dependent_only').hide();
             $('#labour_card, #mic_approve_letter, #appointedlabour_relation').val('');
         } else if (labourtype == 3) {
             $('.foreigntech_only').hide();
             $('.director_only').hide();
+            $('.foreigntech_director').hide();
             $('.dependent_only').show();
-            $('#extract_form, #appointedlabour_meeting_number, #appointedlabour_meeting_date, #labour_card, #mic_approve_letter').val('');
+            $('#extract_form, #appointedlabour_meeting_number, #appointedlabour_meeting_date, #labour_card, #mic_approve_letter, .foreigntech_director').val('');
         } else {
             $('.foreigntech_only').hide();
             $('.director_only').hide();
             $('.dependent_only').hide();
-            $('#extract_form, #appointedlabour_meeting_number, #appointedlabour_meeting_date, #labour_card, #mic_approve_letter, #appointedlabour_relation').val('');
+            $('.foreigntech_director').hide();
+            $('#extract_form, #appointedlabour_meeting_number, #appointedlabour_meeting_date, #labour_card, #mic_approve_letter, #appointedlabour_relation, .foreigntech_director').val('');
         }
     }).trigger('change');
 

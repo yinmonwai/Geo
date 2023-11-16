@@ -8,6 +8,8 @@
         'country' => 'Country',
         'i_type' => 'Investment Type',
         'l_area' => 'Land Area',
+        'l_a_area' => 'Land Area (Acre)',
+        'l_s_area' => 'Land Area (Square Meter)',
         'geo_latlng' => 'Geolocation (Longitude, Latitude)',
         'l_plotno' => 'Plot No.',
         'l_plotmno' => 'Myay Taing Block No. / Kwin No.',
