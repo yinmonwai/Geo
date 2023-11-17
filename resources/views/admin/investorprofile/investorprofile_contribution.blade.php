@@ -143,19 +143,24 @@
                                 <td class="min-w-[5rem] border text-right">
                                     @foreach ($total as $usdTotal)
                                         @if ($usdTotal->type == 'capital')
-                                            <div class="py-2 pe-2 {{ !$loop->first ? 'border-t' : 'border-none' }}">{{ $usdTotal->usd_total }}</div>
+                                            <div class="py-2 pe-2 {{ !$loop->first ? 'border-t' : 'border-none'}}">
+                                                {{ $usdTotal->proposal_1_amount - $usdTotal->proposal_0_amount }}
+                                            </div>
                                         @endif
                                     @endforeach
                                 </td>
                                 <td class="min-w-[5rem] border text-right">
                                     @foreach ($total as $mmkTotal)
                                         @if ($mmkTotal->type == 'capital')
-                                            <div class="py-2 pe-2 {{ !$loop->first ? 'border-t' : 'border-none'}}">{{ $mmkTotal->mmk_total }}</div>
+                                            <div class="py-2 pe-2 {{ !$loop->first ? 'border-t' : 'border-none'}}">
+                                                {{ $mmkTotal->proposal_1_amount_mmk - $mmkTotal->proposal_0_amount_mmk }}
+                                            </div>
                                         @endif
                                     @endforeach
                                 </td>
                             @endif
                         </tr>
+
                         <tr>
                             <td class="min-w-[5rem] border p-2 font-arial text-center">2</td>
                             <td class="-md left-[-0.5px] z-10 min-w-[5rem] border bg-white p-2 font-arial text-center font-bold">NonCapital</td>
@@ -249,14 +254,18 @@
                                 <td class="min-w-[5rem] border text-right">
                                     @foreach ($total as $usdTotal)
                                         @if ($usdTotal->type == 'noncapital')
-                                            <div class="py-2 pe-2 {{ !$loop->last ? 'border-b' : 'border-none'}}">{{ $usdTotal->usd_total }}</div>
+                                            <div class="py-2 pe-2 {{ !$loop->first ? 'border-t' : 'border-none'}}">
+                                                {{  $usdTotal->proposal_1_amount - $usdTotal->proposal_0_amount }}
+                                            </div>
                                         @endif
                                     @endforeach
                                 </td>
                                 <td class="min-w-[5rem] border text-right">
                                     @foreach ($total as $mmkTotal)
                                         @if ($mmkTotal->type == 'noncapital')
-                                            <div class="py-2 pe-2 {{ !$loop->last ? 'border-b' : 'border-none'}}">{{ $mmkTotal->mmk_total }}</div>
+                                            <div class="py-2 pe-2 {{ !$loop->first ? 'border-t' : 'border-none'}}">
+                                                {{ $mmkTotal->proposal_1_amount_mmk - $mmkTotal->proposal_0_amount_mmk }}
+                                            </div>
                                         @endif
                                     @endforeach
                                 </td>

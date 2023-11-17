@@ -124,10 +124,8 @@ class InvestorprofileController extends Controller
                         ->orderBy('id', 'desc')
                         ->paginate(5);
         $terminateList = TerminateList::where('profile_id', $profile->id)->first();
-        // dd($terminateList->toArray());
 
         $budgetPeriods = BudgetPeriod::where('budget_periods.profile_id', $profile->id)->get();
-        // dd($budgetPeriods->toArray());
         $capitals = Capital::select('*')
                     ->leftJoin('capital_types', 'capitals.capital_type_id', 'capital_types.id')
                     ->where('capital_types.type', 'capital')
@@ -147,7 +145,6 @@ class InvestorprofileController extends Controller
                     ->orderBy('capital_types.type', 'asc')
                     ->orderBy('capital_types.id', 'asc')
                     ->get();
-        // dd($nonCapitals->toArray());
         $capitalTypes = CapitalType::select('*')
                         ->where('profile_id', $profile->id)
                         ->orWhere('profile_id', null)
@@ -158,8 +155,6 @@ class InvestorprofileController extends Controller
         $usdProposalTotal = Capital::where('is_proposal', 1)->where('profile_id', $profile->id)->sum('amount');
         $mmkProposalTotal = Capital::where('is_proposal', 1)->where('profile_id', $profile->id)->sum('amount_mmk');
 
-        // dd($usdProposalTotal, $mmkProposalTotal);
-
         $totalByPeriod = BudgetPeriod::select('capitals.budget_period_id as budget_period_id', DB::raw('SUM(capitals.amount) as total_usd_amount_by_period'), DB::raw('SUM(capitals.amount_mmk) as total_mmk_amount_by_period'))
                     ->leftJoin('capitals', 'budget_periods.id', 'capitals.budget_period_id')
                     ->whereNotNull('capitals.budget_period_id')
@@ -167,34 +162,32 @@ class InvestorprofileController extends Controller
                     ->groupBy('capitals.budget_period_id')
                     ->orderBy('capitals.budget_period_id', 'asc')
                     ->get();
-        // dd($totalByPeriod->toArray());
 
         $total = Capital::select(
             'capitals.capital_type_id',
-            DB::raw('SUM(capitals.amount) as usd_total'),
-            DB::raw('SUM(capitals.amount_mmk) as mmk_total'),
-            'capital_types.type'
+            DB::raw('SUM(CASE WHEN capitals.is_proposal = 0 THEN capitals.amount ELSE 0 END) as proposal_0_amount'),
+            DB::raw('SUM(CASE WHEN capitals.is_proposal = 0 THEN capitals.amount_mmk ELSE 0 END) as proposal_0_amount_mmk'),
+            DB::raw('SUM(CASE WHEN capitals.is_proposal = 1 THEN capitals.amount ELSE 0 END) as proposal_1_amount'),
+            DB::raw('SUM(CASE WHEN capitals.is_proposal = 1 THEN capitals.amount_mmk ELSE 0 END) as proposal_1_amount_mmk'),
+            'capital_types.type',
         )
         ->leftJoin('capital_types', 'capitals.capital_type_id', '=', 'capital_types.id')
-        ->where('capitals.is_proposal', 0)
         ->where('capitals.profile_id', $profile->id)
+        ->whereIn('is_proposal', [0 , 1])
         ->groupBy('capitals.capital_type_id', 'capital_types.type') // Include capital_types.type in the GROUP BY clause
         ->orderBy('capital_types.type', 'asc')
         ->orderBy('capital_types.id', 'asc')
         ->get();
 
-        // dd($total->toArray());
-
         $usdFinalTotal = 0;
         $mmkFinalTotal = 0;
         foreach ($total as $item) {
-            $usdFinalTotal += $item['usd_total'];
-            $mmkFinalTotal += $item['mmk_total'];
+            $usdFinalTotal += $item['proposal_1_amount'] - $item['proposal_0_amount'];
+            $mmkFinalTotal += $item['proposal_1_amount_mmk'] - $item['proposal_0_amount_mmk'];
         }
-        // dd($usdFinalTotal, $mmkFinalTotal);
 
         return view('admin.investorprofile.investorprofile_show', compact(
-            'profile', 'shareholders', 'directors','investornames','businessdetails','companynames','hrmanagers','constructions', 'regions', 'districts', 'townships', 'sectors', 'landTypes', 'businessZones', 'countries', 'currencies', 'investmentForm', 'investmentPlace', 'generalAmend', 'landArea', 'appointedLabour',  'budgetPeriods', 'capitals','capitalTypes', 'terminateList', 'nonCapitals', 'usdProposalTotal', 'mmkProposalTotal', 'totalByPeriod', 'total', 'usdFinalTotal', 'mmkFinalTotal'
+            'profile', 'shareholders', 'directors','investornames','businessdetails','companynames','hrmanagers','constructions', 'regions', 'districts', 'townships', 'sectors', 'landTypes', 'businessZones', 'countries', 'currencies', 'investmentForm', 'investmentPlace', 'generalAmend', 'landArea', 'appointedLabour',  'budgetPeriods', 'capitals','capitalTypes', 'terminateList', 'nonCapitals', 'usdProposalTotal', 'mmkProposalTotal', 'totalByPeriod', 'total', 'usdFinalTotal', 'mmkFinalTotal',
         ));
     }
 
