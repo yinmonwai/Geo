@@ -78,7 +78,7 @@ $(document).on('click', '#allDataButton', function (e) {
         url: "/getAllData",
         success: function (response) {
             $(".report_table").html(response);
-            $("#companyName, #investmentForm, #permitNo, #permitType, #businessType, #permitDate, #permitMonth, #permitYear, #districtId, #townshipId, #village, #industrialZone, #terminate").val('');
+            $("#companyName, #investmentForm, #permitNo, #permitType, #businessType, #permitStartDate, #permitEndDate, #districtId, #townshipId, #village, #industrialZone, #terminate").val('');
         }
     });
 });

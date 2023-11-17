@@ -13,9 +13,13 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Response;
 use App\Http\Requests\DetailUpdateRequest;
 use App\Http\Requests\GeneralAmendRequest;
+use App\Http\Requests\ProductUpdateRequest;
+use App\Http\Requests\RawUpdateRequest;
 use App\Models\GeneralAmend;
 use App\Models\LabourType;
 use App\Models\Honorific;
+use App\Models\Product;
+use App\Models\Raw;
 
 class CompanydetailController extends Controller
 {
@@ -32,7 +36,9 @@ class CompanydetailController extends Controller
         ->paginate(5);
         $labourtypes = LabourType::all();
         $honorifics = Honorific::all();
-        return view('user.detail.detail', compact('profile', 'currencies', 'countries', 'status_states', 'appointedlabours', 'generalAmendData', 'labourtypes', 'honorifics'));
+        $raw_materials = Raw::where('profile_id', $profile->id)->orderBy('raw_status_id', 'asc')->paginate(5);
+        $products = Product::where('profile_id', $profile->id)->orderBy('product_status_id', 'asc')->paginate(5);
+        return view('user.detail.detail', compact('profile', 'currencies', 'countries', 'status_states', 'appointedlabours', 'generalAmendData', 'labourtypes', 'honorifics', 'raw_materials', 'products'));
     }
 
     public function update(DetailUpdateRequest $request)
@@ -356,5 +362,152 @@ class CompanydetailController extends Controller
             'generalAmendData' => $generalAmend,
             'message' => __('alerts.g_amend_delete')
         ]);
+    }
+
+    //Raw Material List
+    public function raw_fetch(){
+        $raw_materials = Raw::where('profile_id', auth()->user()->profile->id)
+        ->with('status')
+        ->orderBy('raw_status_id', 'asc')
+        ->paginate(5);
+        return view('user.detail.raw_table', compact('raw_materials'))->render();
+    }
+
+    public function raw_edit(Raw $raw){
+        return $raw;
+    }
+
+    public function raw_update(RawUpdateRequest $request, Raw $raw)
+    {
+        if ($request->file('raw_attach')) {
+            $raw_path = Storage::disk('public')->put(('raw_attach'), $request->file('raw_attach'));
+            if ($old = $raw->raw_attach) {
+                Storage::disk('public')->delete($old);
+            }
+        } else {
+            $raw_path = $raw->raw_attach;
+        }
+
+        $raw->update(array_merge($request->validated(), [
+            'raw_attach' => $raw_path,
+        ]));
+
+        return Response::json(['message'=>__('alerts.raw_update_success'), 'raw'=>$raw]);
+    }
+
+    public function raw_destroy(Raw $raw)
+    {
+        if ($raw->raw_attach) {
+            Storage::disk('public')->delete($raw->raw_attach);
+        }
+        $raw->delete();
+        return response()->json(['message' => __('alerts.raw_delete_success')]);
+    }
+
+    public function raw_paginate(Request $request){
+        $raw_materials = Raw::where('profile_id', auth()->user()->profile->id)->paginate(5);
+        return view('user.detail.raw_table', compact('raw_materials'))->render();
+    }
+
+    public function raw_create(RawUpdateRequest $request){
+        $raw_attach = null;
+        if ($request->file('raw_attach')) {
+            $raw_attach = Storage::disk('public')->put(('raw_attach'), $request->file('raw_attach'));
+        }
+        $validatedData = $request->validated();
+        $raw = Raw::firstOrCreate($validatedData,[
+            'profile_id' => $request->user()->profile->id,
+            'raw_attach' => $raw_attach,
+            ]
+        );
+        return response()->json(['message' => __('alerts.raw_create_success'), 'raw' => $raw]);
+    }
+
+    public function raw_search(Request $request){
+        $searchItem = $request->item;
+        $id = auth()->user()->profile->id;
+
+        $raw_materials = Raw::query()
+                    ->with('status')->where('profile_id', $id)
+                    ->whereHas('status', function ($query) use ($searchItem, $id) {
+                        $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                            ->where('profile_id', $id);
+                    })
+                    ->orderBy('raw_status_id', 'asc')
+                    ->paginate(5);
+        return view('user.detail.raw_table', compact('raw_materials'))->render();
+    }
+
+    //Product List
+    public function product_fetch(){
+        $products = Product::where('profile_id', auth()->user()->profile->id)
+        ->with('status')
+        ->orderBy('product_status_id', 'asc')
+        ->paginate(5);
+        return view('user.detail.product_table', compact('products'))->render();
+    }
+
+    public function product_edit(Product $product){
+        return $product;
+    }
+
+    public function product_update(ProductUpdateRequest $request, Product $product)
+    {
+        if ($request->file('product_attach')) {
+            $product_path = Storage::disk('public')->put(('product_attach'), $request->file('product_attach'));
+            if ($old = $product->product_attach) {
+                Storage::disk('public')->delete($old);
+            }
+        } else {
+            $product_path = $product->product_attach;
+        }
+        $product->update(array_merge($request->validated(), [
+            'product_attach' => $product_path,
+        ]));
+
+        return Response::json(['message'=>__('alerts.product_update_success'), 'product'=>$product]);
+    }
+
+    public function product_destroy(Product $product)
+    {
+        if ($product->product_attach) {
+            Storage::disk('public')->delete($product->product_attach);
+        }
+        $product->delete();
+        return response()->json(['message' => __('alerts.product_delete_success')]);
+    }
+
+    public function product_paginate(Request $request){
+        $products = Product::where('profile_id', auth()->user()->profile->id)->paginate(5);
+        return view('user.detail.product_table', compact('products'))->render();
+    }
+
+    public function product_create(ProductUpdateRequest $request){
+        $product_attach = null;
+        if ($request->file('product_attach')) {
+            $product_attach = Storage::disk('public')->put(('product_attach'), $request->file('product_attach'));
+        }
+        $validatedData = $request->validated();
+        $product = Product::firstOrCreate($validatedData, [
+            'profile_id' => $request->user()->profile->id,
+            'product_attach' => $product_attach,
+            ]
+        );
+        return response()->json(['message' => __('alerts.product_create_success'), 'product' => $product]);
+    }
+
+    public function product_search(Request $request){
+        $searchItem = $request->item;
+        $id = auth()->user()->profile->id;
+
+        $products = Product::query()
+                    ->with('status')->where('profile_id', $id)
+                    ->whereHas('status', function ($query) use ($searchItem, $id) {
+                        $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                            ->where('profile_id', $id);
+                    })
+                    ->orderBy('product_status_id', 'asc')
+                    ->paginate(5);
+        return view('user.detail.product_table', compact('products'))->render();
     }
 }

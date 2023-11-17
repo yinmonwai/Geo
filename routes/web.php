@@ -155,12 +155,28 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::get('/fetch-appointedlabours',[CompanydetailController::class, 'appointedlabour_fetch']);
     Route::delete('/appointedlabour-delete/{appointedlabour}',[CompanydetailController::class, 'appointedlabour_destroy'])->name('appointedlabour.destroy');
     Route::get('/appointedlabour_search',[CompanydetailController::class, 'appointedlabour_search']);
+        //Raw Material
+    Route::get('/raw-paginate',[CompanydetailController::class, 'raw_paginate'])->name('raws.paginate');
+    Route::post('/raw-create',[CompanydetailController::class, 'raw_create']);
+    Route::get('/raw/{raw}',[CompanydetailController::class, 'raw_edit']);
+    Route::post('/raw-update/{raw}', [CompanydetailController::class, 'raw_update']);
+    Route::get('/fetch-raws',[CompanydetailController::class, 'raw_fetch']);
+    Route::delete('/raw-delete/{raw}',[CompanydetailController::class, 'raw_destroy'])->name('raw.destroy');
+    Route::get('/raw_search',[CompanydetailController::class, 'raw_search']);
+        //Product List
+    Route::get('/product-paginate',[CompanydetailController::class, 'product_paginate'])->name('products.paginate');
+    Route::post('/product-create',[CompanydetailController::class, 'product_create']);
+    Route::get('/product/{product}',[CompanydetailController::class, 'product_edit']);
+    Route::post('/product-update/{product}', [CompanydetailController::class, 'product_update']);
+    Route::get('/fetch-products',[CompanydetailController::class, 'product_fetch']);
+    Route::delete('/product-delete/{product}',[CompanydetailController::class, 'product_destroy'])->name('product.destroy');
+    Route::get('/product_search',[CompanydetailController::class, 'product_search']);
+
     //Capital
     Route::get('/contribution', [ContributionController::class, 'index'])->name('contribution');
     Route::post('/contribution', [ContributionController::class, 'store'])->name('contribution.store');
     Route::resource('budget_period', BudgetPeriodController::class)->only(['store', 'destroy']);
     Route::resource('capital_type', CapitalTypeController::class)->only(['store', 'destroy']);
-
 });
 
 //Auth
@@ -223,6 +239,14 @@ Route::middleware(['auth', 'admin'])->group(function () {
     // admin general amend
     Route::get('/admin/generalAmend/search/{profile_id}', [InvestorprofileController::class, 'generalAmendSearch']);
     Route::get('/generalAmend/pagination', [InvestorprofileController::class, 'generalAmendPagination']);
+
+    //admin raw
+    Route::get('/admin_raw_paginate',[InvestorprofileController::class, 'raw_paginate']);
+    Route::get('/admin_raw_search',[InvestorprofileController::class, 'raw_search']);
+
+    //admin product
+    Route::get('/admin_product_paginate',[InvestorprofileController::class, 'product_paginate']);
+    Route::get('/admin_product_search',[InvestorprofileController::class, 'product_search']);
 
     // terminate list
     Route::post('/terminate/{profile}', [InvestorprofileController::class, 'terminate'])->name('terminate');

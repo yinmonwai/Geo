@@ -22,5 +22,6 @@
         'remark' => 'Remark',
         'submit' => 'Submit',
         'status' => 'Status',
+        'balance' => 'Balance',
         ]
 ?>

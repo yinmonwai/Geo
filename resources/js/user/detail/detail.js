@@ -611,4 +611,399 @@ $(document).ready(function(){
     $("#general_amend_alert_close").click('click', function () {
         $("#general_amend_del_msg").slideUp(400);
     });
+
+    //raw_material
+    $('#raw_alert_close').click(function () {
+        $('#raw_del_msg').slideUp(400);
+    });
+
+    //pagination
+    $(document).on('click', '.raw_pagination a', function (e) {
+        e.preventDefault();
+        let rawpage = $(this).attr('href').split('page=')[1]
+        raw_record(rawpage)
+    });
+
+    function raw_record(rawpage) {
+        $.ajax({
+            url: "/raw-paginate?page=" + rawpage,
+            success: function (res) {
+                $('.raw_table_wrapper').html(res);
+            }
+        });
+    }
+    //Search
+    $(document).on('click', '#raw_search', function (e) {
+        e.preventDefault();
+        let data = $('#raw_input').val();
+        $.ajax({
+            method: 'GET',
+            url: '/raw_search',
+            data: {'item': data},
+            success:function(res){
+                $('.raw_table_wrapper').html(res);
+            }
+        })
+    });
+    //modal close
+    $('#raw_close, #raw_close_btn').on('click', function () {
+        $('#raw_modal').hide();
+        $('.raw_form')[0].reset();
+        $('#raw_id').val('');
+        $('#raw_msg, #raw_error').html('');
+    });
+    //add
+    $(document).on('click', '#raw_add', function () {
+        $('#raw_save').removeClass('hidden');
+        $('#raw_update').addClass('hidden');
+        $('#raw_modal').show();
+    });
+    $('#raw_save').on('click', function () {
+        var form = document.getElementById('raw_form');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/raw-create',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                $('#raw_msg').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $('#raw_error').html('');
+                $('.raw_form')[0].reset();
+                rawRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#raw_msg').html('');
+                    $('#raw_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+    //edit
+    $(document).on('click', '.raw_edit', function () {
+        $('#raw_update').removeClass('hidden');
+        $('#raw_save').addClass('hidden');
+        var raw_id = $(this).val();
+        console.log(raw_id);
+        $.ajax({
+            method: 'GET',
+            url: '/raw/' + raw_id,
+            success: function (res) { //res is the return value from controller
+                console.log(res);
+                $('#raw_id').val(res.id);
+                $('#raw_status_id').val(res.raw_status_id);
+                if (res.raw_attach) {
+                    $('#raw_material_attach').prop('href', 'storage/' + res.raw_attach);
+                    $('#raw_material_attach').show();
+                } else {
+                    $('#raw_material_attach').prop('href', '');
+                    $('#raw_material_attach').hide();
+                }
+                $('#raw_update').val(res.id);
+                $('#raw_modal').show();
+            }
+        })
+    });
+    $('#raw_update').on('click', function () {
+        var raw_id = $(this).val();
+        var form = document.getElementById('raw_form');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/raw-update/' + raw_id,
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                console.log(response);
+                $('#raw_msg').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $('#raw_error').html('');
+                $('#raw_status_id').val(response.raw.raw_status_id);
+                $('#raw_material_attach').prop('href', 'storage/' + response.raw.raw_attach);
+                rawRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#raw_msg').html('');
+                    $('#raw_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+
+    function rawRender() {
+        $.ajax({
+            method: 'GET',
+            url: '/fetch-raws',
+            success: function (res) {
+                $('.raw_table_wrapper').html(res);
+            }
+        });
+    };
+
+    //delete
+    $(document).on('click', '.raw_delete', function (e) {
+        const c_id = $(this).val();
+        e.preventDefault()
+        $('#raw_reject_modal').show();
+        $('#raw_yes').val(c_id);
+    });
+
+    $('#raw_yes').click(function () {
+        const delete_id = $(this).val();
+        $.ajax({
+            method: 'DELETE',
+            url: '/raw-delete/' + delete_id,
+            success: function (res) {
+                $('#raw_del_msg').show();
+                $('.raw_del_alert').html(res.message);
+                $('#raw_reject_modal').hide();
+                rawRender();
+            }
+        });
+    });
+
+    $('#raw_no, #raw_noIcon').click(function () {
+        $('#raw_reject_modal').hide();
+    });
+
+    //product_list
+    $('#product_alert_close').click(function () {
+        $('#product_del_msg').slideUp(400);
+    });
+
+    //pagination
+    $(document).on('click', '.product_pagination a', function (e) {
+        e.preventDefault();
+        let productpage = $(this).attr('href').split('page=')[1]
+        product_record(productpage)
+    });
+
+    function product_record(productpage) {
+        $.ajax({
+            url: "/product-paginate?page=" + productpage,
+            success: function (res) {
+                $('.product_table_wrapper').html(res);
+            }
+        });
+    }
+    //Search
+    $(document).on('click', '#product_search', function (e) {
+        e.preventDefault();
+        let data = $('#product_input').val();
+        $.ajax({
+            method: 'GET',
+            url: '/product_search',
+            data: {'item': data},
+            success:function(res){
+                $('.product_table_wrapper').html(res);
+            }
+        })
+    });
+    //modal close
+    $('#product_close, #product_close_btn').on('click', function () {
+        $('#product_modal').hide();
+        $('.product_form')[0].reset();
+        $('#product_id').val('');
+        $('#product_msg, #product_error').html('');
+    });
+    //add
+    $(document).on('click', '#product_add', function () {
+        $('#product_save').removeClass('hidden');
+        $('#product_update').addClass('hidden');
+        $('#product_modal').show();
+    });
+    $('#product_save').on('click', function () {
+        var form = document.getElementById('product_form');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/product-create',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                $('#product_msg').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $('#product_error').html('');
+                $('.product_form')[0].reset();
+                productRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#product_msg').html('');
+                    $('#product_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+    //edit
+    $(document).on('click', '.product_edit', function () {
+        $('#product_update').removeClass('hidden');
+        $('#product_save').addClass('hidden');
+        var product_id = $(this).val();
+        console.log(product_id);
+        $.ajax({
+            method: 'GET',
+            url: '/product/' + product_id,
+            success: function (res) { //res is the return value from controller
+                console.log(res);
+                $('#product_id').val(res.id);
+                $('#product_status_id').val(res.product_status_id);
+                if (res.product_attach) {
+                    $('#product_list_attach').prop('href', 'storage/' + res.product_attach);
+                    $('#product_list_attach').show();
+                } else {
+                    $('#product_list_attach').prop('href', '');
+                    $('#product_list_attach').hide();
+                }
+                $('#product_update').val(res.id);
+                $('#product_modal').show();
+            }
+        })
+    });
+    $('#product_update').on('click', function () {
+        var product_id = $(this).val();
+        var form = document.getElementById('product_form');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/product-update/' + product_id,
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                console.log(response);
+                $('#product_msg').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $('#product_error').html('');
+                $('#product_status_id').val(response.product.product_status_id);
+                $('#product_list_attach').prop('href', 'storage/' + response.product.product_attach);
+                productRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#product_msg').html('');
+                    $('#product_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+
+    function productRender() {
+        $.ajax({
+            method: 'GET',
+            url: '/fetch-products',
+            success: function (res) {
+                $('.product_table_wrapper').html(res);
+            }
+        });
+    };
+
+    //delete
+    $(document).on('click', '.product_delete', function (e) {
+        const c_id = $(this).val();
+        e.preventDefault()
+        $('#product_reject_modal').show();
+        $('#product_yes').val(c_id);
+    });
+
+    $('#product_yes').click(function () {
+        const delete_id = $(this).val();
+        $.ajax({
+            method: 'DELETE',
+            url: '/product-delete/' + delete_id,
+            success: function (res) {
+                $('#product_del_msg').show();
+                $('.product_del_alert').html(res.message);
+                $('#product_reject_modal').hide();
+                productRender();
+            }
+        });
+    });
+
+    $('#product_no, #product_noIcon').click(function () {
+        $('#product_reject_modal').hide();
+    });
+
 });

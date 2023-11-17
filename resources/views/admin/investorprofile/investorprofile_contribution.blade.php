@@ -17,7 +17,7 @@
                                     <span class="flex-1 font-arial">{{__('contribution.actual')}}</span>
                                 </div>
                             </th>
-                            <th class="min-w-[8rem] border p-2" rowspan="2" colspan="2">{{__('buttons.total')}}</th>
+                            <th class="min-w-[8rem] border p-2" rowspan="2" colspan="2">{{__('buttons.balance')}}</th>
                         </tr>
                         <tr>
                             @foreach ($budgetPeriods as $budgetPeriod)

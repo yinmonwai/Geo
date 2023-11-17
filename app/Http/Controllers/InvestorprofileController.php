@@ -35,6 +35,8 @@ use Illuminate\Support\Facades\DB;
 use App\Enums\ContributionTypeEnum;
 use App\Http\Requests\TerminateCompanyRequest;
 use App\Models\InvestorInformation;
+use App\Models\Product;
+use App\Models\Raw;
 use App\Models\TerminateList;
 
 class InvestorprofileController extends Controller
@@ -186,8 +188,11 @@ class InvestorprofileController extends Controller
             $mmkFinalTotal += $item['proposal_1_amount_mmk'] - $item['proposal_0_amount_mmk'];
         }
 
+        $raw_materials = Raw::where('profile_id', $profile->id)->orderBy('raw_status_id', 'asc')->paginate(5);
+        $products = Product::where('profile_id', $profile->id)->orderBy('product_status_id', 'asc')->paginate(5);
+
         return view('admin.investorprofile.investorprofile_show', compact(
-            'profile', 'shareholders', 'directors','investornames','businessdetails','companynames','hrmanagers','constructions', 'regions', 'districts', 'townships', 'sectors', 'landTypes', 'businessZones', 'countries', 'currencies', 'investmentForm', 'investmentPlace', 'generalAmend', 'landArea', 'appointedLabour',  'budgetPeriods', 'capitals','capitalTypes', 'terminateList', 'nonCapitals', 'usdProposalTotal', 'mmkProposalTotal', 'totalByPeriod', 'total', 'usdFinalTotal', 'mmkFinalTotal',
+            'profile', 'shareholders', 'directors','investornames','businessdetails','companynames','hrmanagers','constructions', 'regions', 'districts', 'townships', 'sectors', 'landTypes', 'businessZones', 'countries', 'currencies', 'investmentForm', 'investmentPlace', 'generalAmend', 'landArea', 'appointedLabour',  'budgetPeriods', 'capitals','capitalTypes', 'terminateList', 'nonCapitals', 'usdProposalTotal', 'mmkProposalTotal', 'totalByPeriod', 'total', 'usdFinalTotal', 'mmkFinalTotal', 'raw_materials', 'products'
         ));
     }
 
@@ -243,6 +248,22 @@ class InvestorprofileController extends Controller
         $id = $request->query('id');
         $shareholders = Shareholder::with('nationality')->where('profile_id', $id)->paginate(5);
         return view('admin.investorprofile.investorprofile_shareholdertable', compact('shareholders'))->render();
+    }
+
+    public function raw_paginate(Request $request){
+        $id = $request->query('id');
+        $raw_materials = Raw::where('profile_id', $id)
+        ->orderBy('raw_status_id', 'asc')
+        ->paginate(5);
+        return view('admin.investorprofile.investorprofile_raw', compact('raw_materials'))->render();
+    }
+
+    public function product_paginate(Request $request){
+        $id = $request->query('id');
+        $products = Product::where('profile_id', $id)
+        ->orderBy('product_status_id', 'asc')
+        ->paginate(5);
+        return view('admin.investorprofile.investorprofile_product', compact('products'))->render();
     }
 
     public function search(Request $request){
@@ -584,6 +605,36 @@ class InvestorprofileController extends Controller
                         ->paginate(5);
 
         return view('admin.investorprofile.investorprofile_generalamend', compact('generalAmend'))->render();
+    }
+
+    public function raw_search(Request $request){
+        $searchItem = $request->item;
+        $id = $request->id;
+
+        $raw_materials = Raw::query()
+                        ->with('status')->where('profile_id', $id)
+                        ->WhereHas('status', function ($query) use ($searchItem, $id) {
+                            $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                                ->where('profile_id', $id);
+                        })
+                        ->orderBy('raw_status_id', 'asc')
+                        ->paginate(5);
+        return view('admin.investorprofile.investorprofile_raw', compact('raw_materials'))->render();
+    }
+
+    public function product_search(Request $request){
+        $searchItem = $request->item;
+        $id = $request->id;
+
+        $products = Product::query()
+                        ->with('status')->where('profile_id', $id)
+                        ->WhereHas('status', function ($query) use ($searchItem, $id) {
+                            $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                                ->where('profile_id', $id);
+                        })
+                        ->orderBy('product_status_id', 'asc')
+                        ->paginate(5);
+        return view('admin.investorprofile.investorprofile_product', compact('products'))->render();
     }
 
     // shareholder modal

@@ -5,12 +5,12 @@
 
 proposalSumUSD = () => _($data.proposal_capitals).sumUSD();
 proposalSumMMK = () => _($data.proposal_capitals).sumMMK();
-sumByTypeUSD = (t) => _($data.capitals[t.id]).sumUSD();
-sumByTypeMMK = (t) => _($data.capitals[t.id]).sumMMK();
+sumByTypeUSD = (t) => (_($data.proposal_capitals[t.id].amount))-(_($data.capitals[t.id]).sumUSD());
+sumByTypeMMK = (t) => (_($data.proposal_capitals[t.id].amount_mmk))-(_($data.capitals[t.id]).sumMMK());
 sumByPeriodUSD = (p) => _($data.capitals).map(p.id).sumUSD();
 sumByPeriodMMK = (p) => _($data.capitals).map(p.id).sumMMK();
-totalUSD = () => _($data.capitals).map(_.values).flatten().sumUSD();
-totalMMK = () => _($data.capitals).map(_.values).flatten().sumMMK();
+totalUSD = () => (_($data.proposal_capitals).sumUSD()) - (_($data.capitals).map(_.values).flatten().sumUSD());
+totalMMK = () => (_($data.proposal_capitals).sumMMK()) - (_($data.capitals).map(_.values).flatten().sumMMK());
 newPeriod = async () => refresh(() => axios.post(route('budget_period.store')));
 removePeriod = (period) => refresh(() => axios.delete(route('budget_period.destroy', period)));
 newType = (type) => refresh(() => axios.post(route('capital_type.store', { type })));
@@ -60,7 +60,7 @@ $focus.last()" x-data="{
                                         @click="newPeriod">{{__('buttons.add_p')}}</button>
                                 </div>
                             </th>
-                            <th class="min-w-[8rem] border p-2" rowspan="2" colspan="2">{{__('buttons.total')}}</th>
+                            <th class="min-w-[8rem] border p-2" rowspan="2" colspan="2">{{__('buttons.balance')}}</th>
                             <th class="right-[-0.5px] z-10 min-w-[6rem] border bg-white p-2 font-arial" rowspan="3">
                                 {{__('buttons.action')}}
                             </th>

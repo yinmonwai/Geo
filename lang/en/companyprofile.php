@@ -75,6 +75,6 @@
         'p_foreign' => 'Proposal Employee (Foreign)',
         'username' => 'Username',
         'statusInstruction' => 'If you have done all the instructions from the remark, please select the status.',
-        'status' => 'Status: ',
+        'status' => 'Status',
     ]
 ?>

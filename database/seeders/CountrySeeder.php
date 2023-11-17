@@ -22,5 +22,8 @@ class CountrySeeder extends Seeder
         foreach ($all as [$result]) {
             Country::firstOrCreate(['name' => $result]);
         }
+        Country::create([
+            'name' => 'Seychelles',
+        ]);
     }
 }

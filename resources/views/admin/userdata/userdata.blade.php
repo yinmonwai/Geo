@@ -116,34 +116,27 @@
                                 </div>
 
                                 <div class="flex">
-                                    <div class="w-1/4 mt-4 flex justify-center">
-                                        <input id="businessType" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
-                                               name="businessType" type="text" placeholder="Search Business Type">
+                                    <div class="w-1/2 mt-4 items-center relative flex justify-center gap-2">
+                                        <label for="permitStartDate" class="text-gray-600 text-sm font-arial font-semibold">Permit Start Date</label>
+                                        <input id="permitStartDate" class="validated_input w-9/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary" name="permitStartDate" type="date">
                                     </div>
-                                    <div class="w-1/4 mt-4 flex justify-center">
-                                        <input id="permitDate" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
-                                               name="permitDate" type="number" placeholder="Permit Day">
-                                    </div>
-                                    <div class="w-1/4 mt-4 flex justify-center">
-                                        <select id="permitMonth" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
-                                                id="permitMonth" name="permitMonth">
-                                            <option value="">Permit Month</option>
-                                        </select>
-                                    </div>
-                                    <div class="w-1/4 mt-4 flex justify-center">
-                                        <input id="permitYear" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
-                                               name="permitYear" type="number" min="0" placeholder="Permit Year">
+                                    <div class="w-1/2 mt-4 flex justify-center relative items-center gap-2">
+                                        <label for="permitEndDate" class="text-gray-600 text-sm font-arial font-semibold">Permit End Date</label>
+                                        <input id="permitEndDate" class="validated_input w-9/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary" name="permitEndDate" type="date">
                                     </div>
                                 </div>
 
                                 <div class="flex">
+                                    <div class="w-1/4 mt-4 flex justify-center">
+                                        <input id="businessType" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
+                                               name="businessType" type="text" placeholder="Search Business Type">
+                                    </div>
                                     <div class="w-1/4 mt-4 hidden">
                                         <select id="regionId" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary"
                                                 name="region">
                                             <option value="{{ $region->id }}" selected>{{ $region->name_mm }}</option>
                                         </select>
                                     </div>
-
                                     <div class="w-1/4 mt-4 flex justify-center">
                                         <select id="districtId" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary"
                                                 name="district">
@@ -153,7 +146,6 @@
                                             @endforeach
                                         </select>
                                     </div>
-
                                     <div class="w-1/4 mt-4 flex justify-center">
                                         <select id="townshipId" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary"
                                                 name="township">
@@ -168,6 +160,8 @@
                                         <input id="village" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
                                                name="village" type="text" placeholder="Search Village">
                                     </div>
+                                </div>
+                                <div class="flex">
                                     <div class="w-1/4 mt-4 flex justify-center">
                                         <select id="industrialZone" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary"
                                                 name="industrialZone">
@@ -178,8 +172,6 @@
                                             @endforeach
                                         </select>
                                     </div>
-                                </div>
-                                <div class="flex">
                                     <div class="w-1/4 mt-4 flex justify-center">
                                         <select id="terminate" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary"
                                                 name="terminate">

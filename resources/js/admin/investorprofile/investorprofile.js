@@ -665,4 +665,67 @@ $(document).ready(function(){
         e.preventDefault();
         $("#admin_appointed_labour_modal").hide();
     })
+
+    //raw
+    $(document).on('click','.admin_raw_pagination a', function(e){
+        e.preventDefault();
+        let rawpage = $(this).attr('href').split('page=')[1]
+        raw_record(rawpage)
+    });
+    function raw_record(rawpage){
+        var profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        $.ajax({
+            url: "/admin_raw_paginate?page=" + rawpage + "&id=" + profile_info.id,
+            success:function(res){
+                $('.admin_raw_table_wrapper').html(res);
+            }
+        });
+    }
+
+    $(document).on('click', '#admin_raw_Search', function(e){
+        e.preventDefault();
+        let profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        let profile_id = profile_info.id;
+        let data = $('#admin_raw_Input').val();
+        $.ajax({
+            method: 'GET',
+            url: '/admin_raw_search',
+            data: {'item': data, 'id':profile_id},
+            success:function(res){
+                $('.admin_raw_table_wrapper').html(res);
+            }
+        });
+    });
+
+    //product
+    $(document).on('click','.admin_product_pagination a', function(e){
+        e.preventDefault();
+        let productpage = $(this).attr('href').split('page=')[1]
+        product_record(productpage)
+    });
+
+    function product_record(productpage){
+        var profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        $.ajax({
+            url: "/admin_product_paginate?page=" + productpage + "&id=" + profile_info.id,
+            success:function(res){
+                $('.admin_product_table_wrapper').html(res);
+            }
+        });
+    }
+
+    $(document).on('click', '#admin_product_Search', function(e){
+        e.preventDefault();
+        let profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        let profile_id = profile_info.id;
+        let data = $('#admin_product_Input').val();
+        $.ajax({
+            method: 'GET',
+            url: '/admin_product_search',
+            data: {'item': data, 'id':profile_id},
+            success:function(res){
+                $('.admin_product_table_wrapper').html(res);
+            }
+        });
+    });
 })

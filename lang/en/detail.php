@@ -74,6 +74,13 @@
         'cons_permit_attach' => 'Construction Permit Attachment',
         'cons_bcc_attach' => 'Cnstruction BCC Attachment',
         'cons_permit' => 'construction Permit',
-        'cons_bcc' => 'construction BCC'
+        'cons_bcc' => 'construction BCC',
+        'raw' => 'Raw Material List',
+        'raw_info' => 'Fill Raw Material Information',
+        'raw_attach' => 'Raw Material List Attachment',
+        'product' => 'Product List',
+        'product_info' => 'Fill Product Information',
+        'product_attach' => 'Product List Attachment',
+        'data' => 'Data',
     ]
 ?>
