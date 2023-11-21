@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             RegionSeeder::class,
             SectorSeeder::class,
             // UserdataSeeder::class,
+            AdminTypeSeeder::class,
             UserSeeder::class,
             NationalitySeeder::class,
             LandtypeSeeder::class,

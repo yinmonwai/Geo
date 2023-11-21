@@ -20,6 +20,15 @@ class UserSeeder extends Seeder
             'is_admin' => true,
         ]);
 
+        // User::create([
+        //     'name' => 'guest',
+        //     'email' => 'guest.yigis@gmail.com',
+        //     'password' => bcrypt('123'),
+        //     'active' => true,
+        //     'is_admin' => true,
+        //     'admin_type_id' => 1, //CO
+        // ]);
+
         /** @var Profile */
         $profile = User::create([
             'name' => 'user',

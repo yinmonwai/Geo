@@ -19,6 +19,7 @@ class RouteServiceProvider extends ServiceProvider
      */
     public const HOME = '/dashboard';
     public const ADMIN = '/users';
+    public const GUEST = '/map';
 
     /**
      * Define your route model bindings, pattern filters, and other route configuration.

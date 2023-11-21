@@ -12,24 +12,30 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                    <x-nav-link class="font-semibold font-arial" :href="route('users')" :active="request()->routeIs('users')">
-                        {{ __('navigation.users') }}
-                    </x-nav-link>
-                    <x-nav-link class="font-semibold font-arial" :href="route('admindashboard')" :active="request()->routeIs('admindashboard')">
-                        {{ __('navigation.dash') }}
-                    </x-nav-link>
-                    <x-nav-link class="font-semibold font-arial" :href="route('map')" :active="request()->routeIs('map')">
-                        {{ __('navigation.map') }}
-                    </x-nav-link>
-                    <x-nav-link class="font-semibold font-arial" :href="route('userdata.index')" :active="request()->routeIs('userdata.index')">
-                        {{ __('navigation.userdata') }}
-                    </x-nav-link>
-                    <x-nav-link class="font-semibold font-arial" :href="route('sector')" :active="request()->routeIs('sector')">
-                        {{ __('navigation.sector') }}
-                    </x-nav-link>
-                    <x-nav-link class="font-semibold font-arial" :href="route('investorprofile')" :active="request()->routeIs('investorprofile')">
-                        {{ __('navigation.inv_profile') }}
-                    </x-nav-link>
+                    @if (Auth::user()->admin_type_id == 1)
+                        <x-nav-link class="font-semibold font-arial" :href="route('map')" :active="request()->routeIs('map')">
+                            {{ __('navigation.map') }}
+                        </x-nav-link>
+                    @else
+                        <x-nav-link class="font-semibold font-arial" :href="route('users')" :active="request()->routeIs('users')">
+                            {{ __('navigation.users') }}
+                        </x-nav-link>
+                        <x-nav-link class="font-semibold font-arial" :href="route('admindashboard')" :active="request()->routeIs('admindashboard')">
+                            {{ __('navigation.dash') }}
+                        </x-nav-link>
+                        <x-nav-link class="font-semibold font-arial" :href="route('map')" :active="request()->routeIs('map')">
+                            {{ __('navigation.map') }}
+                        </x-nav-link>
+                        <x-nav-link class="font-semibold font-arial" :href="route('userdata.index')" :active="request()->routeIs('userdata.index')">
+                            {{ __('navigation.userdata') }}
+                        </x-nav-link>
+                        <x-nav-link class="font-semibold font-arial" :href="route('sector')" :active="request()->routeIs('sector')">
+                            {{ __('navigation.sector') }}
+                        </x-nav-link>
+                        <x-nav-link class="font-semibold font-arial" :href="route('investorprofile')" :active="request()->routeIs('investorprofile')">
+                            {{ __('navigation.inv_profile') }}
+                        </x-nav-link>
+                    @endif
                     <div class="m-4">
                         @include('components.localization')
                     </div>
