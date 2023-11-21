@@ -5,7 +5,7 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('users') }}">
+                    <a @if (Auth::user()->admin_type_id == 1) href="{{ route('map') }}" @else href="{{ route('users') }}" @endif>
                         <x-application-logo class="block h-9 w-auto fill-current text-gray-200" />
                     </a>
                 </div>
@@ -39,16 +39,18 @@
                     <div class="m-4">
                         @include('components.localization')
                     </div>
-                    <div class="px-1 pt-1 items-center inline-flex">
-                        <button id="alert_btn" type="button" class="bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 text-white hover:shadow-md transform hover:scale-105 transition duration-300 ease-in-out focus:ring-2 focus:outline-none focus:ring-green-200 font-medium rounded-full text-sm p-2.5 text-center inline-flex items-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-white">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0M3.124 7.5A8.969 8.969 0 015.292 3m13.416 0a8.969 8.969 0 012.168 4.5" />
-                            </svg>
-                            <span class="inline-flex font-arial items-center justify-center w-4 h-4 ml-2 text-xs font-semibold text-blue-800 bg-white rounded-full">
-                                {{$remark_counts}}
-                            </span>
-                        </button>
-                    </div>
+                    @if (Auth::user()->admin_type_id != 1)
+                        <div class="px-1 pt-1 items-center inline-flex">
+                            <button id="alert_btn" type="button" class="bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 text-white hover:shadow-md transform hover:scale-105 transition duration-300 ease-in-out focus:ring-2 focus:outline-none focus:ring-green-200 font-medium rounded-full text-sm p-2.5 text-center inline-flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-white">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0M3.124 7.5A8.969 8.969 0 015.292 3m13.416 0a8.969 8.969 0 012.168 4.5" />
+                                </svg>
+                                <span class="inline-flex font-arial items-center justify-center w-4 h-4 ml-2 text-xs font-semibold text-blue-800 bg-white rounded-full">
+                                    {{$remark_counts}}
+                                </span>
+                            </button>
+                        </div>
+                    @endif
                 </div>
             </div>
 
