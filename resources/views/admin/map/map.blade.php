@@ -109,14 +109,27 @@
                             <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z"/>
                         </svg>
                     </button><br>
-                    <button type="button" class="bg-greenprimary hover:bg-green-700 text-white font-bold py-2 px-3 mx-2 rounded navbtn">
+                    <button type="button" class="mb-1 bg-greenprimary hover:bg-green-700 text-white font-bold py-2 px-3 mx-2 rounded navbtn">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="white" class="bi bi-filter" viewBox="0 0 16 16">
                             <path d="M6 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5zm-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5z"/>
+                        </svg>
+                    </button><br>
+                    <button type="button" class="mb-1 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-3 mx-2 rounded" id="Layer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-globe-americas" viewBox="0 0 16 16">
+                            <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0M2.04 4.326c.325 1.329 2.532 2.54 3.717 3.19.48.263.793.434.743.484-.08.08-.162.158-.242.234-.416.396-.787.749-.758 1.266.035.634.618.824 1.214 1.017.577.188 1.168.38 1.286.983.082.417-.075.988-.22 1.52-.215.782-.406 1.48.22 1.48 1.5-.5 3.798-3.186 4-5 .138-1.243-2-2-3.5-2.5-.478-.16-.755.081-.99.284-.172.15-.322.279-.51.216-.445-.148-2.5-2-1.5-2.5.78-.39.952-.171 1.227.182.078.099.163.208.273.318.609.304.662-.132.723-.633.039-.322.081-.671.277-.867.434-.434 1.265-.791 2.028-1.12.712-.306 1.365-.587 1.579-.88A7 7 0 1 1 2.04 4.327Z"/>
                         </svg>
                     </button>
                 </div>
             </div>
-            <div id="iconSize" class="fixed bottom-12 flex items-center justify-center space-x-4 leaflet-control bg-gray-900 h-12 w-1/3 mx-auto rounded-3xl shadow-md hidden">
+            <div id="iconSize" class="fixed bottom-12 flex items-center justify-center space-x-4 leaflet-control bg-gray-900 h-12 w-2/3 mx-auto rounded-3xl shadow-md hidden">
+                <div class="flex items-center me-4">
+                    <input checked id="cluster-checkbox" type="checkbox" value="" class="w-4 h-4 text-red-600 bg-gray-100 border-gray-300 rounded focus:ring-red-500 dark:focus:ring-red-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                    <label for="cluster-checkbox" class="ms-2 text-sm font-arial font-semibold text-white">{{__('map.cluster_on/off')}}</label>
+                </div>
+                <div class="flex items-center me-4">
+                    <input checked id="tooltip-checkbox" type="checkbox" value="" class="w-4 h-4 text-green-600 bg-gray-100 border-gray-300 rounded focus:ring-green-500 dark:focus:ring-green-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                    <label for="tooltip-checkbox" class="ms-2 text-sm font-arial font-semibold text-white">{{__('map.label_show/hide')}}</label>
+                </div>
                 <label for="iconSize" class="block text-white text-sm font-semibold font-arail">{{__('map.icon_size')}}</label>
                 <div class="flex items-center icon_size">
                     <input type="radio" id="small" name="size" value="[40, 40]" class="sr-only">
@@ -139,6 +152,7 @@
                     </label>
                     <span class="text-gray-300 text-xs ml-1 font-arial">{{__('map.large')}}</span>
                 </div>
+
                 <div class="flex items-center">
                     <button type="button" class="removesetting inline-flex items-center justify-center w-6 h-6 border rounded-full text-gray-300 border-gray-900 cursor-pointer hover:bg-gray-700 hover:border-gray-700 transition duration-300">
                         <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -147,7 +161,7 @@
                     </button>
                 </div>
             </div>
-            <div class="leaflet-control fixed bottom-1 flex items-center justify-center">
+            <div class="leaflet-control fixed bottom-1 flex items-center justify-center hidden" id="layers">
                 <div class="inline-flex rounded-md shadow-sm" role="group">
                     <button type="button" id="Country" class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-blue-700 border-blue-600 text-white hover:text-white hover:bg-blue-600 focus:ring-blue-500 focus:text-white rounded-l-lg">
                         {{__('investorlocation.country')}}
@@ -165,8 +179,13 @@
                         <label for="area_color" class="mr-2"> {{__('map.color')}}</label>
                         <input type="color" id="area_color" class="w-8 h-8 p-0" @if($user->area_color) value="{{$user->area_color}}" @else value="#2436db" @endif>
                     </div>
-                    <button type="button" id="Clear" class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b rounded-r-md focus:z-10 focus:ring-2 bg-red-700 border-red-600 text-white hover:text-white hover:bg-red-600 focus:ring-blue-500 focus:text-white">
+                    <button type="button" id="Clear" class="inline-flex items-center px-4 py-1 text-sm font-medium border-t border-b focus:z-10 focus:ring-2 bg-red-700 border-red-600 text-white hover:text-white hover:bg-red-600 focus:ring-blue-500 focus:text-white">
                         {{__('map.clear')}}
+                    </button>
+                    <button type="button" id="exit" class="inline-flex items-center px-2 py-1 text-sm font-medium border-t border-b rounded-r-md focus:z-10 focus:ring-2 bg-gray-700 border-gray-600 text-white hover:text-white hover:bg-gray-600 focus:ring-blue-500 focus:text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
                     </button>
                 </div>
             </div>

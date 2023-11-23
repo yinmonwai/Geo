@@ -9,5 +9,7 @@
         'clear' => 'Clear',
         'sel_area' => "Filtered Areas",
         'check' => 'Check Here',
+        'cluster_on/off' => 'Cluster Mode (On/Off)',
+        'label_show/hide' => 'Label (Show/Hide)',
     ]
 ?>

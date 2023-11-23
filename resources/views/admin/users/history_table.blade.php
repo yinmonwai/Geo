@@ -26,7 +26,7 @@
                         <td>{{ $company->permit_no ?? '-' }}</td>
                         <td>{{ $company->permit_date ?? '-' }}</td>
                         <td>
-                            {!! $company->active == 1 ? '<span class="bg-green-500 text-white text-xs font-medium me-2 px-2.5 py-1 rounded-full">Approve</span>' : '<span class="bg-red-500 text-white text-xs font-medium me-2 px-2.5 py-1 rounded-full">Reject</span>' !!}
+                            {!! $company->active == 1 ? '<span class="bg-green-500 text-white text-xs font-medium me-2 px-2.5 py-1 rounded-full p-2">Approve</span>' : '<span class="bg-red-500 text-white text-xs font-medium me-2 px-2.5 py-1 rounded-full p-2">Reject</span>' !!}
                         </td>
                     </tr>
                 @endforeach

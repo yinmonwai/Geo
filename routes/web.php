@@ -177,6 +177,9 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::post('/contribution', [ContributionController::class, 'store'])->name('contribution.store');
     Route::resource('budget_period', BudgetPeriodController::class)->only(['store', 'destroy']);
     Route::resource('capital_type', CapitalTypeController::class)->only(['store', 'destroy']);
+        //Capital Attach
+    Route::post('/contribution_attach_create', [ContributionController::class, 'create_attach'])->name('contribution_attach_create');
+    Route::get('/fetch-capital_attach', [ContributionController::class, 'fetch_attach'])->name('fetch_attach');
 });
 
 //Auth

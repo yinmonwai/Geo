@@ -13,6 +13,7 @@
         'no' => 'No',
         'con_detail' => 'Details Of Contributions',
         'con_actual_usd' => 'USD(Million)',
-        'con_actual_mmk' => 'MMK(Million)'
+        'con_actual_mmk' => 'MMK(Million)',
+        'con_attach' => 'Proof Attachments for Actual Contributions',
     ]
 ?>

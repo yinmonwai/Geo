@@ -5,12 +5,14 @@ namespace App\Http\Controllers;
 use App\Enums\ContributionTypeEnum;
 use App\Models\BudgetPeriod;
 use App\Models\Capital;
+use App\Models\CapitalAttach;
 use App\Models\CapitalType;
 use App\Models\Profile;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Storage;
 
 class ContributionController extends Controller
 {
@@ -95,4 +97,57 @@ class ContributionController extends Controller
 
         return true;
     }
+
+    public function create_attach(Request $request){
+        $budget_periods = BudgetPeriod::where('profile_id', $request->profile_id)->get();
+        $period_ids = [];
+        $attachments = [];
+
+        foreach ($budget_periods as $period) {
+            $contribution_attach = null;
+            $period_ids[] = $request->input("period_id{$period->id}");
+
+            if ($request->hasFile("contribution_attach{$period->id}")) {
+                $contribution_attach = Storage::disk('public')->put('contribution_proof_attachments', $request->file("contribution_attach{$period->id}"));
+                if ($period->capital_attach) {
+                    $old = $period->capital_attach->attach;
+                    Storage::disk('public')->delete($old);
+                }
+            } else if ($period->capital_attach) {
+                $contribution_attach = $period->capital_attach->attach;
+            } else {
+                $contribution_attach = '';
+            }
+
+            $attachments[] = $contribution_attach;
+        }
+
+        $columns = ['attach', 'budget_period_id', 'profile_id'];
+
+        $items = [];
+
+        foreach ($period_ids as $index => $period_id) {
+            $items[] = [$attachments[$index], $period_id, $request->profile_id ?? null];
+        }
+
+        foreach ($items as $item) {
+            CapitalAttach::create(array_combine($columns, $item));
+        }
+
+        $capital_attaches = CapitalAttach::where('profile_id', $request->profile_id)->get();
+
+        foreach ($capital_attaches as $attach) {
+            BudgetPeriod::where('id', $attach->budget_period_id)->update([
+                'capital_attach_id' => $attach->id,
+            ]);
+        }
+
+        return response()->json(['message' => __('alerts.attach_create_success'), 'capital_attaches' => $capital_attaches]);
+    }
+
+    public function fetch_attach(){
+        $budget_periods = BudgetPeriod::where('profile_id', auth()->user()->profile->id)->get();
+        return view('user.contribution.attachment_form', compact('budget_periods'))->render();
+    }
+
 }

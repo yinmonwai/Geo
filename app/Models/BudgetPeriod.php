@@ -34,4 +34,8 @@ class BudgetPeriod extends Model
     {
         return $this->belongsTo(Profile::class);
     }
+
+    public function capital_attach(){
+        return $this->belongsTo(CapitalAttach::class);
+    }
 }

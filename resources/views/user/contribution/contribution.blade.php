@@ -51,4 +51,31 @@
             </div>
         </div>
     </div>
+    <div class="mx-auto max-w-7xl p-4 sm:px-6 lg:px-8">
+        <div class="border-neutral-300 border-2 bg-white p-4 shadow sm:rounded-lg sm:p-8">
+            <div class="p-6 text-gray-700">
+                <section>
+                    <div class="flex flex-row items-center justify-between mb-3">
+                        <header>
+                            <h2 class="mb-1 font-arial text-lg font-semibold text-gray-700">
+                                {{ __('contribution.con_attach') }}
+                            </h2>
+                        </header>
+                        <button type="button" id="refresh_contribution_attach" class="text-green-700 border border-green-700 hover:bg-green-700 hover:text-white focus:ring-4 focus:outline-none focus:ring-green-300 font-arial rounded-full text-sm p-2.5 text-center inline-flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="mt-2" id="contribution_attach_message">
+                    </div>
+                    <div class="mt-2" id="contribution_attach_error">
+                    </div>
+                    <div id="contribution_attach_wrapper">
+                        @include('user.contribution.attachment_form')
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
 </x-app-layout>

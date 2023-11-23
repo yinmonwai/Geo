@@ -52,7 +52,9 @@ var factoryGroup = L.geoJSON({
         layer.bindPopup(`
         <div class="containerstyle">
             <strong class="header">${feature.properties.company_name}</strong>
-            <img class="image" src="${feature.properties.image}"/>
+            <div class="w-48 h-44 rounded-2xl">
+                <img class="image w-48 h-44" src="${feature.properties.image}"/>
+            </div>
             <table class="tb">
                 <tr>
                     <td class="text">Sector </td>
@@ -65,6 +67,7 @@ var factoryGroup = L.geoJSON({
             </table>
             <button type="button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-3 rounded detail">View More</button>
         </div>`)
+
         layer.bindTooltip(feature.properties.company_name, {
             permanent: true,
             direction: 'top',
@@ -74,6 +77,25 @@ var factoryGroup = L.geoJSON({
                 fillColor: "#19fadc",
                 background: "transparent",
                 fillOpacity: 0.1
+            }
+        })
+
+        $(document).on('change', '#tooltip-checkbox', function () {
+            let isChecked = $(this).is(':checked');
+            if (isChecked) {
+                layer.bindTooltip(feature.properties.company_name, {
+                    permanent: true,
+                    direction: 'top',
+                    offset: L.point(0, -15),
+                    style: {
+                        color: "#19fadc",
+                        fillColor: "#19fadc",
+                        background: "transparent",
+                        fillOpacity: 0.1
+                    }
+                })
+            } else {
+                layer.unbindTooltip();
             }
         });
         feature.properties.searchFactories = feature.properties.company_name + ', ' + feature.properties.sector  + ', ' + feature.properties.company_reg_no;
@@ -841,7 +863,7 @@ var slideMenu = L.control.slideMenu('', {
 
 // multiselect
 $('.multisearch').on('click', function (event) {
-    event.stopPropagation();
+    // event.stopPropagation();
     map.doubleClickZoom.disable();
 });
 var selectedDTLayer;
@@ -1098,6 +1120,16 @@ $("#Setting").click(function (event) {
     $("#iconSize").removeClass('hidden');
 });
 
+$('#Layer').click((e) => {
+    e.stopPropagation();
+    map.doubleClickZoom.disable();
+    $('#layers').removeClass('hidden');
+});
+
+$(document).on('click', '#exit', () => {
+    $('#layers').addClass('hidden');
+});
+
 function main(geofactoryjson) {
     factoryGroup.clearLayers();
     clustermarkers.clearLayers();
@@ -1106,6 +1138,17 @@ function main(geofactoryjson) {
     // if (clustermarkers.getLayers().length !== 1) {
     map.addLayer(clustermarkers);
     // }
+
+    $(document).on('change', '#cluster-checkbox', function (){
+        let isChecked = $(this).is(':checked');
+        if (isChecked) {
+            map.removeLayer(factoryGroup);
+            map.addLayer(clustermarkers);
+        } else {
+            map.addLayer(factoryGroup);
+            map.removeLayer(clustermarkers);
+        }
+    });
 }
 geoajax();
 

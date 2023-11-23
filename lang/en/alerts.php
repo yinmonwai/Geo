@@ -54,6 +54,8 @@
         'product_create_success' => 'Product List created successfully!',
         'product_update_success' => 'Product List updated successfully!',
         'product_delete_success' => 'Product List deleted successfully!',
+        'attach_create_success' => 'Contribution Attachments added successfully!',
+        'attach_update_success' => 'Contribution Attachments updated successfully!',
         'terminate_alert' => 'Your profile has been terminated!',
         'assistance' => 'Please contact support for further assistance.',
         'eg' => 'YRIC 8/2023',

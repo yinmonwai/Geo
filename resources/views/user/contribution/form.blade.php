@@ -23,12 +23,19 @@ all = () => _.pick($data,
     'proposal_capitals',
 );
 refresh = async (fn) => {
-    $data.loading = true;
-    await axios.post(route('contribution.store'), all());
-    typeof fn === 'function' && await fn();
-    const { data } = await axios.get(route('contribution'))
-    _.assign($data, data);
-    $data.loading = false;
+    try{
+        $data.loading = true;
+        await axios.post(route('contribution.store'), all());
+        typeof fn === 'function' && await fn();
+        const { data } = await axios.get(route('contribution'))
+        await _.assign($data, data);
+        const res = await axios.get(route('fetch_attach'))
+        document.getElementById('contribution_attach_wrapper').innerHTML = res.data;
+        $data.loading = false;
+    } catch (error) {
+        console.log('error');
+        $data.loading = false;
+    }
 };
 $focus.last()" x-data="{
     loading: false,
@@ -203,7 +210,7 @@ $focus.last()" x-data="{
             </div>
         </div>
         <div class="mt-4 flex">
-            <button tabindex="-1" :class="loading && 'scale-95'"
+            <button tabindex="-1" :class="loading && 'scale-95'" id = "contribution_data_save"
                 class="ml-auto flex gap-2 whitespace-nowrap rounded-md px-4 py-2 transition duration-300 bg-greenprimary hover:bg-green-700 focus:ring-green-800 font-arial text-white text-sm">
                 <x-spinner x-show="loading" x-transition="" />
                 {{__('buttons.save')}}

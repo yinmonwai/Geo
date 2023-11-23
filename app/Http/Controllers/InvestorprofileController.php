@@ -34,6 +34,7 @@ use App\Models\ConstructionPeriod;
 use Illuminate\Support\Facades\DB;
 use App\Enums\ContributionTypeEnum;
 use App\Http\Requests\TerminateCompanyRequest;
+use App\Models\CapitalAttach;
 use App\Models\InvestorInformation;
 use App\Models\Product;
 use App\Models\Raw;
@@ -190,9 +191,10 @@ class InvestorprofileController extends Controller
 
         $raw_materials = Raw::where('profile_id', $profile->id)->orderBy('raw_status_id', 'asc')->paginate(5);
         $products = Product::where('profile_id', $profile->id)->orderBy('product_status_id', 'asc')->paginate(5);
+        $capital_attaches = CapitalAttach::where('profile_id', $profile->id)->get();
 
         return view('admin.investorprofile.investorprofile_show', compact(
-            'profile', 'shareholders', 'directors','investornames','businessdetails','companynames','hrmanagers','constructions', 'regions', 'districts', 'townships', 'sectors', 'landTypes', 'businessZones', 'countries', 'currencies', 'investmentForm', 'investmentPlace', 'generalAmend', 'landArea', 'appointedLabour',  'budgetPeriods', 'capitals','capitalTypes', 'terminateList', 'nonCapitals', 'usdProposalTotal', 'mmkProposalTotal', 'totalByPeriod', 'total', 'usdFinalTotal', 'mmkFinalTotal', 'raw_materials', 'products'
+            'profile', 'shareholders', 'directors','investornames','businessdetails','companynames','hrmanagers','constructions', 'regions', 'districts', 'townships', 'sectors', 'landTypes', 'businessZones', 'countries', 'currencies', 'investmentForm', 'investmentPlace', 'generalAmend', 'landArea', 'appointedLabour',  'budgetPeriods', 'capitals','capitalTypes', 'terminateList', 'nonCapitals', 'usdProposalTotal', 'mmkProposalTotal', 'totalByPeriod', 'total', 'usdFinalTotal', 'mmkFinalTotal', 'raw_materials', 'products', 'capital_attaches'
         ));
     }
 
