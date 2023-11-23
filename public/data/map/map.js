@@ -132,7 +132,7 @@ factoryGroup
                             ${images
                             .map(
                                 (image, index) => `
-                                    <div class="cursor-pointer" onclick="openFullScreen(this)">
+                                    <div class="cursor-pointer w-full" style="height: 20rem;" onclick="openFullScreen(this)">
                                         <img class="w-full" style="height: 20rem;" src="${image}">
                                     </div>
                                 `
@@ -218,7 +218,7 @@ factoryGroup
                     console.log('click');
                     const currentImage = images[currentIndex];
                     $('.slider-inner').html(`
-                        <div class="cursor-pointer" onclick="openFullScreen(this)">
+                        <div class="cursor-pointer w-full" style="height: 20rem;" onclick="openFullScreen(this)">
                             <img class="w-full" style="height: 20rem;" src="${currentImage}">
                         </div>
                     `);
@@ -679,7 +679,7 @@ $(document).on('click', '.specificDetail', function () {
                             ${images
                             .map(
                                 (image, index) => `
-                                    <div class="cursor-pointer" onclick="openFullScreen(this)">
+                                    <div class="cursor-pointer w-full" style="height: 20rem;" onclick="openFullScreen(this)">
                                         <img class="w-full" style="height: 20rem;" src="${image}">
                                     </div>
                                 `
@@ -766,7 +766,7 @@ $(document).on('click', '.specificDetail', function () {
             console.log('click');
             const currentImage = images[currentIndex];
             $('.slider-inner').html(`
-                <div class="cursor-pointer" onclick="openFullScreen(this)">
+                <div class="cursor-pointer w-full" style="height: 20rem;" onclick="openFullScreen(this)">
                     <img class="w-full" style="height: 20rem;" src="${currentImage}">
                 </div>
             `);

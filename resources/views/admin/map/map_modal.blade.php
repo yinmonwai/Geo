@@ -18,7 +18,7 @@
         <!-- Modal body -->
         <div class="m-auto w-11/12">
             <div class="flex flex-wrap -mx-2 mt-2">
-                <div class="w-full md:w-1/4 px-2 mt-2">
+                <div class="w-full md:w-1/2 px-2 mt-2">
                     <x-input-label for="company_name" :value="__('companyprofile.c_name')" />
                     <x-text-input id="map_company_name" type="text" class="w-full" disabled/>
                 </div>
@@ -38,11 +38,11 @@
                     <x-input-label for="permit_date" :value="__('companyprofile.p_date')" />
                     <x-text-input id="map_permit_date" type="text" class="w-full" disabled/>
                 </div>
-                <div class="w-full md:w-1/4 px-2 mt-2">
+                <div class="w-full md:w-1/2 px-2 mt-2">
                     <x-input-label for="permit_type" :value="__('companyprofile.p_type')" />
                     <x-text-input id="map_permit_type" type="text" class="w-full" disabled/>
                 </div>
-                <div class="w-full md:w-1/4 px-2 mt-2">
+                <div class="w-full md:w-1/2 px-2 mt-2">
                     <x-input-label for="form_of_invest" :value="__('companyprofile.foi')" />
                     <x-text-input id="map_form_of_invest" type="text" class="w-full" disabled/>
                 </div>
@@ -62,7 +62,7 @@
                     <x-input-label for="contact_email" :value="__('companyprofile.email')" />
                     <x-text-input id="map_contact_email" type="text" class="w-full" disabled/>
                 </div>
-                <div class="w-full md:w-1/4 px-2 mt-2">
+                <div class="w-full md:w-1/2 px-2 mt-2">
                     <x-input-label for="businesstype" :value="__('companyprofile.business_detail')" />
                     <x-text-input id="map_businesstype" type="text" class="w-full" disabled/>
                 </div>
@@ -82,7 +82,7 @@
                     <x-input-label for="township" :value="__('investorlocation.TS')" />
                     <x-text-input id="map_township" type="text" class="w-full" disabled/>
                 </div>
-                <div class="w-full md:w-1/4 px-2 mt-2">
+                <div class="w-full md:w-1/2 px-2 mt-2">
                     <x-input-label for="zone" :value="__('investorlocation.BZ')" />
                     <x-text-input id="map_zone" type="text" class="w-full" disabled/>
                 </div>
