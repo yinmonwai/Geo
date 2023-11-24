@@ -113,7 +113,7 @@
                                             </p>
                                           </span>
                                         {{-- <x-text-input id="local_invest" name="local_invest" type="number" min='0' max='100' class="w-full validated_input" :value="old('local_invest', $profile?->local_invest)" required autofocus autocomplete="local_invest" /> --}}
-                                            <input type="number" class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-r-md">
+                                            <input type="number"  id="local_invest" name="local_invest" min='0' max='100' class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-r-md validated_input" required autofocus autocomplete="local_invest" value="{{old('local_invest', $profile?->local_invest)}}">
                                     </div>
                                     <x-input-error class="mt-2" :messages="$errors->get('local_invest')" />
                                 </div>
@@ -126,7 +126,7 @@
                                             </p>
                                           </span>
                                           {{-- <x-text-input id="foreign_invest" name="foreign_invest" type="number" min='0' max='100' class="w-full validated_input" :value="old('foreign_invest', $profile?->foreign_invest)" required autofocus autocomplete="foreign_invest" /> --}}
-                                            <input type="number" class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-r-md">
+                                            <input type="number" id="foreign_invest" name="foreign_invest" min='0' max='100' class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-r-md validated_input" required autofocus autocomplete="foreign_invest" value="{{old('foreign_invest', $profile?->foreign_invest)}}">
                                     </div>
                                     <x-input-error class="mt-2" :messages="$errors->get('foreign_invest')" />
                                 </div>
