@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\IssueUpdateRequest;
+use App\Models\ConditionStatus;
 use App\Models\Issue;
 use App\Models\IssueRemark;
 use Illuminate\Http\Request;
@@ -13,24 +14,54 @@ class IssueController extends Controller
 {
     public function index(){
         $issues = Issue::where('profile_id', auth()->user()->profile->id)->paginate(10);
-        return view('user.issue.issue', compact('issues'));
+        $condition_status = ConditionStatus::all();
+        $reply_issues = Issue::where('condition_status_id', 3)->count();
+        return view('user.issue.issue', compact('issues','condition_status','reply_issues'));
     }
 
     public function issue_search(Request $request){
-        $searchItem = $request->item;
+        $searchItem = $request->issue_input;
         $id = auth()->user()->profile->id;
 
-        $issues = Issue::query()
-                        ->with('condition_status')->where('profile_id', $id)
-                        ->where(function($query) use ($searchItem) {
-                            $query->where('subject', 'LIKE', '%' . $searchItem . '%')
-                                ->orwhere('issue', 'LIKE', '%' . $searchItem . '%');
-                        })
-                        ->orWhereHas('condition_status', function ($query) use ($searchItem, $id) {
-                            $query->where('name', 'LIKE', '%' . $searchItem . '%')
-                                ->where('profile_id', $id);
-                        })
-                        ->paginate(10);
+        if($request->reply){
+            $issues = Issue::query()
+                    ->with('condition_status')->where('profile_id', $id)
+                    ->where('condition_status_id', 3)
+                    ->when($searchItem, function ($query) use ($searchItem) {
+                        $query->where('subject', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('issue', 'LIKE', '%' . $searchItem . '%');
+                    })
+                    ->when($request->issue_condition, function ($query) use ($request) {
+                        $query->where('condition_status_id', $request->issue_condition);
+                    })
+                    ->paginate(20);
+        } else {
+            $issues = Issue::query()
+                    ->with('condition_status')->where('profile_id', $id)
+                    ->when($searchItem, function ($query) use ($searchItem) {
+                        $query->where('subject', 'LIKE', '%' . $searchItem . '%')
+                            ->orWhere('issue', 'LIKE', '%' . $searchItem . '%');
+                    })
+                    ->when($request->issue_condition != 'in_process' && $request->issue_condition, function ($query) use ($request) {
+                        $query->where('condition_status_id', $request->issue_condition);
+                    })
+                    ->when($request->issue_condition == 'in_process' && $request->issue_condition, function ($query) {
+                        $query->whereIn('condition_status_id', [1,5,6]);
+                    })
+                    ->paginate(20);
+        }
+        return view('user.issue.issue_table', compact('issues'))->render();
+    }
+
+    public function fetch_reply()
+    {
+        $issues = Issue::where('condition_status_id', 3)->where('profile_id', auth()->user()->profile->id)->with('condition_status')->paginate(20);
+        return view('user.issue.issue_table', compact('issues'))->render();
+    }
+
+    public function fetch_reply_count()
+    {
+        $issues = Issue::where('condition_status_id', 3)->where('profile_id', auth()->user()->profile->id)->count();
         return view('user.issue.issue_table', compact('issues'))->render();
     }
 

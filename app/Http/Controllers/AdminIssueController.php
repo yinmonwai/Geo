@@ -161,7 +161,7 @@ class AdminIssueController extends Controller
     }
 
     public function fetch_ad_issue(){
-        $issues = Issue::with('condition_status')->paginate(10);
+        $issues = Issue::with('condition_status')->paginate(20);
         return view('admin.admin_issue.admin_issue_table', compact('issues'))->render();
     }
 

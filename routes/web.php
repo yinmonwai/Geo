@@ -192,7 +192,10 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::post('/issue-update/{issue}', [IssueController::class, 'issue_update'])->name('issue.update');
     Route::get('/fetch-issues',[IssueController::class, 'issue_fetch']);
     Route::delete('/issue-delete/{issue}',[IssueController::class, 'issue_destroy'])->name('issue.destroy');
-    Route::get('/issue_search',[IssueController::class, 'issue_search']);
+    Route::post('/issue_search',[IssueController::class, 'issue_search']);
+    Route::get('/fetch_reply', [IssueController::class, 'fetch_reply']);
+    Route::get('/fetch_reply_count', [IssueController::class, 'fetch_reply_count']);
+
 });
 
 //Auth

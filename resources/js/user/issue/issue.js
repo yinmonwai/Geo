@@ -10,19 +10,53 @@ $(document).ready(() => {
         $('#issue-msg').slideUp(400);
     });
 
-    //search
-    $(document).on('click', '#issue_search', function (e) {
+    // search
+    $(document).on('click', '#filter', function (e){
         e.preventDefault();
-        let data = $('#issue_input').val();
+        let form = document.getElementById('issue_filter_form');
+        let formData = new FormData(form);
+        $.ajax({
+            type: "POST",
+            url: "/issue_search",
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response)
+            {
+                $(".issue_table_wrapper").html(response);
+            }
+        });
+    });
+
+    function reply_render(){
         $.ajax({
             method: 'GET',
-            url: '/issue_search',
-            data: {'item': data},
-            success:function(res){
+            url: '/fetch_reply',
+            success: function(res){
                 $('.issue_table_wrapper').html(res);
             }
-        })
+        });
+    }
+
+    function issue_Render() {
+        $.ajax({
+            method: 'GET',
+            url: '/fetch-issues',
+            success: function (res) {
+                $('.issue_table_wrapper').html(res);
+            }
+        });
+    };
+
+    // inbox user
+    $(document).on('change', '#reply', function (e){
+        if ($(this).is(':checked')) {
+            reply_render();
+        } else {
+            issue_Render();
+        }
     });
+
 
     //modal close
     $('#issue_close, #issue_close_btn').on('click', function () {

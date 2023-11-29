@@ -18,5 +18,6 @@
         'remark' => 'Remark',
         'created_at' => 'Created At',
         'sentback' => 'Sent Back',
+        'Reply' => 'Reply',
     ]
 ?>
