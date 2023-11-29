@@ -24,6 +24,9 @@
                     <x-nav-link class="font-semibold font-arial" :href="route('contribution')" :active="request()->routeIs('contribution')">
                         {{ __('navigation.contribute') }}
                     </x-nav-link>
+                    <x-nav-link class="font-semibold font-arial" :href="route('issue')" :active="request()->routeIs('issue')">
+                        {{ __('navigation.issue') }}
+                    </x-nav-link>
                     <div class="m-4">
                         @include('components.localization')
                     </div>
@@ -35,7 +38,7 @@
                                 </svg>
                                 <span class="font-arial text-sm font-semibold">{{__('buttons.remark')}}</span>
                             </button>
-                        </div>             
+                        </div>
                     @endif
                 </div>
             </div>

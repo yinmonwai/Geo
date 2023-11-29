@@ -1,0 +1,87 @@
+<!-- Main modal -->
+<div id="issue_modal" aria-hidden="true"
+    class="fixed hidden inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+    <div class="relative top-20 mx-auto p-5 border w-1/2 shadow-lg rounded-md bg-white">
+        <!-- Modal header -->
+        <div class="flex items-start justify-between p-4 border-b rounded-t border-gray-200">
+            <h3 class="text-xl font-semibold text-gray-700 font-arial">
+                {{__('issue.issue_data')}}
+            </h3>
+            <button type="button" id="issue_close"
+                class="bg-transparent rounded-lg text-sm p-1.5 ml-auto inline-flex items-center hover:bg-gray-300 hover:text-white">
+                <svg class="w-5 h-5" fill="gray" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd"
+                        d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                        clip-rule="evenodd"></path>
+                </svg>
+            </button>
+        </div>
+        <ul class="items-center w-full text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg sm:flex mt-2">
+            <li class="w-full border-b border-gray-200 sm:border-b-0 sm:border-r">
+                <div class="flex items-center ps-3">
+                    <input checked id="radio_issue_data" type="radio" value="" name="radio_issue_tab" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 focus:ring-2">
+                    <label for="radio_issue_data" class="w-full py-3 ms-2 text-sm font-arial text-gray-600 font-semibold">{{__('issue.data')}} </label>
+                </div>
+            </li>
+            <li class="w-full">
+                <div class="flex items-center ps-3">
+                    <input id="radio_issue_remark" type="radio" value="" name="radio_issue_tab" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 focus:ring-2">
+                    <label for="radio_issue_remark" class="w-full py-3 ms-2 text-sm font-arial text-gray-600 font-semibold">{{__('issue.remark')}}</label>
+                </div>
+            </li>
+        </ul>
+        <!-- Modal body data -->
+        <div class="issue_form" id="issue_form_id">
+            <div class="m-auto w-3/4">
+                <div class="flex flex-wrap -mx-2 mt-2" id="issue_data">
+                    <div class="w-full px-2 mt-2">
+                        <x-input-label for="subject" :value="__('issue.subject')" />
+                        <x-text-input name="subject" type="text" id="issue_subject" class="w-full validated_input" disabled autofocus />
+                    </div>
+                    <div class="w-full px-2 mt-2">
+                        <x-input-label for="issue" :value="__('issue.issue')" />
+                        <textarea name="issue" id="issue" cols="30" rows="10" class="mt-1 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm w-full" autofocus disabled></textarea>
+                    </div>
+                    <div class="w-full px-2 mt-2">
+                        <x-input-label for="presented_letter" :value="__('issue.presented_letter')" />
+                        <div class="flex items-center">
+                            <a href="" id="presented_letter_attach" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="w-full px-2 mt-2">
+                        <x-input-label for="representative_letter" :value="__('issue.representative_letter')" />
+                        <div class="flex items-center">
+                            <a href="" id="representative_letter_attach" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="w-full px-2 mt-2">
+                        <x-input-label for="bod_resolution" :value="__('issue.bod_resolution')" />
+                        <div class="flex items-center">
+                            <a href="" id="bod_resolution_attach" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {{-- Modal Body Remark --}}
+                <div id="admin_remark_body" data-name="{{ __('companyprofile.name') }}" data-status="{{__('companyprofile.status')}}" data-remark="{{__('issue.remark')}}" data-created_at="{{__('issue.created_at')}}" class="hidden">
+                </div>
+            </div>
+            <!-- Modal footer -->
+            <div class="flex mt-4 items-center p-6 space-x-2 border-t rounded-b border-gray-200">
+                <button type="button" id="issue_close_btn"
+                    class="inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-red-600 hover:bg-red-700 focus:ring-red-800 font-arial text-white">{{__('buttons.cancel') }}</button>
+            </div>
+        </div>
+    </div>
+</div>

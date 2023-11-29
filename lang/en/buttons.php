@@ -23,5 +23,9 @@
         'submit' => 'Submit',
         'status' => 'Status',
         'balance' => 'Balance',
+        'reply' => 'Reply',
+        'select_status' => 'Select Status',
+        'filter' => 'Filter',
+        'sendback' => 'Send Back',
         ]
 ?>

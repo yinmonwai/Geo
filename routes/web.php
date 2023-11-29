@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminIssueController;
 use App\Http\Controllers\BudgetPeriodController;
 use App\Http\Controllers\CapitalController;
 use App\Http\Controllers\CapitalTypeController;
@@ -13,6 +14,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserdataController;
 use App\Http\Controllers\GeolocationController;
 use App\Http\Controllers\InvestorprofileController;
+use App\Http\Controllers\IssueController;
 use App\Http\Controllers\LocalizationController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\RemarkStatusController;
@@ -177,9 +179,20 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::post('/contribution', [ContributionController::class, 'store'])->name('contribution.store');
     Route::resource('budget_period', BudgetPeriodController::class)->only(['store', 'destroy']);
     Route::resource('capital_type', CapitalTypeController::class)->only(['store', 'destroy']);
+
         //Capital Attach
     Route::post('/contribution_attach_create', [ContributionController::class, 'create_attach'])->name('contribution_attach_create');
     Route::get('/fetch-capital_attach', [ContributionController::class, 'fetch_attach'])->name('fetch_attach');
+
+    //Issue
+    Route::get('/issue', [IssueController::class, 'index'])->name('issue');
+    Route::get('/issue-paginate',[IssueController::class, 'issue_paginate'])->name('issues.paginate');
+    Route::post('/issue-create',[IssueController::class, 'issue_create']);
+    Route::get('/issue_edit/{issue}',[IssueController::class, 'issue_edit']);
+    Route::post('/issue-update/{issue}', [IssueController::class, 'issue_update'])->name('issue.update');
+    Route::get('/fetch-issues',[IssueController::class, 'issue_fetch']);
+    Route::delete('/issue-delete/{issue}',[IssueController::class, 'issue_destroy'])->name('issue.destroy');
+    Route::get('/issue_search',[IssueController::class, 'issue_search']);
 });
 
 //Auth
@@ -299,6 +312,19 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/tsp', [MapController::class, 'township']);
     Route::get('/filter', [MapController::class, 'filtering']);
     Route::post('/area_color', [MapController::class, 'color']);
+        //adminissue
+    Route::get('/admin_issue', [AdminIssueController::class, 'index'])->name('ad_issue');
+    Route::get('/ad_issue_view/{issue}',[AdminIssueController::class, 'issue_view']);
+    Route::post('/issue_filter', [AdminIssueController::class, 'issue_filter']);
+    Route::get('/fetch_ad_issues', [AdminIssueController::class, 'fetch_ad_issue']);
+    Route::post('/issue-submit/{issue}', [AdminIssueController::class, 'submit']);
+    Route::post('/issue-sendback/{issue}', [AdminIssueController::class, 'sendback']);
+    Route::post('/issue-approve/{issue}', [AdminIssueController::class, 'approve']);
+    Route::post('/issue-reply/{issue}', [AdminIssueController::class, 'reply']);
+    Route::get('/fetch_submit', [AdminIssueController::class, 'fetch_submit']);
+    Route::get('/fetch_submit_count', [AdminIssueController::class, 'fetch_submit_count']);
+    Route::get('/fetch_sendback', [AdminIssueController::class, 'fetch_sendback']);
+    Route::get('/fetch_sendback_count', [AdminIssueController::class, 'fetch_sendback_count']);
 });
 
 //test

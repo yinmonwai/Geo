@@ -18,16 +18,35 @@ class UserSeeder extends Seeder
             'password' => bcrypt('123'),
             'active' => true,
             'is_admin' => true,
+            'admin_type_id' => 1,
         ]);
 
-        // User::create([
-        //     'name' => 'guest',
-        //     'email' => 'guest.yigis@gmail.com',
-        //     'password' => bcrypt('123'),
-        //     'active' => true,
-        //     'is_admin' => true,
-        //     'admin_type_id' => 1, //CO
-        // ]);
+        User::create([
+            'name' => 'co',
+            'email' => 'co@gmail.com',
+            'password' => bcrypt('123'),
+            'active' => true,
+            'is_admin' => true,
+            'admin_type_id' => 1,
+        ]);
+
+        User::create([
+            'name' => 'director',
+            'email' => 'director@gmail.com',
+            'password' => bcrypt('123'),
+            'active' => true,
+            'is_admin' => true,
+            'admin_type_id' => 2,
+        ]);
+
+        User::create([
+            'name' => 'guest',
+            'email' => 'guest.yigis@gmail.com',
+            'password' => bcrypt('123'),
+            'active' => true,
+            'is_admin' => true,
+            'admin_type_id' => 3, //guest
+        ]);
 
         /** @var Profile */
         $profile = User::create([

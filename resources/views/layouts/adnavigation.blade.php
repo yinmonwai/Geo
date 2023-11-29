@@ -5,14 +5,19 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a @if (Auth::user()->admin_type_id == 1) href="{{ route('map') }}" @else href="{{ route('users') }}" @endif>
+                    <a
+                        @if (Auth::user()->admin_type_id == 3)
+                            href="{{ route('map') }}"
+                        @else
+                            href="{{ route('users') }}"
+                        @endif>
                         <x-application-logo class="block h-9 w-auto fill-current text-gray-200" />
                     </a>
                 </div>
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                    @if (Auth::user()->admin_type_id == 1)
+                    @if (Auth::user()->admin_type_id == 3)
                         <x-nav-link class="font-semibold font-arial" :href="route('map')" :active="request()->routeIs('map')">
                             {{ __('navigation.map') }}
                         </x-nav-link>
@@ -35,11 +40,14 @@
                         <x-nav-link class="font-semibold font-arial" :href="route('investorprofile')" :active="request()->routeIs('investorprofile')">
                             {{ __('navigation.inv_profile') }}
                         </x-nav-link>
+                        <x-nav-link class="font-semibold font-arial" :href="route('ad_issue')" :active="request()->routeIs('ad_issue')">
+                            {{ __('navigation.issue') }}
+                        </x-nav-link>
                     @endif
                     <div class="m-4">
                         @include('components.localization')
                     </div>
-                    @if (Auth::user()->admin_type_id != 1)
+                    @if (Auth::user()->admin_type_id != 3)
                         <div class="px-1 pt-1 items-center inline-flex">
                             <button id="alert_btn" type="button" class="bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 text-white hover:shadow-md transform hover:scale-105 transition duration-300 ease-in-out focus:ring-2 focus:outline-none focus:ring-green-200 font-medium rounded-full text-sm p-2.5 text-center inline-flex items-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-white">

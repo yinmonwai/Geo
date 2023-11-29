@@ -13,6 +13,7 @@
         'sector' => 'Sectors',
         'inv_profile' => 'Investor Profile',
         //
+        'issue' => 'Issue',
         'profile' => 'Profile',
         'logout' => 'Log Out',
     ]

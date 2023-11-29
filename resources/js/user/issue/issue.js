@@ -1,0 +1,308 @@
+$(document).ready(() => {
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+
+    //alert
+    $('#issue-close').click(function () {
+        $('#issue-msg').slideUp(400);
+    });
+
+    //search
+    $(document).on('click', '#issue_search', function (e) {
+        e.preventDefault();
+        let data = $('#issue_input').val();
+        $.ajax({
+            method: 'GET',
+            url: '/issue_search',
+            data: {'item': data},
+            success:function(res){
+                $('.issue_table_wrapper').html(res);
+            }
+        })
+    });
+
+    //modal close
+    $('#issue_close, #issue_close_btn').on('click', function () {
+        $('#issue_modal').hide();
+        $('.issue_form')[0].reset();
+        $('#issue_id').val('');
+        $('#issue_message, #issue_error').html('');
+        $('#radio_issue_data').prop('checked', true).change(); //default radio checked
+    });
+
+    // add
+    $(document).on('click', '#issue_add', function () {
+        $('#issue_save').removeClass('hidden');
+        $('#issue_update').addClass('hidden');
+        $('#radio-tab').addClass('hidden');
+        $('#issue_modal').show();
+    });
+
+    $('#issue_save').on('click', function () {
+        var form = document.getElementById('issue_form_id');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/issue-create',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                $('#issue_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $('#issue_error').html('');
+                $('.issue_form')[0].reset();
+                issueRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#issue_message').html('');
+                    $('#issue_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+
+    //edit
+    $(document).on('click', '.issue_edit', function () {
+        $('#radio-tab').removeClass('hidden');
+        const nameLabel = $('#remark_body').data('name');
+        const statusLabel =  $('#remark_body').data('status');
+        const remarkLabel =  $('#remark_body').data('remark');
+        const created_at = $('#remark_body').data('created_at');
+        $('#issue_update').removeClass('hidden');
+        $('#issue_save').addClass('hidden');
+        var issue_id = $(this).val();
+        $.ajax({
+            method: 'GET',
+            url: '/issue_edit/' + issue_id,
+            success: function (res) {
+                $('#remark_body').html('');
+                if (res.issue_remark && res.issue_remark.length > 0) {
+                    res.issue_remark.forEach(remark => {
+                        const createdDate = new Date(remark.created_at); // Convert the string to a Date object
+                        const formattedDate = createdDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+                        const formattedTime = createdDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: 'numeric', hour12: true });
+                        const remarkHTML = `
+                            <div class="bg-white shadow-md rounded-lg p-6 w-full mt-2">
+                                <div class="mb-6">
+                                    <label class="text-gray-600 text-sm font-arial" for="name">${nameLabel}</label>
+                                    <p class="text-lg font-semibold font-arial user_name">${remark.user.name}</p>
+                                </div>
+                                <div class="mb-6">
+                                    <label class="text-gray-600 text-sm font-arial" for="status">${statusLabel}</label>
+                                    <span class="text-sm font-semibold uppercase badge bg-green-500 text-white py-1 px-2 rounded-lg font-arial con_status_data">${remark.condition_status.name}</span>
+                                </div>
+                                <div class="mb-6">
+                                    <label class="text-gray-600 text-sm font-arial" for="remark">${remarkLabel}</label>
+                                    <p class="text-sm leading-6 font-arial issue_remark_data">${remark.remark}</p>
+                                </div>
+                                <div class="">
+                                    <label class="text-gray-600 text-sm font-arial" for="created_at">${created_at}</label>
+                                    <div class="flex items-center">
+                                        <p class="text-sm leading-6 font-arial issue_remark_data">${formattedDate}</p>
+                                        <span class="text-gray-600 text-sm mx-1 font-arial">at</span>
+                                        <p class="text-sm leading-6 font-arial issue_remark_data">${formattedTime}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        $('#remark_body').append(remarkHTML);
+                    });
+                } else {
+                    $('#remark_body').html(`
+                        <div class="bg-white shadow-md rounded-lg p-6 w-full mt-2">
+                            <div>
+                                <label class="text-gray-600 text-sm font-arial font-semibold">No Remarks!</label>
+                            </div>
+                        </div>
+                    `);
+                }
+                $('#issue_id').val(res.issue.id);
+                $('#issue_subject').val(res.issue.subject);
+                $('#issue').val(res.issue.issue);
+                if (res.issue.presented_letter) {
+                    $('#presented_letter_attach').prop('href', 'storage/' + res.issue.presented_letter);
+                    $('#presented_letter_attach').show();
+                } else {
+                    $('#presented_letter_attach').prop('href', '');
+                    $('#presented_letter_attach').hide();
+                }
+
+                if (res.issue.representative_letter) {
+                    $('#representative_letter_attach').prop('href', 'storage/' + res.issue.representative_letter);
+                    $('#representative_letter_attach').show();
+                } else {
+                    $('#representative_letter_attach').prop('href', '');
+                    $('#representative_letter_attach').hide();
+                }
+
+                if (res.issue.bod_resolution) {
+                    $('#bod_resolution_attach').prop('href', 'storage/' + res.issue.bod_resolution);
+                    $('#bod_resolution_attach').show();
+                } else {
+                    $('#bod_resolution_attach').prop('href', '');
+                    $('#bod_resolution_attach').hide();
+                }
+                $('#issue_update').val(res.issue.id);
+                $('#issue_modal').show();
+            }
+        })
+    });
+    $('#radio_issue_data').prop('checked', true).change(); //default radio checked
+
+    $(document).on('change', 'input[name="radio_issue_tab"]', function(){
+        if ($(this).attr('id') === 'radio_issue_data') {
+            $('#issue_data').removeClass('hidden');
+            $('#remark_body').addClass('hidden');
+        } else if ($(this).attr('id') === 'radio_issue_remark') {
+            $('#remark_body').removeClass('hidden');
+            $('#issue_data').addClass('hidden');
+        }
+    });
+
+    $('#issue_update').on('click', function () {
+        var issue_id = $(this).val();
+        var form = document.getElementById('issue_form_id');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/issue-update/' + issue_id,
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (res) {
+                $('#issue_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${res.message}
+                    </div>
+                </div>
+                `);7
+                $('#issue_error').html('');
+                $('#issue_subject').val(res.issue.subject);
+                $('#issue').val(res.issue.issue);
+                if (res.issue.presented_letter) {
+                    $('#presented_letter_attach').prop('href', 'storage/' + res.issue.presented_letter);
+                    $('#presented_letter_attach').show();
+                } else {
+                    $('#presented_letter_attach').prop('href', '');
+                    $('#presented_letter_attach').hide();
+                }
+
+                if (res.issue.representative_letter) {
+                    $('#representative_letter_attach').prop('href', 'storage/' + res.issue.representative_letter);
+                    $('#representative_letter_attach').show();
+                } else {
+                    $('#representative_letter_attach').prop('href', '');
+                    $('#representative_letter_attach').hide();
+                }
+
+                if (res.issue.bod_resolution) {
+                    $('#bod_resolution_attach').prop('href', 'storage/' + res.issue.bod_resolution);
+                    $('#bod_resolution_attach').show();
+                } else {
+                    $('#bod_resolution_attach').prop('href', '');
+                    $('#bod_resolution_attach').hide();
+                }
+                issueRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    console.log(errorResponse.message);
+                    $('#issue_message').html('');
+                    $('#issue_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+
+    //fetch
+    function issueRender() {
+        $.ajax({
+            method: 'GET',
+            url: '/fetch-issues',
+            success: function (res) {
+                $('.issue_table_wrapper').html(res);
+            }
+        });
+    };
+
+    //delete
+    $(document).on('click', '#issue_delete', function (e) {
+        const issue_id = $(this).val();
+        e.preventDefault()
+        $('#issue_reject_modal').show();
+        $('#issue_yes').val(issue_id);
+    });
+
+    $('#issue_yes').click(function () {
+        const delete_id = $(this).val();
+        $.ajax({
+            method: 'DELETE',
+            url: '/issue-delete/' + delete_id,
+            success: function (res) {
+                $('#issue-del-msg').show();
+                $('.issue_del_alert').html(res.message);
+                $('#issue_reject_modal').hide();
+                issueRender();
+            }
+        });
+    });
+
+    $('#issue_no, #issue_noIcon').click(function () {
+        $('#issue_reject_modal').hide();
+    });
+
+    // pagination
+    $(document).on('click', '.issue_pagination a', function (e) {
+        e.preventDefault();
+        let issue_page = $(this).attr('href').split('page=')[1]
+        issue_record(issue_page)
+    });
+
+    function issue_record(issue_page) {
+        $.ajax({
+            url: "/issue-paginate?page=" + issue_page,
+            success: function (res) {
+                $('.issue_table_wrapper').html(res);
+            }
+        });
+    }
+})
