@@ -32,11 +32,13 @@ class AdminIssueController extends Controller
             ->with('condition_status')
             ->where('condition_status_id', 6)
             ->when($searchInput, function ($query) use ($searchInput) {
-                $query->where('subject', 'LIKE', '%' . $searchInput . '%')
-                    ->orWhere('issue', 'LIKE', '%' . $searchInput . '%')
-                    ->orWhereHas('profile', function ($profileQuery) use ($searchInput) {
-                        $profileQuery->where('company_name', 'LIKE', '%' . $searchInput . '%');
-                    });
+                $query->where(function ($query) use ($searchInput) {
+                    $query->where('subject', 'LIKE', '%' . $searchInput . '%')
+                        ->orWhere('issue', 'LIKE', '%' . $searchInput . '%')
+                        ->orWhereHas('profile', function ($profileQuery) use ($searchInput) {
+                            $profileQuery->where('company_name', 'LIKE', '%' . $searchInput . '%');
+                        });
+                });
             })
             ->when($request->admin_issue_condition, function ($query) use ($request) {
                 $query->where('condition_status_id', $request->admin_issue_condition);
@@ -47,11 +49,13 @@ class AdminIssueController extends Controller
             ->with('condition_status')
             ->where('condition_status_id', 5)
             ->when($searchInput, function ($query) use ($searchInput) {
-                $query->where('subject', 'LIKE', '%' . $searchInput . '%')
-                    ->orWhere('issue', 'LIKE', '%' . $searchInput . '%')
-                    ->orWhereHas('profile', function ($profileQuery) use ($searchInput) {
-                        $profileQuery->where('company_name', 'LIKE', '%' . $searchInput . '%');
-                    });
+                $query->where(function ($query) use ($searchInput) {
+                    $query->where('subject', 'LIKE', '%' . $searchInput . '%')
+                        ->orWhere('issue', 'LIKE', '%' . $searchInput . '%')
+                        ->orWhereHas('profile', function ($profileQuery) use ($searchInput) {
+                            $profileQuery->where('company_name', 'LIKE', '%' . $searchInput . '%');
+                        });
+                });
             })
             ->when($request->admin_issue_condition, function ($query) use ($request) {
                 $query->where('condition_status_id', $request->admin_issue_condition);
@@ -61,11 +65,13 @@ class AdminIssueController extends Controller
             $issues = Issue::query()
             ->with('condition_status')
             ->when($searchInput, function ($query) use ($searchInput) {
-                $query->where('subject', 'LIKE', '%' . $searchInput . '%')
-                    ->orWhere('issue', 'LIKE', '%' . $searchInput . '%')
-                    ->orWhereHas('profile', function ($profileQuery) use ($searchInput) {
-                        $profileQuery->where('company_name', 'LIKE', '%' . $searchInput . '%');
-                    });
+                $query->where(function ($query) use ($searchInput) {
+                    $query->where('subject', 'LIKE', '%' . $searchInput . '%')
+                        ->orWhere('issue', 'LIKE', '%' . $searchInput . '%')
+                        ->orWhereHas('profile', function ($profileQuery) use ($searchInput) {
+                            $profileQuery->where('company_name', 'LIKE', '%' . $searchInput . '%');
+                        });
+                });
             })
             ->when($request->admin_issue_condition, function ($query) use ($request) {
                 $query->where('condition_status_id', $request->admin_issue_condition);

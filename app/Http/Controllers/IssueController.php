@@ -28,8 +28,10 @@ class IssueController extends Controller
                     ->with('condition_status')->where('profile_id', $id)
                     ->where('condition_status_id', 3)
                     ->when($searchItem, function ($query) use ($searchItem) {
-                        $query->where('subject', 'LIKE', '%' . $searchItem . '%')
+                        $query->where(function ($query) use ($searchItem) {
+                            $query->where('subject', 'LIKE', '%' . $searchItem . '%')
                                 ->orWhere('issue', 'LIKE', '%' . $searchItem . '%');
+                        });
                     })
                     ->when($request->issue_condition, function ($query) use ($request) {
                         $query->where('condition_status_id', $request->issue_condition);
@@ -39,8 +41,10 @@ class IssueController extends Controller
             $issues = Issue::query()
                     ->with('condition_status')->where('profile_id', $id)
                     ->when($searchItem, function ($query) use ($searchItem) {
-                        $query->where('subject', 'LIKE', '%' . $searchItem . '%')
-                            ->orWhere('issue', 'LIKE', '%' . $searchItem . '%');
+                        $query->where(function ($query) use ($searchItem) {
+                            $query->where('subject', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('issue', 'LIKE', '%' . $searchItem . '%');
+                        });
                     })
                     ->when($request->issue_condition != 'in_process' && $request->issue_condition, function ($query) use ($request) {
                         $query->where('condition_status_id', $request->issue_condition);
