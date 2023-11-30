@@ -29,7 +29,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
         if ($request->user()->is_admin == 1) {
-            if($request->user()->admin_type_id == 1){ //Guest
+            if($request->user()->admin_type_id == 3){ //Guest
                 return redirect()->intended(RouteServiceProvider::GUEST);
             }else{
                 return redirect()->intended(RouteServiceProvider::ADMIN);
