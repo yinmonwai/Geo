@@ -19,7 +19,7 @@
                     <!-- Name -->
                     <div class="mb-4 sm:flex">
                         <div class="mr-1 w-full sm:w-1/2">
-                            <x-input-label for="name" :value="__('companyprofile.name')" />
+                            <x-input-label for="name" :value="__('companyprofile.i_name')" />
                             <div class="relative">
                                 <x-text-input class="validated_input" id="name" type="text" name="name" :value="old('name')" required
                                     autofocus autocomplete="name" />
@@ -28,7 +28,7 @@
                         </div>
                         <!-- Email Address -->
                         <div class="mt-4 sm:mt-0 sm:ml-2 w-full sm:w-1/2">
-                            <x-input-label for="email" :value="__('companyprofile.email')" />
+                            <x-input-label for="email" :value="__('companyprofile.c_email')" />
                             <div class="relative">
                                 <x-text-input class="validated_input" id="email" type="email" name="email" :value="old('email')" required
                                     autocomplete="username" />

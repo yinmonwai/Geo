@@ -76,5 +76,6 @@
         'username' => 'Username',
         'statusInstruction' => 'If you have done all the instructions from the remark, please select the status.',
         'status' => 'Status',
+        'c_email' => 'Company Email',
     ]
 ?>
