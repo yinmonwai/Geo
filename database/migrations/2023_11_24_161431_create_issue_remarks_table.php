@@ -15,15 +15,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('issue_remarks', function (Blueprint $table) {
-            $table->id();
-            $table->foreignIdFor(User::class)->nullable()->constrained()->nullOnDelete();
-            $table->foreignIdFor(ConditionStatus::class)->nullable()->constrained()->nullOnDelete();
-            $table->foreignIdFor(Issue::class)->nullable()->constrained()->nullOnDelete();
-            $table->foreignIdFor(Profile::class)->nullable()->constrained()->nullOnDelete();
-            $table->text('remark')->nullable();
-            $table->timestamps();
-        });
+        // Schema::create('issue_remarks', function (Blueprint $table) {
+        //     $table->id();
+        //     $table->foreignIdFor(User::class)->nullable()->constrained()->nullOnDelete();
+        //     $table->foreignIdFor(ConditionStatus::class)->nullable()->constrained()->nullOnDelete();
+        //     $table->foreignIdFor(Issue::class)->nullable()->constrained()->nullOnDelete();
+        //     $table->foreignIdFor(Profile::class)->nullable()->constrained()->nullOnDelete();
+        //     $table->text('remark')->nullable();
+        //     $table->timestamps();
+        // });
+        Schema::dropIfExists('issue_remarks');
     }
 
     /**
