@@ -32,7 +32,7 @@ class InvestorLocationUpdateRequest extends FormRequest
             'land_measure_no'=>'required',
             'street_no'=>'required',
             'street_name'=>'required',
-            'businesszone_id'=>'required',
+            'businesszone_id'=>'',
             'land_lease_contract_stamp'=>'required',
             'land_lease_contract_register'=>'required',
             'geolocation'=>'required',

@@ -214,7 +214,7 @@
                                 <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="businesszone_id" :value="__('investorlocation.BZ')" />
-                                        <select id="businesszone_id" name="businesszone_id" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
+                                        <select id="businesszone_id" name="businesszone_id" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm">
                                             <option value="" @if (!$profile->businesszone_id) selected @endif>Select a Business Zone</option>
                                         </select>
                                         <x-input-error class="mt-1" :messages="$errors->get('businesszone_id')" />
