@@ -13,17 +13,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('issues', function (Blueprint $table) {
-            $table->id();
-            $table->string('subject')->nullable();
-            $table->text('issue')->nullable();
-            $table->foreignIdFor(Profile::class)->nullable()->constrained()->nullOnDelete();
-            $table->foreignIdFor(ConditionStatus::class)->nullable()->constrained()->nullOnDelete();
-            $table->string('presented_letter')->nullable();
-            $table->string('representative_letter')->nullable();
-            $table->string('bod_resolution')->nullable();
-            $table->timestamps();
-        });
+        // Schema::create('issues', function (Blueprint $table) {
+        //     $table->id();
+        //     $table->string('subject')->nullable();
+        //     $table->text('issue')->nullable();
+        //     $table->foreignIdFor(Profile::class)->nullable()->constrained()->nullOnDelete();
+        //     $table->foreignIdFor(ConditionStatus::class)->nullable()->constrained()->nullOnDelete();
+        //     $table->string('presented_letter')->nullable();
+        //     $table->string('representative_letter')->nullable();
+        //     $table->string('bod_resolution')->nullable();
+        //     $table->timestamps();
+        // });
+        Schema::dropIfExists('issues');
     }
 
     /**
@@ -31,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('issues');
+        // Schema::dropIfExists('issues');
     }
 };
