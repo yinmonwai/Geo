@@ -34,28 +34,53 @@
                             <div class="w-1/4">
                                 <input type="search" name="issue_input" id="issue_input" class="validated_input block p-2.5 w-full font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary" placeholder="{{__('buttons.search')}}">
                             </div>
-                            <div class="w-1/4">
-                                <select id="issue_condition" class="block p-2 w-full font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary" name="issue_condition">
-                                    <option value="" selected>{{__('buttons.select_status')}}</option>
-                                    <option value="in_process">In Process</option>
-                                    @foreach ($condition_status as $status)
-                                        @if ($status->id != 1 && $status->id != 5 && $status->id != 6)
-                                            <option value="{{ $status->id }}">{{ $status->name }}</option>
-                                        @endif
-                                    @endforeach
-                                </select>
-                            </div>
-                            <button class="rounded-lg inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-greenprimary border-t border-b border-gray-200 hover:bg-green-700 focus:z-10 focus:ring-2" id="filter" type="submit">
-                                <i class="fa-solid fa-magnifying-glass me-2"></i>
-                                {{__('buttons.filter')}}
-                            </button>
-                            <div class="w-1/4 flex items-center ps-4 border border-gray-200 rounded">
-                                <input id="reply" type="checkbox" name="reply" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2">
-                                <label for="reply" class="w-full py-2 ms-2 text-sm font-arial text-gray-900 flex items-center">
-                                    <span>{{__('issue.Reply')}}</span>
-                                    <span id="reply_count" class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-1 rounded-full ml-2">{{$reply_issues}}</span>
-                                </label>
-                            </div>
+                            <ul class="items-center w-3/4 text-sm font-arial text-gray-900 bg-white border border-gray-200 rounded-lg sm:flex">
+                                <li class="w-full border-b border-gray-200 sm:border-b-0 sm:border-r">
+                                    <div class="flex items-center ps-3">
+                                        <input id="all" type="radio" name="issue_condition" value="all" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 focus:ring-2">
+                                        <label for="all" class="w-full py-2 ms-2 text-sm font-arial text-gray-900 flex items-center">
+                                            <span>{{__('issue.all')}}</span>
+                                            <span id="all_count" class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-1 rounded-full ml-2">{{$all_issues}}</span>
+                                        </label>
+                                    </div>
+                                </li>
+                                <li class="w-full border-b border-gray-200 sm:border-b-0 sm:border-r">
+                                    <div class="flex items-center ps-3">
+                                        <input id="inprocess" type="radio" name="issue_condition" value="inprocess" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 focus:ring-2">
+                                        <label for="inprocess" class="w-full py-2 ms-2 text-sm font-arial text-gray-900 flex items-center">
+                                            <span>{{__('issue.inprocess')}}</span>
+                                            <span id="inprocess_count" class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-1 rounded-full ml-2">{{$inprocess_issues}}</span>
+                                        </label>
+                                    </div>
+                                </li>
+                                <li class="w-full border-b border-gray-200 sm:border-b-0 sm:border-r">
+                                    <div class="flex items-center ps-3">
+                                        <input id="approve" type="radio" name="issue_condition" value="approve" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 focus:ring-2">
+                                        <label for="approve" class="w-full py-2 ms-2 text-sm font-arial text-gray-900 flex items-center">
+                                            <span>{{__('issue.appr')}}</span>
+                                            <span id="approve_count" class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-1 rounded-full ml-2">{{$approve_issues}}</span>
+                                        </label>
+                                    </div>
+                                </li>
+                                <li class="w-full border-b border-gray-200 sm:border-b-0 sm:border-r">
+                                    <div class="flex items-center ps-3">
+                                        <input id="delete" type="radio" name="issue_condition" value="delete" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 focus:ring-2">
+                                        <label for="delete" class="w-full py-2 ms-2 text-sm font-arial text-gray-900 flex items-center">
+                                            <span>{{__('issue.del')}}</span>
+                                            <span id="delete_count" class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-1 rounded-full ml-2">{{$delete_issues}}</span>
+                                        </label>
+                                    </div>
+                                </li>
+                                <li class="w-full">
+                                    <div class="flex items-center ps-3">
+                                        <input id="reply" type="radio" name="issue_condition" value="reply" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 focus:ring-2">
+                                        <label for="reply" class="w-full py-2 ms-2 text-sm font-arial text-gray-900 flex items-center">
+                                            <span>{{__('issue.Reply')}}</span>
+                                            <span id="reply_count" class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-1 rounded-full ml-2">{{$reply_issues}}</span>
+                                        </label>
+                                    </div>
+                                </li>
+                            </ul>
                         </form>
                     </div>
                     @include('user.issue.issue_table')

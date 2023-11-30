@@ -102,8 +102,10 @@
             <div class="flex mt-4 items-center p-6 space-x-2 border-t rounded-b border-gray-200">
                 <button type="button" id="issue_save"
                     class="hidden inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-greenprimary hover:bg-green-700 focus:ring-green-800 font-arial text-white">{{__('buttons.submit') }}</button>
-                <button type="button" id="issue_update"
-                class="hidden inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-greenprimary hover:bg-green-700 focus:ring-green-800 font-arial text-white">{{__('buttons.update')}}</button>
+                <button type="button" id="issue_update" data-condition=""
+                    class="hidden inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-greenprimary hover:bg-green-700 focus:ring-green-800 font-arial text-white">{{__('buttons.update')}}</button>
+                <button type="button" id="issue_delete"
+                    class="hidden inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-blue-600 hover:bg-blue-700 focus:ring-blue-800 font-arial text-white">{{__('buttons.del')}}</button>
                 <button type="button" id="issue_close_btn"
                     class="inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-red-600 hover:bg-red-700 focus:ring-red-800 font-arial text-white">{{__('buttons.cancel') }}</button>
             </div>

@@ -10,11 +10,11 @@ $(document).ready(() => {
         $('#issue-msg').slideUp(400);
     });
 
-    // search
-    $(document).on('click', '#filter', function (e){
-        e.preventDefault();
+    // input search
+    $(document).on('input', '#issue_input', function (){
         let form = document.getElementById('issue_filter_form');
         let formData = new FormData(form);
+        console.log(formData);
         $.ajax({
             type: "POST",
             url: "/issue_search",
@@ -38,33 +38,116 @@ $(document).ready(() => {
         });
     }
 
-    function issue_Render() {
+    function inprocess_render(){
+        console.log('rendering inprocess');
         $.ajax({
             method: 'GET',
-            url: '/fetch-issues',
-            success: function (res) {
+            url: '/fetch_inprocess',
+            success: function(res){
                 $('.issue_table_wrapper').html(res);
             }
         });
-    };
+    }
+
+    function approve_render(){
+        $.ajax({
+            method: 'GET',
+            url: '/fetch_approve',
+            success: function(res){
+                $('.issue_table_wrapper').html(res);
+            }
+        });
+    }
+
+    function delete_render(){
+        $.ajax({
+            method: 'GET',
+            url: '/fetch_delete',
+            success: function(res){
+                $('.issue_table_wrapper').html(res);
+            }
+        });
+    }
+
+    function issues_count(){
+        $.ajax({
+            method: 'GET',
+            url: '/fetch_issues_count',
+            success: function(res){
+                $('#all_count').html(res);
+            }
+        });
+    }
+
+    function reply_count(){
+        $.ajax({
+            method: 'GET',
+            url: '/fetch_reply_count',
+            success: function(res){
+                $('#reply_count').html(res);
+            }
+        });
+    }
+
+    function inprocess_count(){
+        $.ajax({
+            method: 'GET',
+            url: '/fetch_inprocess_count',
+            success: function(res){
+                $('#inprocess_count').html(res);
+            }
+        });
+    }
+
+    function approve_count(){
+        $.ajax({
+            method: 'GET',
+            url: '/fetch_approve_count',
+            success: function(res){
+                $('#approve_count').html(res);
+            }
+        });
+    }
+
+    function delete_count(){
+        $.ajax({
+            method: 'GET',
+            url: '/fetch_delete_count',
+            success: function(res){
+                $('#delete_count').html(res);
+            }
+        });
+    }
 
     // inbox user
-    $(document).on('change', '#reply', function (e){
-        if ($(this).is(':checked')) {
+    $(document).on('change', 'input[name="issue_condition"]', function (e){
+        let all = $('#all').is(':checked');
+        let inprocess = $('#inprocess').is(':checked');
+        let reply = $('#reply').is(':checked');
+        let approve = $('#approve').is(':checked');
+        let del = $('#delete').is(':checked');
+
+        if (all) {
+            issueRender();
+        } else if (inprocess) {
+            inprocess_render();
+        } else if (reply) {
             reply_render();
-        } else {
-            issue_Render();
+        } else if (approve) {
+            approve_render();
+        } else if (del) {
+            delete_render();
         }
-    });
+    }).trigger('change');
 
-
+    $('#all').prop('checked', true).change();
     //modal close
     $('#issue_close, #issue_close_btn').on('click', function () {
         $('#issue_modal').hide();
         $('.issue_form')[0].reset();
         $('#issue_id').val('');
         $('#issue_message, #issue_error').html('');
-        $('#radio_issue_data').prop('checked', true).change(); //default radio checked
+        $('#radio_issue_data').prop('checked', true).change();
     });
 
     // add
@@ -96,7 +179,22 @@ $(document).ready(() => {
                 `);
                 $('#issue_error').html('');
                 $('.issue_form')[0].reset();
-                issueRender();
+                if ($('#all').is(':checked')) {
+                    issueRender();
+                } else if($('#reply').is(':checked')){
+                    reply_render();
+                } else if ($('#inprocess').is(':checked')) {
+                    inprocess_render();
+                } else if ($('#approve').is(':checked')) {
+                    approve_render();
+                } else if ($('#delete').is(':checked')) {
+                    delete_render();
+                }
+                issues_count();
+                reply_count();
+                inprocess_count();
+                approve_count();
+                delete_count();
             },
             error: function (jqXHR, textStatus, errorThrown) {
                 if (jqXHR.status == 422) {
@@ -119,52 +217,59 @@ $(document).ready(() => {
         });
     });
 
-    //edit
-    $(document).on('click', '.issue_edit', function () {
-        $('#radio-tab').removeClass('hidden');
+    //view
+    $(document).on('click', '.issue_view', function () {
+        const condition = $(this).data('condition');
+        $('#issue_update').data('condition', condition);
+
+        if (condition == 3) {
+            $('#radio-tab').removeClass('hidden');
+            $('#issue_save').addClass('hidden');
+            $('#issue_update, #issue_delete').removeClass('hidden');
+        } else {
+            $('#radio-tab').addClass('hidden');
+            $('#issue_update, #issue_delete, #issue_save').addClass('hidden');
+        }
         const nameLabel = $('#remark_body').data('name');
         const statusLabel =  $('#remark_body').data('status');
         const remarkLabel =  $('#remark_body').data('remark');
         const created_at = $('#remark_body').data('created_at');
-        $('#issue_update').removeClass('hidden');
-        $('#issue_save').addClass('hidden');
         var issue_id = $(this).val();
+        $('#issue_delete').val(issue_id);
         $.ajax({
             method: 'GET',
             url: '/issue_edit/' + issue_id,
             success: function (res) {
                 $('#remark_body').html('');
-                if (res.issue_remark && res.issue_remark.length > 0) {
-                    res.issue_remark.forEach(remark => {
-                        const createdDate = new Date(remark.created_at); // Convert the string to a Date object
-                        const formattedDate = createdDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-                        const formattedTime = createdDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: 'numeric', hour12: true });
-                        const remarkHTML = `
-                            <div class="bg-white shadow-md rounded-lg p-6 w-full mt-2">
-                                <div class="mb-6">
-                                    <label class="text-gray-600 text-sm font-arial" for="name">${nameLabel}</label>
-                                    <p class="text-lg font-semibold font-arial user_name">${remark.user.name}</p>
-                                </div>
-                                <div class="mb-6">
-                                    <label class="text-gray-600 text-sm font-arial" for="status">${statusLabel}</label>
-                                    <span class="text-sm font-semibold uppercase badge bg-green-500 text-white py-1 px-2 rounded-lg font-arial con_status_data">${remark.condition_status.name}</span>
-                                </div>
-                                <div class="mb-6">
-                                    <label class="text-gray-600 text-sm font-arial" for="remark">${remarkLabel}</label>
-                                    <p class="text-sm leading-6 font-arial issue_remark_data">${remark.remark}</p>
-                                </div>
-                                <div class="">
-                                    <label class="text-gray-600 text-sm font-arial" for="created_at">${created_at}</label>
-                                    <div class="flex items-center">
-                                        <p class="text-sm leading-6 font-arial issue_remark_data">${formattedDate}</p>
-                                        <span class="text-gray-600 text-sm mx-1 font-arial">at</span>
-                                        <p class="text-sm leading-6 font-arial issue_remark_data">${formattedTime}</p>
-                                    </div>
+                if (res.issue_remark) {
+                    const createdDate = new Date(res.issue_remark.created_at); // Convert the string to a Date object
+                    const formattedDate = createdDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+                    const formattedTime = createdDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: 'numeric', hour12: true });
+                    const remarkHTML = `
+                        <div class="bg-white shadow-md rounded-lg p-6 w-full mt-2">
+                            <div class="mb-6">
+                                <label class="text-gray-600 text-sm font-arial" for="name">${nameLabel}</label>
+                                <p class="text-lg font-semibold font-arial user_name">${res.issue_remark.user.name}</p>
+                            </div>
+                            <div class="mb-6">
+                                <label class="text-gray-600 text-sm font-arial" for="status">${statusLabel}</label>
+                                <span class="text-sm font-semibold uppercase badge bg-green-500 text-white py-1 px-2 rounded-lg font-arial con_status_data">${res.issue_remark.condition_status.name}</span>
+                            </div>
+                            <div class="mb-6">
+                                <label class="text-gray-600 text-sm font-arial" for="remark">${remarkLabel}</label>
+                                <p class="text-sm leading-6 font-arial issue_remark_data">${res.issue_remark.remark}</p>
+                            </div>
+                            <div class="">
+                                <label class="text-gray-600 text-sm font-arial" for="created_at">${created_at}</label>
+                                <div class="flex items-center">
+                                    <p class="text-sm leading-6 font-arial issue_remark_data">${formattedDate}</p>
+                                    <span class="text-gray-600 text-sm mx-1 font-arial">at</span>
+                                    <p class="text-sm leading-6 font-arial issue_remark_data">${formattedTime}</p>
                                 </div>
                             </div>
-                        `;
-                        $('#remark_body').append(remarkHTML);
-                    });
+                        </div>
+                    `;
+                    $('#remark_body').append(remarkHTML);
                 } else {
                     $('#remark_body').html(`
                         <div class="bg-white shadow-md rounded-lg p-6 w-full mt-2">
@@ -228,6 +333,16 @@ $(document).ready(() => {
             processData: false,
             contentType: false,
             success: function (res) {
+                $('#radio_issue_data').prop('checked', true).change();
+                const condition = $(this).data('condition');
+                if (condition == 3) {
+                    $('#radio-tab').removeClass('hidden');
+                    $('#issue_save').addClass('hidden');
+                    $('#issue_update, #issue_delete').removeClass('hidden');
+                } else {
+                    $('#radio-tab').addClass('hidden');
+                    $('#issue_update, #issue_delete, #issue_save').addClass('hidden');
+                }
                 $('#issue_message').html(`
                 <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
                     <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
@@ -263,7 +378,22 @@ $(document).ready(() => {
                     $('#bod_resolution_attach').prop('href', '');
                     $('#bod_resolution_attach').hide();
                 }
-                issueRender();
+                if ($('#all').is(':checked')) {
+                    issueRender();
+                } else if($('#reply').is(':checked')){
+                    reply_render();
+                } else if ($('#inprocess').is(':checked')) {
+                    inprocess_render();
+                } else if ($('#approve').is(':checked')) {
+                    approve_render();
+                } else if ($('#delete').is(':checked')) {
+                    delete_render();
+                }
+                issues_count();
+                reply_count();
+                inprocess_count();
+                approve_count();
+                delete_count();
             },
             error: function (jqXHR, textStatus, errorThrown) {
                 if (jqXHR.status == 422) {
@@ -302,6 +432,8 @@ $(document).ready(() => {
     $(document).on('click', '#issue_delete', function (e) {
         const issue_id = $(this).val();
         e.preventDefault()
+        $('#issue_modal').hide();
+        $('#radio_issue_data').prop('checked', true).change();
         $('#issue_reject_modal').show();
         $('#issue_yes').val(issue_id);
     });
@@ -315,7 +447,22 @@ $(document).ready(() => {
                 $('#issue-del-msg').show();
                 $('.issue_del_alert').html(res.message);
                 $('#issue_reject_modal').hide();
-                issueRender();
+                if ($('#all').is(':checked')) {
+                    issueRender();
+                } else if($('#reply').is(':checked')){
+                    reply_render();
+                } else if ($('#inprocess').is(':checked')) {
+                    inprocess_render();
+                } else if ($('#approve').is(':checked')) {
+                    approve_render();
+                } else if ($('#delete').is(':checked')) {
+                    delete_render();
+                }
+                issues_count();
+                reply_count();
+                inprocess_count();
+                approve_count();
+                delete_count();
             }
         });
     });

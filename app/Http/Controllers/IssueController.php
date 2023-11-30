@@ -13,17 +13,23 @@ use Illuminate\Support\Facades\Storage;
 class IssueController extends Controller
 {
     public function index(){
-        $issues = Issue::where('profile_id', auth()->user()->profile->id)->paginate(10);
+        $issues = Issue::where('profile_id', auth()->user()->profile->id)->paginate(20);
         $condition_status = ConditionStatus::all();
-        $reply_issues = Issue::where('condition_status_id', 3)->count();
-        return view('user.issue.issue', compact('issues','condition_status','reply_issues'));
+        $reply_issues = Issue::where('condition_status_id', 3)->where('profile_id', auth()->user()->profile->id)->count();
+        $inprocess_issues = Issue::whereIn('condition_status_id', [1,5,6])->where('profile_id', auth()->user()->profile->id)->count();
+        $approve_issues = Issue::where('condition_status_id', 2)->where('profile_id', auth()->user()->profile->id)->count();
+        $delete_issues = Issue::where('condition_status_id', 4)->where('profile_id', auth()->user()->profile->id)->count();
+        $all_issues = Issue::where('profile_id', auth()->user()->profile->id)->count();
+        return view('user.issue.issue', compact('issues','condition_status','reply_issues', 'inprocess_issues', 'approve_issues', 'delete_issues', 'all_issues'));
     }
 
     public function issue_search(Request $request){
         $searchItem = $request->issue_input;
+        $condition = $request->issue_condition;
         $id = auth()->user()->profile->id;
 
-        if($request->reply){
+        if($condition == 'reply'){
+
             $issues = Issue::query()
                     ->with('condition_status')->where('profile_id', $id)
                     ->where('condition_status_id', 3)
@@ -33,11 +39,10 @@ class IssueController extends Controller
                                 ->orWhere('issue', 'LIKE', '%' . $searchItem . '%');
                         });
                     })
-                    ->when($request->issue_condition, function ($query) use ($request) {
-                        $query->where('condition_status_id', $request->issue_condition);
-                    })
                     ->paginate(20);
-        } else {
+
+        } elseif ($condition == 'all') {
+
             $issues = Issue::query()
                     ->with('condition_status')->where('profile_id', $id)
                     ->when($searchItem, function ($query) use ($searchItem) {
@@ -46,13 +51,47 @@ class IssueController extends Controller
                                 ->orWhere('issue', 'LIKE', '%' . $searchItem . '%');
                         });
                     })
-                    ->when($request->issue_condition != 'in_process' && $request->issue_condition, function ($query) use ($request) {
-                        $query->where('condition_status_id', $request->issue_condition);
-                    })
-                    ->when($request->issue_condition == 'in_process' && $request->issue_condition, function ($query) {
-                        $query->whereIn('condition_status_id', [1,5,6]);
+                    ->paginate(20);
+
+        } elseif ($condition == 'inprocess') {
+
+            $issues = Issue::query()
+            ->with('condition_status')->where('profile_id', $id)
+            ->whereIn('condition_status_id', [1,5,6])
+            ->when($searchItem, function ($query) use ($searchItem) {
+                $query->where(function ($query) use ($searchItem) {
+                    $query->where('subject', 'LIKE', '%' . $searchItem . '%')
+                        ->orWhere('issue', 'LIKE', '%' . $searchItem . '%');
+                });
+            })
+            ->paginate(20);
+
+        } elseif ($condition == 'approve') {
+
+            $issues = Issue::query()
+                    ->with('condition_status')->where('profile_id', $id)
+                    ->where('condition_status_id', 2)
+                    ->when($searchItem, function ($query) use ($searchItem) {
+                        $query->where(function ($query) use ($searchItem) {
+                            $query->where('subject', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('issue', 'LIKE', '%' . $searchItem . '%');
+                        });
                     })
                     ->paginate(20);
+
+        } elseif ($condition == 'delete') {
+
+            $issues = Issue::query()
+                    ->with('condition_status')->where('profile_id', $id)
+                    ->where('condition_status_id', 4)
+                    ->when($searchItem, function ($query) use ($searchItem) {
+                        $query->where(function ($query) use ($searchItem) {
+                            $query->where('subject', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('issue', 'LIKE', '%' . $searchItem . '%');
+                        });
+                    })
+                    ->paginate(20);
+
         }
         return view('user.issue.issue_table', compact('issues'))->render();
     }
@@ -63,10 +102,51 @@ class IssueController extends Controller
         return view('user.issue.issue_table', compact('issues'))->render();
     }
 
+    public function fetch_inprocess()
+    {
+        $issues = Issue::whereIn('condition_status_id', [1,5,6])->where('profile_id', auth()->user()->profile->id)->with('condition_status')->paginate(20);
+        return view('user.issue.issue_table', compact('issues'))->render();
+    }
+
+    public function fetch_approve()
+    {
+        $issues = Issue::where('condition_status_id', 2)->where('profile_id', auth()->user()->profile->id)->with('condition_status')->paginate(20);
+        return view('user.issue.issue_table', compact('issues'))->render();
+    }
+
+    public function fetch_delete()
+    {
+        $issues = Issue::where('condition_status_id', 4)->where('profile_id', auth()->user()->profile->id)->with('condition_status')->paginate(20);
+        return view('user.issue.issue_table', compact('issues'))->render();
+    }
+
+    public function fetch_issues_count(){
+        $count = Issue::where('profile_id', auth()->user()->profile->id)->count();
+        return $count;
+    }
+
     public function fetch_reply_count()
     {
-        $issues = Issue::where('condition_status_id', 3)->where('profile_id', auth()->user()->profile->id)->count();
-        return view('user.issue.issue_table', compact('issues'))->render();
+        $count = Issue::where('condition_status_id', 3)->where('profile_id', auth()->user()->profile->id)->count();
+        return $count;
+    }
+
+    public function fetch_inprocess_count()
+    {
+        $count = Issue::whereIn('condition_status_id', [1,5,6])->where('profile_id', auth()->user()->profile->id)->count();
+        return $count;
+    }
+
+    public function fetch_approve_count()
+    {
+        $count = Issue::where('condition_status_id', 2)->where('profile_id', auth()->user()->profile->id)->count();
+        return $count;
+    }
+
+    public function fetch_delete_count()
+    {
+        $count = Issue::where('condition_status_id', 4)->where('profile_id', auth()->user()->profile->id)->count();
+        return $count;
     }
 
     public function issue_create(IssueUpdateRequest $request){
@@ -96,7 +176,7 @@ class IssueController extends Controller
     }
 
     public function issue_edit(Issue $issue){
-        $issue_remark = IssueRemark::where('issue_id', $issue->id)->where('condition_status_id', 3)->with(['user', 'issue', 'condition_status', 'profile'])->orderby('created_at', 'desc')->first();
+        $issue_remark = IssueRemark::where('issue_id', $issue->id)->where('condition_status_id', 3)->with(['user', 'issue', 'condition_status', 'profile'])->latest()->first();
         return Response::json(['issue'=>$issue, 'issue_remark'=>$issue_remark]);
     }
 
@@ -142,7 +222,7 @@ class IssueController extends Controller
     public function issue_fetch(){
         $issues = Issue::where('profile_id', auth()->user()->profile->id)
         ->with('condition_status')
-        ->paginate(10);
+        ->paginate(20);
         return view('user.issue.issue_table', compact('issues'))->render();
     }
 
@@ -154,7 +234,7 @@ class IssueController extends Controller
     }
 
     public function issue_paginate(){
-        $issues = Issue::where('profile_id', auth()->user()->profile->id)->paginate(10);
+        $issues = Issue::where('profile_id', auth()->user()->profile->id)->paginate(20);
         return view('user.issue.issue_table', compact('issues'))->render();
     }
 }

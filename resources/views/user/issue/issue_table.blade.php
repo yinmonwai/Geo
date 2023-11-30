@@ -6,9 +6,9 @@
                 <tr>
                     <td class="py-3 w-16">{{__('companyprofile.no')}}</td>
                     <td>{{__('issue.subject')}}</td>
-                    <td>{{__('issue.issue')}}</td>
                     <td>{{__('issue.attachments')}}</td>
                     <td>{{__('companyprofile.status')}}</td>
+                    <td>{{__('issue.created_at')}}</td>
                     <td class="w-28">{{__('companyprofile.action')}}</td>
                     <td>
                         <a id="issue_add" class="inline-flex font-arial text-semibold uppercase items-center px-2 py-2 text-xs font-medium text-center rounded-lg focus:ring-2 focus:outline-none bg-greenprimary hover:bg-green-500 focus:ring-green-700">
@@ -25,7 +25,6 @@
                         class="border-b h-12 bg-white border-gray-200 hover:bg-gray-100 text-gray-700">
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $issue->subject }}</td>
-                        <td>{{ $issue->issue }}</td>
                         <td>
                             <a href="{{ asset('storage/'.$issue->presented_letter) }}" class="inline-block transition duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">
                                 <span class="inline-block bg-blue-500 hover:bg-blue-600 focus:bg-blue-600 text-white font-medium px-3 py-1 rounded">{{__('issue.presented_letter')}}</span>
@@ -48,23 +47,13 @@
                                 <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded">{{ $issue->condition_status->name }}</span>
                             @endif
                         </td>
-                        @if ($issue->condition_status->id == 3)
-                            <td>
-                                <div class="inline-flex gap-2">
-                                    <button value="{{$issue->id}}" class="issue_edit font-medium text-blue-500 hover:underline">
-                                        {{__('buttons.edit')}}
-                                    </button>
-                                    <p>|</p>
-                                    <button id="issue_delete" value="{{$issue->id}}" class="font-medium text-blue-500 hover:underline">
-                                        {{__('buttons.del')}}
-                                    </button>
-                                </div>
-                            </td>
-                        @else
-                            <td>
-                                <span class="bg-purple-100 text-purple-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded">None</span>
-                            </td>
-                        @endif
+                        <td>{{ \Carbon\Carbon::parse($issue->created_at)->format('d-M-Y g:i A') }}</td>
+                        <td>
+                            <button value="{{$issue->id}}" data-condition="{{$issue->condition_status->id}}" class="issue_view font-medium text-blue-500 hover:underline">
+                                {{__('buttons.view')}}
+                            </button>
+                        </td>
+
                         <td></td>
                     </tr>
                 @endforeach

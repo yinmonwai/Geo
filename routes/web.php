@@ -190,10 +190,17 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::post('/issue-create',[IssueController::class, 'issue_create']);
     Route::get('/issue_edit/{issue}',[IssueController::class, 'issue_edit']);
     Route::post('/issue-update/{issue}', [IssueController::class, 'issue_update'])->name('issue.update');
-    Route::get('/fetch-issues',[IssueController::class, 'issue_fetch']);
     Route::delete('/issue-delete/{issue}',[IssueController::class, 'issue_destroy'])->name('issue.destroy');
     Route::post('/issue_search',[IssueController::class, 'issue_search']);
+    Route::get('/fetch-issues',[IssueController::class, 'issue_fetch']);
     Route::get('/fetch_reply', [IssueController::class, 'fetch_reply']);
+    Route::get('/fetch_inprocess', [IssueController::class, 'fetch_inprocess']);
+    Route::get('/fetch_approve', [IssueController::class, 'fetch_approve']);
+    Route::get('/fetch_delete', [IssueController::class, 'fetch_delete']);
+    Route::get('/fetch_issues_count', [IssueController::class, 'fetch_issues_count']);
+    Route::get('/fetch_inprocess_count', [IssueController::class, 'fetch_inprocess_count']);
+    Route::get('/fetch_approve_count', [IssueController::class, 'fetch_approve_count']);
+    Route::get('/fetch_delete_count', [IssueController::class, 'fetch_delete_count']);
     Route::get('/fetch_reply_count', [IssueController::class, 'fetch_reply_count']);
 
 });

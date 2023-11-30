@@ -19,5 +19,9 @@
         'created_at' => 'Created At',
         'sentback' => 'Sent Back',
         'Reply' => 'Reply',
+        'inprocess' => 'In Process',
+        'appr' => 'Approve',
+        'del' => 'Delete',
+        'all' => 'All',
     ]
 ?>
