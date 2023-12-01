@@ -79,9 +79,13 @@
             </div>
             <!-- Modal footer -->
             <div class="flex mt-4 items-center p-6 space-x-2 border-t rounded-b border-gray-200">
-                <button type="button" id="issue_close_btn"
-                    class="inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-red-600 hover:bg-red-700 focus:ring-red-800 font-arial text-white">{{__('buttons.cancel') }}</button>
+                <button type="button" id="issue_close_btn" class="inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-red-600 hover:bg-red-700 focus:ring-red-800 font-arial text-white">{{__('buttons.cancel') }}</button>
+                <button type="button" id="issue_approve_btn" data-approve="2" class="issue_approve hidden inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-green-600 hover:bg-green-700 focus:ring-green-800 font-arial text-white">{{__('buttons.approve') }}</button>
+                <button type="button" id="issue_submit_btn" data-submit="6" class="issue_submit hidden inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-blue-600 hover:bg-blue-700 focus:ring-blue-800 font-arial text-white">{{__('buttons.submit') }}</button>
+                <button type="button" id="issue_sendback_btn" data-sendback="5" class="issue_sendback hidden inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-purple-600 hover:bg-purple-700 focus:ring-purple-800 font-arial text-white">{{__('buttons.sendback') }}</button>
+                <button type="button" id="issue_reply_btn" data-reply="3" class="issue_reply hidden inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-yellow-600 hover:bg-yellow-700 focus:ring-yellow-800 font-arial text-white">{{__('buttons.reply') }}</button>
             </div>
+
         </div>
     </div>
 </div>

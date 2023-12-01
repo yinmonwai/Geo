@@ -474,13 +474,32 @@ $(document).ready(() => {
     // pagination
     $(document).on('click', '.issue_pagination a', function (e) {
         e.preventDefault();
+        const all = $('#all').is(':checked');
+        const inprocess = $('#inprocess').is(':checked');
+        const reply = $('#reply').is(':checked');
+        const approve = $('#approve').is(':checked');
+        const del = $('#delete').is(':checked');
+        if (all) {
+            $('.issue_pagination').data('condition', 'all');
+        } else if (inprocess) {
+            $('.issue_pagination').data('condition', 'inprocess');
+        } else if (reply) {
+            $('.issue_pagination').data('condition', 'reply');
+        } else if (approve) {
+            $('.issue_pagination').data('condition', 'approve');
+        } else if (del) {
+            $('.issue_pagination').data('condition', 'delete');
+        }
+        let issue_condition = $('.issue_pagination').data('condition');
         let issue_page = $(this).attr('href').split('page=')[1]
-        issue_record(issue_page)
+        issue_record(issue_page, issue_condition)
     });
 
-    function issue_record(issue_page) {
+    function issue_record(issue_page, issue_condition) {
+        console.log(issue_condition);
         $.ajax({
             url: "/issue-paginate?page=" + issue_page,
+            data: {'condition' : issue_condition},
             success: function (res) {
                 $('.issue_table_wrapper').html(res);
             }

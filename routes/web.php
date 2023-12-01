@@ -326,15 +326,27 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin_issue', [AdminIssueController::class, 'index'])->name('ad_issue');
     Route::get('/ad_issue_view/{issue}',[AdminIssueController::class, 'issue_view']);
     Route::post('/issue_filter', [AdminIssueController::class, 'issue_filter']);
-    Route::get('/fetch_ad_issues', [AdminIssueController::class, 'fetch_ad_issue']);
     Route::post('/issue-submit/{issue}', [AdminIssueController::class, 'submit']);
     Route::post('/issue-sendback/{issue}', [AdminIssueController::class, 'sendback']);
     Route::post('/issue-approve/{issue}', [AdminIssueController::class, 'approve']);
     Route::post('/issue-reply/{issue}', [AdminIssueController::class, 'reply']);
-    Route::get('/fetch_submit', [AdminIssueController::class, 'fetch_submit']);
-    Route::get('/fetch_submit_count', [AdminIssueController::class, 'fetch_submit_count']);
-    Route::get('/fetch_sendback', [AdminIssueController::class, 'fetch_sendback']);
-    Route::get('/fetch_sendback_count', [AdminIssueController::class, 'fetch_sendback_count']);
+    Route::get('/admin-issue-paginate',[AdminIssueController::class, 'issue_paginate'])->name('issues.admin_paginate');
+    //fetch
+    Route::get('/fetch_ad_issues', [AdminIssueController::class, 'fetch_ad_issue']);
+    Route::get('/fetch_ad_submit', [AdminIssueController::class, 'fetch_submit']);
+    Route::get('/fetch_ad_sendback', [AdminIssueController::class, 'fetch_sendback']);
+    Route::get('/fetch_ad_approve', [AdminIssueController::class, 'fetch_approve']);
+    Route::get('/fetch_ad_reply', [AdminIssueController::class, 'fetch_reply']);
+    Route::get('/fetch_ad_delete', [AdminIssueController::class, 'fetch_delete']);
+    Route::get('/fetch_ad_inprocess', [AdminIssueController::class, 'fetch_inprocess']);
+    //counts
+    Route::get('/fetch_ad_issues_count', [AdminIssueController::class, 'fetch_issues_count']);
+    Route::get('/fetch_ad_submit_count', [AdminIssueController::class, 'fetch_submit_count']);
+    Route::get('/fetch_ad_sendback_count', [AdminIssueController::class, 'fetch_sendback_count']);
+    Route::get('/fetch_ad_approve_count', [AdminIssueController::class, 'fetch_approve_count']);
+    Route::get('/fetch_ad_reply_count', [AdminIssueController::class, 'fetch_reply_count']);
+    Route::get('/fetch_ad_delete_count', [AdminIssueController::class, 'fetch_delete_count']);
+    Route::get('/fetch_ad_inprocess_count', [AdminIssueController::class, 'fetch_inprocess_count']);
 });
 
 //test

@@ -60,7 +60,7 @@
             </tbody>
         </table>
     </div>
-    <div class="issue_pagination font-arial mt-4">
+    <div class="issue_pagination font-arial mt-4" data-condition="">
         {{$issues->links()}}
     </div>
 </div>
