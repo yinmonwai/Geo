@@ -66,9 +66,12 @@ class UserSeeder extends Seeder
             'admin_type_id' => 1,
         ]);
 
-        User::where('id', 1)->update([
+        User::create([
             'name' => 'Daw Thaw Dar Win (AD)',
             'email' => 'ad_dtdw@gmail.com',
+            'password' => bcrypt('123'),
+            'active' => true,
+            'is_admin' => true,
             'admin_type_id' => 1,
         ]);
 
@@ -81,33 +84,39 @@ class UserSeeder extends Seeder
             'admin_type_id' => 1,
         ]);
 
-        User::where('id', 109)->update([
+        User::create([
             'name' => 'U Myo Khaing Oo (Director)',
+            'email' => 'director@gmail.com',
+            'password' => bcrypt('123'),
+            'active' => true,
+            'is_admin' => true,
+            'admin_type_id' => 2,
         ]);
 
-    //     User::create([
-    //         'name' => 'guest',
-    //         'email' => 'guest.yigis@gmail.com',
-    //         'password' => bcrypt('123'),
-    //         'active' => true,
-    //         'is_admin' => true,
-    //         'admin_type_id' => 3, //guest
-    //     ]);
 
-    //     /** @var Profile */
-    //     $profile = User::create([
-    //         'name' => 'user',
-    //         'email' => 'user@gmail.com',
-    //         'password' => bcrypt('123'),
-    //         'active' => true,
-    //         'is_admin' => false,
-    //     ])->profile()->create();
+        User::create([
+            'name' => 'guest',
+            'email' => 'guest.yigis@gmail.com',
+            'password' => bcrypt('123'),
+            'active' => true,
+            'is_admin' => true,
+            'admin_type_id' => 3, //guest
+        ]);
 
-    //     $profile->budget_periods()->createMany(
-    //         collect(range(2, 1))
-    //             ->map(fn ($v) => [
-    //                 'from' => now()->subMonth($v),
-    //                 'to' => now()->subMonth($v - 1),
-    //             ])->toArray());
+        /** @var Profile */
+        $profile = User::create([
+            'name' => 'user',
+            'email' => 'user@gmail.com',
+            'password' => bcrypt('123'),
+            'active' => true,
+            'is_admin' => false,
+        ])->profile()->create();
+
+        $profile->budget_periods()->createMany(
+            collect(range(2, 1))
+                ->map(fn ($v) => [
+                    'from' => now()->subMonth($v),
+                    'to' => now()->subMonth($v - 1),
+                ])->toArray());
     }
 }
