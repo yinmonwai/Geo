@@ -5,6 +5,15 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <title>Geolocation</title>
+        <meta name="google-site-verification" content="RTCd7fixfpzcJBIGqRA3C43IRtdwf7VkOfr4vB4blJQ" />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-92GD249HYC"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-92GD249HYC');
+        </script>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
