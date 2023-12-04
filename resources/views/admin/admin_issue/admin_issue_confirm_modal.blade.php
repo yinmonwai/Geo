@@ -9,12 +9,13 @@
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="mx-auto mb-4 text-gray-400 w-14 h-14">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <h3 class="text-lg font-arial text-gray-500" id="confirm_msg" data-submit="{{ __('issue.submit') }}" data-sendback="{{ __('issue.sendback') }}" data-approve="{{__('issue.approve')}}" data-reply="{{__('issue.reply')}}"></h3>
+                <h3 class="text-lg font-arial text-gray-500" id="confirm_msg" data-submit="{{ __('issue.submit') }}" data-sendback="{{ __('issue.sendback') }}" data-approve="{{__('issue.accept')}}" data-reply="{{__('issue.reply')}}" data-assign="{{__('issue.assign')}}"></h3>
                 <div class="flex flex-wrap -mx-2 mb-2">
+                    <div class="w-full px-2 mt-1" class="case_officer_wrapper">
+                    </div>
                     <div class="w-full px-2 mt-1">
                         <x-input-label for="ad_remark" :value="__('buttons.remark')" />
                         <textarea name="ad_remark" id="ad_remark" cols="30" rows="10" class="mt-1 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm w-full" required autofocus></textarea>
-                        <x-input-error class="mt-2" :messages="$errors->get('ad_remark')" />
                     </div>
                 </div>
                 <button id="issue_yes" type="button" data-condition="" class="text-white font-arial bg-greenprimary hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">

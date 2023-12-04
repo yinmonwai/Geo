@@ -41,7 +41,7 @@
                             </div>
                         </div>
                     @endif
-                    <form method="post" action="{{ route('dashboard.update') }}">
+                    <form method="post" action="{{ route('dashboard.update') }}" enctype="multipart/form-data">
                         @csrf
                         @method('patch')
                         <div class="max-w-full mx-auto">
@@ -60,6 +60,20 @@
                                     <x-input-label for="company_reg_date" :value="__('companyprofile.c_reg_date')" />
                                     <x-text-input id="company_reg_date" name="company_reg_date" type="date" class="w-full" :value="old('company_reg_date', $profile?->company_reg_date)" required autofocus autocomplete="company_reg_date" />
                                     <x-input-error class="mt-2" :messages="$errors->get('company_reg_date')" />
+                                </div>
+                                <div id="company_certificate" class="w-full md:w-1/2 px-2 mt-2">
+                                    <x-input-label for="company_certificate" :value="__('companyprofile.c_certificate')" />
+                                    <div class="flex items-center">
+                                        <input id="company_certificate" accept="application/pdf" name="company_certificate" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        @if ($profile->company_certificate)
+                                            <a href="{{asset('/storage/'.$profile->company_certificate)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                </svg>
+                                            </a>
+                                        @endif
+                                    </div>
+                                    <x-input-error class="mt-2" :messages="$errors->get('company_certificate')" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="permit_type_id" :value="__('companyprofile.p_type')" />
@@ -83,6 +97,20 @@
                                     <x-input-label for="permit_date" :value="__('companyprofile.p_date')" />
                                     <x-text-input id="permit_date" name="permit_date" type="date" class="w-full" :value="old('permit_date', $profile?->permit_date)" required autofocus autocomplete="permit_date" />
                                     <x-input-error class="mt-2" :messages="$errors->get('permit_date')" />
+                                </div>
+                                <div id="permit_extract" class="w-full md:w-1/2 px-2 mt-2">
+                                    <x-input-label for="permit_extract" :value="__('companyprofile.permit_extract')" />
+                                    <div class="flex items-center">
+                                        <input id="permit_extract" accept="application/pdf"  name="extract_form" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        @if ($profile->extract_form)
+                                            <a href="{{asset('/storage/'.$profile->extract_form)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                </svg>
+                                            </a>
+                                        @endif
+                                    </div>
+                                    <x-input-error class="mt-2" :messages="$errors->get('extract_form')" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="commercial_date" :value="__('companyprofile.commercial')" />

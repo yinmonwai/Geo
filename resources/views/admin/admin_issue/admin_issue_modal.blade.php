@@ -45,31 +45,67 @@
                     <div class="w-full px-2 mt-2">
                         <x-input-label for="presented_letter" :value="__('issue.presented_letter')" />
                         <div class="flex items-center">
-                            <a href="" id="presented_letter_attach" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                            <a href="" id="presented_letter_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                                 </svg>
                             </a>
+                            <p class="font-arial text-sm text-red-600 mt-1 hidden" id="presented_letter_no_attach">{{__('issue.no_attach')}}</p>
                         </div>
                     </div>
                     <div class="w-full px-2 mt-2">
                         <x-input-label for="representative_letter" :value="__('issue.representative_letter')" />
                         <div class="flex items-center">
-                            <a href="" id="representative_letter_attach" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                            <a href="" id="representative_letter_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                                 </svg>
                             </a>
+                            <p class="font-arial text-sm text-red-600 mt-1 hidden" id="representative_letter_no_attach">{{__('issue.no_attach')}}</p>
                         </div>
                     </div>
                     <div class="w-full px-2 mt-2">
                         <x-input-label for="bod_resolution" :value="__('issue.bod_resolution')" />
                         <div class="flex items-center">
-                            <a href="" id="bod_resolution_attach" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                            <a href="" id="bod_resolution_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                                 </svg>
                             </a>
+                            <p class="font-arial text-sm text-red-600 mt-1 hidden" id="bod_resolution_no_attach">{{__('issue.no_attach')}}</p>
+                        </div>
+                    </div>
+                    <div class="w-full px-2 mt-2">
+                        <x-input-label for="cover_letter" :value="__('issue.cover_letter')" />
+                        <div class="flex items-center">
+                            <a href="" id="cover_letter_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                </svg>
+                            </a>
+                            <p class="font-arial text-sm text-red-600 mt-1 hidden" id="cover_letter_no_attach">{{__('issue.no_attach')}}</p>
+                        </div>
+                    </div>
+                    <div class="w-full px-2 mt-2">
+                        <x-input-label for="transfer_share_business" :value="__('issue.transfer_share_business')" />
+                        <div class="flex items-center">
+                            <a href="" id="transfer_share_business_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                </svg>
+                            </a>
+                            <p class="font-arial text-sm text-red-600 mt-1 hidden" id="transfer_share_business_no_attach">{{__('issue.no_attach')}}</p>
+                        </div>
+                    </div>
+                    <div class="w-full px-2 mt-2">
+                        <x-input-label for="other_attachments" :value="__('issue.other_issue_attachments')" />
+                        <div class="flex items-center">
+                            <a href="" id="other_attachments_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                </svg>
+                            </a>
+                            <p class="font-arial text-sm text-red-600 mt-1 hidden" id="other_attachments_no_attach">{{__('issue.no_attach')}}</p>
                         </div>
                     </div>
                 </div>
@@ -80,10 +116,11 @@
             <!-- Modal footer -->
             <div class="flex mt-4 items-center p-6 space-x-2 border-t rounded-b border-gray-200">
                 <button type="button" id="issue_close_btn" class="inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-red-600 hover:bg-red-700 focus:ring-red-800 font-arial text-white">{{__('buttons.cancel') }}</button>
-                <button type="button" id="issue_approve_btn" data-approve="2" class="issue_approve hidden inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-green-600 hover:bg-green-700 focus:ring-green-800 font-arial text-white">{{__('buttons.approve') }}</button>
+                <button type="button" id="issue_approve_btn" data-approve="2" class="issue_approve hidden inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-green-600 hover:bg-green-700 focus:ring-green-800 font-arial text-white">{{__('buttons.accept') }}</button>
                 <button type="button" id="issue_submit_btn" data-submit="6" class="issue_submit hidden inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-blue-600 hover:bg-blue-700 focus:ring-blue-800 font-arial text-white">{{__('buttons.submit') }}</button>
                 <button type="button" id="issue_sendback_btn" data-sendback="5" class="issue_sendback hidden inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-purple-600 hover:bg-purple-700 focus:ring-purple-800 font-arial text-white">{{__('buttons.sendback') }}</button>
                 <button type="button" id="issue_reply_btn" data-reply="3" class="issue_reply hidden inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-yellow-600 hover:bg-yellow-700 focus:ring-yellow-800 font-arial text-white">{{__('buttons.reply') }}</button>
+                <button type="button" id="issue_assign_btn" data-assign="7" class="issue_assign hidden inline-flex items-center focus:ring-4 focus:outline-none font-medium rounded-md text-sm px-4 py-2 bg-gray-600 hover:bg-gray-700 focus:ring-gray-800 font-arial text-white">{{__('buttons.assign') }}</button>
             </div>
 
         </div>

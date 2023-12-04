@@ -27,6 +27,7 @@ use App\Http\Requests\BusinessDetailUpdateRequest;
 use App\Http\Requests\ConstructionPeriodUpdateRequest;
 use App\Http\Requests\InvestmentFormRequest;
 use App\Models\InvestmentForm;
+use Illuminate\Support\Facades\Storage;
 
 class DashboardController extends Controller
 {
@@ -74,21 +75,26 @@ class DashboardController extends Controller
     public function update(DashboardUpdateRequest $request)
     {
         $validatedData = $request->validated();
-        // $userdata = Userdata::where('user_id', auth()->id())->first();
-        // if($userdata){
-        //     $userdata->update([
-        //         'investor_name' => $request->investor_name,
-        //         'company_name' => $request->company_name,
-        //         'company_reg_no' => $request->company_reg_no,
-        //         'permit_no' => $request->permit_no,
-        //         'permit_date' => $request->permit_date,
-        //         'contact_person_name' => $request->contact_person_name,
-        //         'contact_person_phone' => $request->contact_person_phone,
-        //         'contact_person_email' => $request->contact_person_email,
-        //         'bank_account_number' => $request->bank_account_number,
-        //         'bank_name' => $request->bank_name
-        //     ]);
-        // }
+        $profile = Profile::where('user_id', auth()->user()->id)->first();
+
+        if ($request->file('company_certificate')) {
+            $company_certificate_path = Storage::disk('public')->put(('company_certificate'), $request->file('company_certificate'));
+            if ($company_certificate_old = $profile->company_certificate) {
+                Storage::disk('public')->delete($company_certificate_old);
+            }
+        } else {
+            $company_certificate_path = $profile->company_certificate;
+        }
+
+        if ($request->file('extract_form')) {
+            $extract_form_path = Storage::disk('public')->put(('extract_form'), $request->file('extract_form'));
+            if ($extract_form_old = $profile->extract_form) {
+                Storage::disk('public')->delete($extract_form_old);
+            }
+        } else {
+            $extract_form_path = $profile->extract_form;
+        }
+
         if ($validatedData['form_of_invest_id'] == 1) {
             $validatedData['local_invest'] = 100;
             $validatedData['foreign_invest'] = 0;
@@ -104,8 +110,11 @@ class DashboardController extends Controller
             'contact_person_phone' => $request->contact_person_phone,
             'contact_person_email' => $request->contact_person_email,
             'bank_account_number' => $request->bank_account_number,
-            'bank_name' => $request->bank_name
+            'bank_name' => $request->bank_name,
+            'company_certificate' => $company_certificate_path,
+            'extract_form' => $extract_form_path,
         ]));
+
 
         return redirect()->route('dashboard.update')->with('message', __('alerts.com_update_success'));
     }

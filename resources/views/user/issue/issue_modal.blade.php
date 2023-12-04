@@ -55,13 +55,14 @@
                         <x-input-label for="presented_letter" :value="__('issue.presented_letter')" />
                         <div class="flex items-center">
                             <input id="presented_letter" name="presented_letter" type="file" accept="application/pdf"
-                                class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
+                                class="block w-full attaches text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
                                 required autofocus/>
                             <a href="" id="presented_letter_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                                 </svg>
                             </a>
+                            <p class="font-arial text-sm text-red-600 mt-1 hidden" id="presented_no_attach">{{__('issue.no_attach')}}</p>
                         </div>
                         <x-input-error class="mt-2" :messages="$errors->get('presented_letter')" />
                     </div>
@@ -69,13 +70,14 @@
                         <x-input-label for="representative_letter" :value="__('issue.representative_letter')" />
                         <div class="flex items-center">
                             <input id="representative_letter" name="representative_letter" type="file" accept="application/pdf"
-                                class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
+                                class="block w-full attaches text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
                                 required autofocus/>
                             <a href="" id="representative_letter_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                                 </svg>
                             </a>
+                            <p class="font-arial text-sm text-red-600 mt-1 hidden" id="representative_no_attach">{{__('issue.no_attach')}}</p>
                         </div>
                         <x-input-error class="mt-2" :messages="$errors->get('representative_letter')" />
                     </div>
@@ -83,15 +85,61 @@
                         <x-input-label for="bod_resolution" :value="__('issue.bod_resolution')" />
                         <div class="flex items-center">
                             <input id="bod_resolution" name="bod_resolution" type="file" accept="application/pdf"
-                                class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
+                                class="block w-full attaches text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
                                 required autofocus/>
                             <a href="" id="bod_resolution_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                                 </svg>
                             </a>
+                            <p class="font-arial text-sm text-red-600 mt-1 hidden" id="bod_no_attach">{{__('issue.no_attach')}}</p>
                         </div>
                         <x-input-error class="mt-2" :messages="$errors->get('bod_resolution')" />
+                    </div>
+                    <div class="w-full px-2 mt-2">
+                        <x-input-label for="cover_letter" :value="__('issue.cover_letter')" />
+                        <div class="flex items-center">
+                            <input id="cover_letter" name="cover_letter" type="file" accept="application/pdf"
+                                class="block w-full attaches text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
+                                required autofocus/>
+                            <a href="" id="cover_letter_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                </svg>
+                            </a>
+                            <p class="font-arial text-sm text-red-600 mt-1 hidden" id="cover_letter_no_attach">{{__('issue.no_attach')}}</p>
+                        </div>
+                        <x-input-error class="mt-2" :messages="$errors->get('cover_letter')" />
+                    </div>
+                    <div class="w-full px-2 mt-2">
+                        <x-input-label for="transfer_share_business" :value="__('issue.transfer_share_business')" />
+                        <div class="flex items-center">
+                            <input id="transfer_share_business" name="transfer_share_business" type="file" accept="application/pdf"
+                                class="block w-full attaches text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
+                                required autofocus/>
+                            <a href="" id="transfer_share_business_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                </svg>
+                            </a>
+                            <p class="font-arial text-sm text-red-600 mt-1 hidden" id="transfer_share_business_no_attach">{{__('issue.no_attach')}}</p>
+                        </div>
+                        <x-input-error class="mt-2" :messages="$errors->get('transfer_share_business')" />
+                    </div>
+                    <div class="w-full px-2 mt-2">
+                        <x-input-label for="other_attachments" :value="__('issue.other_issue_attachments')" />
+                        <div class="flex items-center">
+                            <input id="other_attachments" name="other_attachments" type="file" accept="application/pdf"
+                                class="block w-full attaches text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
+                                required autofocus/>
+                            <a href="" id="other_attachments_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                </svg>
+                            </a>
+                            <p class="font-arial text-sm text-red-600 mt-1 hidden" id="other_attachments_no_attach">{{__('issue.no_attach')}}</p>
+                        </div>
+                        <x-input-error class="mt-2" :messages="$errors->get('other_attachments')" />
                     </div>
                 </div>
                 {{-- Modal Body Remark --}}

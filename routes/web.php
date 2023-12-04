@@ -329,6 +329,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::post('/issue-submit/{issue}', [AdminIssueController::class, 'submit']);
     Route::post('/issue-sendback/{issue}', [AdminIssueController::class, 'sendback']);
     Route::post('/issue-approve/{issue}', [AdminIssueController::class, 'approve']);
+    Route::post('/issue-assign/{issue}', [AdminIssueController::class, 'assign']);
     Route::post('/issue-reply/{issue}', [AdminIssueController::class, 'reply']);
     Route::get('/admin-issue-paginate',[AdminIssueController::class, 'issue_paginate'])->name('issues.admin_paginate');
     //fetch
@@ -339,6 +340,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/fetch_ad_reply', [AdminIssueController::class, 'fetch_reply']);
     Route::get('/fetch_ad_delete', [AdminIssueController::class, 'fetch_delete']);
     Route::get('/fetch_ad_inprocess', [AdminIssueController::class, 'fetch_inprocess']);
+    Route::get('/fetch_ad_assign', [AdminIssueController::class, 'fetch_assign']);
+    Route::get('/fetch-cos', [AdminIssueController::class, 'fetch_cos']);
     //counts
     Route::get('/fetch_ad_issues_count', [AdminIssueController::class, 'fetch_issues_count']);
     Route::get('/fetch_ad_submit_count', [AdminIssueController::class, 'fetch_submit_count']);
@@ -347,6 +350,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/fetch_ad_reply_count', [AdminIssueController::class, 'fetch_reply_count']);
     Route::get('/fetch_ad_delete_count', [AdminIssueController::class, 'fetch_delete_count']);
     Route::get('/fetch_ad_inprocess_count', [AdminIssueController::class, 'fetch_inprocess_count']);
+    Route::get('/fetch_ad_assign_count', [AdminIssueController::class, 'fetch_assign_count']);
 });
 
 //test

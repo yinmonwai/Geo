@@ -147,11 +147,18 @@ $(document).ready(() => {
         $('.issue_form')[0].reset();
         $('#issue_id').val('');
         $('#issue_message, #issue_error').html('');
+        $('#presented_letter_attach, #presented_no_attach, #representative_letter_attach, #representative_no_attach, #bod_resolution_attach, #bod_no_attach, #cover_letter_attach, #cover_letter_no_attach, #transfer_share_business_attach, #transfer_share_business_no_attach, #other_attachments_attach, #other_attachments_no_attach').hide();
+        $('.attaches').show();
         $('#radio_issue_data').prop('checked', true).change();
     });
 
     // add
     $(document).on('click', '#issue_add', function () {
+        $('.issue_form')[0].reset();
+        $('#issue_id').val('');
+        $('#issue_message, #issue_error').html('');
+        $('#presented_letter_attach, #presented_no_attach, #representative_letter_attach, #representative_no_attach, #bod_resolution_attach, #bod_no_attach, #cover_letter_attach, #cover_letter_no_attach, #transfer_share_business_attach, #transfer_share_business_no_attach, #other_attachments_attach, #other_attachments_no_attach').hide();
+        $('.attaches').show();
         $('#issue_save').removeClass('hidden');
         $('#issue_update').addClass('hidden');
         $('#radio-tab').addClass('hidden');
@@ -226,7 +233,9 @@ $(document).ready(() => {
             $('#radio-tab').removeClass('hidden');
             $('#issue_save').addClass('hidden');
             $('#issue_update, #issue_delete').removeClass('hidden');
+            $('.attaches').show();
         } else {
+            $('.attaches').hide();
             $('#radio-tab').addClass('hidden');
             $('#issue_update, #issue_delete, #issue_save').addClass('hidden');
         }
@@ -282,6 +291,45 @@ $(document).ready(() => {
                 $('#issue_id').val(res.issue.id);
                 $('#issue_subject').val(res.issue.subject);
                 $('#issue').val(res.issue.issue);
+
+                if (condition != 3) {
+                    if (res.issue.presented_letter) {
+                        $('#presented_no_attach').hide();
+                    } else {
+                        $('#presented_no_attach').show();
+                    }
+
+                    if (res.issue.representative_letter) {
+                        $('#representative_no_attach').hide();
+                    } else {
+                        $('#representative_no_attach').show();
+                    }
+
+                    if (res.issue.bod_resolution) {
+                        $('#bod_no_attach').hide();
+                    } else {
+                        $('#bod_no_attach').show();
+                    }
+
+                    if (res.issue.cover_letter) {
+                        $('#cover_letter_no_attach').hide();
+                    } else {
+                        $('#cover_letter_no_attach').show();
+                    }
+
+                    if (res.issue.transfer_share_business) {
+                        $('#transfer_share_business_no_attach').hide();
+                    } else {
+                        $('#transfer_share_business_no_attach').show();
+                    }
+
+                    if (res.issue.other_attachments) {
+                        $('#other_attachments_no_attach').hide();
+                    } else {
+                        $('#other_attachments_no_attach').show();
+                    }
+                }
+
                 if (res.issue.presented_letter) {
                     $('#presented_letter_attach').prop('href', 'storage/' + res.issue.presented_letter);
                     $('#presented_letter_attach').show();
@@ -305,6 +353,31 @@ $(document).ready(() => {
                     $('#bod_resolution_attach').prop('href', '');
                     $('#bod_resolution_attach').hide();
                 }
+
+                if (res.issue.cover_letter) {
+                    $('#cover_letter_attach').prop('href', 'storage/' + res.issue.bod_resolution);
+                    $('#cover_letter_attach').show();
+                } else {
+                    $('#cover_letter_attach').prop('href', '');
+                    $('#cover_letter_attach').hide();
+                }
+
+                if (res.issue.transfer_share_business) {
+                    $('#transfer_share_business_attach').prop('href', 'storage/' + res.issue.transfer_share_business);
+                    $('#transfer_share_business_attach').show();
+                } else {
+                    $('#transfer_share_business_attach').prop('href', '');
+                    $('#transfer_share_business_attach').hide();
+                }
+
+                if (res.issue.other_attachments) {
+                    $('#other_attachments_attach').prop('href', 'storage/' + res.issue.other_attachments);
+                    $('#other_attachments_attach').show();
+                } else {
+                    $('#other_attachments_attach').prop('href', '');
+                    $('#other_attachments_attach').hide();
+                }
+
                 $('#issue_update').val(res.issue.id);
                 $('#issue_modal').show();
             }
@@ -358,26 +431,63 @@ $(document).ready(() => {
                 if (res.issue.presented_letter) {
                     $('#presented_letter_attach').prop('href', 'storage/' + res.issue.presented_letter);
                     $('#presented_letter_attach').show();
+                    $('#presented_no_attach').hide();
                 } else {
                     $('#presented_letter_attach').prop('href', '');
                     $('#presented_letter_attach').hide();
+                    $('#presented_no_attach').show();
                 }
 
                 if (res.issue.representative_letter) {
                     $('#representative_letter_attach').prop('href', 'storage/' + res.issue.representative_letter);
                     $('#representative_letter_attach').show();
+                    $('#representative_no_attach').hide();
                 } else {
                     $('#representative_letter_attach').prop('href', '');
                     $('#representative_letter_attach').hide();
+                    $('#representative_no_attach').show();
                 }
 
                 if (res.issue.bod_resolution) {
                     $('#bod_resolution_attach').prop('href', 'storage/' + res.issue.bod_resolution);
                     $('#bod_resolution_attach').show();
+                    $('#bod_no_attach').hide();
                 } else {
                     $('#bod_resolution_attach').prop('href', '');
                     $('#bod_resolution_attach').hide();
+                    $('#bod_no_attach').show();
                 }
+
+                if (res.issue.cover_letter) {
+                    $('#cover_letter_attach').prop('href', 'storage/' + res.issue.bod_resolution);
+                    $('#cover_letter_attach').show();
+                    $('#cover_letter_no_attach').hide();
+                } else {
+                    $('#cover_letter_attach').prop('href', '');
+                    $('#cover_letter_attach').hide();
+                    $('#cover_letter_no_attach').show();
+                }
+
+                if (res.issue.transfer_share_business) {
+                    $('#transfer_share_business_attach').prop('href', 'storage/' + res.issue.transfer_share_business);
+                    $('#transfer_share_business_attach').show();
+                    $('#transfer_share_business_no_attach').hide();
+                } else {
+                    $('#transfer_share_business_attach').prop('href', '');
+                    $('#transfer_share_business_attach').hide();
+                    $('#transfer_share_business_no_attach').show();
+                }
+
+                if (res.issue.other_attachments) {
+                    $('#other_attachments_attach').prop('href', 'storage/' + res.issue.other_attachments);
+                    $('#other_attachments_attach').show();
+                    $('#other_attachments_no_attach').hide();
+                } else {
+                    $('#other_attachments_attach').prop('href', '');
+                    $('#other_attachments_attach').hide();
+                    $('#other_attachments_no_attach').show();
+                }
+
                 if ($('#all').is(':checked')) {
                     issueRender();
                 } else if($('#reply').is(':checked')){

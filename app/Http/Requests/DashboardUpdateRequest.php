@@ -38,6 +38,8 @@ class DashboardUpdateRequest extends FormRequest
             'bank_account_number' => 'required',
             'bank_name' => 'required',
             'type_of_business' => 'required',
+            'company_certificate' => 'required|max:5600',
+            'extract_form' => 'required|max:5600',
         ];
     }
 }

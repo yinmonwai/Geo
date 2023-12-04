@@ -84,7 +84,7 @@
                                         id="terminate_trigger" type="button"
                                         value="{{ $profile->id }}">{{ __('buttons.terminate') }}</button>
                                 <a class="text-white font-arial bg-greenprimary hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2"
-                                   href="{{ route('investorprofile') }}">{{ __('buttons.back') }}</a>
+                                   href="javascript:history.back()">{{ __('buttons.back') }}</a>
                             </div>
 
                             @push('adminmodal')
@@ -139,6 +139,20 @@
                                     <x-text-input class="w-full" type="date" readonly :value="old('company_reg_date', $profile?->company_reg_date)" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
+                                    <x-input-label for="company_certificate" :value="__('companyprofile.c_certificate')" />
+                                    <div class="flex items-center">
+                                        @if ($profile->company_certificate)
+                                            <a href="{{asset('/storage/'.$profile->company_certificate)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                </svg>
+                                            </a>
+                                        @else
+                                            <p class="mt-1 font-arial text-red-600 text-sm">{{__('issue.no_attach')}}</p>
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="permit_no" :value="__('companyprofile.p_no')" />
                                     <x-text-input class="w-full" type="text" readonly :value="old('permit_no', $profile?->permit_no)" />
                                 </div>
@@ -149,6 +163,20 @@
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="permit_type_id" :value="__('companyprofile.p_type')" />
                                     <x-text-input class="w-full" type="text" readonly :value="old('permit_type_id', $profile?->permit_type?->name)" />
+                                </div>
+                                <div class="w-full md:w-1/2 px-2 mt-2">
+                                    <x-input-label for="permit_extract" :value="__('companyprofile.permit_extract')" />
+                                    <div class="flex items-center">
+                                        @if ($profile->extract_form)
+                                            <a href="{{asset('/storage/'.$profile->extract_form)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                </svg>
+                                            </a>
+                                        @else
+                                            <p class="mt-1 font-arial text-red-600 text-sm">{{__('issue.no_attach')}}</p>
+                                        @endif
+                                    </div>
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="commercial_date" :value="__('companyprofile.commercial')" />

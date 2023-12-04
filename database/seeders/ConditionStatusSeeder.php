@@ -21,11 +21,12 @@ class ConditionStatusSeeder extends Seeder
         $columns = ['id', 'name', 'name_mm'];
         $items = [
             [1, 'In Process', 'ဖြစ်စဉ်တွင်'],
-            [2, 'Approve', 'အတည်ပြု'],
+            [2, 'Accept', 'လက်ခံ'],
             [3, 'Reply', 'အကြောင်းပြန်'],
             [4, 'Delete', 'ဖျက်'],
             [5, 'Send Back', 'ပြန်ပို့'],
             [6, 'Submit', 'တင်ပြ'],
+            [7, 'Assign', 'တာဝန်ပေး'],
         ];
 
         foreach ($items as $item){

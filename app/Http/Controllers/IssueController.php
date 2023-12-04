@@ -13,10 +13,10 @@ use Illuminate\Support\Facades\Storage;
 class IssueController extends Controller
 {
     public function index(){
-        $issues = Issue::where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->paginate(10);
+        $issues = Issue::where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->paginate(5);
         $condition_status = ConditionStatus::all();
         $reply_issues = Issue::where('condition_status_id', 3)->where('profile_id', auth()->user()->profile->id)->count();
-        $inprocess_issues = Issue::whereIn('condition_status_id', [1,5,6])->where('profile_id', auth()->user()->profile->id)->count();
+        $inprocess_issues = Issue::whereIn('condition_status_id', [1,5,6,7])->where('profile_id', auth()->user()->profile->id)->count();
         $approve_issues = Issue::where('condition_status_id', 2)->where('profile_id', auth()->user()->profile->id)->count();
         $delete_issues = Issue::where('condition_status_id', 4)->where('profile_id', auth()->user()->profile->id)->count();
         $all_issues = Issue::where('profile_id', auth()->user()->profile->id)->count();
@@ -40,7 +40,7 @@ class IssueController extends Controller
                         });
                     })
                     ->orderby('created_at', 'asc')
-                    ->paginate(10);
+                    ->paginate(5);
 
         } elseif ($condition == 'all') {
 
@@ -53,13 +53,13 @@ class IssueController extends Controller
                         });
                     })
                     ->orderby('created_at', 'asc')
-                    ->paginate(10);
+                    ->paginate(5);
 
         } elseif ($condition == 'inprocess') {
 
             $issues = Issue::query()
             ->with('condition_status')->where('profile_id', $id)
-            ->whereIn('condition_status_id', [1,5,6])
+            ->whereIn('condition_status_id', [1,5,6,7])
             ->when($searchItem, function ($query) use ($searchItem) {
                 $query->where(function ($query) use ($searchItem) {
                     $query->where('subject', 'LIKE', '%' . $searchItem . '%')
@@ -67,7 +67,7 @@ class IssueController extends Controller
                 });
             })
             ->orderby('created_at', 'asc')
-            ->paginate(10);
+            ->paginate(5);
 
         } elseif ($condition == 'approve') {
 
@@ -81,7 +81,7 @@ class IssueController extends Controller
                         });
                     })
                     ->orderby('created_at', 'asc')
-                    ->paginate(10);
+                    ->paginate(5);
 
         } elseif ($condition == 'delete') {
 
@@ -95,7 +95,7 @@ class IssueController extends Controller
                         });
                     })
                     ->orderby('created_at', 'asc')
-                    ->paginate(10);
+                    ->paginate(5);
 
         }
         return view('user.issue.issue_table', compact('issues'))->render();
@@ -103,25 +103,25 @@ class IssueController extends Controller
 
     public function fetch_reply()
     {
-        $issues = Issue::where('condition_status_id', 3)->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->with('condition_status')->paginate(10);
+        $issues = Issue::where('condition_status_id', 3)->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->with('condition_status')->paginate(5);
         return view('user.issue.issue_table', compact('issues'))->render();
     }
 
     public function fetch_inprocess()
     {
-        $issues = Issue::whereIn('condition_status_id', [1,5,6])->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->with('condition_status')->paginate(10);
+        $issues = Issue::whereIn('condition_status_id', [1,5,6,7])->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->with('condition_status')->paginate(5);
         return view('user.issue.issue_table', compact('issues'))->render();
     }
 
     public function fetch_approve()
     {
-        $issues = Issue::where('condition_status_id', 2)->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->with('condition_status')->paginate(10);
+        $issues = Issue::where('condition_status_id', 2)->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->with('condition_status')->paginate(5);
         return view('user.issue.issue_table', compact('issues'))->render();
     }
 
     public function fetch_delete()
     {
-        $issues = Issue::where('condition_status_id', 4)->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->with('condition_status')->paginate(10);
+        $issues = Issue::where('condition_status_id', 4)->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->with('condition_status')->paginate(5);
         return view('user.issue.issue_table', compact('issues'))->render();
     }
 
@@ -138,7 +138,7 @@ class IssueController extends Controller
 
     public function fetch_inprocess_count()
     {
-        $count = Issue::whereIn('condition_status_id', [1,5,6])->where('profile_id', auth()->user()->profile->id)->count();
+        $count = Issue::whereIn('condition_status_id', [1,5,6,7])->where('profile_id', auth()->user()->profile->id)->count();
         return $count;
     }
 
@@ -159,6 +159,9 @@ class IssueController extends Controller
         $presented_letter = null;
         $representative_letter = null;
         $bod_resolution = null;
+        $cover_letter = null;
+        $transfer_share_business = null;
+        $other_attachments = null;
 
         if ($request->file('presented_letter')) {
             $presented_letter = Storage::disk('public')->put(('presented_letter'), $request->file('presented_letter'));
@@ -169,12 +172,24 @@ class IssueController extends Controller
         if ($request->file('bod_resolution')) {
             $bod_resolution = Storage::disk('public')->put(('bod_resolution'), $request->file('bod_resolution'));
         }
+        if ($request->file('cover_letter')) {
+            $cover_letter = Storage::disk('public')->put(('cover_letter'), $request->file('cover_letter'));
+        }
+        if ($request->file('transfer_share_business')) {
+            $transfer_share_business = Storage::disk('public')->put(('transfer_share_business'), $request->file('transfer_share_business'));
+        }
+        if ($request->file('other_attachments')) {
+            $other_attachments = Storage::disk('public')->put(('other_issue_attachments'), $request->file('other_attachments'));
+        }
         $issue = Issue::firstOrCreate(array_merge($validatedData,[
             'profile_id' => $request->user()->profile->id,
             'condition_status_id' => 1,
             'presented_letter' => $presented_letter,
             'representative_letter' => $representative_letter,
             'bod_resolution' => $bod_resolution,
+            'cover_letter' => $cover_letter,
+            'transfer_share_business' => $transfer_share_business,
+            'other_attachments' => $other_attachments,
             ]
         ));
         return response()->json(['message' => __('alerts.issue_create_success'), 'issue' => $issue]);
@@ -214,11 +229,41 @@ class IssueController extends Controller
             $bod_resolution = $issue->bod_resolution;
         }
 
+        if ($request->file('cover_letter')) {
+            $cover_letter = Storage::disk('public')->put(('cover_letter'), $request->file('cover_letter'));
+            if ($old_cover_letter = $issue->cover_letter) {
+                Storage::disk('public')->delete($old_cover_letter);
+            }
+        } else {
+            $cover_letter = $issue->cover_letter;
+        }
+
+        if ($request->file('transfer_share_business')) {
+            $transfer_share_business = Storage::disk('public')->put(('transfer_share_business'), $request->file('transfer_share_business'));
+            if ($old_transfer_share_business = $issue->transfer_share_business) {
+                Storage::disk('public')->delete($old_transfer_share_business);
+            }
+        } else {
+            $transfer_share_business = $issue->transfer_share_business;
+        }
+
+        if ($request->file('other_attachments')) {
+            $other_attachments = Storage::disk('public')->put(('other_issue_attachments'), $request->file('other_attachments'));
+            if ($old_other_attachments = $issue->other_attachments) {
+                Storage::disk('public')->delete($old_other_attachments);
+            }
+        } else {
+            $other_attachments = $issue->other_attachments;
+        }
+
         $issue->update(array_merge($request->validated(), [
-            'condition_status_id' => 1,
+            'condition_status_id' => 7,
             'presented_letter' => $presented_letter,
             'representative_letter' => $representative_letter,
             'bod_resolution' => $bod_resolution,
+            'cover_letter' => $cover_letter,
+            'transfer_share_business' => $transfer_share_business,
+            'other_attachments'=> $other_attachments,
         ]));
 
         return Response::json(['message'=>__('alerts.issue_update_success'), 'issue'=>$issue]);
@@ -228,7 +273,7 @@ class IssueController extends Controller
         $issues = Issue::where('profile_id', auth()->user()->profile->id)
         ->with('condition_status')
         ->orderby('created_at', 'asc')
-        ->paginate(10);
+        ->paginate(5);
         return view('user.issue.issue_table', compact('issues'))->render();
     }
 
@@ -243,15 +288,15 @@ class IssueController extends Controller
         $condition = $request->condition;
 
         if ($condition == 'inprocess') {
-            $issues = Issue::whereIn('condition_status_id', [1,5,6])->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->paginate(10);
+            $issues = Issue::whereIn('condition_status_id', [1,5,6])->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->paginate(5);
         } else if ($condition == 'approve') {
-            $issues = Issue::where('condition_status_id', 2)->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->paginate(10);
+            $issues = Issue::where('condition_status_id', 2)->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->paginate(5);
         } else if ($condition == 'delete') {
-            $issues = Issue::where('condition_status_id', 4)->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->paginate(10);
+            $issues = Issue::where('condition_status_id', 4)->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->paginate(5);
         } else if ($condition == 'reply') {
-            $issues = Issue::where('condition_status_id', 3)->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->paginate(10);
+            $issues = Issue::where('condition_status_id', 3)->where('profile_id', auth()->user()->profile->id)->orderby('created_at', 'asc')->paginate(5);
         } else if ($condition == 'all') {
-            $issues = Issue::orderby('created_at', 'asc')->paginate(10);
+            $issues = Issue::orderby('created_at', 'asc')->paginate(5);
         }
         return view('user.issue.issue_table', compact('issues'))->render();
     }

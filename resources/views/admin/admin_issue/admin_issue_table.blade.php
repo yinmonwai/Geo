@@ -8,6 +8,7 @@
                     <td>{{__('companyprofile.c_name')}}</td>
                     <td>{{__('issue.subject')}}</td>
                     <td>{{__('companyprofile.status')}}</td>
+                    <td>{{__('buttons.assign')}}</td>
                     <td>{{__('issue.created_at')}}</td>
                     <td class="w-28">{{__('companyprofile.action')}}</td>
                 </tr>
@@ -17,11 +18,15 @@
                     <tr
                         class="border-b h-12 bg-white border-gray-200 hover:bg-gray-100 text-gray-700">
                         <td>{{ $loop->iteration }}</td>
-                        <td>{{ $issue->profile->company_name }}</td>
+                        <td>
+                            <a href="{{route('investorprofile.show', $issue->profile->id)}}" class="font-arial text-blue-500 hover:underline">
+                                {{ $issue->profile->company_name }}
+                            </a>
+                        </td>
                         <td>{{ $issue->subject }}</td>
                         <td>
                             @if ($issue->condition_status->id == 1)
-                                <span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded">{{ $issue->condition_status->name }}</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded">Applied</span>
                             @elseif ($issue->condition_status->id == 2)
                                 <span class="bg-green-100 text-green-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded">{{ $issue->condition_status->name }}</span>
                             @elseif ($issue->condition_status->id == 3)
@@ -32,11 +37,14 @@
                                 <span class="bg-purple-100 text-purple-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded">{{ $issue->condition_status->name }}</span>
                             @elseif ($issue->condition_status->id == 6)
                                 <span class="bg-pink-100 text-pink-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded">{{ $issue->condition_status->name }}</span>
+                            @elseif ($issue->condition_status->id == 7)
+                                <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded">{{ $issue->condition_status->name }}</span>
                             @endif
                         </td>
+                        <td>{{ $issue->case_officer ? $issue->case_officer->name : '-' }}</td>
                         <td>{{ \Carbon\Carbon::parse($issue->created_at)->format('d-M-Y g:i A') }}</td>
                         <td>
-                            <button value="{{$issue->id}}" data-condition="{{$issue->condition_status->id}}" data-admin="{{auth()->user()->admin_type_id}}" class="issue_view font-medium text-blue-500 hover:underline">
+                            <button value="{{$issue->id}}" data-condition="{{$issue->condition_status->id}}" data-admin="{{auth()->user()->admin_type_id}}" data-co="{{$issue->case_officer_id}}" data-admin_id="{{auth()->user()->id}}" class="issue_view font-medium text-blue-500 hover:underline">
                                 {{__('buttons.view')}}
                             </button>
                         </td>

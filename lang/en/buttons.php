@@ -9,6 +9,8 @@
         'edit' => 'Edit',
         'del' => 'Delete',
         'approve' => 'Approve',
+        'accept' => 'Accept',
+        'assign' => 'Assign',
         'reject' => 'Reject',
         'search' => 'Search...',
         'action' => 'Action',

@@ -27,6 +27,9 @@ class IssueUpdateRequest extends FormRequest
             'presented_letter' => '',
             'representative_letter' => '',
             'bod_resolution' => '',
+            'cover_letter' => '',
+            'transfer_share_business' => '',
+            'other_attachments' => '',
         ];
     }
 }

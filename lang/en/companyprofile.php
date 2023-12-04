@@ -77,5 +77,7 @@
         'statusInstruction' => 'If you have done all the instructions from the remark, please select the status.',
         'status' => 'Status',
         'c_email' => 'Company Email',
+        'permit_extract' => 'Permit Extract Form',
+        'c_certificate' => 'Company Certificate',
     ]
 ?>

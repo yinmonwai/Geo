@@ -101,7 +101,8 @@ class ContributionController extends Controller
     public function create_attach(Request $request){
         $budget_periods = BudgetPeriod::where('profile_id', $request->profile_id)->get();
         $period_ids = [];
-        $attachments = [];
+        $bank_attachments = [];
+        $import_attachments = [];
 
         foreach ($budget_periods as $period) {
             $contribution_attach = null;
@@ -118,16 +119,29 @@ class ContributionController extends Controller
             } else {
                 $contribution_attach = '';
             }
+            $bank_attachments[] = $contribution_attach;
 
-            $attachments[] = $contribution_attach;
+            if ($request->hasFile("import_declaration{$period->id}")) {
+                $import_declaration = Storage::disk('public')->put('contribution_proof_attachments', $request->file("import_declaration{$period->id}"));
+                if ($period->capital_attach) {
+                    $old = $period->capital_attach->import_declaration;
+                    Storage::disk('public')->delete($old);
+                }
+            } else if ($period->capital_attach) {
+                $import_declaration = $period->capital_attach->import_declaration;
+            } else {
+                $import_declaration = '';
+            }
+
+            $import_attachments[] = $import_declaration;
         }
 
-        $columns = ['attach', 'budget_period_id', 'profile_id'];
+        $columns = ['attach', 'import_declaration', 'budget_period_id', 'profile_id'];
 
         $items = [];
 
         foreach ($period_ids as $index => $period_id) {
-            $items[] = [$attachments[$index], $period_id, $request->profile_id ?? null];
+            $items[] = [$bank_attachments[$index], $import_attachments[$index], $period_id, $request->profile_id ?? null];
         }
 
         foreach ($items as $item) {

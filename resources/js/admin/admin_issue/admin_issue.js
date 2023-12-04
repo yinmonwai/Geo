@@ -10,31 +10,44 @@ $(document).ready(function(){
         var issue_id = $(this).val();
         let condition = $(this).data('condition');
         let admin_type = $(this).data('admin');
+        let case_officer_id = $(this).data('co');
+        let admin_id = $(this).data('admin_id');
 
-        if (condition == 1 && admin_type == 1) {
-            $('#issue_submit_btn').val(issue_id);
-            $('#issue_submit_btn').removeClass('hidden');
+        if (condition == 1 && admin_type == 2) {
+            $('#issue_assign_btn').val(issue_id);
+            $('#issue_assign_btn').removeClass('hidden');
             $('#issue_sendback_btn').addClass('hidden');
             $('#issue_approve_btn').addClass('hidden');
             $('#issue_reply_btn').addClass('hidden');
+            $('#issue_submit_btn').addClass('hidden');
         } else if (condition == 6 && admin_type == 2) {
             $('#issue_sendback_btn').val(issue_id);
             $('#issue_sendback_btn').removeClass('hidden');
             $('#issue_approve_btn').addClass('hidden');
             $('#issue_reply_btn').addClass('hidden');
             $('#issue_submit_btn').addClass('hidden');
-        } else if (condition == 5 && admin_type == 1) {
+            $('#issue_assign_btn').addClass('hidden');
+        } else if (condition == 5 && admin_type == 1 && case_officer_id == admin_id) {
             $('#issue_approve_btn').val(issue_id);
             $('#issue_reply_btn').val(issue_id);
             $('#issue_approve_btn').removeClass('hidden');
             $('#issue_reply_btn').removeClass('hidden');
             $('#issue_submit_btn').addClass('hidden');
             $('#issue_sendback_btn').addClass('hidden');
+            $('#issue_assign_btn').addClass('hidden');
+        } else if (condition == 7 && admin_type == 1 && case_officer_id == admin_id) {
+            $('#issue_submit_btn').val(issue_id);
+            $('#issue_submit_btn').removeClass('hidden');
+            $('#issue_sendback_btn').addClass('hidden');
+            $('#issue_approve_btn').addClass('hidden');
+            $('#issue_reply_btn').addClass('hidden');
+            $('#issue_assign_btn').addClass('hidden');
         } else {
             $('#issue_approve_btn').addClass('hidden');
             $('#issue_reply_btn').addClass('hidden');
             $('#issue_submit_btn').addClass('hidden');
             $('#issue_sendback_btn').addClass('hidden');
+            $('#issue_assign_btn').addClass('hidden');
         }
 
         const nameLabel = $('#admin_remark_body').data('name');
@@ -89,9 +102,61 @@ $(document).ready(function(){
 
                 $('#issue_subject').val(res.issue.subject);
                 $('#issue').val(res.issue.issue);
-                $('#presented_letter_attach').prop('href', 'storage/' + res.issue.presented_letter);
-                $('#representative_letter_attach').prop('href', 'storage/' + res.issue.representative_letter);
-                $('#bod_resolution_attach').prop('href', 'storage/' + res.issue.bod_resolution);
+
+                if (res.issue.presented_letter) {
+                    $('#presented_letter_attach').prop('href', 'storage/' + res.issue.presented_letter);
+                    $('#presented_letter_attach').show();
+                    $('#presented_letter_no_attach').hide();
+                } else {
+                    $('#presented_letter_no_attach').show();
+                    $('#presented_letter_attach').hide();
+                }
+
+                if (res.issue.representative_letter){
+                    $('#representative_letter_attach').prop('href', 'storage/' + res.issue.representative_letter);
+                    $('#representative_letter_attach').show();
+                    $('#representative_letter_no_attach').hide();
+                } else {
+                    $('#representative_letter_no_attach').show();
+                    $('#representative_letter_attach').hide();
+                }
+
+                if (res.issue.bod_resolution){
+                    $('#bod_resolution_attach').prop('href', 'storage/' + res.issue.bod_resolution);
+                    $('#bod_resolution_attach').show();
+                    $('#bod_resolution_no_attach').hide();
+                } else {
+                    $('#bod_resolution_no_attach').show();
+                    $('#bod_resolution_attach').hide();
+                }
+
+                if (res.issue.cover_letter){
+                    $('#cover_letter_attach').prop('href', 'storage/' + res.issue.cover_letter);
+                    $('#cover_letter_attach').show();
+                    $('#cover_letter_no_attach').hide();
+                } else {
+                    $('#cover_letter_no_attach').show();
+                    $('#cover_letter_attach').hide();
+                }
+
+                if (res.issue.transfer_share_business){
+                    $('#transfer_share_business_attach').prop('href', 'storage/' + res.issue.transfer_share_business);
+                    $('#transfer_share_business_attach').show();
+                    $('#transfer_share_business_no_attach').hide();
+                } else {
+                    $('#transfer_share_business_no_attach').show();
+                    $('#transfer_share_business_attach').hide();
+                }
+
+                if (res.issue.other_attachments){
+                    $('#other_attachments_attach').prop('href', 'storage/' + res.issue.other_attachments);
+                    $('#other_attachments_attach').show();
+                    $('#other_attachments_no_attach').hide();
+                } else {
+                    $('#other_attachments_no_attach').show();
+                    $('#other_attachments_attach').hide();
+                }
+
                 $('#issue_modal').show();
             }
         })
@@ -182,6 +247,8 @@ $(document).ready(function(){
                         ad_submit_render();
                     } else if($('#sendback').is(':checked')){
                         ad_sendback_render();
+                    } else if($('#assign').is(':checked')){
+                        ad_assign_render();
                     }
                     ad_issue_count();
                     ad_reply_count();
@@ -190,6 +257,7 @@ $(document).ready(function(){
                     ad_delete_count();
                     ad_submit_count();
                     ad_sendback_count();
+                    ad_assign_count();
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
                     if (jqXHR.status == 422) {
@@ -249,6 +317,8 @@ $(document).ready(function(){
                         ad_submit_render();
                     } else if($('#sendback').is(':checked')){
                         ad_sendback_render();
+                    } else if($('#assign').is(':checked')){
+                        ad_assign_render();
                     }
                     ad_issue_count();
                     ad_reply_count();
@@ -257,6 +327,7 @@ $(document).ready(function(){
                     ad_delete_count();
                     ad_submit_count();
                     ad_sendback_count();
+                    ad_assign_count();
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
                     if (jqXHR.status == 422) {
@@ -316,6 +387,8 @@ $(document).ready(function(){
                         ad_submit_render();
                     } else if($('#sendback').is(':checked')){
                         ad_sendback_render();
+                    } else if($('#assign').is(':checked')){
+                        ad_assign_render();
                     }
                     ad_issue_count();
                     ad_reply_count();
@@ -324,6 +397,7 @@ $(document).ready(function(){
                     ad_delete_count();
                     ad_submit_count();
                     ad_sendback_count();
+                    ad_assign_count();
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
                     if (jqXHR.status == 422) {
@@ -383,6 +457,8 @@ $(document).ready(function(){
                         ad_submit_render();
                     } else if($('#sendback').is(':checked')){
                         ad_sendback_render();
+                    } else if($('#assign').is(':checked')){
+                        ad_assign_render();
                     }
                     ad_issue_count();
                     ad_reply_count();
@@ -391,6 +467,7 @@ $(document).ready(function(){
                     ad_delete_count();
                     ad_submit_count();
                     ad_sendback_count();
+                    ad_assign_count();
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
                     if (jqXHR.status == 422) {
@@ -421,6 +498,85 @@ $(document).ready(function(){
         $('#issue_confirm_modal').hide();
     });
 
+    $(document).on('click', '#issue_assign_yes', function(e){
+        e.preventDefault();
+        let co_id = $('#co_id').val();
+        let issue_id = $(this).val();
+        $.ajax({
+            method: 'POST',
+            url: '/issue-assign/' + issue_id,
+            data: {'co_id' : co_id},
+            success: function (res) {
+                $('#issue_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${res.message}
+                    </div>
+                    <button type="button" id="issue-close" class="ml-auto -mx-1.5 -my-1.5 rounded-lg focus:ring-2 p-1.5 inline-flex h-8 w-8 bg-green-50 text-green-500 hover:bg-green-200" data-dismiss-target="#detail-msg" aria-label="Close">
+                        <span class="sr-only">Close</span>
+                        <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </button>
+                </div>
+                `);
+                $('#issue_error').html('');
+                $('#issue_message').show();
+                if ($('#all').is(':checked')) {
+                    ad_issue_Render();
+                } else if($('#reply').is(':checked')){
+                    ad_reply_render();
+                } else if ($('#inprocess').is(':checked')) {
+                    ad_inprocess_render();
+                } else if ($('#approve').is(':checked')) {
+                    ad_approve_render();
+                } else if ($('#delete').is(':checked')) {
+                    ad_delete_render();
+                } else if ($('#submit').is(':checked')) {
+                    ad_submit_render();
+                } else if($('#sendback').is(':checked')){
+                    ad_sendback_render();
+                } else if($('#assign').is(':checked')){
+                    ad_assign_render();
+                }
+                ad_issue_count();
+                ad_reply_count();
+                ad_inprocess_count();
+                ad_approve_count();
+                ad_delete_count();
+                ad_submit_count();
+                ad_sendback_count();
+                ad_assign_count();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    console.log(errorResponse.message);
+                    $('#issue_message').html('');
+                    $('#issue_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                            <button type="button" id="issue-close" class="ml-auto -mx-1.5 -my-1.5 rounded-lg focus:ring-2 p-1.5 inline-flex h-8 w-8 bg-green-50 text-green-500 hover:bg-green-200" data-dismiss-target="#detail-msg" aria-label="Close">
+                                <span class="sr-only">Close</span>
+                                <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                            </button>
+                        </div>
+                    `);
+                    $('#issue_error').show();
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+        $('#co_id').val('');
+        $('#issue_assign_confirm_modal').hide();
+    });
+
     //alert
     $(document).on('click', '#issue-close', function () {
         $('#issue_message, #issue_error').slideUp(400);
@@ -429,7 +585,14 @@ $(document).ready(function(){
     //modal close
     $('#issue_noIcon, #issue_no').on('click', function () {
         $('#ad_remark').val('');
+        $('#co_id').val('');
         $('#issue_confirm_modal').hide();
+    });
+
+    //assign modal close
+    $('#issue_assign_noIcon, #issue_assign_no').on('click', function () {
+        $('#co_id').val('');
+        $('#issue_assign_confirm_modal').hide();
     });
 
     //fetch
@@ -442,7 +605,7 @@ $(document).ready(function(){
             }
         });
     };
-    
+
     function ad_submit_render(){
         $.ajax({
             method: 'GET',
@@ -452,7 +615,7 @@ $(document).ready(function(){
             }
         });
     }
-    
+
     function ad_sendback_render(){
         $.ajax({
             method: 'GET',
@@ -472,7 +635,7 @@ $(document).ready(function(){
             }
         });
     }
-    
+
     function ad_inprocess_render(){
         $.ajax({
             method: 'GET',
@@ -492,11 +655,21 @@ $(document).ready(function(){
             }
         });
     }
-    
+
     function ad_reply_render(){
         $.ajax({
             method: 'GET',
             url: '/fetch_ad_reply',
+            success: function(res){
+                $('.issue_table_wrapper').html(res);
+            }
+        });
+    }
+
+    function ad_assign_render(){
+        $.ajax({
+            method: 'GET',
+            url: '/fetch_ad_assign',
             success: function(res){
                 $('.issue_table_wrapper').html(res);
             }
@@ -573,6 +746,16 @@ $(document).ready(function(){
         });
     }
 
+    function ad_assign_count(){
+        $.ajax({
+            method: 'GET',
+            url: '/fetch_ad_assign_count',
+            success: function(res){
+                $('#assign_count').html(res);
+            }
+        })
+    }
+
     //tabs
     $(document).on('change', 'input[name="issue_condition"]', function (){
         let all = $('#all').is(':checked');
@@ -582,6 +765,7 @@ $(document).ready(function(){
         let del = $('#delete').is(':checked');
         let submit = $('#submit').is(':checked');
         let sendback = $('#sendback').is(':checked');
+        let assign = $('#assign').is(':checked');
 
         if (all) {
             ad_issue_Render();
@@ -597,6 +781,8 @@ $(document).ready(function(){
             ad_submit_render();
         } else if (sendback) {
             ad_sendback_render();
+        } else if (assign) {
+            ad_assign_render();
         }
     }).trigger('change');
     $('#all').prop('checked', true).change();
@@ -613,6 +799,15 @@ $(document).ready(function(){
         $('#confirm_msg').html(sendbackText);
         $('#issue_yes').data('condition', condition_status);
         $('#issue_confirm_modal').show();
+    });
+
+    //assign
+    $(document).on('click', '.issue_assign', function(){
+        $('#issue_modal').hide();
+        $('#issue_assign_yes').val('');
+        let issue_id = $(this).val();
+        $('#issue_assign_yes').val(issue_id);
+        $('#issue_assign_confirm_modal').show();
     });
 
     //approve
@@ -653,6 +848,8 @@ $(document).ready(function(){
         const del = $('#delete').is(':checked');
         const submit = $('#submit').is(':checked');
         const sendback = $('#sendback').is(':checked');
+        const assign = $('#assign').is(':checked');
+
         if (all) {
             $('.issue_pagination').data('condition', 'all');
         } else if (inprocess) {
@@ -667,6 +864,8 @@ $(document).ready(function(){
             $('.issue_pagination').data('condition', 'submit');
         } else if (sendback) {
             $('.issue_pagination').data('condition', 'sendback');
+        } else if (assign) {
+            $('.issue_pagination').data('condition', 'assign');
         }
         let issue_condition = $('.issue_pagination').data('condition');
         let issue_page = $(this).attr('href').split('page=')[1]

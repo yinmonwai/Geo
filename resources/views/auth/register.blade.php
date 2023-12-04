@@ -21,8 +21,7 @@
                         <div class="mr-1 w-full sm:w-1/2">
                             <x-input-label for="name" :value="__('companyprofile.i_name')" />
                             <div class="relative">
-                                <x-text-input class="validated_input" id="name" type="text" name="name" :value="old('name')" required
-                                    autofocus autocomplete="name" />
+                                <x-text-input class="validated_input" id="name" type="text" name="name" :value="old('name')" required />
                                 <x-input-error :messages="$errors->get('name')" class="mt-1" />
                             </div>
                         </div>
@@ -30,8 +29,7 @@
                         <div class="mt-4 sm:mt-0 sm:ml-2 w-full sm:w-1/2">
                             <x-input-label for="email" :value="__('companyprofile.c_email')" />
                             <div class="relative">
-                                <x-text-input class="validated_input" id="email" type="email" name="email" :value="old('email')" required
-                                    autocomplete="username" />
+                                <x-text-input class="validated_input" id="email" type="email" name="email" :value="old('email')" required />
                                 <x-input-error :messages="$errors->get('email')" class="mt-1" />
                             </div>
                         </div>
@@ -41,16 +39,14 @@
                         <div class="mr-1 w-full sm:w-1/2">
                             <x-input-label for="company_name" :value="__('companyprofile.c_name')" />
                             <div class="relative">
-                                <x-text-input class="validated_input" id="company_name" type="text" name="company_name" :value="old('company_name')"
-                                    required autocomplete="company" />
+                                <x-text-input class="validated_input" id="company_name" type="text" name="company_name" :value="old('company_name')" required/>
                                 <x-input-error :messages="$errors->get('company_name')" class="mt-1" />
                             </div>
                         </div>
                         <div class="mt-4 sm:mt-0 sm:ml-2 w-full sm:w-1/2">
                             <x-input-label for="company_reg_no" :value="__('companyprofile.c_reg_no')" />
                             <div class="relative">
-                                <x-text-input class="validated_input" id="company_reg_no" type="text" name="company_reg_no" :value="old('company_reg_no')"
-                                    required autocomplete="company" />
+                                <x-text-input class="validated_input" id="company_reg_no" type="text" name="company_reg_no" :value="old('company_reg_no')" required/>
                                 <x-input-error :messages="$errors->get('company_reg_no')" class="mt-1" />
                             </div>
                         </div>
@@ -59,16 +55,14 @@
                         <div class="mr-1 w-full sm:w-1/2">
                             <x-input-label for="contact_person_name" :value="__('companyprofile.contact_person_name')" />
                             <div class="relative">
-                                <x-text-input class="validated_input" id="contact_person_name" type="text" name="contact_person_name" :value="old('contact_person_name')" required
-                                    autofocus autocomplete="contact_person_name" />
+                                <x-text-input class="validated_input" id="contact_person_name" type="text" name="contact_person_name" :value="old('contact_person_name')" required autofocus/>
                                 <x-input-error :messages="$errors->get('contact_person_name')" class="mt-1" />
                             </div>
                         </div>
                         <div class="mt-4 sm:mt-0 sm:ml-2 w-full sm:w-1/2">
                             <x-input-label for="contact_person_phone" :value="__('companyprofile.contact_person_phone')" />
                             <div class="relative">
-                                <x-text-input class="validated_input" id="contact_person_phone" type="text" name="contact_person_phone" :value="old('contact_person_phone')" required
-                                    autofocus autocomplete="contact_person_phone" />
+                                <x-text-input class="validated_input" id="contact_person_phone" type="text" name="contact_person_phone" :value="old('contact_person_phone')" required autofocus/>
                                 <x-input-error :messages="$errors->get('contact_person_phone')" class="mt-1" />
                             </div>
                         </div>
@@ -102,8 +96,7 @@
                         <div class="mt-4 sm:mt-0 sm:ml-2 w-full sm:w-1/2">
                             <x-input-label for="permit_date" :value="__('companyprofile.p_date')" />
                             <div class="relative">
-                                <x-text-input id="permit_date" type="date" name="permit_date" :value="old('permit_date')" required
-                                    autocomplete="company" />
+                                <x-text-input id="permit_date" type="date" name="permit_date" :value="old('permit_date')" required/>
                                 <x-input-error :messages="$errors->get('permit_date')" class="mt-1" />
                             </div>
                         </div>
@@ -113,8 +106,7 @@
                         <div class="mr-1 w-full sm:w-1/2">
                             <x-input-label for="password" :value="__('register.pwd')" />
                             <div class="relative">
-                                <x-text-input class="validated_input" id="password" type="password" name="password" required
-                                    autocomplete="new-password" />
+                                <x-text-input class="validated_input" id="password" type="password" name="password" required/>
                                 <x-input-error :messages="$errors->get('password')" class="mt-1" />
                             </div>
                         </div>
@@ -122,8 +114,7 @@
                             <!-- Confirm Password -->
                             <x-input-label for="password_confirmation" :value="__('register.c_pwd')" />
                             <div class="relative">
-                                <x-text-input class="validated_input" id="password_confirmation" type="password" name="password_confirmation"
-                                    required autocomplete="new-password" />
+                                <x-text-input class="validated_input" id="password_confirmation" type="password" name="password_confirmation"/>
                                 <x-input-error :messages="$errors->get('password_confirmation')" class="mt-1" />
                             </div>
                         </div>

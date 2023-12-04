@@ -15,5 +15,7 @@
         'con_actual_usd' => 'USD(Million)',
         'con_actual_mmk' => 'MMK(Million)',
         'con_attach' => 'Proof Attachments for Actual Contributions',
+        'bank_statement' => 'Bank Statement',
+        'import_declaration' => 'Import Declaration',
     ]
 ?>

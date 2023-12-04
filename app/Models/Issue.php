@@ -18,4 +18,8 @@ class Issue extends Model
     public function condition_status() {
         return $this->belongsTo(ConditionStatus::class);
     }
+
+    public function case_officer() {
+        return $this->belongsTo(User::class, 'case_officer_id', 'id');
+    }
 }
