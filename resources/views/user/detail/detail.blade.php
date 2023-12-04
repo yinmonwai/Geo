@@ -332,7 +332,7 @@
                                         <div class="w-3/5 ml-1.5">
                                             <x-input-label for="export_price" :value="__('detail.e_amount')" />
                                             <div class="flex mt-1">
-                                                <input type="number"  id="export_price" name="export_price" min='0' max='100' class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-l-md validated_input" required autocomplete="export_price" value="{{old('export_price', $profile?->export_price)}}">
+                                                <input type="number"  id="export_price" name="export_price" min='0' class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-l-md validated_input" required autocomplete="export_price" value="{{old('export_price', $profile?->export_price)}}">
                                                 {{-- <x-text-input id="export_price" name="export_price" type="number" class="w-full validated_input" :value="old('export_price', $profile?->export_price)" required autocomplete="export_price" /> --}}
                                                 <span class="inline-flex items-center px-3 text-sm bg-gray-900 border border-gray-300 rounded-r-lg focus:border-greenprimary focus:ring-lime-600 shadow-sm">
                                                     <p class="text-white font-arial">
@@ -352,7 +352,7 @@
                                         <div class="w-3/5 ml-1.5">
                                             <x-input-label for="import_price" :value="__('detail.i_amount')" />
                                             <div class="flex mt-1">
-                                                <input type="number"  id="import_price" name="import_price" min='0' max='100' class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-l-md validated_input" required autocomplete="import_price" value="{{old('import_price', $profile?->import_price)}}">
+                                                <input type="number"  id="import_price" name="import_price" min='0' class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-l-md validated_input" required autocomplete="import_price" value="{{old('import_price', $profile?->import_price)}}">
                                                 {{-- <x-text-input id="import_price" name="import_price" type="number" class="w-full validated_input" :value="old('import_price', $profile?->import_price)" required autocomplete="import_price" /> --}}
                                                 <span class="inline-flex items-center px-3 text-sm bg-gray-900 border border-gray-300 rounded-r-lg focus:border-greenprimary focus:ring-lime-600 shadow-sm">
                                                     <p class="text-white font-arial">
