@@ -12,6 +12,7 @@
 
             gtag('config', 'G-92GD249HYC');
         </script>
+        <meta name="google-site-verification" content="RTCd7fixfpzcJBIGqRA3C43IRtdwf7VkOfr4vB4blJQ" />
         <title>Geolocation</title>
 
         <!-- Fonts -->
