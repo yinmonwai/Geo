@@ -135,6 +135,7 @@
                                 <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                                     <div class="w-full md:w-1/2">
                                         <x-input-label for="land_area" :value="__('investorlocation.l_area')" />
+                                        <span class="text-red-600 text-xs">({{ __('investorlocation.fill_area') }})</span>
                                         <x-text-input id="land_area" name="land_area" type="text" class="mt-1 validated_input" :value="old('land_area', $profile->land_area)" required autofocus autocomplete="land_area" />
                                         <x-input-error class="mt-1" :messages="$errors->get('land_area')" />
                                     </div>

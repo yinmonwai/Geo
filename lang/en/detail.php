@@ -82,5 +82,10 @@
         'product_info' => 'Fill Product Information',
         'product_attach' => 'Product List Attachment',
         'data' => 'Data',
+        'e_amount' => 'Export Amount',
+        'i_amount' => 'Import Amount',
+        'e_times' => 'Export Times',
+        'i_times' => 'Import Times',
+        'fill_p_type' => 'eg. shirt, shoe, etc ...',
     ]
 ?>

@@ -24,10 +24,8 @@
             <div class="mt-2" id="general_amend_error">
             </div>
             <div class="m-auto w-3/4">
-                <div class="flex flex-wrap -mx-2 mt-2">
-                    <input type="hidden" name="general_amend_id" id="general_amend_id">
-
-                    <div class="w-full md:w-1/2  px-2 mt-2">
+                <input type="hidden" name="general_amend_id" id="general_amend_id">
+                    <div class="w-full md:w-full  px-2 mt-2">
                         <x-input-label for="status_id" :value="__('companyprofile.status')" />
                         <select name="status_id" id="status_id" class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                             <option value="" selected>Select an Option</option>
@@ -36,14 +34,16 @@
                             @endforeach
                         </select>
                         <x-input-error class="mt-2" :messages="$errors->get('status_id')" />
-                    </div>
+                        </div>
 
-                    <div class="w-full md:w-1/2 px-2 mt-2">
-                        <x-input-label for="general_amend_information" :value="__('detail.g_info')" />
-                        <x-text-input id="general_amend_information" name="general_amend_information" type="text" class="w-full validated_input" required autofocus autocomplete="general_amend_information" />
-                        <x-input-error class="mt-2" :messages="$errors->get('general_amend_information')" />
-                    </div>
+                        <div class="w-full md:w-full px-2 mt-2">
+                            <x-input-label for="general_amend_information" :value="__('detail.g_info')" />
+                            {{-- <x-text-input id="general_amend_information" name="general_amend_information" type="text" class="w-full validated_input" required autofocus autocomplete="general_amend_information" /> --}}
+                            <textarea name="general_amend_information" id="general_amend_information" cols="30" rows="10" type="text" class="mt-1 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm validated_input" required autofocus autocomplete="general_amend_information"></textarea>
+                            <x-input-error class="mt-2" :messages="$errors->get('general_amend_information')" />
+                            </div>
 
+                <div class="flex flex-wrap mx-2 mt-2">
                     <div class="w-full md:w-1/2 px-2 mt-2">
                         <x-input-label for="meeting_number" :value="__('companyprofile.meeting_no')" />
                         <span class="text-red-600 text-xs">({{ __('alerts.eg') }})</span>

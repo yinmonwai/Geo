@@ -85,7 +85,7 @@
                                 <div id="enviromental_manage_plan_div" class="px-2 w-full md:w-1/3 mt-2">
                                     <x-input-label for="enviromental_manage_plan_attach" :value="__('detail.attachment')" />
                                     <div class="flex items-center">
-                                        <input id="enviromental_manage_plan_attach" name="enviromental_manage_plan_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        <input id="enviromental_manage_plan_attach" name="enviromental_manage_plan_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" accept="application/pdf">
                                         @if ($profile->enviromental_manage_plan_attach)
                                             <a href="{{asset('/storage/'.$profile->enviromental_manage_plan_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
@@ -115,7 +115,7 @@
                                 <div id="industry_reg_attach_div" class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="indusry_reg_attach" :value="__('detail.attachment')" />
                                     <div class="flex items-center">
-                                        <input id="indusry_reg_attach" name="indusry_reg_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        <input id="indusry_reg_attach" name="indusry_reg_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" accept="application/pdf">
                                         @if ($profile->indusry_reg_attach)
                                             <a href="{{asset('/storage/'.$profile->indusry_reg_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
@@ -154,7 +154,7 @@
                                 <div id="construct_permit_attach" class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="construct_permit_attach" :value="__('detail.cons_permit_attach')" />
                                     <div class="flex items-center">
-                                        <input id="construct_permit_attach" name="construct_permit_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        <input id="construct_permit_attach" name="construct_permit_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" accept="application/pdf">
                                         @if ($profile->construct_permit_attach)
                                             <a href="{{asset('/storage/'.$profile->construct_permit_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
@@ -180,7 +180,7 @@
                                 <div id="construct_attach_div" class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="construct_bcc_attach" :value="__('detail.cons_bcc_attach')" />
                                     <div class="flex items-center">
-                                        <input id="construct_bcc_attach" name="construct_bcc_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        <input id="construct_bcc_attach" name="construct_bcc_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" accept="application/pdf">
                                         @if ($profile->construct_bcc_attach)
                                             <a href="{{asset('/storage/'.$profile->construct_bcc_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
@@ -206,7 +206,7 @@
                                 <div id="fire_insu_attach_div" class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="fire_insu_attach" :value="__('detail.attachment')" />
                                     <div class="flex items-center">
-                                        <input id="fire_insu_attach" name="fire_insu_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        <input id="fire_insu_attach" name="fire_insu_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" accept="application/pdf">
                                         @if ($profile->fire_insu_attach)
                                             <a href="{{asset('/storage/'.$profile->fire_insu_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
@@ -240,7 +240,7 @@
                                 <div id="municipal_attach_div" class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="municipal_attach" :value="__('detail.attachment')" />
                                     <div class="flex items-center">
-                                        <input id="municipal_attach" name="municipal_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        <input id="municipal_attach" name="municipal_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" accept="application/pdf">
                                         @if ($profile->municipal_attach)
                                             <a href="{{asset('/storage/'.$profile->municipal_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
@@ -271,7 +271,7 @@
                                 <div id="export_inport_attach_div" class="export_inport_attach_div w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="export_inport_attach" :value="__('detail.attachment')" />
                                     <div class="flex items-center">
-                                        <input id="export_inport_attach" name="export_inport_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        <input id="export_inport_attach" name="export_inport_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" accept="application/pdf">
                                         @if ($profile->export_inport_attach)
                                             <a href="{{asset('/storage/'.$profile->export_inport_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
@@ -300,7 +300,7 @@
                                 <div id="recommendation_attach_div" class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="recommendation_attach" :value="__('detail.attachment')" />
                                     <div class="flex items-center">
-                                        <input id="recommendation_attach" name="recommendation_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial">
+                                        <input id="recommendation_attach" name="recommendation_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" accept="application/pdf">
                                         @if ($profile->recommendation_attach)
                                             <a href="{{asset('/storage/'.$profile->recommendation_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
@@ -323,17 +323,47 @@
                                         <x-text-input id="commercial_last_date" name="commercial_last_date" type="date" class="w-full" :value="old('commercial_last_date', $profile?->commercial_last_date)" required autocomplete="commercial_last_date" />
                                         <x-input-error class="mt-2" :messages="$errors->get('commercial_last_date')" />
                                     </div>
-                                    <div class="w-full md:w-1/2 px-2 mt-2">
-                                        <x-input-label for="export_price" :value="__('detail.e_price')" />
-                                        <x-text-input id="export_price" name="export_price" type="number" class="w-full validated_input" :value="old('export_price', $profile?->export_price)" required autocomplete="export_price" />
-                                        <x-input-error class="mt-2" :messages="$errors->get('export_price')" />
+                                    <div class="w-full md:w-1/2 px-2 mt-2 flex">
+                                        <div class="w-2/5">
+                                            <x-input-label for="export_times" :value="__('detail.e_times')" />
+                                            <x-text-input id="export_times" name="export_times" type="number" class="w-full validated_input" :value="old('export_times', $profile?->export_times)" required autocomplete="export_times" />
+                                            <x-input-error class="mt-2" :messages="$errors->get('export_times')" />
+                                        </div>
+                                        <div class="w-3/5 ml-1.5">
+                                            <x-input-label for="export_price" :value="__('detail.e_amount')" />
+                                            <div class="flex mt-1">
+                                                <input type="number"  id="export_price" name="export_price" min='0' max='100' class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-l-md validated_input" required autocomplete="export_price" value="{{old('export_price', $profile?->export_price)}}">
+                                                {{-- <x-text-input id="export_price" name="export_price" type="number" class="w-full validated_input" :value="old('export_price', $profile?->export_price)" required autocomplete="export_price" /> --}}
+                                                <span class="inline-flex items-center px-3 text-sm bg-gray-900 border border-gray-300 rounded-r-lg focus:border-greenprimary focus:ring-lime-600 shadow-sm">
+                                                    <p class="text-white font-arial">
+                                                        USD
+                                                    </p>
+                                                </span>
+                                            </div>
+                                            <x-input-error class="mt-2" :messages="$errors->get('export_price')" />
+                                        </div>
                                     </div>
-                                    <div class="w-full md:w-1/2 px-2 mt-2">
-                                        <x-input-label for="import_price" :value="__('detail.i_price')" />
-                                        <x-text-input id="import_price" name="import_price" type="number" class="w-full validated_input" :value="old('import_price', $profile?->import_price)" required autocomplete="import_price" />
-                                        <x-input-error class="mt-2" :messages="$errors->get('import_price')" />
+                                    <div class="w-full md:w-1/2 px-2 mt-2 flex">
+                                        <div class="w-2/5">
+                                            <x-input-label for="import_times" :value="__('detail.i_times')" />
+                                            <x-text-input id="import_times" name="import_times" type="number" class="w-full validated_input" :value="old('import_times', $profile?->import_times)" required autocomplete="import_times" />
+                                            <x-input-error class="mt-2" :messages="$errors->get('import_times')" />
+                                        </div>
+                                        <div class="w-3/5 ml-1.5">
+                                            <x-input-label for="import_price" :value="__('detail.i_amount')" />
+                                            <div class="flex mt-1">
+                                                <input type="number"  id="import_price" name="import_price" min='0' max='100' class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-l-md validated_input" required autocomplete="import_price" value="{{old('import_price', $profile?->import_price)}}">
+                                                {{-- <x-text-input id="import_price" name="import_price" type="number" class="w-full validated_input" :value="old('import_price', $profile?->import_price)" required autocomplete="import_price" /> --}}
+                                                <span class="inline-flex items-center px-3 text-sm bg-gray-900 border border-gray-300 rounded-r-lg focus:border-greenprimary focus:ring-lime-600 shadow-sm">
+                                                    <p class="text-white font-arial">
+                                                        USD
+                                                    </p>
+                                                </span>
+                                            </div>
+                                            <x-input-error class="mt-2" :messages="$errors->get('import_price')" />
+                                        </div>
                                     </div>
-                                    <div class="w-full md:w-1/2 px-2 mt-2">
+                                    {{-- <div class="w-full md:w-1/2 px-2 mt-2">
                                         <x-input-label for="currency_id" :value="__('detail.currency')" />
                                             <select id="currency_id" name="currency_id" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                                                 <option value="">Select Currency</option>
@@ -342,17 +372,18 @@
                                                 @endforeach
                                             </select>
                                         <x-input-error class="mt-1" :messages="$errors->get('currency_id')" />
-                                    </div>
-                                    <div class="w-full md:w-1/2 px-2 mt-2">
+                                    </div> --}}
+                                    {{-- <div class="w-full md:w-1/2 px-2 mt-2">
                                         <x-input-label for="business_system_type" :value="__('detail.bs_type')" />
                                             <select id="business_system_type" name="business_system_type" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                                                 <option value="0"  @if ($profile->business_system_type == 0) selected @endif>Direct</option>
                                                 <option value="1"  @if ($profile->business_system_type == 1) selected @endif>Sub-Contract</option>
                                             </select>
                                         <x-input-error class="mt-1" :messages="$errors->get('business_system_type')" />
-                                    </div>
+                                    </div> --}}
                                     <div class="w-full md:w-1/2 px-2 mt-2">
                                         <x-input-label for="export_type" :value="__('detail.product_type')" />
+                                        <span class="text-red-600 text-xs">({{ __('detail.fill_p_type') }})</span>
                                         <x-text-input id="export_type" name="export_type" type="text" class="w-full validated_input" :value="old('export_type', $profile?->export_type)" required autocomplete="export_type" />
                                         <x-input-error class="mt-2" :messages="$errors->get('export_type')" />
                                     </div>

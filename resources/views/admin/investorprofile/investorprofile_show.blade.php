@@ -624,6 +624,7 @@
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="land_area" :value="__('investorlocation.l_area')" />
+                                <span class="text-red-600 text-xs">({{ __('investorlocation.fill_area') }})</span>
                                 <x-text-input class="mt-1" type="text" :value="$profile->land_area" readonly />
                             </div>
                             <div class="w-full md:w-1/2">
@@ -1081,26 +1082,53 @@
                                                     name="commercial_last_date" type="date" :value="$profile?->commercial_last_date"
                                                     readonly />
                                 </div>
-                                <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="export_price" :value="__('detail.e_price')" />
-                                    <x-text-input class="w-full" id="export_price"
-                                                  name="export_price" type="text" :value="$profile?->export_price" readonly />
+                                <div class="w-full md:w-1/2 px-2 mt-2 flex">
+                                    <div class="w-2/5">
+                                        <x-input-label for="export_times" :value="__('detail.e_times')" />
+                                        <x-text-input id="export_times" name="export_times" type="number" class="w-full validated_input" :value="old('export_times', $profile?->export_times)" required autocomplete="export_times" readonly/>
+                                    </div>
+                                    <div class="w-3/5 ml-1.5">
+                                        <x-input-label for="export_price" :value="__('detail.e_amount')" />
+                                        <div class="flex mt-1">
+                                            <input type="number"  id="export_price" name="export_price" min='0' max='100' class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-l-md validated_input" required autocomplete="export_price" value="{{old('export_price', $profile?->export_price)}}" readonly>
+                                            {{-- <x-text-input id="export_price" name="export_price" type="number" class="w-full validated_input" :value="old('export_price', $profile?->export_price)" required autocomplete="export_price" /> --}}
+                                            <span class="inline-flex items-center px-3 text-sm bg-gray-900 border border-gray-300 rounded-r-lg focus:border-greenprimary focus:ring-lime-600 shadow-sm">
+                                                <p class="text-white font-arial">
+                                                    USD
+                                                </p>
+                                            </span>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="w-full md:w-1/2 px-2 mt-2">
-                                    <x-input-label for="import_price" :value="__('detail.i_price')" />
-                                    <x-text-input class="w-full" id="import_price"
-                                                  name="import_price" type="text" :value="$profile?->import_price" readonly />
+                                <div class="w-full md:w-1/2 px-2 mt-2 flex">
+                                    <div class="w-2/5">
+                                        <x-input-label for="import_times" :value="__('detail.i_times')" />
+                                        <x-text-input id="import_times" name="import_times" type="number" class="w-full validated_input" :value="old('import_times', $profile?->import_times)" required autocomplete="import_times" readonly/>
+                                    </div>
+                                    <div class="w-3/5 ml-1.5">
+                                        <x-input-label for="import_price" :value="__('detail.i_amount')" />
+                                        <div class="flex mt-1">
+                                            <input type="number"  id="import_price" name="import_price" min='0' max='100' class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-l-md validated_input" required autocomplete="import_price" value="{{old('import_price', $profile?->import_price)}}" readonly>
+                                            {{-- <x-text-input id="import_price" name="import_price" type="number" class="w-full validated_input" :value="old('import_price', $profile?->import_price)" required autocomplete="import_price" /> --}}
+                                            <span class="inline-flex items-center px-3 text-sm bg-gray-900 border border-gray-300 rounded-r-lg focus:border-greenprimary focus:ring-lime-600 shadow-sm">
+                                                <p class="text-white font-arial">
+                                                    USD
+                                                </p>
+                                            </span>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="w-full md:w-1/2 px-2 mt-2">
+                                {{-- <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="currency_id" :value="__('detail.currency')" />
                                     <x-text-input class="mt-1" type="text" :value="$profile->currency?->name" readonly />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="business_system_type" :value="__('detail.bs_type')" />
                                     <x-text-input class="mt-1" type="text" :value="$profile?->business_system_type == 0 ? 'Direct' : 'Contract'" readonly />
-                                </div>
+                                </div> --}}
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="export_type" :value="__('detail.product_type')" />
+                                    <span class="text-red-600 text-xs">({{ __('detail.fill_p_type') }})</span>
                                     <x-text-input class="w-full" id="export_type" name="export_type"
                                                   type="text" :value="$profile?->export_type" readonly />
                                 </div>

@@ -49,5 +49,6 @@
         'village' => 'Village',
         'fill_myanmar' => 'In Myanmar',
         'gps_coordinate_converter' => 'GPS Coordinate Converter',
+        'fill_area' => 'eg. Acre, Square Meter'
     ]
 ?>

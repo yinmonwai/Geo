@@ -39,17 +39,18 @@
                         <x-text-input id="shareholder_passport_nrc" name="passport_nrc" type="text" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('passport_nrc')" />
                     </div>
-                    <div class="w-1/3 px-2 mt-2">
+                    <div class="w-full px-2 mt-2">
                         <x-input-label for="address" :value="__('companyprofile.address')" />
-                        <x-text-input id="shareholder_address" name="address" type="text" class="w-full validated_input" required autofocus />
+                        {{-- <x-text-input id="shareholder_address" name="address" type="text" class="w-full validated_input" required autofocus /> --}}
+                        <textarea name="address" id="shareholder_address" cols="30" rows="10" type="text" class="mt-1 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm validated_input" required autofocus></textarea>
                         <x-input-error class="mt-2" :messages="$errors->get('address')" />
                     </div>
-                    <div class="w-1/3 px-2 mt-2">
+                    <div class="w-1/2 px-2 mt-2">
                         <x-input-label for="phone" :value="__('companyprofile.ph_no')" />
                         <x-text-input id="shareholder_phone" name="phone" type="text" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('phone')" />
                     </div>
-                    <div class="w-1/3 px-2 mt-2">
+                    <div class="w-1/2 px-2 mt-2">
                         <x-input-label for="email" :value="__('companyprofile.email')" />
                         <x-text-input id="shareholder_email" name="email" type="text" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('email')" />
