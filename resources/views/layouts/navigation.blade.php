@@ -108,9 +108,12 @@
             <x-responsive-nav-link :href="route('detail')" :active="request()->routeIs('detail')">
                 {{ __('navigation.invest_data') }}
             </x-responsive-nav-link>
-            {{-- <x-responsive-nav-link :href="route('contribution')" :active="request()->routeIs('contribution')">
+            <x-responsive-nav-link :href="route('contribution')" :active="request()->routeIs('contribution')">
                 {{ __('navigation.contribute') }}
-            </x-responsive-nav-link> --}}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('issue')" :active="request()->routeIs('issue')">
+                {{ __('navigation.issue') }}
+            </x-responsive-nav-link>
         </div>
 
         <!-- Responsive Settings Options -->
