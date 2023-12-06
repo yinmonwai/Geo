@@ -135,6 +135,9 @@
             <x-responsive-nav-link :href="route('investorprofile')" :active="request()->routeIs('investorprofile')">
                 {{ __('navigation.inv_profile') }}
             </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('ad_issue')" :active="request()->routeIs('ad_issue')">
+                {{ __('navigation.issue') }}
+            </x-responsive-nav-link>
         </div>
 
         <!-- Responsive Settings Options -->
