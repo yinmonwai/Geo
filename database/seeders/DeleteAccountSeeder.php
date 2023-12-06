@@ -40,7 +40,7 @@ class DeleteAccountSeeder extends Seeder
      */
     public function run(): void
     {
-        $user_ids = User::whereIn('id', [6])->pluck('id');
+        $user_ids = User::whereIn('id', [11])->pluck('id');
         $profile_ids = Profile::whereIn('user_id',$user_ids)->pluck('id');
 
         function del_att($attachmentPath){
@@ -52,7 +52,8 @@ class DeleteAccountSeeder extends Seeder
         $capital_attachments = CapitalAttach::whereIn('profile_id',$profile_ids)->get();
 
         foreach ($capital_attachments as $capitalAttachment) {
-            del_att(public_path().$capitalAttachment->FilePath);
+            del_att(public_path().'/storage/'.$capitalAttachment->attach);
+            del_att(public_path().'/storage/'.$capitalAttachment->import_declaration);
             $capitalAttachment->delete();
         }
 
@@ -60,11 +61,11 @@ class DeleteAccountSeeder extends Seeder
 
         foreach ($appointed_labour as $appointedLabour)
         {
-            del_att(public_path().$appointedLabour->image);
-            del_att(public_path().$appointedLabour->formc);
-            del_att(public_path().$appointedLabour->labour_card);
-            del_att(public_path().$appointedLabour->mic_approve_letter);
-            del_att(public_path().$appointedLabour->extract_form);
+            del_att(public_path().'/storage/'.$appointedLabour->image);
+            del_att(public_path().'/storage/'.$appointedLabour->formc);
+            del_att(public_path().'/storage/'.$appointedLabour->labour_card);
+            del_att(public_path().'/storage/'.$appointedLabour->mic_approve_letter);
+            del_att(public_path().'/storage/'.$appointedLabour->extract_form);
             $appointedLabour->delete();
         }
 
@@ -72,40 +73,45 @@ class DeleteAccountSeeder extends Seeder
 
         foreach ($issues as $issue)
         {
-            del_att(public_path().$issue->presented_letter);
-            del_att(public_path().$issue->representative_letter);
-            del_att(public_path().$issue->bod_resolution);
+            del_att(public_path().'/storage/'.$issue->presented_letter);
+            del_att(public_path().'/storage/'.$issue->representative_letter);
+            del_att(public_path().'/storage/'.$issue->bod_resolution);
+            del_att(public_path().'/storage/'.$issue->cover_letter);
+            del_att(public_path().'/storage/'.$issue->transfer_share_business);
+            del_att(public_path().'/storage/'.$issue->other_attachments);
             $issue->delete();
         }
 
         $products = Product::whereIn('profile_id',$profile_ids)->get();
         foreach ($products as $product)
         {
-            del_att(public_path().$product->product_attach);
+            del_att(public_path().'/storage/'.$product->product_attach);
             $product->delete();
         }
 
         $raws = Raw::whereIn('profile_id',$profile_ids)->get();
         foreach ($raws as $raw)
         {
-            del_att(public_path().$raw->raw_attach);
+            del_att(public_path().'/storage/'.$raw->raw_attach);
             $raw->delete();
         }
 
         $profiles = Profile::whereIn('user_id', $user_ids)->get();
         foreach ($profiles as $profile)
         {
-            del_att(public_path().$profile->cover);
-            del_att(public_path().$profile->frontcover);
-            del_att(public_path().$profile->insidecover);
-            del_att(public_path().$profile->construct_bcc_attach);
-            del_att(public_path().$profile->construct_permit_attach);
-            del_att(public_path().$profile->fire_insu_attach);
-            del_att(public_path().$profile->municipal_attach);
-            del_att(public_path().$profile->export_inport_attach);
-            del_att(public_path().$profile->recommendation_attach);
-            del_att(public_path().$profile->enviromental_manage_plan_attach);
-            del_att(public_path().$profile->indusry_reg_attach);
+            del_att(public_path().'/storage/'.$profile->cover);
+            del_att(public_path().'/storage/'.$profile->frontcover);
+            del_att(public_path().'/storage/'.$profile->insidecover);
+            del_att(public_path().'/storage/'.$profile->construct_bcc_attach);
+            del_att(public_path().'/storage/'.$profile->construct_permit_attach);
+            del_att(public_path().'/storage/'.$profile->fire_insu_attach);
+            del_att(public_path().'/storage/'.$profile->municipal_attach);
+            del_att(public_path().'/storage/'.$profile->export_inport_attach);
+            del_att(public_path().'/storage/'.$profile->recommendation_attach);
+            del_att(public_path().'/storage/'.$profile->enviromental_manage_plan_attach);
+            del_att(public_path().'/storage/'.$profile->indusry_reg_attach);
+            del_att(public_path().'/storage/'.$profile->company_certificate);
+            del_att(public_path().'/storage/'.$profile->extract_form);
             // $profile->delete();
         }
 
@@ -146,7 +152,7 @@ class DeleteAccountSeeder extends Seeder
 
         $users = User::whereIn('id', $user_ids)->get();
         foreach ($users as $user) {
-            del_att(public_path().$user->avatar);
+            del_att(public_path().'/storage/'.$user->avatar);
         }
 
         User::whereIn('id', $user_ids)->delete();
