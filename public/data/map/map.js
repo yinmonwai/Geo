@@ -52,9 +52,10 @@ var factoryGroup = L.geoJSON({
         layer.bindPopup(`
         <div class="containerstyle w-48">
             <strong class="header">${feature.properties.company_name}</strong>
+            ${feature.properties.image ? `
             <div class="w-full h-44 rounded-2xl">
                 <img class="image w-48 h-44" src="${feature.properties.image}"/>
-            </div>
+            </div>` : ''}
             <table class="tb">
                 <tr>
                     <td class="text">Sector </td>
