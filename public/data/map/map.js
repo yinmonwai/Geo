@@ -50,9 +50,9 @@ var factoryGroup = L.geoJSON({
         // console.log(feature);
         const { lat, lng } = layer.getLatLng();
         layer.bindPopup(`
-        <div class="containerstyle">
+        <div class="containerstyle w-48">
             <strong class="header">${feature.properties.company_name}</strong>
-            <div class="w-48 h-44 rounded-2xl">
+            <div class="w-full h-44 rounded-2xl">
                 <img class="image w-48 h-44" src="${feature.properties.image}"/>
             </div>
             <table class="tb">
