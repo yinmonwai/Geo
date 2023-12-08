@@ -650,26 +650,38 @@
                             </div>
                         </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
-                            <div class="w-full md:w-1/2">
-                                <x-input-label for="land_area" :value="__('investorlocation.l_area')" />
-                                <span class="text-red-600 text-xs">({{ __('investorlocation.fill_area') }})</span>
-                                <x-text-input class="mt-1" type="text" :value="$profile->land_area" readonly />
-                            </div>
-                            <div class="w-full md:w-1/2">
+                            <div class="w-full">
                                 <x-input-label for="geolocation" :value="__('investorlocation.geo_latlng')" />
-                                <x-text-input class="mt-1" id="geolocation" id="default_size"
-                                              name="geolocation" type="text" :value="implode(',', $profile->geolocation ?? [])" readonly />
+                                <div class="rounded-lg border-2 border-solid border-blue-500 p-2 flex flex-column mt-1">
+                                    <div class="w-1/2 mr-2">
+                                        <x-input-label for="latitude" :value="__('investorlocation.geo_lat')" />
+                                        <div class="text-yellow-600 text-xs font-arial">
+                                            <x-text-input id="latitude" type="text" class="mt-1 validated_input" :value="$profile->geolocation ? strval($profile?->geolocation[1]) : '' " required autocomplete="latitude" readonly/>
+                                        </div>
+                                    </div>
+                                    <div class="w-1/2">
+                                        <x-input-label for="longitude" :value="__('investorlocation.geo_lng')" />
+                                        <div class="text-yellow-600 text-xs font-arial">
+                                            <x-text-input id="longitude" type="text" class="mt-1 validated_input" :value="$profile->geolocation ? strval($profile?->geolocation[0]) : '' " required autocomplete="longitude" readonly/>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
-                            <div class="w-full md:w-1/2">
+                            <div class="w-full md:w-1/3">
+                                <x-input-label for="land_area" :value="__('investorlocation.l_area')" />
+                                <span class="text-red-600 text-xs">({{ __('investorlocation.fill_area') }})</span>
+                                <x-text-input class="mt-1" type="text" :value="$profile->land_area" readonly />
+                            </div>
+                            <div class="w-full md:w-1/3">
                                 <x-input-label for="land_plot_no" :value="__('investorlocation.l_plotno')" />
                                 <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
                                 <x-text-input class="mt-1" id="land_plot_no" id="default_size"
                                               name="land_plot_no" type="text" :value="$profile->land_plot_no" readonly />
                             </div>
-                            <div class="w-full md:w-1/2">
+                            <div class="w-full md:w-1/3">
                                 <x-input-label for="land_measure_no" :value="__('investorlocation.l_plotmno')" />
                                 <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
                                 <x-text-input class="mt-1" id="land_measure_no" id="default_size"

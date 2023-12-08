@@ -10,7 +10,7 @@
         'l_area' => 'Land Area',
         'l_a_area' => 'Land Area (Acre)',
         'l_s_area' => 'Land Area (Square Meter)',
-        'geo_latlng' => 'Geolocation (Longitude, Latitude)',
+        'geo_latlng' => 'Geolocation (Latitude, Longitude)',
         'geo_lat' => 'Latitude (Eg. 16.51...)',
         'geo_lng' => 'Longitude (Eg. 96.21...)',
         'l_plotno' => 'Plot No.',

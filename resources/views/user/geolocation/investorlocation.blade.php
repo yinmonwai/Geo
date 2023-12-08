@@ -145,13 +145,13 @@
                                             <div class="w-1/2 mr-2">
                                                 <x-input-label for="latitude" :value="__('investorlocation.geo_lat')" />
                                                 <div class="marquee-placeholder-latitude text-yellow-600 text-xs font-arial">
-                                                    <x-text-input id="latitude" name="latitude" type="text" class="mt-1 validated_input" :value="old('latitude', strval($profile->geolocation[1]) ?? [])" required autofocus autocomplete="latitude" />
+                                                    <x-text-input id="latitude" name="latitude" type="text" class="mt-1 validated_input" :value="old('latitude', $profile->geolocation ? strval($profile?->geolocation[1]) : '')" required autofocus autocomplete="latitude" />
                                                 </div>
                                             </div>
                                             <div class="w-1/2">
                                                 <x-input-label for="longitude" :value="__('investorlocation.geo_lng')" />
                                                 <div class="marquee-placeholder-longitude text-yellow-600 text-xs font-arial">
-                                                    <x-text-input id="longitude" name="longitude" type="text" class="mt-1 validated_input" :value="old('longitude', strval($profile->geolocation[0]) ?? [])" required autofocus autocomplete="longitude" />
+                                                    <x-text-input id="longitude" name="longitude" type="text" class="mt-1 validated_input" :value="old('longitude', $profile->geolocation ? strval($profile?->geolocation[0]) : '')" required autofocus autocomplete="longitude" />
                                                 </div>
                                             </div>
                                         </div>
