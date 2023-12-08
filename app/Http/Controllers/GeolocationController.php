@@ -62,15 +62,14 @@ class GeolocationController extends Controller
                 $landid = $otherland->id;
             }
         }
-        //for geolocation lat lng
-        $geolocationvalue = $request->geolocation;
 
-        // Check if the geolocation value is in the correct format
-        if (preg_match('/^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/', $geolocationvalue)) {
-            $geolocationArray = explode(',', $geolocationvalue);
+        $latitude = $request->latitude;
+        $longitude = $request->longitude;
+        $geolocationArray = [$longitude, $latitude];
+        if ($geolocationArray) {
             $geolocation = array_map('floatval', $geolocationArray);
         } else {
-            $geolocation = null; // Set to null if the format is incorrect
+            $geolocation = null;
         }
 
         //for preview cover, front view and inside view

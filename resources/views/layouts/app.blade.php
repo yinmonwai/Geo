@@ -121,14 +121,14 @@
             animation: lights 5s 750ms linear infinite;
         }
         /* marquee effect placeholder  */
-        .marquee-placeholder, .marquee-placeholder-geolocation {
+        .marquee-placeholder, .marquee-placeholder-latitude, .marquee-placeholder-longitude {
             position: relative;
             display: flex;
             text-align: center;
             align-items: center;
             overflow: hidden;
         }
-        .marquee-placeholder::before, .marquee-placeholder-geolocation::before {
+        .marquee-placeholder::before, .marquee-placeholder-latitude::before, .marquee-placeholder-longitude::before {
             content: attr(data-placeholder);
             position: absolute;
             top: 0;
@@ -229,13 +229,22 @@
                     inputElement.val() ? marqueePlaceholder.removeAttr("data-placeholder") : marqueePlaceholder.attr("data-placeholder", placeholder);
                 }).trigger('input');
 
-                const geolocation_placeholder = 'Example Format - 96.15280422424587,16.806082002226475';
-                const geolocationInput = $('#geolocation');
-                const geolocaitonMarqueePlaceholder = $('.marquee-placeholder-geolocation');
-                geolocaitonMarqueePlaceholder.attr("data-placeholder", geolocation_placeholder);
-                geolocationInput.on('input', function() {
-                    geolocationInput.val() ? geolocaitonMarqueePlaceholder.removeAttr("data-placeholder") : geolocaitonMarqueePlaceholder.attr('data-placeholder', geolocation_placeholder);
+                const latitude_placeholder = 'Example Format - 16.806082002226475';
+                const latitudeInput = $('#latitude');
+                const latitudeMarqueePlaceholder = $('.marquee-placeholder-latitude');
+                latitudeMarqueePlaceholder.attr("data-placeholder", latitude_placeholder);
+                latitudeInput.on('input', function() {
+                    latitudeInput.val() ? latitudeMarqueePlaceholder.removeAttr("data-placeholder") : latitudeMarqueePlaceholder.attr('data-placeholder', latitude_placeholder);
                 }).trigger('input');
+
+                const longitude_placeholder = 'Example Format - 96.15280422424587';
+                const longitudeInput = $('#longitude');
+                const longitudeMarqueePlaceholder = $('.marquee-placeholder-longitude');
+                longitudeMarqueePlaceholder.attr("data-placeholder", longitude_placeholder);
+                longitudeInput.on('input', function() {
+                    longitudeInput.val() ? longitudeMarqueePlaceholder.removeAttr("data-placeholder") : longitudeMarqueePlaceholder.attr('data-placeholder', longitude_placeholder);
+                }).trigger('input');
+
                 //for inputs prevent
                 // var inputElements = document.getElementsByClassName('validated_input');
                 // Array.from(inputElements).forEach(function(inputElement) {

@@ -11,6 +11,8 @@
         'l_a_area' => 'Land Area (Acre)',
         'l_s_area' => 'Land Area (Square Meter)',
         'geo_latlng' => 'Geolocation (Longitude, Latitude)',
+        'geo_lat' => 'Latitude (Eg. 16.51...)',
+        'geo_lng' => 'Longitude (Eg. 96.21...)',
         'l_plotno' => 'Plot No.',
         'l_plotmno' => 'Myay Taing Block No. / Kwin No.',
         's_no' => 'Street No.',

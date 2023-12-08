@@ -35,7 +35,7 @@ class InvestorLocationUpdateRequest extends FormRequest
             'businesszone_id'=>'',
             'land_lease_contract_stamp'=>'required',
             'land_lease_contract_register'=>'required',
-            'geolocation'=>'required',
+            'geolocation' => 'required_without_all:latitude,longitude',
             'cover' => 'max:5600',
             'frontcover' => 'max:5600',
             'insidecover' => 'max:5600',
@@ -48,6 +48,7 @@ class InvestorLocationUpdateRequest extends FormRequest
             'cover.max' => 'File size should be less than 5MB',
             'frontcover.max' => 'File size should be less than 5MB',
             'insidecover.max' => 'File size should be less than 5MB',
+            'geolocation.required_without_all' => 'Geolocation field is required'
         ];
     }
 }
