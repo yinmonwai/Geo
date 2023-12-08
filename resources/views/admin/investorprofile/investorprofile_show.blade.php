@@ -154,6 +154,7 @@
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="permit_no" :value="__('companyprofile.p_no')" />
+                                    <span class="text-red-600 text-xs font-arial">({{ __('investorlocation.fill_myanmar') }})</span>
                                     <x-text-input class="w-full" type="text" readonly :value="old('permit_no', $profile?->permit_no)" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
@@ -672,18 +673,18 @@
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/3">
                                 <x-input-label for="land_area" :value="__('investorlocation.l_area')" />
-                                <span class="text-red-600 text-xs">({{ __('investorlocation.fill_area') }})</span>
+                                <span class="text-red-600 text-xs font-arial">({{ __('investorlocation.fill_area') }})</span>
                                 <x-text-input class="mt-1" type="text" :value="$profile->land_area" readonly />
                             </div>
                             <div class="w-full md:w-1/3">
                                 <x-input-label for="land_plot_no" :value="__('investorlocation.l_plotno')" />
-                                <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
+                                <span class="text-red-600 text-xs font-arial">({{ __('investorlocation.fill_myanmar') }})</span>
                                 <x-text-input class="mt-1" id="land_plot_no" id="default_size"
                                               name="land_plot_no" type="text" :value="$profile->land_plot_no" readonly />
                             </div>
                             <div class="w-full md:w-1/3">
                                 <x-input-label for="land_measure_no" :value="__('investorlocation.l_plotmno')" />
-                                <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
+                                <span class="text-red-600 text-xs font-arial">({{ __('investorlocation.fill_myanmar') }})</span>
                                 <x-text-input class="mt-1" id="land_measure_no" id="default_size"
                                               name="land_measure_no" type="text" :value="$profile->land_measure_no" readonly />
                             </div>
@@ -691,13 +692,13 @@
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="street_no" :value="__('investorlocation.s_no')" />
-                                <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
+                                <span class="text-red-600 text-xs font-arial">({{ __('investorlocation.fill_myanmar') }})</span>
                                 <x-text-input class="mt-1" id="street_no" id="default_size"
                                               name="street_no" type="text" :value="$profile->street_no" readonly />
                             </div>
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="street_name" :value="__('investorlocation.s_name')" />
-                                <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
+                                <span class="text-red-600 text-xs font-arial">({{ __('investorlocation.fill_myanmar') }})</span>
                                 <x-text-input class="mt-1" id="street_name" id="default_size"
                                               name="street_name" type="text" :value="$profile->street_name" readonly />
                             </div>
@@ -719,7 +720,7 @@
                             </div>
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="village" :value="__('investorlocation.village')" />
-                                <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
+                                <span class="text-red-600 text-xs font-arial">({{ __('investorlocation.fill_myanmar') }})</span>
                                 <x-text-input class="mt-1" type="text" :value="$profile->village" readonly />
                             </div>
                         </div>
