@@ -40,7 +40,7 @@ class DeleteAccountSeeder extends Seeder
      */
     public function run(): void
     {
-        $user_ids = User::whereIn('id', [136,107,2,50])->pluck('id');
+        $user_ids = User::whereIn('id', [13])->pluck('id');
         $profile_ids = Profile::whereIn('user_id',$user_ids)->pluck('id');
 
         function del_att($attachmentPath){
