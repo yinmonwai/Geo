@@ -8,6 +8,7 @@ use App\Http\Controllers\CapitalTypeController;
 use App\Http\Controllers\CompanydetailController;
 use App\Http\Controllers\ContributionController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\deleteaccountController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Profile\AvatarController;
 use App\Http\Controllers\UserController;
@@ -351,6 +352,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/fetch_ad_delete_count', [AdminIssueController::class, 'fetch_delete_count']);
     Route::get('/fetch_ad_inprocess_count', [AdminIssueController::class, 'fetch_inprocess_count']);
     Route::get('/fetch_ad_assign_count', [AdminIssueController::class, 'fetch_assign_count']);
+
+    // Delete Account
+    Route::delete('/delete_account/{user_id}',[deleteaccountController::class, 'delete_user_account']);
 });
 
 //test

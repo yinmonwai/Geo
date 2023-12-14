@@ -40,6 +40,18 @@
                                     <a href="{{route('investorprofile.show',$user->profile->id)}}" class="font-medium text-blue-500 hover:underline">
                                         {{__('buttons.view')}}
                                     </a>
+                                    {{-- <a href="{{ url('/delete_account/' . $user->id) }}" class="font-medium text-blue-500 hover:underline">
+                                        {{__('buttons.del')}}
+                                    </a> --}}
+                                    <p>|</p>
+                                    <form method="post" id="delete_account_{{$user->id}}"
+                                        action="{{ url('/delete_account/' . $user->id) }}">
+                                        @csrf
+                                        @method('delete')
+                                        <button class="delete_account font-medium text-blue-500 hover:underline" value="{{$user->id}}">
+                                            {{__('buttons.del')}}
+                                        </button>
+                                    </form>
                                 </form>
                             </div>
                         </td>

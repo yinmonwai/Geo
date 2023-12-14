@@ -5,6 +5,11 @@ $(document).ready(function(){
         }
     });
 
+    // delete account alert message
+    $('#deleteaccount-close').click(function(){
+        $('#deleteaccount-msg').slideUp(400);
+    });
+
     //remark
     $(document).on('click', '#admin_remark_trigger', function(){
         $('#investorprofile_confirm_modal').show();
@@ -727,5 +732,24 @@ $(document).ready(function(){
                 $('.admin_product_table_wrapper').html(res);
             }
         });
+    });
+
+    // delete_account_modal
+    $(document).on('click', '.delete_account', function(e){
+        e.preventDefault()
+        var user_id = $(this).val();
+        $('#delete_account_modal').show();
+        $('#account_yes').val(user_id);
+    });
+
+    $('#account_yes').click(function(){
+        var userId = $(this).val();
+        var formId = '#delete_account_' + userId;
+        $(formId).submit();
+        $('#delete_account_modal').hide();
+    });
+
+    $('#account_no, #account_noIcon').click(function(){
+        $('#delete_account_modal').hide();
     });
 })
