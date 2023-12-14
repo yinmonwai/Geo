@@ -57,7 +57,7 @@
                     </div>
                     <div class="w-1/2 px-2 mt-2">
                         <x-input-label for="share_ratio" :value="__('companyprofile.share_ratio')" />
-                        <x-text-input max="100" min="0" id="share_ratio" name="share_ratio" type="number" class="w-full validated_input" required autofocus />
+                        <x-text-input max="100" min="0" id="share_ratio" name="share_ratio" type="number" class="w-full validated_input" step="0.01" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('share_ratio')" />
                     </div>
                     <div class="w-1/2 px-2 mt-2">

@@ -36,9 +36,10 @@ class ShareholderUpdateRequest extends FormRequest
             'share_ratio' => [
                 'required', function($a, $v, $f){
                     $profile_id = auth()->user()->profile->id;
+                    $isUpdate = isset($this->shareholder);
                     $share_ratios = Shareholder::query()
                     ->where('profile_id', $profile_id)
-                    ->when($this->shareholder, fn ($query, $value) => $query->where('id', '!=', $value))
+                    ->when($isUpdate, fn ($query) => $query->where('id', '!=', $this->shareholder->id))
                     ->pluck('share_ratio');
                     $t = $share_ratios->sum() + $v;
                     $t > 100 ? $f("Total share ratio can't exceed 100.") : null;
