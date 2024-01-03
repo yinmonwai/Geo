@@ -875,19 +875,21 @@ $(".searchBtn").click(function () {
     var fdistrict = $('#sel3').val()
     var ftownship = $('#sel4').val()
     var fbusinesszone = $('#sel5').val()
+    var fpermit_start = $('#permitStartDate').val();
+    var fpermit_end = $('#permitEndDate').val();
     var data = [];
     $.each($(".multiSelect option:selected"), function () {
         data.push($(this).val());
     });
     console.log('search array', data);
-    if (data.length === 0) {
+    if (data.length === 0 && !fpermit_start && !fpermit_end) {
         alert('You need to choose at least 1 data to filter.');
         return;
     }
     $.ajax({
         url: '/filter',
         method: 'GET',
-        data: {"formOfInvest":fformOfInvest, "sector":fsector, "district":fdistrict, "township":ftownship, 'businesszone':fbusinesszone},
+        data: {"formOfInvest":fformOfInvest, "sector":fsector, "district":fdistrict, "township":ftownship, 'businesszone':fbusinesszone, 'permit_start':fpermit_start, 'permit_end':fpermit_end},
         success: function (res) {
             // Process the data
             if(selectedDTLayer){

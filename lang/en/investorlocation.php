@@ -51,6 +51,8 @@
         'village' => 'Village',
         'fill_myanmar' => 'In Myanmar',
         'gps_coordinate_converter' => 'GPS Coordinate Converter',
-        'fill_area' => 'eg. Acre, Square Meter'
+        'fill_area' => 'eg. Acre, Square Meter',
+        'permit_start_date' => 'Permit Start',
+        'permit_end_date' => 'Permit End',
     ]
 ?>

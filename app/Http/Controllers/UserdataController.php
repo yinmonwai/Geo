@@ -161,8 +161,8 @@ class UserdataController extends Controller
     public function filterReportSearch(Request $request) {
         // dd($request->permitType);
         // dd($request->terminate);
-        $profiles = Profile::query()
-            ->when($request->companyName, fn($query, $value) => $query->where('company_name', 'LIKE' , '%' . $value . '%'))
+        $profiles = Profile::query();
+        $profiles->when($request->companyName, fn($query, $value) => $query->where('company_name', 'LIKE' , '%' . $value . '%'))
             ->when($request->investmentForm, fn($query, $value) => $query->where('form_of_invest_id',$value))
             ->when($request->permitNo, fn($query, $value) => $query->where('permit_no', 'LIKE' , '%' . $value . '%'))
             // ->when($request->permitDate, fn($query, $value) => $query->where('permit_date', 'LIKE' , '%' . $value . '%'))
@@ -179,8 +179,9 @@ class UserdataController extends Controller
             // ->when($request->proposal_foreign, fn($query, $value) => $query->where('proposal_foreign', 'LIKE', '%' . $value . '%'))
             ->when(is_numeric($request->terminate), function($query) use($request){
                 $query->where('terminate', 'LIKE', '%' . $request->terminate . '%');
-            })
-            ->paginate(20);
+            });
+            $perPage = $profiles->count() > 20 ? $profiles->count() : 20;
+            $profiles = $profiles->paginate($perPage);
 
         return view('admin.userdata.reporttable', compact('profiles'))->render();
     }

@@ -48,5 +48,7 @@
         'fill_myanmar' => 'မြန်မာဘာသာဖြင့်',
         'gps_coordinate_converter' => 'GPS Coordinate ပြောင်းလဲခြင်း',
         'fill_area' => 'ဥပမာ - ဧက၊ စတုရန်းမီတာ',
+        'permit_start_date' => 'ပါမစ်အစ',
+        'permit_end_date' => 'ပါမစ်အဆုံး',
     ]
 ?>

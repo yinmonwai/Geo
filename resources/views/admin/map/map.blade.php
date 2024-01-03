@@ -5,7 +5,7 @@
         <input type="hidden" value='@json($user)' id="user_info">
         <input type="hidden" value="{{ $townships->toJson() }}" id="township_info">
         <div class="h-screen flex flex-col justify-between items-center p-2">
-            <div class="leaflet-control p-12 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-11/12 mx-auto hidden flex justify-center items-start">
+            <div class="leaflet-control p-20 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-11/12 mx-auto hidden flex justify-center items-start">
                 <div class="selectContainer absolute w-4/5 grid grid-cols-3 justify-center transform -translate-x-1/2" style="left: 46%; top: 22%;">
                     <div class="grid grid-cols-3">
                         <label class="mx-1 font-semibold text-sm font-arial text-gray-700 col-span-1" for="">{{__('map.type')}}</label>
@@ -66,6 +66,14 @@
                                 <option value="{{$businesszone->id}}">{{$businesszone->name}}</option>
                             @endforeach
                         </select>
+                    </div>
+                    <div class="grid grid-cols-3 mt-1">
+                        <label class="mx-1 font-semibold text-sm font-arial text-gray-700 col-span-1" for="">{{__('investorlocation.permit_start_date')}}</label>
+                        <input id="permitStartDate" class="p-1 font-arial text-sm rounded-md border border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary col-span-2" name="permitStartDate" type="date">
+                    </div>
+                    <div class="grid grid-cols-3 mt-1">
+                        <label class="mx-1 font-semibold text-sm font-arial text-gray-700 col-span-1" for="">{{__('investorlocation.permit_end_date')}}</label>
+                        <input id="permitEndDate" class="p-1 font-arial text-sm rounded-md border border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary col-span-2" name="permitEndDate" type="date">
                     </div>
                     <div class="mt-1 grid grid-cols-3">
                         <div class="col-span-1">

@@ -42,7 +42,7 @@ class CompanyReport implements FromCollection, WithHeadings, WithMapping, WithSt
     public function map($profile): array
     {
         if ($profile->businesszone_id != null || $profile->township_id != null || $profile->district_id != null || $profile->region_id != null) {
-            $location = $profile->land_plot_no . '/' . $profile->land_measure_no . '/' . $profile->businesszone->name_mm . '/' . $profile->village . '/' . $profile->townships->name_mm . '/' . $profile->districts->name_mm . '/' . $profile->region->name_mm;
+            $location = $profile->land_plot_no . '/' . $profile->land_measure_no . '/' . ($profile->businesszone ? $profile->businesszone->name_mm . '/' : '') . $profile->village . '/' . $profile->townships->name_mm . '/' . $profile->districts->name_mm . '/' . $profile->region->name_mm;
         } else {
             $location = null;
         }
