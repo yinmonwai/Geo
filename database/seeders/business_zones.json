@@ -41,8 +41,13 @@
     "ရန်ကုန်တိုင်း": [
         {
             "region": "ရန်ကုန်တိုင်း",
-            "name": "Dagon Seikkan (1,2) Industrial Zone",
-            "nameMM": "ဒဂုံဆိပ်ကမ်း(၁,၂)စက်မှုဇုန်"
+            "name": "Dagon Seikkan (1) Industrial Zone",
+            "nameMM": "ဒဂုံဆိပ်ကမ်း(၁)စက်မှုဇုန်"
+        },
+        {
+            "region": "ရန်ကုန်တိုင်း",
+            "name": "Dagon Seikkan (2) Industrial Zone",
+            "nameMM": "ဒဂုံဆိပ်ကမ်း(၂)စက်မှုဇုန်"
         },
         {
             "region": "ရန်ကုန်တိုင်း",
