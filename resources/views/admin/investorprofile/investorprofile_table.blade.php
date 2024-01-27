@@ -9,6 +9,7 @@
                     <td>{{__('companyprofile.c_reg_no')}}</td>
                     <td>{{__('companyprofile.p_no')}}</td>
                     <td>{{__('companyprofile.p_date')}}</td>
+                    <td>{{__('companyprofile.p_type')}}</td>
                     <td>{{__('companyprofile.username')}}</td>
                     <td>{{__('buttons.terminate')}}</td>
                     <td>{{__('buttons.action')}}</td>
@@ -33,6 +34,7 @@
                         <td>{{ $user->profile->company_reg_no }}</td>
                         <td>{{ $user->profile->permit_no }}</td>
                         <td>{{ $user->profile->permit_date }}</td>
+                        <td>{{ $user->profile->permit_type->name }}</td>
                         <td>{{ $user->email}}</td>
                         <td>{{ $user->profile->terminate == 1 ? 'Yes' : 'No'}}</td>
                         <td>

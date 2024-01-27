@@ -50,6 +50,31 @@
                     <h4 class="text-sm font-semibold text-gray-700 font-arial">
                         {{__('admindash.yearly_data_ana')}}
                     </h4>
+                    <form id="filter_form">
+                        <div class="flex items-center gap-2">
+                            <div class="w-1/5 mt-4 flex items-center gap-2">
+                                <label for="" class="font-arial text-sm font-bold text-gray-700">From</label>
+                                <input id="startYear" class="w-3/4 validated_input block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
+                                       name="startYear" type="number" placeholder="{{__('admindash.place_holder')}}" min="1900" max="2099">
+                            </div>
+                            <div class="w-1/5 mt-4 flex items-center gap-2">
+                                <label for="" class="font-arial text-sm font-bold text-gray-700">To</label>
+                                <input id="endYear" class="w-3/4 validated_input block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
+                                       name="endYear" type="number" placeholder="{{__('admindash.place_holder')}}" min="1900" max="2099">
+                            </div>
+                            <div class="mt-4">
+                                <button type="submit" id="yearFilter" class="p-2 z-20 text-sm font-arial text-white rounded-lg border focus:ring-1 focus:outline-none bg-greenprimary hover:bg-green-700 focus:ring-green-700">
+                                    Search
+                                </button>
+                            </div>
+                            <div class="mt-4">
+                                <button class="inline-flex items-center px-4 py-2 text-sm font-arial text-white bg-gray-600 border-t border-b border-gray-200 hover:bg-gray-900 focus:z-10 focus:ring-2 rounded-lg"
+                                    id="refreshButton" type="submit">
+                                <i class="fa-solid fa-arrows-rotate me-2"></i>
+                                    Refresh</button>
+                            </div>
+                        </div>
+                    </form>
                     <div id="lineChart" style="height:4in;width:100%" class="px-2 mt-3"></div>
                 </div>
             </div>

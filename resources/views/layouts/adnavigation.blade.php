@@ -42,6 +42,11 @@
                         </x-nav-link>
                         <x-nav-link class="font-semibold font-arial" :href="route('ad_issue')" :active="request()->routeIs('ad_issue')">
                             {{ __('navigation.issue') }}
+                            @if (Auth::user()->id == 9)
+                                <p><span class="ml-0.5 bg-blue-500 text-white text-sm font-semibold me-2 py-1 px-2 rounded-full">{{$d_issue_count}}</span></p>
+                            {{-- @elseif (Auth::user()->id != 9 && Auth::user()->id != 10)
+                                <p><span class="bg-blue-500 text-white text-sm font-semibold me-2 p-1.5 rounded-full">{{$o_issue_count}}</span></p> --}}
+                            @endif
                         </x-nav-link>
                     @endif
                     <div class="m-4">
@@ -137,6 +142,11 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('ad_issue')" :active="request()->routeIs('ad_issue')">
                 {{ __('navigation.issue') }}
+                @if (Auth::user()->id == 9)
+                    <p><span class="ml-0.5 bg-blue-500 text-white text-sm font-semibold me-2 py-1 px-2 rounded-full">{{$d_issue_count}}</span></p>
+                {{-- @elseif (Auth::user()->id != 9 && Auth::user()->id != 10)
+                    <p><span class="bg-blue-500 text-white text-sm font-semibold me-2 p-1.5 rounded-full">{{$o_issue_count}}</span></p> --}}
+                @endif
             </x-responsive-nav-link>
         </div>
 

@@ -1,11 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
     <style>
         h1 {
             color: hsl(0, 0%, 86%);
-            font-family: Brush Script MT;
-            letter-spacing: 2px;
+            font-family: 'Marck Script', cursive;
+            font-weight: bolder;
+            font-size: 4rem;
+            letter-spacing: 0.2px;
             cursor: pointer;
         }
 

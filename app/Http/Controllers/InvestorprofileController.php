@@ -277,7 +277,10 @@ class InvestorprofileController extends Controller
                         $query->where('company_name', 'LIKE', '%' . $searchItem . '%')
                             ->orWhere('company_reg_no', 'LIKE', '%' . $searchItem . '%')
                             ->orWhere('permit_no', 'LIKE', '%' . $searchItem . '%')
-                            ->orWhere('permit_date', 'LIKE', '%' . $searchItem . '%');
+                            ->orWhere('permit_date', 'LIKE', '%' . $searchItem . '%')
+                            ->orWhereHas('permit_type', function ($permitTypeQuery) use ($searchItem) {
+                                $permitTypeQuery->where('name', 'LIKE', '%' . $searchItem . '%');
+                            });
                     })
                     ->paginate(5);
 

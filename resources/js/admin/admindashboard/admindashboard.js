@@ -196,48 +196,85 @@ sectorOption = {
 sectorOption && myChartSector.setOption(sectorOption);
 
 //yearly
-var chartDomLine = document.getElementById('lineChart');
-var myChartLine = echarts.init(chartDomLine);
-var lineChartOption;
+function yearly_chart(years_param, by_year_param) {
+    var chartDomLine = document.getElementById('lineChart');
+    var myChartLine = echarts.init(chartDomLine);
+    var lineChartOption;
 
-lineChartOption = {
-    title: {
-        text: 'Investor Companies Since ' + Math.min(...years),
-        textStyle: {
-            fontFamily: 'Arial'
+    lineChartOption = {
+        title: {
+            text: 'Investor Companies Since ' + Math.min(...years_param),
+            textStyle: {
+                fontFamily: 'Arial'
+            }
+        },
+        tooltip: {
+            trigger: 'axis',
+            textStyle: {
+                fontFamily: 'Arial'
+            },
+        },
+        dataset:{
+            source: by_year_param,
+        },
+        xAxis: {
+            type: 'category',
+        },
+        yAxis: {
+        },
+        series: [
+            {
+                type: 'line',
+            },
+            {
+                type: 'line',
+            },
+            {
+                type: 'line',
+            },
+            {
+                type: 'line',
+            },
+        ]
+    };
+
+    lineChartOption && myChartLine.setOption(lineChartOption);
+}
+
+yearly_chart(years, by_year);
+
+// Yearly Filter
+$(document).on('click', '#yearFilter', function (e) {
+    e.preventDefault();
+    let form = document.getElementById('filter_form');
+    let formData = new FormData(form);
+    $.ajax({
+        method: "POST",
+        url: "/admindashboard_filter",
+        data: formData,
+        contentType: false,
+        processData: false,
+        success: function (response) {
+            yearly_chart(response.years, response.by_year);
+        },
+        error: function (error) {
+            console.log(error);
         }
-    },
-    tooltip: {
-        trigger: 'axis',
-        textStyle: {
-            fontFamily: 'Arial'
-        },
-    },
-    dataset:{
-        source: by_year,
-    },
-    xAxis: {
-        type: 'category',
-    },
-    yAxis: {
-    },
-    series: [
-        {
-            type: 'line',
-        },
-        {
-            type: 'line',
-        },
-        {
-            type: 'line',
-        },
-        {
-            type: 'line',
-        },
-    ]
-};
+    });
+});
 
-lineChartOption && myChartLine.setOption(lineChartOption);
+// Yearly Filter Refresh
+$(document).on('click', '#refreshButton', function (e) {
+    e.preventDefault();
+    $.ajax({
+        type: "GET",
+        url: "/admindashboard_getAllData",
+        success: function (response) {
+            yearly_chart(response.years, response.by_year);
+            $("#startYear,#endYear").val('');
+        }
+    });
+});
 
 //foreign country
 var chartDomCountry = document.getElementById('foreignChart');
@@ -302,3 +339,5 @@ CountryOption = {
 };
 
 CountryOption && myChartCountry.setOption(CountryOption);
+
+

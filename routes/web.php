@@ -220,6 +220,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/user_remark/search', [UserRemarkShowController::class, 'search']);
         //admindashboard
     Route::get('/admindashboard',[AdminDashboardController::class, 'index'])->name('admindashboard');
+    Route::post('/admindashboard_filter',[AdminDashboardController::class,'filter'])->name('admindashboard_filter');
+    Route::get('/admindashboard_getAllData', [AdminDashboardController::class, 'admindashboard_getAllData']);
         //investorprofile
     Route::get('/investorprofile',[InvestorprofileController::class, 'index'])->name('investorprofile');
     Route::get('/investorprofile-paginate',[InvestorprofileController::class, 'paginate'])->name('investorprofile.paginate');
