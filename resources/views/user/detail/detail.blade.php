@@ -57,6 +57,7 @@
                                             <option value="IEE"  @if ($profile->environment_management_plan == 'IEE') selected @endif>IEE</option>
                                             <option value="EMP"  @if ($profile->environment_management_plan == 'EMP') selected @endif>EMP</option>
                                             <option value="EIA"  @if ($profile->environment_management_plan == 'EIA') selected @endif>EIA</option>
+                                            <option value="Notification 85"  @if ($profile->environment_management_plan == 'Notification 85') selected @endif>Notification 85</option>
                                         </select>
                                     <x-input-error class="mt-1" :messages="$errors->get('environment_management_plan')" />
                                 </div>
