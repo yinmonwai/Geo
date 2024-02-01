@@ -10,7 +10,7 @@ var googleStreets = L.tileLayer('http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={
 });
 var googleHybrid = L.tileLayer('http://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
     subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
-});
+}).addTo(map);
 var googleSat = L.tileLayer('http://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
     subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
 });
@@ -18,7 +18,7 @@ var googleTerrain = L.tileLayer('http://{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={
     subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
 });
 var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-}).addTo(map);
+});
 
 // icons
 var agricultureIcon = L.icon({
@@ -287,10 +287,10 @@ factoryGroup
         }
 //layerController
 var layers = {
-    "Map View": osm,
-    "Streets View": googleStreets,
     "Hybrid View": googleHybrid,
     "Satellite View": googleSat,
+    "Map View": osm,
+    "Streets View": googleStreets,
     "Terrain View": googleTerrain,
 }
 var markerGroup = {
@@ -850,12 +850,28 @@ var customSearchControl = new CustomSearchControl({
     layer: factoryGroup,
     zoom: '15',
     propertyName: 'searchFactories',
+    autoCollapse: true,
     hideMarkerOnCollapse: true,
     initial: false,
 });
 
 // Add the custom search control to the map
 map.addControl(customSearchControl);
+
+//remove other layers except the one found from custom search control
+customSearchControl.on('search:locationfound', function(e) {
+    clustermarkers.eachLayer(function(layer) {
+        if (layer !== e.layer) {
+            clustermarkers.removeLayer(layer);
+        }
+    });
+});
+
+//fetch back all layers after the search bar expanded back
+customSearchControl.on('search:expanded', function() {
+    console.log('fetching...');
+    geoajax();
+});
 
 //Side Menu
 var slideMenu = L.control.slideMenu('', {
