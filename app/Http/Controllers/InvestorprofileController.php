@@ -39,6 +39,7 @@ use App\Models\InvestorInformation;
 use App\Models\Product;
 use App\Models\Raw;
 use App\Models\TerminateList;
+use Illuminate\Support\Facades\Auth;
 
 class InvestorprofileController extends Controller
 {
@@ -662,5 +663,13 @@ class InvestorprofileController extends Controller
                                 ->with('honorific', 'labourType')
                                 ->first();
         return $appointedLabourData;
+    }
+
+    public function edit(User $user){
+        $admin_id = auth()->user()->id;
+        auth()->logout();
+        Auth::login($user);
+        session()->put('admin_id', $admin_id);
+        return redirect()->route('dashboard');
     }
 }

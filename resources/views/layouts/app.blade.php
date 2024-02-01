@@ -264,6 +264,11 @@
             @if (isset($header))
                 <header class="">
                     <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8">
+                        @if(session('admin_id'))
+                            <a href="{{ route('return_admin', session('admin_id')) }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded font-arial">
+                                {{ __('alerts.return_admin') }}
+                            </a>
+                        @endif
                         {{ $header }}
                     </div>
                 </header>

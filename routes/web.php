@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminIssueController;
+use App\Http\Controllers\AuthTrickController;
 use App\Http\Controllers\BudgetPeriodController;
 use App\Http\Controllers\CapitalController;
 use App\Http\Controllers\CapitalTypeController;
@@ -204,6 +205,9 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::get('/fetch_delete_count', [IssueController::class, 'fetch_delete_count']);
     Route::get('/fetch_reply_count', [IssueController::class, 'fetch_reply_count']);
 
+    //return admin
+    Route::get('return_admin/{admin}', [AuthTrickController::class, 'trick'])->name('return_admin');
+
 });
 
 //Auth
@@ -247,6 +251,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/adminshareholder-paginate',[InvestorprofileController::class, 'shareholderpaginate']);
     Route::get('/adminshare_search',[InvestorprofileController::class, 'share_search']);
     Route::get('/investorprofile/{profile}',[InvestorprofileController::class, 'show'])->name('investorprofile.show');
+    Route::get('/investorprofile_edit/{user}',[InvestorprofileController::class, 'edit'])->name('investorprofile.edit');
     Route::get('/investorprofile_search', [InvestorprofileController::class, 'search']);
 
     // admin investment form

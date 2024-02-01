@@ -3,7 +3,7 @@
     <x-slot name="header">
         @vite('resources/js/user/contribution/contribution.js')
     </x-slot>
-    <div class="mx-auto mt-4 max-w-7xl space-y-6 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl space-y-6 sm:px-6 lg:px-8">
         <div id="capital-del-msg" class="flex rounded-lg bg-green-50 p-4 text-green-800" style="display: none;"
             role="alert">
             <svg aria-hidden="true" class="h-5 w-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"
@@ -28,7 +28,7 @@
             </button>
         </div>
     </div>
-    <div class="mx-auto max-w-7xl p-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
         <div class="border-neutral-300 border-2 bg-white p-4 shadow sm:rounded-lg sm:p-8">
             <div class="p-6 text-gray-700">
                 <section>

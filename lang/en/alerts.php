@@ -67,5 +67,6 @@
         'terminate_alert' => 'Your profile has been terminated!',
         'assistance' => 'Please contact support for further assistance.',
         'eg' => 'YRIC 8/2023',
+        'return_admin' => 'Return to Admin',
     ]
 ?>
