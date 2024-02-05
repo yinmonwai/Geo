@@ -39,6 +39,7 @@ class InvestorLocationUpdateRequest extends FormRequest
             'cover' => 'max:5600',
             'frontcover' => 'max:5600',
             'insidecover' => 'max:5600',
+            'other_businesszone' => 'required_if:businesszone_id,76'
         ];
     }
 
@@ -48,7 +49,8 @@ class InvestorLocationUpdateRequest extends FormRequest
             'cover.max' => 'File size should be less than 5MB',
             'frontcover.max' => 'File size should be less than 5MB',
             'insidecover.max' => 'File size should be less than 5MB',
-            'geolocation.required_without_all' => 'Geolocation field is required'
+            'geolocation.required_without_all' => 'Geolocation field is required',
+            'other_businesszone.required_if' => 'Other Industrial Zone field is required',
         ];
     }
 }

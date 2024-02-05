@@ -35,7 +35,7 @@
         'male' => 'Male',
         'female' => 'Female',
         'total' => 'Total',
-        'appointed' => 'Appointed Foreign Technician, Director, Dependant',
+        'appointed' => 'Appointed Foreign Detail',
         'appointed_fill_amend_info' => "Fill Appointed Labours' information",
         'e_local' => 'Local',
         'e_foreign' => 'Foreign',

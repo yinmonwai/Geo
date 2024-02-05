@@ -557,13 +557,13 @@ class InvestorprofileController extends Controller
         $genderSearch = $searchItem == 'male' || $searchItem == 'Male' || $searchItem == 'MALE' ? 0 : 1;
 
         $appointedLabour = AppointedLabour::query()
-                            ->with('honorific')->where('profile_id', $profile_id)
+                            ->where('profile_id', $profile_id)
                             ->where(function ($query) use ($searchItem, $genderSearch) {
                                 $query->where('name', 'LIKE', '%' . $searchItem . '%')
                                     ->orWhere('passport', 'LIKE', '%' . $searchItem . '%')
                                     ->orWhere('gender', 'LIKE', '%' . $genderSearch . '%');
                             })
-                            ->orWhereHas('honorific', function ($query) use ($searchItem, $profile_id) {
+                            ->orWhereHas('labourType', function ($query) use ($searchItem, $profile_id) {
                                 $query->where('name', 'LIKE', '%' . $searchItem . '%')
                                     ->where('profile_id', $profile_id);
                             })

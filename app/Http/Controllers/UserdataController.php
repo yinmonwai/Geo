@@ -134,6 +134,7 @@ class UserdataController extends Controller
     public function excelExport(Request $request) {
         $filterResult = Profile::query()
             ->when($request->companyName, fn($query, $value) => $query->where('company_name', 'LIKE' , '%' . $value . '%'))
+            ->when($request->received_letter_brandname, fn($query, $value) => $query->where('received_letter_brandname', 'LIKE' , '%' . $value . '%'))
             ->when($request->investmentForm, fn($query, $value) => $query->where('form_of_invest_id',$value))
             ->when($request->permitNo, fn($query, $value) => $query->where('permit_no', 'LIKE' , '%' . $value . '%'))
             ->when($request->permitStartDate, fn($query, $value) => $query->where('permit_date', '>=', $value))
@@ -164,6 +165,7 @@ class UserdataController extends Controller
         $profiles = Profile::query();
         $profiles->when($request->companyName, fn($query, $value) => $query->where('company_name', 'LIKE' , '%' . $value . '%'))
             ->when($request->investmentForm, fn($query, $value) => $query->where('form_of_invest_id',$value))
+            ->when($request->received_letter_brandname, fn($query, $value) => $query->where('received_letter_brandname', 'LIKE' , '%' . $value . '%'))
             ->when($request->permitNo, fn($query, $value) => $query->where('permit_no', 'LIKE' , '%' . $value . '%'))
             // ->when($request->permitDate, fn($query, $value) => $query->where('permit_date', 'LIKE' , '%' . $value . '%'))
             // ->when($request->permitMonth, fn($query, $value) => $query->where('permit_date', 'LIKE' , '%' . $value . '%'))

@@ -632,4 +632,18 @@ $(document).ready(function () {
     $("#investment_place_del_close").click(function () {
         $("#investment_place_del_msg").slideUp(400);
     });
+
+    $('#businesszone_id').on('change', function(){
+        if ($(this).val() == 76) {
+            $('.other_bz_wrap').removeClass('hidden');
+            $('.sec, .bz').removeClass('w-1/2');
+            $('.sec, .bz').addClass('w-1/3');
+            $('#other_bz').prop('required', true);
+        } else {
+            $('.other_bz_wrap').addClass('hidden');
+            $('.sec, .bz').removeClass('w-1/3');
+            $('.sec, .bz').addClass('w-1/2');
+            $('#other_bz').prop('required', false);
+        }
+    });
 });

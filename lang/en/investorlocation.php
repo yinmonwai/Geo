@@ -54,5 +54,6 @@
         'fill_area' => 'eg. Acre, Square Meter',
         'permit_start_date' => 'Permit Start',
         'permit_end_date' => 'Permit End',
+        'other_bz' => 'Other Industrial Zone',
     ]
 ?>

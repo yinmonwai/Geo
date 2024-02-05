@@ -5,9 +5,9 @@
                 class="bg-white text-gray-700 font-semibold border-b-2">
                 <tr>
                     <td class="py-3 w-16">{{__('companyprofile.no')}}</td>
-                    <td>{{__('detail.image')}}</td>
-                    <td>{{__('detail.honorific')}}</td>
                     <td>{{__('companyprofile.name')}}</td>
+                    <td>{{__('detail.image')}}</td>
+                    <td>{{__('detail.labourtype')}}</td>
                     <td>{{__('detail.passport')}}</td>
                     <td>{{__('detail.gender')}}</td>
                     <td class="w-28">{{__('companyprofile.action')}}</td>
@@ -25,11 +25,11 @@
                     <tr
                         class="border-b h-12 bg-white border-gray-200 hover:bg-gray-100 text-gray-700">
                         <td>{{ $loop->iteration }}</td>
+                        <td>{{ $appointedlabour->name }}</td>
                         <td class="flex justify-center items-center py-3">
                             <img class="w-16 h-16 rounded-full ring-1 ring-gray-200" src="{{asset('storage/'.$appointedlabour->image)}}" alt="">
                         </td>
-                        <td>{{ $appointedlabour->honorific->name }}</td>
-                        <td>{{ $appointedlabour->name }}</td>
+                        <td>{{ $appointedlabour->labourType->name }}</td>
                         <td>{{ $appointedlabour->passport }}</td>
                         <td>{{ $appointedlabour->gender == 0 ? 'Male' : 'Female' }}</td>
                         <td>

@@ -14,8 +14,8 @@ class BusinessZoneSeeder extends Seeder
     public function run(): void
     {
         Businesszone::create([
-            'name' => 'South Dagon Ywar Thar Gyi Industrial Zone (Big)',
-            'name_mm' => 'ဒဂုံတောင်ရွာသာကြီးစက်မှုဇုန်(အကြီး)',
+            'name' => 'Other Zone',
+            'name_mm' => 'အခြား စက်မှုဇုန်',
             'region_id' => 13,
         ]);
     }

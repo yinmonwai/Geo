@@ -139,13 +139,13 @@ class CompanydetailController extends Controller
         $genderSearch = $searchItem == 'male' || $searchItem == 'Male' || $searchItem == 'MALE' ? 0 : 1;
 
         $appointedlabours = AppointedLabour::query()
-                            ->with('honorific')->where('profile_id', $id)
+                            ->where('profile_id', $id)
                             ->where(function ($query) use ($searchItem, $genderSearch) {
                                 $query->where('name', 'LIKE', '%' . $searchItem . '%')
                                     ->orWhere('passport', 'LIKE', '%' . $searchItem . '%')
                                     ->orWhere('gender', 'LIKE', '%' . $genderSearch . '%');
                             })
-                            ->orWhereHas('honorific', function ($query) use ($searchItem, $id) {
+                            ->orWhereHas('labourType', function ($query) use ($searchItem, $id) {
                                 $query->where('name', 'LIKE', '%' . $searchItem . '%')
                                     ->where('profile_id', $id);
                             })
