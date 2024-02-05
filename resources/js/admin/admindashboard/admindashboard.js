@@ -5,6 +5,7 @@ var myChart = echarts.init(chartDom);
 var permitTypeOption;
 var chartDom2 = document.getElementById('chart2');
 var myChart2 = echarts.init(chartDom2);
+
 //investment type
 var localCount = 0;
 var foreignCount = 0;
@@ -66,6 +67,15 @@ option = {
     ],
     color: ['#16a34a', '#1d4ed8', '#c026d3']
 };
+let Investment_type_name = 'invesment_type.png'
+$('#export_investment_type_data').on('click', () => {
+    let investment_type_url = myChart.getDataURL({
+        type: 'png',
+        pixelRatio: 2,
+        excludeComponents: ['toolbox'],
+    });
+    download_link(investment_type_url, Investment_type_name);
+});
 //permit type
 var permit_MIC = 0
 var permit_MIC_endorsement = 0
@@ -123,6 +133,18 @@ permitTypeOption = {
     ],
     color: ['#16a34a', '#1d4ed8', '#c026d3',]
 };
+
+let permit_type_data_name = "permit_type_chart.png"
+$('#export_permit_type_data').on('click', function () {
+    var permit_type_data = myChart2.getDataURL({
+        type: 'png',
+        pixelRatio: 2,
+        // backgroundColor: 'white',
+        excludeComponents: ['toolbox']
+    });
+    download_link(permit_type_data, permit_type_data_name);
+});
+
 option && myChart.setOption(option);
 permitTypeOption && myChart2.setOption(permitTypeOption);
 
@@ -193,6 +215,17 @@ sectorOption = {
     }
 };
 
+let sector_data_name = "sector_chart.png"
+$('#export_sector_data').on('click', function () {
+    var sector_data = myChartSector.getDataURL({
+        type: 'png',
+        pixelRatio: 2,
+        // backgroundColor: 'white',
+        excludeComponents: ['toolbox']
+    });
+    download_link(sector_data, sector_data_name);
+});
+
 sectorOption && myChartSector.setOption(sectorOption);
 
 //yearly
@@ -203,7 +236,7 @@ function yearly_chart(years_param, by_year_param) {
 
     lineChartOption = {
         title: {
-            text: 'Investor Companies Since ' + Math.min(...years_param),
+            text: 'Investment Companies Since ' + Math.min(...years_param),
             textStyle: {
                 fontFamily: 'Arial'
             }
@@ -223,9 +256,9 @@ function yearly_chart(years_param, by_year_param) {
         yAxis: {
         },
         series: [
-            {
-                type: 'line',
-            },
+            // {
+            //     type: 'line',
+            // },
             {
                 type: 'line',
             },
@@ -239,6 +272,16 @@ function yearly_chart(years_param, by_year_param) {
     };
 
     lineChartOption && myChartLine.setOption(lineChartOption);
+    let yearly_data_name = "yearly_data_chart.png"
+    $('#export_yearly_data').on('click', function () {
+        var dataURL = myChartLine.getDataURL({
+            type: 'png',
+            pixelRatio: 2,
+            // backgroundColor: 'white',
+            excludeComponents: ['toolbox']
+        });
+        download_link(dataURL, yearly_data_name);
+    });
 }
 
 yearly_chart(years, by_year);
@@ -271,7 +314,7 @@ $(document).on('click', '#refreshButton', function (e) {
         url: "/admindashboard_getAllData",
         success: function (response) {
             yearly_chart(response.years, response.by_year);
-            $("#startYear,#endYear").val('');
+            $("#startYear, #endYear").val('');
         }
     });
 });
@@ -338,6 +381,21 @@ CountryOption = {
     ]
 };
 
+let foreign_country_data_name = "foreign_country_chart.png"
+$('#export_foreign_country_data').on('click', function () {
+    var foreign_country_data = myChartCountry.getDataURL({
+        type: 'png',
+        pixelRatio: 2,
+        // backgroundColor: 'white',
+        excludeComponents: ['toolbox']
+    });
+    download_link(foreign_country_data, foreign_country_data_name);
+});
 CountryOption && myChartCountry.setOption(CountryOption);
 
-
+function download_link(url, name){
+    var link = document.createElement('a');
+    link.download = name;
+    link.href = url;
+    link.click();
+}

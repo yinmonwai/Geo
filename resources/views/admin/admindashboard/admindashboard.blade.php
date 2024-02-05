@@ -18,6 +18,11 @@
                     <h4 class="text-sm font-semibold text-gray-700 font-arial">
                         {{__('admindash.i_data_ana')}}
                     </h4>
+                    <div class="mt-2 mb-2">
+                        <button class="inline-flex items-center px-4 py-2 text-sm font-arial text-white bg-blue-600 border-t border-b border-blue-200 hover:bg-blue-900 focus:z-10 focus:ring-2 rounded-lg" id="export_investment_type_data" type="button">
+                            <i class="fa-solid fa-file-arrow-down me-2"></i>Export
+                        </button>
+                    </div>
                     <div id="chart" style="height: 400px; width: 100%;" class="px-2 mt-3"></div>
                 </div>
             </div>
@@ -26,6 +31,11 @@
                     <h4 class="text-sm font-semibold text-gray-700 font-arial">
                         {{__('admindash.p_data_ana')}}
                     </h4>
+                    <div class="mt-2 mb-2">
+                        <button class="inline-flex items-center px-4 py-2 text-sm font-arial text-white bg-blue-600 border-t border-b border-blue-200 hover:bg-blue-900 focus:z-10 focus:ring-2 rounded-lg" id="export_permit_type_data" type="button">
+                            <i class="fa-solid fa-file-arrow-down me-2"></i>Export
+                        </button>
+                    </div>
                     <div id="chart2" style="height: 400px; width: 100%;" class="px-2 mt-3"></div>
                 </div>
             </div>
@@ -34,6 +44,11 @@
                     <h4 class="text-sm font-semibold text-gray-700 font-arial">
                         {{__('admindash.sec_data_ana')}}
                     </h4>
+                    <div class="mt-2 mb-2">
+                        <button class="inline-flex items-center px-4 py-2 text-sm font-arial text-white bg-blue-600 border-t border-b border-blue-200 hover:bg-blue-900 focus:z-10 focus:ring-2 rounded-lg" id="export_sector_data" type="button">
+                            <i class="fa-solid fa-file-arrow-down me-2"></i>Export
+                        </button>
+                    </div>
                     <div id="sectorChart" style="height:5in;width:100%" class="px-2 mt-3"></div>
                 </div>
             </div>
@@ -42,6 +57,11 @@
                     <h4 class="text-sm font-semibold text-gray-700 font-arial">
                         {{__('admindash.fcountry_data_ana')}}
                     </h4>
+                    <div class="mt-2 mb-2">
+                        <button class="inline-flex items-center px-4 py-2 text-sm font-arial text-white bg-blue-600 border-t border-b border-blue-200 hover:bg-blue-900 focus:z-10 focus:ring-2 rounded-lg" id="export_foreign_country_data" type="button">
+                            <i class="fa-solid fa-file-arrow-down me-2"></i>Export
+                        </button>
+                    </div>
                     <div id="foreignChart" style="height:5in;width:100%" class="px-2 mt-3"></div>
                 </div>
             </div>
@@ -63,15 +83,18 @@
                                        name="endYear" type="number" placeholder="{{__('admindash.place_holder')}}" min="1900" max="2099">
                             </div>
                             <div class="mt-4">
-                                <button type="submit" id="yearFilter" class="p-2 z-20 text-sm font-arial text-white rounded-lg border focus:ring-1 focus:outline-none bg-greenprimary hover:bg-green-700 focus:ring-green-700">
+                                <button type="submit" id="yearFilter" class="inline-flex items-center px-4 py-2 text-sm font-arial text-white bg-green-600 border-t border-b border-green-200 hover:bg-green-900 focus:z-10 focus:ring-2 rounded-lg">
+                                    <i class="fa-solid fa-magnifying-glass me-2"></i>
                                     Search
                                 </button>
-                            </div>
-                            <div class="mt-4">
                                 <button class="inline-flex items-center px-4 py-2 text-sm font-arial text-white bg-gray-600 border-t border-b border-gray-200 hover:bg-gray-900 focus:z-10 focus:ring-2 rounded-lg"
                                     id="refreshButton" type="submit">
                                 <i class="fa-solid fa-arrows-rotate me-2"></i>
                                     Refresh</button>
+                                <button class="inline-flex items-center px-4 py-2 text-sm font-arial text-white bg-blue-600 border-t border-b border-blue-200 hover:bg-blue-900 focus:z-10 focus:ring-2 rounded-lg"
+                                    id="export_yearly_data" type="button">
+                                <i class="fa-solid fa-file-arrow-down me-2"></i>
+                                    Export</button>
                             </div>
                         </div>
                     </form>
