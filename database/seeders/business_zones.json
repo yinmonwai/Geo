@@ -51,23 +51,18 @@
         },
         {
             "region": "ရန်ကုန်တိုင်း",
-            "name": "East Dagon Industrial Zone",
-            "nameMM": "ဒဂုံမြို့သစ်အရှေ့ပိုင်းစက်မှုဇုန်"
+            "name": "East Dagon Ywar Thar Gyi Industrial Zone (Large-scale)",
+            "nameMM": "ဒဂုံအရှေ့ရွာသာကြီး(အကြီးစား)စက်မှုဇုန်"
         },
         {
             "region": "ရန်ကုန်တိုင်း",
-            "name": "East Dagon Ywar Thar Gyi Industrial Zone (2) (Big)",
-            "nameMM": "ဒဂုံအရှေ့(၂)ရွာသာကြီးစက်မှုဇုန်(အကြီး)"
+            "name": "East Dagon Ywar Thar Gyi Industrial Zone (Medium-scale)",
+            "nameMM": "ဒဂုံအရှေ့ရွာသာကြီး(အလတ်စား)စက်မှုဇုန်"
         },
         {
             "region": "ရန်ကုန်တိုင်း",
-            "name": "East Dagon Ywar Thar Gyi Industrial Zone (2) (Normal)",
-            "nameMM": "ဒဂုံအရှေ့(၂)ရွာသာကြီးစက်မှုဇုန်(အလတ်စား)"
-        },
-        {
-            "region": "ရန်ကုန်တိုင်း",
-            "name": "East Dagon Ywar Thar Gyi Industrial Zone (2) (Small)",
-            "nameMM": "ဒဂုံမြို့သစ်အ‌ရှေ့ပိုင်းတိုးချဲ့(အသံ+အနံ)ရွာသာကြီးစက်မှုဇုန်(အသေးစား)"
+            "name": "East Dagon Ywar Thar Gyi Industrial Zone (Small-scale)",
+            "nameMM": "ဒဂုံမြို့သစ်အ‌ရှေ့ပိုင်းတိုးချဲ့ရွာသာကြီး(အသေးစား)စက်မှုဇုန်"
         },
         {
             "region": "ရန်ကုန်တိုင်း",
@@ -117,7 +112,7 @@
         {
             "region": "ရန်ကုန်တိုင်း",
             "name": "North Dagon Industrial Zone",
-            "nameMM": "ဒဂုံမြို့သစ်မြောက်ပိုင်းစက်မှုဇုန်"
+            "nameMM": "ဒဂုံမြောက်ပိုင်းစက်မှုဇုန်"
         },
         {
             "region": "ရန်ကုန်တိုင်း",
@@ -171,23 +166,18 @@
         },
         {
             "region": "ရန်ကုန်တိုင်း",
-            "name": "South Dagon Ywar Thar Gyi Industrial Zone (Big)",
-            "nameMM": "တောင်ဒဂုံရွာသာကြီးစက်မှုဇုန်(အကြီး)"
-        },
-        {
-            "region": "ရန်ကုန်တိုင်း",
             "name": "South Dagon (1) Industrial Zone",
-            "nameMM": "‌တောင်ဒဂုံအမှတ်(၁)စက်မှုဇုန်"
+            "nameMM": "‌တောင်ဒဂုံစက်မှုဇုန်(၁)"
         },
         {
             "region": "ရန်ကုန်တိုင်း",
             "name": "South Dagon (2) Industrial Zone",
-            "nameMM": "‌တောင်ဒဂုံအမှတ်(၂)စက်မှုဇုန်"
+            "nameMM": "တောင်ဒဂုံစက်မှုဇုန်(၂)"
         },
         {
             "region": "ရန်ကုန်တိုင်း",
             "name": "South Dagon (3) Industrial Zone",
-            "nameMM": "‌တောင်ဒဂုံအမှတ်(၃)စက်မှုဇုန်"
+            "nameMM": "တောင်ဒဂုံစက်မှုဇုန်(၃)"
         },
         {
             "region": "ရန်ကုန်တိုင်း",
