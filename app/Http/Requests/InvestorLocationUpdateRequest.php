@@ -39,7 +39,7 @@ class InvestorLocationUpdateRequest extends FormRequest
             'cover' => 'max:5600',
             'frontcover' => 'max:5600',
             'insidecover' => 'max:5600',
-            'other_businesszone' => 'required_if:businesszone_id,76'
+            'other_businesszone' => 'required_if:businesszone_id,74'
         ];
     }
 

@@ -634,7 +634,7 @@ $(document).ready(function () {
     });
 
     $('#businesszone_id').on('change', function(){
-        if ($(this).val() == 76) {
+        if ($(this).val() == 74) {
             $('.other_bz_wrap').removeClass('hidden');
             $('.sec, .bz').removeClass('w-1/2');
             $('.sec, .bz').addClass('w-1/3');
