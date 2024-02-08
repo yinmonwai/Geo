@@ -1114,6 +1114,32 @@
                                     @endif
                                 </div>
                             </div>
+
+                            <div class="w-full md:w-full px-2 mt-5">
+                                <h4 class="text-sm italic uppercase font-semibold text-green-600 font-arial">
+                                    {{ __('detail.hotel_license') }}
+                                </h4>
+                            </div>
+                            <div class="w-full md:w-1/2 px-2 mt-2">
+                                <x-input-label for="hotel_license_complete" :value="__('detail.hotel_license_rec')" />
+                                <x-text-input class="mt-1" type="text" :value="$profile->hotel_license_complete == 0 ? 'No' : 'Yes'" readonly />
+                            </div>
+
+                            <div class="w-full md:w-1/2 px-2 mt-2" id="hotel_license_attach_div">
+                                <br>
+                                <div class="flex items-center">
+                                    @if ($profile->hotel_license_attach)
+                                        <a class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out"
+                                           href="{{ asset('/storage/' . $profile->hotel_license_attach) }}">
+                                            <svg class="w-5 h-6" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                 viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                      d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                            </svg>
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
                         </div>
 
                         @if ($profile->commercial_date)

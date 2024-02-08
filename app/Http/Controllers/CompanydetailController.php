@@ -118,6 +118,16 @@ class CompanydetailController extends Controller
         } else {
             $recommand_path = $userProfile->recommendation_attach;
         }
+
+        if ($request->file('hotel_license_attach')) {
+            $hotel_license_attach_path = Storage::disk('public')->put(('hotel_license_attach'), $request->file('hotel_license_attach'));
+            if ($old = $userProfile->hotel_license_attach) {
+                Storage::disk('public')->delete($old);
+            }
+        } else {
+            $hotel_license_attach_path = $userProfile->hotel_license_attach;
+        }
+
         $profile->update(array_merge($request->validated(), [
                 'construct_bcc_attach' => $construct_bcc_path,
                 'construct_permit_attach' => $construct_permit_path,
@@ -126,7 +136,8 @@ class CompanydetailController extends Controller
                 'export_inport_attach' => $ei_path,
                 'recommendation_attach' => $recommand_path,
                 'enviromental_manage_plan_attach' => $enviroment_manage_plan_path,
-                'indusry_reg_attach' => $industry_reg_attach_path
+                'indusry_reg_attach' => $industry_reg_attach_path,
+                'hotel_license_attach' => $hotel_license_attach_path,
             ]));
         return back()->with('message', __('alerts.investdata_add_success'));
     }

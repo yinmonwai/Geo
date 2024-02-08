@@ -401,6 +401,11 @@ $(document).ready(function(){
         $(this).val() == 1 ? $("#recommendation_attach_div").show() : $("#recommendation_attach_div").hide();
     }).change();
 
+    $('#hotel_license_complete').change(function (e) {
+        e.preventDefault();
+        $(this).val() == 1 ? $("#hotel_license_attach_div").show() : $("#hotel_license_attach_div").hide();
+    }).change();
+
     // general amend add
     $(document).on('click', '#general_amend_add', function () {
         $("#general_amend_modal").show();

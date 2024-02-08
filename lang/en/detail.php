@@ -81,6 +81,8 @@
         'product' => 'Product List',
         'product_info' => 'Fill Product Information',
         'product_attach' => 'Product List Attachment',
+        'hotel_license' => 'Hotel License',
+        'hotel_license_rec' => 'Hotel License Recommandation',
         'data' => 'Data',
         'e_amount' => 'Export Amount',
         'i_amount' => 'Import Amount',

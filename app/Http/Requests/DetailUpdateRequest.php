@@ -38,6 +38,7 @@ class DetailUpdateRequest extends FormRequest
             'municipal_business_license' => 'required',
             'export_import_license' => 'required',
             'fire_recommendation' => 'required',
+            'hotel_license_complete' => 'required',
             'commercial_last_date' => $profile->commercial_date ? 'required' : '',
             'export_price' => $profile->commercial_date ? 'required' : '',
             'import_price' => $profile->commercial_date ? 'required' : '',
