@@ -138,14 +138,15 @@ class ContributionController extends Controller
 
         $columns = ['attach', 'import_declaration', 'budget_period_id', 'profile_id'];
 
-        $items = [];
+        $old_capital_att = CapitalAttach::pluck('budget_period_id');
 
         foreach ($period_ids as $index => $period_id) {
-            $items[] = [$bank_attachments[$index], $import_attachments[$index], $period_id, $request->profile_id ?? null];
-        }
-
-        foreach ($items as $item) {
-            CapitalAttach::create(array_combine($columns, $item));
+            $item = [$bank_attachments[$index], $import_attachments[$index], $period_id, $request->profile_id ?? null];
+            if (in_array($period_id, $old_capital_att->toArray())) {
+                CapitalAttach::where('budget_period_id', $period_id)->update(array_combine($columns, $item));
+            } else {
+                CapitalAttach::create(array_combine($columns, $item));
+            }
         }
 
         $capital_attaches = CapitalAttach::where('profile_id', $request->profile_id)->get();
