@@ -35,7 +35,7 @@
                             @if ($profile->township_id == null || $profile->district_id == null || $profile->region_id == null )
                                 <td>-</td>
                             @else
-                                <td class="w-1/4">{{ $profile->land_plot_no }} / {{ $profile->land_measure_no }} / {{ ($profile->businesszone ? $profile->businesszone->name_mm . '/' : '')}} {{ $profile->village }} / {{ $profile->townships->name_mm }} / {{ $profile->districts->name_mm }} / {{ $profile->region->name_mm }}</td>
+                                <td class="w-1/4">{{ $profile->land_plot_no }} / {{ $profile->land_measure_no }} / {{($profile->businesszone ? ($profile->businesszone->name == 'Other Zone' ? $profile->other_businesszone : $profile->businesszone->name_mm . '/')  : '')}} {{ $profile->village }} / {{ $profile->townships->name_mm }} / {{ $profile->districts->name_mm }} / {{ $profile->region->name_mm }}</td>
                             @endif
                             <td>{{ $profile->type_of_business == null ? '-' : $profile->type_of_business }}</td>
                             <td>{{ $profile->proposal_local ? $profile->proposal_local : '-' }}</td>
