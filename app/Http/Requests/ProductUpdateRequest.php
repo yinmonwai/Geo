@@ -32,7 +32,7 @@ class ProductUpdateRequest extends FormRequest
                     })
                     ->ignore($product_id),
             ],
-            'product_attach' => 'required',
+            'product_attach' => '',
         ];
     }
 }

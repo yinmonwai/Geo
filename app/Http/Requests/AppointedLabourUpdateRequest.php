@@ -49,7 +49,7 @@ class AppointedLabourUpdateRequest extends FormRequest
         } else {
             return [
                 //all 3 labour types has those fields
-                'image' => 'required|max:5120',
+                'image' => '|max:5120',
                 'honorific_id' => 'required',
                 'name' => 'required',
                 'rank' => 'required',
@@ -57,15 +57,15 @@ class AppointedLabourUpdateRequest extends FormRequest
                 'passport' => 'required',
                 'phone' => 'required',
                 'dateofbirth' => 'required',
-                'formc' => 'required',
+                'formc' => '',
                 'formcaddress' => 'required',
                 'permanent_address' => 'required',
                 'gender' => 'required',
                 'labourtype_id' => 'required',
                 //foreign technician
-                'labour_card' => 'required_if:labourtype_id,1',
+                'labour_card' => '', //required_if:labourtype_id,1
                 //director
-                'extract_form' => 'required_if:labourtype_id,2',
+                'extract_form' => '', //required_if:labourtype_id,2
                 'meeting_number' => 'required_if:labourtype_id,2',
                 'meeting_date' => 'required_if:labourtype_id,2',
                 //dependent

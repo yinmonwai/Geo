@@ -32,7 +32,7 @@ class RawUpdateRequest extends FormRequest
                     })
                     ->ignore($raw_id),
             ],
-            'raw_attach' => 'required',
+            'raw_attach' => '',
         ];
     }
 }
