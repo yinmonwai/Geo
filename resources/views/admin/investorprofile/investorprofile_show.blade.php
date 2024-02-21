@@ -260,6 +260,10 @@
                                                   type="text" :value="old('bank_name', $profile?->bank_name)" readonly />
                                     <x-input-error class="mt-2" :messages="$errors->get('bank_name')" />
                                 </div>
+                                <div class="w-full md:w-1/2 px-2 mt-2">
+                                    <x-input-label for="country_id" :value="__('investorlocation.country')" />
+                                    <x-text-input class="mt-1" type="text" :value="$profile->country?->name" readonly />
+                                </div>
                             </div>
                         </div>
                     </section>
@@ -641,10 +645,6 @@
                         </div>
 
                         <div class="flex flex-col mt-6 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
-                            <div class="w-full md:w-1/2">
-                                <x-input-label for="country_id" :value="__('investorlocation.country')" />
-                                <x-text-input class="mt-1" type="text" :value="$profile->country?->name" readonly />
-                            </div>
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="type" :value="__('investorlocation.l_type')" />
                                 <x-text-input class="mt-1" type="text" :value="$profile->landtype?->name" readonly />

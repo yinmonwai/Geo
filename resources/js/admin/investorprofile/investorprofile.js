@@ -579,6 +579,12 @@ $(document).ready(function(){
             type: "GET",
             url: "/admin/investmentPlace/modal/" + investmentPlaceId,
             success: function (response) {
+                if (response.industrial_zone_id == 74) {
+                    $('.other_zone_wrap').removeClass('hidden');
+                } else {
+                    $('.other_zone_wrap').addClass('hidden');
+                    $('#other_zone').val('');
+                }
                 $("#status_id").val(response.status.name);
                 $("#investment_street_no").val(response.investment_street_no);
                 $("#investment_street_name").val(response.investment_street_name);
@@ -589,6 +595,7 @@ $(document).ready(function(){
                 $("#townshipId").val(response.township.name_mm);
                 $("#village").val(response.village);
                 $("#industrialZonId").val(response.industrial_zone.name_mm);
+                $('#other_zone').val(response.other_zone);
                 $("#meeting_number").val(response.meeting_number);
                 $("#meeting_date").val(response.meeting_date);
             }
