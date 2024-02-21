@@ -42,6 +42,7 @@ class PlaceOfInvestmentRequest extends FormRequest
             'industrial_zone_id' => 'required',
             'investment_street_no' => 'required',
             'investment_street_name' => 'required',
+            'other_zone' => 'required_if:industrial_zone_id,74',
             'meeting_number' => 'required',
             'meeting_date' => 'required'
         ];

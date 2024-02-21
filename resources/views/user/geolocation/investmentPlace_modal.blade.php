@@ -96,11 +96,11 @@
                     <div class="w-full md:w-1/4 px-2 mt-2">
                         <x-input-label for="village" :value="__('investorlocation.village')" />
                         <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
-                        <x-text-input id="village" name="village" type="text" class="w-full validated_input" required autofocus autocomplete="village" />
+                        <x-text-input id="village_input" name="village" type="text" class="w-full validated_input" required autofocus autocomplete="village" />
                         <x-input-error class="mt-2" :messages="$errors->get('village')" />
                     </div>
 
-                    <div class="w-full md:w-1/3 px-2 mt-2">
+                    <div class="w-1/3 px-2 mt-2">
                         <x-input-label for="industrial_zone_id" :value="__('investorlocation.industrial_zone')" />
                         <select name="industrial_zone_id" id="industrialZonId" class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                             <option value="" selected>Select an Option</option>
@@ -110,7 +110,11 @@
                         </select>
                         <x-input-error class="mt-2" :messages="$errors->get('industrial_zone_id')" />
                     </div>
-
+                    <div class="hidden other_zone_wrap w-1/3 px-2 mt-2">
+                        <x-input-label for="other_zone" :value="__('investorlocation.other_bz')" />
+                        <x-text-input id="other_zone" name="other_zone" type="text" class="mt-1 validated_input" autofocus autocomplete="other_zone" />
+                        <x-input-error class="mt-1" :messages="$errors->get('other_zone')" />
+                    </div>
                     <div class="w-full md:w-1/3 px-2 mt-2">
                         <x-input-label for="meeting_number" :value="__('companyprofile.meeting_no')" />
                         <span class="text-red-600 text-xs">({{ __('alerts.eg') }})</span>

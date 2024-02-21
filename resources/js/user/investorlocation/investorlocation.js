@@ -525,8 +525,10 @@ $(document).ready(function () {
                 $("#investment_plot_number").val(response.investment_plot_number);
                 $("#myay_tai_number").val(response.myay_tai_number);
                 $("#townshipId").val(response.township_id);
-                $("#village").val(response.village);
+                $("#village_input").val(response.village);
                 $("#industrialZonId").val(response.industrial_zone_id);
+                $('#other_zone').val(response.other_zone);
+                $('#industrialZonId').trigger('change');
                 $("#investment_street_no").val(response.investment_street_no);
                 $("#investment_street_name").val(response.investment_street_name);
                 $("#meeting_number").val(response.meeting_number);
@@ -567,8 +569,9 @@ $(document).ready(function () {
                 $("#regionId").val(response.placeOfInvestmentData.region_id);
                 $("#districtId").val(response.placeOfInvestmentData.district_id);
                 $("#townshipId").val(response.placeOfInvestmentData.township_id);
-                $("#village").val(response.placeOfInvestmentData.village);
+                $("#village_input").val(response.placeOfInvestmentData.village);
                 $("#industrialZonId").val(response.placeOfInvestmentData.industrial_zone_id);
+                $('#other_zone').val(response.placeOfInvestmentData.other_zone);
                 $("#investment_street_no").val(response.placeOfInvestmentData.investment_street_no);
                 $("#investment_street_name").val(response.placeOfInvestmentData.investment_street_name);
                 $("#meeting_number").val(response.placeOfInvestmentData.meeting_number);
@@ -644,6 +647,18 @@ $(document).ready(function () {
             $('.sec, .bz').removeClass('w-1/3');
             $('.sec, .bz').addClass('w-1/2');
             $('#other_bz').prop('required', false);
+            $('#other_bz').val('');
+        }
+    });
+
+    $('#industrialZonId').on('change', function(){
+        if($(this).val() == 74){
+            $('.other_zone_wrap').removeClass('hidden');
+            $('#other_zone').prop('required', true);
+        } else {
+            $('.other_zone_wrap').addClass('hidden');
+            $('#other_zone').prop('required', false);
+            $('#other_zone').val('');
         }
     });
 });
