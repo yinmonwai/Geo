@@ -27,6 +27,7 @@ class DashboardUpdateRequest extends FormRequest
         return [
             'company_name'=>'required',
             'company_reg_no'=>'required',
+            'country_id' => 'required',
             'company_reg_date'=>'required',
             'permit_no'=>'required',
             'permit_date'=>'required',

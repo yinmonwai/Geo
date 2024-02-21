@@ -26,6 +26,7 @@ use App\Http\Requests\ShareholderUpdateRequest;
 use App\Http\Requests\BusinessDetailUpdateRequest;
 use App\Http\Requests\ConstructionPeriodUpdateRequest;
 use App\Http\Requests\InvestmentFormRequest;
+use App\Models\Country;
 use App\Models\InvestmentForm;
 use Illuminate\Support\Facades\Storage;
 
@@ -65,8 +66,8 @@ class DashboardController extends Controller
         ->orderBy('investment_id', 'asc')
         ->orderBy('meeting_date', 'asc')
         ->paginate(5);
-
-        return view('user.dashboard.dashboard', compact('profile','permit_types','form_of_invests','directors', 'shareholders', 'nationalities', 'companynames', 'status_states', 'businessdetails','hrmanagers','investornames', 'constructionData', 'investFormData'));
+        $countries = Country::all();
+        return view('user.dashboard.dashboard', compact('profile', 'countries', 'permit_types', 'form_of_invests', 'directors', 'shareholders', 'nationalities', 'companynames', 'status_states', 'businessdetails','hrmanagers','investornames', 'constructionData', 'investFormData'));
     }
 
     /**

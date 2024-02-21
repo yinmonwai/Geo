@@ -26,7 +26,7 @@ class GeolocationController extends Controller
 {
     public function index(){
         $profile = Profile::where('user_id', '=', auth()->id())->first();
-        $countries = Country::all();
+        // $countries = Country::all();
         $sectors = Sector::all();
         $status_states = Status::all();
         $landtypes = Landtype::where('user_id', null)->orWhere('user_id', auth()->id())->get();
@@ -45,7 +45,7 @@ class GeolocationController extends Controller
         ->orderBy('meeting_date', 'asc')
         ->paginate(5);
 
-        return view('user.geolocation.investorlocation', compact('profile','countries','sectors', 'regions', 'landtypes', 'landAreas', 'status_states', 'statuses', 'townships', 'districts', 'businesszones', 'placeOfInvestmentData'));
+        return view('user.geolocation.investorlocation', compact('profile','sectors', 'regions', 'landtypes', 'landAreas', 'status_states', 'statuses', 'townships', 'districts', 'businesszones', 'placeOfInvestmentData'));
     }
 
     public function update(InvestorLocationUpdateRequest $request)

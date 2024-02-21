@@ -188,6 +188,16 @@
                                     <x-text-input id="type_of_business" name="type_of_business" type="text" class="w-full validated_input" :value="old('type_of_business', $profile?->type_of_business)" required autofocus autocomplete="type_of_business" />
                                     <x-input-error class="mt-2" :messages="$errors->get('type_of_business')" />
                                 </div>
+                                <div class="w-1/2 px-2 mt-2">
+                                    <x-input-label for="country_id" :value="__('investorlocation.country')" />
+                                    <select id="country_id" name="country_id" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
+                                        <option value="" @if (!$profile->country_id) selected @endif>Select an Option</option>
+                                        @foreach ($countries as $country)
+                                            <option value="{{$country->id}}" @if ($profile->country_id == $country->id) selected @endif>{{$country->name}}</option>
+                                        @endforeach
+                                    </select>
+                                    <x-input-error class="mt-2" :messages="$errors->get('country_id')" />
+                                </div>
                             </div>
                             <div class="flex mt-5">
                                 <x-primary-button>{{ __('buttons.save') }}</x-primary-button>

@@ -5,7 +5,7 @@
         'fill_info' => 'Fill your information',
         'preview' => 'Preview Compound',
         'cv' => 'Compound Photo',
-        'country' => 'Country',
+        'country' => 'Investor Country',
         'i_type' => 'Investment Type',
         'l_area' => 'Land Area',
         'l_a_area' => 'Land Area (Acre)',

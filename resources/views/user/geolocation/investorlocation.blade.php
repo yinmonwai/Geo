@@ -105,7 +105,7 @@
                                     </div>
                                 </div>
                                 <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
-                                    <div class="w-1/2">
+                                    {{-- <div class="w-1/2">
                                         <x-input-label for="country_id" :value="__('investorlocation.country')" />
                                         <select id="country_id" name="country_id" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                                             <option value="" @if (!$profile->country_id) selected @endif>Select an Option</option>
@@ -114,7 +114,7 @@
                                             @endforeach
                                         </select>
                                         <x-input-error class="mt-1" :messages="$errors->get('country_id')" />
-                                    </div>
+                                    </div> --}}
                                     <div class="w-1/2">
                                         <x-input-label for="landtype_id" :value="__('investorlocation.l_type')" />
                                         <select id="landtype_id" name="landtype_id" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
