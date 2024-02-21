@@ -752,4 +752,4 @@ $(document).ready(function(){
     $('#account_no, #account_noIcon').click(function(){
         $('#delete_account_modal').hide();
     });
-})
+});

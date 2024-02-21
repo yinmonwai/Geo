@@ -46,7 +46,7 @@
                                         {{__('buttons.del')}}
                                     </a> --}}
                                     <p>|</p>
-                                    <a href="{{route('investorprofile.edit',$user->id)}}" class="font-medium text-blue-500 hover:underline">
+                                    <a href="{{route('investorprofile.edit',$user->id)}}" class="font-medium text-blue-500 hover:underline i_profile_edit">
                                         {{__('buttons.edit')}}
                                     </a>
                                     <p>|</p>

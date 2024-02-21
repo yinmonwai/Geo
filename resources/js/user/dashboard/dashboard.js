@@ -1,4 +1,11 @@
 $(document).ready(function () {
+    //add null state history for history back button
+    window.history.pushState(null, null, location.href);
+    $(window).on('popstate', function(e) {
+        console.log(history.length);
+        window.history.pushState(null, null, location.href);
+    });
+
     $('#dash-close').click(function () {
         $('#dash-msg').slideUp(400);
     });
