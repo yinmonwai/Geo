@@ -110,11 +110,11 @@
                         </select>
                         <x-input-error class="mt-2" :messages="$errors->get('industrial_zone_id')" />
                     </div>
-                    <div class="hidden other_zone_wrap w-1/3 px-2 mt-2">
+                    {{-- <div class="hidden other_zone_wrap w-1/3 px-2 mt-2">
                         <x-input-label for="other_zone" :value="__('investorlocation.other_bz')" />
                         <x-text-input id="other_zone" name="other_zone" type="text" class="mt-1 validated_input" autofocus autocomplete="other_zone" />
                         <x-input-error class="mt-1" :messages="$errors->get('other_zone')" />
-                    </div>
+                    </div> --}}
                     <div class="w-full md:w-1/3 px-2 mt-2">
                         <x-input-label for="meeting_number" :value="__('companyprofile.meeting_no')" />
                         <span class="text-red-600 text-xs">({{ __('alerts.eg') }})</span>

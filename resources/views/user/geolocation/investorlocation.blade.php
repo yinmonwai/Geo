@@ -231,11 +231,11 @@
                                         </select>
                                         <x-input-error class="mt-1" :messages="$errors->get('businesszone_id')" />
                                     </div>
-                                    <div class="hidden other_bz_wrap w-1/3">
+                                    {{-- <div class="hidden other_bz_wrap w-1/3">
                                         <x-input-label for="other_bz" :value="__('investorlocation.other_bz')" />
                                         <x-text-input id="other_bz" name="other_businesszone" type="text" class="mt-1 validated_input" :value="old('other_businesszone', $profile->other_businesszone)" autofocus autocomplete="other_businesszone" />
                                         <x-input-error class="mt-1" :messages="$errors->get('other_businesszone')" />
-                                    </div>
+                                    </div> --}}
                                     <div class="w-1/2 sec">
                                         <x-input-label for="sector_id" :value="__('investorlocation.sec')" />
                                         <select id="sector_id" name="sector_id" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>

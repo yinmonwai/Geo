@@ -73,10 +73,10 @@
                         <x-text-input id="industrialZonId" name="industrial_zone_id" type="text" class="w-full" readonly/>
                     </div>
 
-                    <div class="w-full md:w-1/3 px-2 mt-2 hidden other_zone_wrap">
+                    {{-- <div class="w-full md:w-1/3 px-2 mt-2 hidden other_zone_wrap">
                         <x-input-label for="other_zone" :value="__('investorlocation.other_bz')" />
                         <x-text-input id="other_zone" name="other_zone" type="text" class="w-full" readonly/>
-                    </div>
+                    </div> --}}
 
                     <div class="w-full md:w-1/3 px-2 mt-2">
                         <x-input-label for="meeting_number" :value="__('companyprofile.meeting_no')" />

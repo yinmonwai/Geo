@@ -725,15 +725,15 @@
                             </div>
                         </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
-                            <div class="w-full md:w-1/3">
+                            <div class="w-full md:w-1/2">
                                 <x-input-label for="businesszone_id" :value="__('investorlocation.BZ')" />
                                 <x-text-input class="mt-1" type="text" :value="$profile->businesszone?->name_mm" readonly />
                             </div>
-                            <div class="w-full md:w-1/3">
+                            {{-- <div class="w-full md:w-1/3">
                                 <x-input-label for="other_businesszone" :value="__('investorlocation.other_bz')" />
                                 <x-text-input class="mt-1" type="text" :value="$profile->other_businesszone ? $profile->other_businesszone : '-'" readonly />
-                            </div>
-                            <div class="w-full md:w-1/3">
+                            </div> --}}
+                            <div class="w-full md:w-1/2">
                                 <x-input-label for="sector_id" :value="__('investorlocation.sec')" />
                                 <x-text-input class="mt-1" type="text" :value="$profile->sector?->name" readonly />
                             </div>
