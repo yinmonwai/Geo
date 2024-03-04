@@ -48,17 +48,17 @@
                             <div class="flex flex-wrap -mx-2">
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="company_name" :value="__('companyprofile.c_name')" />
-                                    <x-text-input id="company_name" name="company_name" type="text" class="w-full validated_input" :value="old('company_name', $profile?->company_name)" required autofocus autocomplete="company_name" />
+                                    <x-text-input id="company_name" name="company_name" type="text" class="w-full validated_input" :value="old('company_name', $profile?->company_name)" autofocus autocomplete="company_name" />
                                     <x-input-error class="mt-2" :messages="$errors->get('company_name')" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="company_reg_no" :value="__('companyprofile.c_reg_no')" />
-                                    <x-text-input id="company_reg_no" name="company_reg_no" type="text" class="w-full validated_input" :value="old('company_reg_no', $profile?->company_reg_no)" required autofocus autocomplete="company_reg_no" />
+                                    <x-text-input id="company_reg_no" name="company_reg_no" type="text" class="w-full validated_input" :value="old('company_reg_no', $profile?->company_reg_no)" autofocus autocomplete="company_reg_no" />
                                     <x-input-error class="mt-2" :messages="$errors->get('company_reg_no')" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="company_reg_date" :value="__('companyprofile.c_reg_date')" />
-                                    <x-text-input id="company_reg_date" name="company_reg_date" type="date" class="w-full" :value="old('company_reg_date', $profile?->company_reg_date)" required autofocus autocomplete="company_reg_date" />
+                                    <x-text-input id="company_reg_date" name="company_reg_date" type="date" class="w-full" :value="old('company_reg_date', $profile?->company_reg_date)" autofocus autocomplete="company_reg_date" />
                                     <x-input-error class="mt-2" :messages="$errors->get('company_reg_date')" />
                                 </div>
                                 <div id="company_certificate" class="w-full md:w-1/2 px-2 mt-2">
@@ -77,7 +77,7 @@
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="permit_type_id" :value="__('companyprofile.p_type')" />
-                                    <select id="permit_type_id" name="permit_type_id" class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
+                                    <select id="permit_type_id" name="permit_type_id" class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm">
                                         <option value="" @if (!$profile?->permit_type_id) selected @endif>Select an Option</option>
                                         @foreach ($permit_types as $permit_type)
                                             <option value="{{$permit_type?->id}}" @if ($profile?->permit_type_id == $permit_type?->id) selected @endif>{{$permit_type?->name}}</option>
@@ -89,13 +89,13 @@
                                     <x-input-label for="permit_no" :value="__('companyprofile.p_no')" />
                                     <span class="text-red-600 text-xs font-arial">({{ __('investorlocation.fill_myanmar') }})</span>
                                     <div class="marquee-placeholder text-yellow-600 text-xs">
-                                        <x-text-input id="permit_no" name="permit_no" type="text" class="w-full validated_input" :value="old('permit_no', $profile?->permit_no)" required autofocus autocomplete="permit_no" />
+                                        <x-text-input id="permit_no" name="permit_no" type="text" class="w-full validated_input" :value="old('permit_no', $profile?->permit_no)" autofocus autocomplete="permit_no" />
                                     </div>
                                     <x-input-error class="mt-2" :messages="$errors->get('permit_no')" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="permit_date" :value="__('companyprofile.p_date')" />
-                                    <x-text-input id="permit_date" name="permit_date" type="date" class="w-full" :value="old('permit_date', $profile?->permit_date)" required autofocus autocomplete="permit_date" />
+                                    <x-text-input id="permit_date" name="permit_date" type="date" class="w-full" :value="old('permit_date', $profile?->permit_date)" autofocus autocomplete="permit_date" />
                                     <x-input-error class="mt-2" :messages="$errors->get('permit_date')" />
                                 </div>
                                 <div id="permit_extract" class="w-full md:w-1/2 px-2 mt-2">
@@ -119,12 +119,12 @@
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="investor_name" :value="__('companyprofile.i_name')" />
-                                    <x-text-input id="investor_name" name="investor_name" type="text" class="mt-1 validated_input" id="default_size" :value="old('investor_name', $profile?->investor_name)" required autofocus autocomplete="investor_name" />
+                                    <x-text-input id="investor_name" name="investor_name" type="text" class="mt-1 validated_input" id="default_size" :value="old('investor_name', $profile?->investor_name)" autofocus autocomplete="investor_name" />
                                     <x-input-error class="mt-1" :messages="$errors->get('investor_name')" />
                                 </div>
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="form_of_invest_id" :value="__('companyprofile.foi')" />
-                                    <select name="form_of_invest_id" id="form_of_invest_id" class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
+                                    <select name="form_of_invest_id" id="form_of_invest_id" class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm">
                                         <option value="" @if (!$profile?->form_of_invest_id) selected @endif>Select an Option</option>
                                         @foreach ($form_of_invests as $form_of_invest)
                                             <option value="{{$form_of_invest?->id}}" @if ($profile?->form_of_invest_id == $form_of_invest?->id) selected @endif>{{$form_of_invest->name}}</option>
@@ -140,8 +140,8 @@
                                                 %
                                             </p>
                                           </span>
-                                        {{-- <x-text-input id="local_invest" name="local_invest" type="number" min='0' max='100' class="w-full validated_input" :value="old('local_invest', $profile?->local_invest)" required autofocus autocomplete="local_invest" /> --}}
-                                            <input type="number"  id="local_invest" name="local_invest" min='0' max='100' class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-r-md validated_input" required autofocus autocomplete="local_invest" value="{{old('local_invest', $profile?->local_invest)}}">
+                                        {{-- <x-text-input id="local_invest" name="local_invest" type="number" min='0' max='100' class="w-full validated_input" :value="old('local_invest', $profile?->local_invest)" autofocus autocomplete="local_invest" /> --}}
+                                            <input type="number"  id="local_invest" name="local_invest" min='0' max='100' class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-r-md validated_input" autofocus autocomplete="local_invest" value="{{old('local_invest', $profile?->local_invest)}}">
                                     </div>
                                     <x-input-error class="mt-2" :messages="$errors->get('local_invest')" />
                                 </div>
@@ -153,44 +153,44 @@
                                                 %
                                             </p>
                                           </span>
-                                          {{-- <x-text-input id="foreign_invest" name="foreign_invest" type="number" min='0' max='100' class="w-full validated_input" :value="old('foreign_invest', $profile?->foreign_invest)" required autofocus autocomplete="foreign_invest" /> --}}
-                                            <input type="number" id="foreign_invest" name="foreign_invest" min='0' max='100' class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-r-md validated_input" required autofocus autocomplete="foreign_invest" value="{{old('foreign_invest', $profile?->foreign_invest)}}">
+                                          {{-- <x-text-input id="foreign_invest" name="foreign_invest" type="number" min='0' max='100' class="w-full validated_input" :value="old('foreign_invest', $profile?->foreign_invest)" autofocus autocomplete="foreign_invest" /> --}}
+                                            <input type="number" id="foreign_invest" name="foreign_invest" min='0' max='100' class="text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 shadow-sm rounded-r-md validated_input" autofocus autocomplete="foreign_invest" value="{{old('foreign_invest', $profile?->foreign_invest)}}">
                                     </div>
                                     <x-input-error class="mt-2" :messages="$errors->get('foreign_invest')" />
                                 </div>
                                 <div id="contact_person_name_div" class="w-full md:w-1/2 px-2 mt-2 ">
                                     <x-input-label for="contact_person_name" :value="__('companyprofile.contact_person_name')" />
-                                    <x-text-input id="contact_person_name" name="contact_person_name" type="text" class="w-full validated_input" :value="old('contact_person_name', $profile?->contact_person_name)" required autofocus autocomplete="contact_person_name" />
+                                    <x-text-input id="contact_person_name" name="contact_person_name" type="text" class="w-full validated_input" :value="old('contact_person_name', $profile?->contact_person_name)" autofocus autocomplete="contact_person_name" />
                                     <x-input-error class="mt-2" :messages="$errors->get('contact_person_name')" />
                                 </div>
                                 <div id="contact_person_phone_div" class="w-full md:w-1/2 px-2 mt-2 ">
                                     <x-input-label for="contact_person_phone" :value="__('companyprofile.contact_person_phone')" />
-                                    <x-text-input id="contact_person_phone" name="contact_person_phone" type="text" class="w-full validated_input" :value="old('contact_person_phone', $profile?->contact_person_phone)" required autofocus autocomplete="contact_person_phone" />
+                                    <x-text-input id="contact_person_phone" name="contact_person_phone" type="text" class="w-full validated_input" :value="old('contact_person_phone', $profile?->contact_person_phone)" autofocus autocomplete="contact_person_phone" />
                                     <x-input-error class="mt-2" :messages="$errors->get('contact_person_phone')" />
                                 </div>
                                 <div id="contact_person_email_div" class="w-full md:w-1/2 px-2 mt-2 ">
                                     <x-input-label for="contact_person_email" :value="__('companyprofile.contact_person_email')" />
-                                    <x-text-input id="contact_person_email" name="contact_person_email" type="text" class="w-full validated_input" :value="old('contact_person_email', $profile?->contact_person_email)" required autofocus autocomplete="contact_person_email" />
+                                    <x-text-input id="contact_person_email" name="contact_person_email" type="text" class="w-full validated_input" :value="old('contact_person_email', $profile?->contact_person_email)" autofocus autocomplete="contact_person_email" />
                                     <x-input-error class="mt-2" :messages="$errors->get('contact_person_email')" />
                                 </div>
                                 <div id="bank_acc_no" class="w-full md:w-1/2 px-2 mt-2 ">
                                     <x-input-label for="bank_account_number" :value="__('companyprofile.bank_no')" />
-                                    <x-text-input id="bank_account_number" name="bank_account_number" type="text" class="w-full validated_input" :value="old('bank_account_number', $profile?->bank_account_number)" required autofocus autocomplete="bank_account_number" />
+                                    <x-text-input id="bank_account_number" name="bank_account_number" type="text" class="w-full validated_input" :value="old('bank_account_number', $profile?->bank_account_number)" autofocus autocomplete="bank_account_number" />
                                     <x-input-error class="mt-2" :messages="$errors->get('bank_account_number')" />
                                 </div>
                                 <div id="bank_name" class="w-full md:w-1/2 px-2 mt-2 ">
                                     <x-input-label for="bank_name" :value="__('companyprofile.bank_name')" />
-                                    <x-text-input id="bank_name" name="bank_name" type="text" class="w-full validated_input" :value="old('bank_name', $profile?->bank_name)" required autofocus autocomplete="bank_name" />
+                                    <x-text-input id="bank_name" name="bank_name" type="text" class="w-full validated_input" :value="old('bank_name', $profile?->bank_name)" autofocus autocomplete="bank_name" />
                                     <x-input-error class="mt-2" :messages="$errors->get('bank_name')" />
                                 </div>
                                 <div id="type_of_business" class="w-full md:w-1/2 px-2 mt-2 ">
                                     <x-input-label for="type_of_business" :value="__('companyprofile.business_detail')" />
-                                    <x-text-input id="type_of_business" name="type_of_business" type="text" class="w-full validated_input" :value="old('type_of_business', $profile?->type_of_business)" required autofocus autocomplete="type_of_business" />
+                                    <x-text-input id="type_of_business" name="type_of_business" type="text" class="w-full validated_input" :value="old('type_of_business', $profile?->type_of_business)" autofocus autocomplete="type_of_business" />
                                     <x-input-error class="mt-2" :messages="$errors->get('type_of_business')" />
                                 </div>
                                 <div class="w-1/2 px-2 mt-2">
                                     <x-input-label for="country_id" :value="__('investorlocation.country')" />
-                                    <select id="country_id" name="country_id" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
+                                    <select id="country_id" name="country_id" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm">
                                         <option value="" @if (!$profile->country_id) selected @endif>Select an Option</option>
                                         @foreach ($countries as $country)
                                             <option value="{{$country->id}}" @if ($profile->country_id == $country->id) selected @endif>{{$country->name}}</option>
