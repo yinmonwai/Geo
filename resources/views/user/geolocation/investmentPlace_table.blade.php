@@ -32,7 +32,7 @@
                         <td>{{ $data->district->name_mm }}</td>
                         <td>{{ $data->township->name_mm  }}</td>
                         <td>{{ $data->village }}</td>
-                        <td>{{ $data->industrial_zone->name_mm }}</td>
+                        <td>{{ $data->industrial_zone ? $data->industrial_zone->name_mm : '-' }}</td>
                         <td>{{ $data->meeting_date }}</td>
                         <td>{{ $data->meeting_number }}</td>
                         <td>

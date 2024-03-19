@@ -26,7 +26,7 @@
                         </td>
                         <td>{{ $i_place->township->name_mm }}</td>
                         <td>{{ $i_place->village }}</td>
-                        <td>{{ $i_place->industrial_zone->name_mm }}</td>
+                        <td>{{ $i_place->industrial_zone ? $i_place->industrial_zone->name_mm : '-' }}</td>
                         <td>{{ $i_place->meeting_date }}</td>
                         <td>{{ $i_place->meeting_number}}</td>
                         <td>
