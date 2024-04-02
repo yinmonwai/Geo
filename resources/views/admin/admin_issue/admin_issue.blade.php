@@ -112,6 +112,9 @@
                             @include('admin.admin_issue.admin_assign_issue_confirm_modal', [
                                 'case_officers' => $case_officers,
                             ])
+                            @include('rejectmodal.issue_reject', [
+                                'message' => __('reject_approvemodal.dash_del'),
+                            ])
                         @endpush
                     </section>
                 </div>

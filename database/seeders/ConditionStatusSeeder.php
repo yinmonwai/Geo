@@ -30,7 +30,7 @@ class ConditionStatusSeeder extends Seeder
         ];
 
         foreach ($items as $item){
-            ConditionStatus::create(array_combine($columns,$item));
+            ConditionStatus::create(array_combine($columns, $item));
         }
     }
 }

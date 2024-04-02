@@ -57,11 +57,17 @@
                             <input id="presented_letter" name="presented_letter" type="file" accept="application/pdf"
                                 class="block w-full attaches text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
                                 required autofocus/>
-                            <a href="" id="presented_letter_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                            <a href="" id="presented_letter_attach" target="_blank" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                                 </svg>
                             </a>
+                            <button type="button" id="presented_letter_attach_del" class="hidden ml-2 bg-[#e72020] hover:bg-red-700 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-6">
+                                    <path d="M3.375 3C2.339 3 1.5 3.84 1.5 4.875v.75c0 1.036.84 1.875 1.875 1.875h17.25c1.035 0 1.875-.84 1.875-1.875v-.75C22.5 3.839 21.66 3 20.625 3H3.375Z" />
+                                    <path fill-rule="evenodd" d="m3.087 9 .54 9.176A3 3 0 0 0 6.62 21h10.757a3 3 0 0 0 2.995-2.824L20.913 9H3.087Zm6.133 2.845a.75.75 0 0 1 1.06 0l1.72 1.72 1.72-1.72a.75.75 0 1 1 1.06 1.06l-1.72 1.72 1.72 1.72a.75.75 0 1 1-1.06 1.06L12 15.685l-1.72 1.72a.75.75 0 1 1-1.06-1.06l1.72-1.72-1.72-1.72a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
                             <p class="font-arial text-sm text-red-600 mt-1 hidden" id="presented_no_attach">{{__('issue.no_attach')}}</p>
                         </div>
                         <x-input-error class="mt-2" :messages="$errors->get('presented_letter')" />
@@ -72,11 +78,17 @@
                             <input id="representative_letter" name="representative_letter" type="file" accept="application/pdf"
                                 class="block w-full attaches text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
                                 required autofocus/>
-                            <a href="" id="representative_letter_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                            <a href="" id="representative_letter_attach" target="_blank" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                                 </svg>
                             </a>
+                            <button type="button" id="representative_letter_attach_del" class="hidden ml-2 bg-[#e72020] hover:bg-red-700 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-6">
+                                    <path d="M3.375 3C2.339 3 1.5 3.84 1.5 4.875v.75c0 1.036.84 1.875 1.875 1.875h17.25c1.035 0 1.875-.84 1.875-1.875v-.75C22.5 3.839 21.66 3 20.625 3H3.375Z" />
+                                    <path fill-rule="evenodd" d="m3.087 9 .54 9.176A3 3 0 0 0 6.62 21h10.757a3 3 0 0 0 2.995-2.824L20.913 9H3.087Zm6.133 2.845a.75.75 0 0 1 1.06 0l1.72 1.72 1.72-1.72a.75.75 0 1 1 1.06 1.06l-1.72 1.72 1.72 1.72a.75.75 0 1 1-1.06 1.06L12 15.685l-1.72 1.72a.75.75 0 1 1-1.06-1.06l1.72-1.72-1.72-1.72a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
                             <p class="font-arial text-sm text-red-600 mt-1 hidden" id="representative_no_attach">{{__('issue.no_attach')}}</p>
                         </div>
                         <x-input-error class="mt-2" :messages="$errors->get('representative_letter')" />
@@ -87,11 +99,17 @@
                             <input id="bod_resolution" name="bod_resolution" type="file" accept="application/pdf"
                                 class="block w-full attaches text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
                                 required autofocus/>
-                            <a href="" id="bod_resolution_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                            <a href="" id="bod_resolution_attach" target="_blank" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                                 </svg>
                             </a>
+                            <button type="button" id="bod_resolution_attach_del" class="hidden ml-2 bg-[#e72020] hover:bg-red-700 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-6">
+                                    <path d="M3.375 3C2.339 3 1.5 3.84 1.5 4.875v.75c0 1.036.84 1.875 1.875 1.875h17.25c1.035 0 1.875-.84 1.875-1.875v-.75C22.5 3.839 21.66 3 20.625 3H3.375Z" />
+                                    <path fill-rule="evenodd" d="m3.087 9 .54 9.176A3 3 0 0 0 6.62 21h10.757a3 3 0 0 0 2.995-2.824L20.913 9H3.087Zm6.133 2.845a.75.75 0 0 1 1.06 0l1.72 1.72 1.72-1.72a.75.75 0 1 1 1.06 1.06l-1.72 1.72 1.72 1.72a.75.75 0 1 1-1.06 1.06L12 15.685l-1.72 1.72a.75.75 0 1 1-1.06-1.06l1.72-1.72-1.72-1.72a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
                             <p class="font-arial text-sm text-red-600 mt-1 hidden" id="bod_no_attach">{{__('issue.no_attach')}}</p>
                         </div>
                         <x-input-error class="mt-2" :messages="$errors->get('bod_resolution')" />
@@ -102,11 +120,17 @@
                             <input id="cover_letter" name="cover_letter" type="file" accept="application/pdf"
                                 class="block w-full attaches text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
                                 required autofocus/>
-                            <a href="" id="cover_letter_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                            <a href="" id="cover_letter_attach" target="_blank" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                                 </svg>
                             </a>
+                            <button type="button" id="cover_letter_attach_del" class="hidden ml-2 bg-[#e72020] hover:bg-red-700 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-6">
+                                    <path d="M3.375 3C2.339 3 1.5 3.84 1.5 4.875v.75c0 1.036.84 1.875 1.875 1.875h17.25c1.035 0 1.875-.84 1.875-1.875v-.75C22.5 3.839 21.66 3 20.625 3H3.375Z" />
+                                    <path fill-rule="evenodd" d="m3.087 9 .54 9.176A3 3 0 0 0 6.62 21h10.757a3 3 0 0 0 2.995-2.824L20.913 9H3.087Zm6.133 2.845a.75.75 0 0 1 1.06 0l1.72 1.72 1.72-1.72a.75.75 0 1 1 1.06 1.06l-1.72 1.72 1.72 1.72a.75.75 0 1 1-1.06 1.06L12 15.685l-1.72 1.72a.75.75 0 1 1-1.06-1.06l1.72-1.72-1.72-1.72a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
                             <p class="font-arial text-sm text-red-600 mt-1 hidden" id="cover_letter_no_attach">{{__('issue.no_attach')}}</p>
                         </div>
                         <x-input-error class="mt-2" :messages="$errors->get('cover_letter')" />
@@ -117,11 +141,17 @@
                             <input id="transfer_share_business" name="transfer_share_business" type="file" accept="application/pdf"
                                 class="block w-full attaches text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
                                 required autofocus/>
-                            <a href="" id="transfer_share_business_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                            <a href="" id="transfer_share_business_attach" target="_blank" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                                 </svg>
                             </a>
+                            <button type="button" id="transfer_share_business_attach_del" class="hidden ml-2 bg-[#e72020] hover:bg-red-700 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-6">
+                                    <path d="M3.375 3C2.339 3 1.5 3.84 1.5 4.875v.75c0 1.036.84 1.875 1.875 1.875h17.25c1.035 0 1.875-.84 1.875-1.875v-.75C22.5 3.839 21.66 3 20.625 3H3.375Z" />
+                                    <path fill-rule="evenodd" d="m3.087 9 .54 9.176A3 3 0 0 0 6.62 21h10.757a3 3 0 0 0 2.995-2.824L20.913 9H3.087Zm6.133 2.845a.75.75 0 0 1 1.06 0l1.72 1.72 1.72-1.72a.75.75 0 1 1 1.06 1.06l-1.72 1.72 1.72 1.72a.75.75 0 1 1-1.06 1.06L12 15.685l-1.72 1.72a.75.75 0 1 1-1.06-1.06l1.72-1.72-1.72-1.72a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
                             <p class="font-arial text-sm text-red-600 mt-1 hidden" id="transfer_share_business_no_attach">{{__('issue.no_attach')}}</p>
                         </div>
                         <x-input-error class="mt-2" :messages="$errors->get('transfer_share_business')" />
@@ -132,11 +162,17 @@
                             <input id="other_attachments" name="other_attachments" type="file" accept="application/pdf"
                                 class="block w-full attaches text-sm border rounded-lg cursor-pointer text-gray-700 font-arial focus:outline-none bg-white border-gray-300 placeholder-gray-900 mt-1"
                                 required autofocus/>
-                            <a href="" id="other_attachments_attach" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                            <a href="" id="other_attachments_attach" target="_blank" class="hidden ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                                 </svg>
                             </a>
+                            <button type="button" id="other_attachments_attach_del" class="hidden ml-2 bg-[#e72020] hover:bg-red-700 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-6">
+                                    <path d="M3.375 3C2.339 3 1.5 3.84 1.5 4.875v.75c0 1.036.84 1.875 1.875 1.875h17.25c1.035 0 1.875-.84 1.875-1.875v-.75C22.5 3.839 21.66 3 20.625 3H3.375Z" />
+                                    <path fill-rule="evenodd" d="m3.087 9 .54 9.176A3 3 0 0 0 6.62 21h10.757a3 3 0 0 0 2.995-2.824L20.913 9H3.087Zm6.133 2.845a.75.75 0 0 1 1.06 0l1.72 1.72 1.72-1.72a.75.75 0 1 1 1.06 1.06l-1.72 1.72 1.72 1.72a.75.75 0 1 1-1.06 1.06L12 15.685l-1.72 1.72a.75.75 0 1 1-1.06-1.06l1.72-1.72-1.72-1.72a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
                             <p class="font-arial text-sm text-red-600 mt-1 hidden" id="other_attachments_no_attach">{{__('issue.no_attach')}}</p>
                         </div>
                         <x-input-error class="mt-2" :messages="$errors->get('other_attachments')" />

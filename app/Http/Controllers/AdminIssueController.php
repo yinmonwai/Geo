@@ -448,4 +448,11 @@ class AdminIssueController extends Controller
         }
         return view('admin.admin_issue.admin_issue_table', compact('issues'))->render();
     }
+
+    public function destroy(Issue $issue){
+        $issue->update([
+            'condition_status_id' => 4,
+        ]);
+        return response()->json(['message' => __('alerts.issue_delete_success')]);
+    }
 }

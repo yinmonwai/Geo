@@ -5,6 +5,8 @@ $(document).ready(() => {
         }
     });
 
+    var letters = ['#presented_letter', '#representative_letter', '#bod_resolution', '#cover_letter', '#transfer_share_business', '#other_attachments'];
+
     //alert
     $('#issue-close').click(function () {
         $('#issue-msg').slideUp(400);
@@ -147,7 +149,9 @@ $(document).ready(() => {
         $('.issue_form')[0].reset();
         $('#issue_id').val('');
         $('#issue_message, #issue_error').html('');
-        $('#presented_letter_attach, #presented_no_attach, #representative_letter_attach, #representative_no_attach, #bod_resolution_attach, #bod_no_attach, #cover_letter_attach, #cover_letter_no_attach, #transfer_share_business_attach, #transfer_share_business_no_attach, #other_attachments_attach, #other_attachments_no_attach').hide();
+        letters.forEach((letter) => {
+            $(`${letter}_attach, ${letter}_attach_del`).hide();
+        });
         $('.attaches').show();
         $('#radio_issue_data').prop('checked', true).change();
     });
@@ -166,6 +170,9 @@ $(document).ready(() => {
     });
 
     $('#issue_save').on('click', function () {
+        letters.forEach((letter) => {
+            $(`${letter}_attach, ${letter}_attach_del`).hide();
+        });
         var form = document.getElementById('issue_form_id');
         var formData = new FormData(form);
         $.ajax({
@@ -434,7 +441,7 @@ $(document).ready(() => {
                     $('#presented_no_attach').hide();
                 } else {
                     $('#presented_letter_attach').prop('href', '');
-                    $('#presented_letter_attach').hide();
+                    $('#presented_letter_attach, #presented_letter').hide();
                     $('#presented_no_attach').show();
                 }
 
@@ -444,7 +451,7 @@ $(document).ready(() => {
                     $('#representative_no_attach').hide();
                 } else {
                     $('#representative_letter_attach').prop('href', '');
-                    $('#representative_letter_attach').hide();
+                    $('#representative_letter_attach, #representative_letter').hide();
                     $('#representative_no_attach').show();
                 }
 
@@ -454,7 +461,7 @@ $(document).ready(() => {
                     $('#bod_no_attach').hide();
                 } else {
                     $('#bod_resolution_attach').prop('href', '');
-                    $('#bod_resolution_attach').hide();
+                    $('#bod_resolution_attach, #bod_resolution').hide();
                     $('#bod_no_attach').show();
                 }
 
@@ -464,7 +471,7 @@ $(document).ready(() => {
                     $('#cover_letter_no_attach').hide();
                 } else {
                     $('#cover_letter_attach').prop('href', '');
-                    $('#cover_letter_attach').hide();
+                    $('#cover_letter_attach, #cover_letter').hide();
                     $('#cover_letter_no_attach').show();
                 }
 
@@ -474,7 +481,7 @@ $(document).ready(() => {
                     $('#transfer_share_business_no_attach').hide();
                 } else {
                     $('#transfer_share_business_attach').prop('href', '');
-                    $('#transfer_share_business_attach').hide();
+                    $('#transfer_share_business_attach, #transfer_share_business').hide();
                     $('#transfer_share_business_no_attach').show();
                 }
 
@@ -484,7 +491,7 @@ $(document).ready(() => {
                     $('#other_attachments_no_attach').hide();
                 } else {
                     $('#other_attachments_attach').prop('href', '');
-                    $('#other_attachments_attach').hide();
+                    $('#other_attachments_attach, #other_attachments').hide();
                     $('#other_attachments_no_attach').show();
                 }
 
@@ -615,4 +622,21 @@ $(document).ready(() => {
             }
         });
     }
+
+    //attachpreview
+    letters.forEach((letter) => {
+        $(letter).change((e) => {
+            var file = e.target.files[0];
+            if (file) {
+                var fileURL = URL.createObjectURL(file);
+                $(`${letter}_attach, ${letter}_attach_del`).show();
+                $(`${letter}_attach`).prop('href', fileURL);
+            }
+        })
+        $(letter + '_attach_del').click(() => {
+            $(letter).val('');
+            $(`${letter}_attach`).prop('href', '');
+            $(`${letter}_attach, ${letter}_attach_del`).hide();
+        });
+    });
 })

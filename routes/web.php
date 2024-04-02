@@ -339,6 +339,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::post('/issue-approve/{issue}', [AdminIssueController::class, 'approve']);
     Route::post('/issue-assign/{issue}', [AdminIssueController::class, 'assign']);
     Route::post('/issue-reply/{issue}', [AdminIssueController::class, 'reply']);
+    Route::delete('/issue-destroy/{issue}',[AdminIssueController::class, 'destroy']);
     Route::get('/admin-issue-paginate',[AdminIssueController::class, 'issue_paginate'])->name('issues.admin_paginate');
     //fetch
     Route::get('/fetch_ad_issues', [AdminIssueController::class, 'fetch_ad_issue']);

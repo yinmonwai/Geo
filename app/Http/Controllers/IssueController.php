@@ -257,7 +257,7 @@ class IssueController extends Controller
         }
 
         $issue->update(array_merge($request->validated(), [
-            'condition_status_id' => 7,
+            'condition_status_id' => !$issue->case_officer_id ? 1 : 7,
             'presented_letter' => $presented_letter,
             'representative_letter' => $representative_letter,
             'bod_resolution' => $bod_resolution,
