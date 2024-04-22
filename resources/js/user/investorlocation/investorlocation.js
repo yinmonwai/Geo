@@ -6,6 +6,12 @@ $(document).ready(function () {
         }
     });
 
+    $(document).on('click', '#landArea_nope, #investment_location_nope', function (){
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
+        $('#confirm_cancel_modal').hide();
+    });
+
     $('#cover').on('change', function (e) {
         var file1 = e.target.files[0];
         var preview = $('.preview_cover');
@@ -106,8 +112,17 @@ $(document).ready(function () {
     });
 
     $('#landArea_close, #landArea-close-btn').on('click', function () {
+        $('#confirm_cancel_modal').show();
+        $('.cancel_sure_btn').attr('id', 'landArea_cancel_confirm');
+        $('.nope_btn').attr('id', 'landArea_nope');
+    });
+
+    $(document).on('click', '#landArea_cancel_confirm', function (){
+        $('#confirm_cancel_modal').hide();
         $('#landArea-modal').hide();
         $('.landArea_form')[0].reset();
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
         $('#landArea_message, #landArea_error').html('');
     });
 
@@ -376,8 +391,17 @@ $(document).ready(function () {
 
     // modal close
     $("#investment_location_close, #investment_location_close_btn").on('click', function () {
+        $('#confirm_cancel_modal').show();
+        $('.cancel_sure_btn').attr('id', 'investment_location_cancel_confirm');
+        $('.nope_btn').attr('id', 'investment_location_nope');
+    });
+
+    $(document).on('click', '#investment_location_cancel_confirm', function (){
+        $('#confirm_cancel_modal').hide();
         $("#investment_place_modal").hide();
         $(".investment_location_form")[0].reset();
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
         $("#investment_location_message, #investment_location_error").html('');
     });
 

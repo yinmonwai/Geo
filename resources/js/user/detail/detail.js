@@ -5,6 +5,12 @@ $(document).ready(function(){
         }
     });
 
+    $(document).on('click', '#appointedlabour_nope, #general_amend_nope, #raw_nope, #product_nope', function (){
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
+        $('#confirm_cancel_modal').hide();
+    });
+
     $('#detail-close').click(function() {
         $('#detail-msg').slideUp(400);
     });
@@ -99,10 +105,19 @@ $(document).ready(function(){
 
     //modal close
     $('#appointedlabour_close, #appointedlabour-close-btn').on('click', function () {
+        $('#confirm_cancel_modal').show();
+        $('.cancel_sure_btn').attr('id', 'appointedlabour_cancel_confirm');
+        $('.nope_btn').attr('id', 'appointedlabour_nope');
+    });
+
+    $(document).on('click', '#appointedlabour_cancel_confirm', function (){
+        $('#confirm_cancel_modal').hide();
         $('#appointedlabour-modal').hide();
         $('.appointedlabour_form')[0].reset();
         $('#appointedlabour_id').val('');
         $('#appointedlabour_message, #appointedlabour_error').html('');
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
         $('#formc_attach, #labour_card_attach, #mic_approve_letter_attach, #extract_form_attach').hide();
     });
 
@@ -415,9 +430,18 @@ $(document).ready(function(){
 
     // general amend close and close btn
     $("#general_amend_close_btn, #general_amend_close").on('click', function () {
+        $('#confirm_cancel_modal').show();
+        $('.cancel_sure_btn').attr('id', 'general_amend_cancel_confirm');
+        $('.nope_btn').attr('id', 'general_amend_nope');
+    });
+
+    $(document).on('click', '#general_amend_cancel_confirm', function (){
+        $('#confirm_cancel_modal').hide();
         $("#general_amend_modal").hide();
         $(".general_amend_form")[0].reset();
         $("#general_amend_id").val('');
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
         $("#general_amend_msg, #general_amend_error").html('');
     });
 
@@ -650,13 +674,24 @@ $(document).ready(function(){
             }
         })
     });
+
     //modal close
     $('#raw_close, #raw_close_btn').on('click', function () {
+        $('#confirm_cancel_modal').show();
+        $('.cancel_sure_btn').attr('id', 'raw_cancel_confirm');
+        $('.nope_btn').attr('id', 'raw_nope');
+    });
+
+    $(document).on('click', '#raw_cancel_confirm', function (){
+        $('#confirm_cancel_modal').hide();
         $('#raw_modal').hide();
         $('.raw_form')[0].reset();
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
         $('#raw_id').val('');
         $('#raw_msg, #raw_error').html('');
     });
+
     //add
     $(document).on('click', '#raw_add', function () {
         $('#raw_save').removeClass('hidden');
@@ -834,6 +869,7 @@ $(document).ready(function(){
             }
         });
     }
+
     //Search
     $(document).on('click', '#product_search', function (e) {
         e.preventDefault();
@@ -847,13 +883,24 @@ $(document).ready(function(){
             }
         })
     });
+
     //modal close
     $('#product_close, #product_close_btn').on('click', function () {
+        $('#confirm_cancel_modal').show();
+        $('.cancel_sure_btn').attr('id', 'product_cancel_confirm');
+        $('.nope_btn').attr('id', 'product_nope');
+    });
+
+    $(document).on('click', '#product_cancel_confirm', function (){
+        $('#confirm_cancel_modal').hide();
         $('#product_modal').hide();
         $('.product_form')[0].reset();
         $('#product_id').val('');
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
         $('#product_msg, #product_error').html('');
     });
+
     //add
     $(document).on('click', '#product_add', function () {
         $('#product_save').removeClass('hidden');

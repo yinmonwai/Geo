@@ -6,6 +6,13 @@ $(document).ready(function () {
         window.history.pushState(null, null, location.href);
     });
 
+    //modal close cancel
+    $(document).on('click', '#businessdetail_nope, #investorname_nope, #companyname_nope, #hrManager_nope, #shareholder_nope, #construction_nope, #investment_nope', function (){
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
+        $('#confirm_cancel_modal').hide();
+    });
+
     $('#dash-close').click(function () {
         $('#dash-msg').slideUp(400);
     });
@@ -81,9 +88,18 @@ $(document).ready(function () {
 
     //modal close
     $('#investorname_close, #investorname-close-btn').on('click', function () {
+        $('#confirm_cancel_modal').show();
+        $('.cancel_sure_btn').attr('id', 'investorname_cancel_confirm');
+        $('.nope_btn').attr('id', 'investorname_nope');
+    });
+
+    $(document).on('click', '#investorname_cancel_confirm', function (){
+        $('#confirm_cancel_modal').hide();
         $('#investorname-modal').hide();
         $('.investorname_form')[0].reset();
         $('#investorname_id').val('');
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
         $('#investorname_message, #investorname_error').html('');
     });
 
@@ -278,9 +294,18 @@ $(document).ready(function () {
 
     //modal close
     $('#businessdetail_close, #businessdetail-close-btn').on('click', function () {
+        $('#confirm_cancel_modal').show();
+        $('.cancel_sure_btn').attr('id', 'businessdetail_cancel_confirm');
+        $('.nope_btn').attr('id', 'businessdetail_nope');
+    });
+
+    $(document).on('click', '#businessdetail_cancel_confirm', function (){
+        $('#confirm_cancel_modal').hide();
         $('#businessdetail-modal').hide();
         $('.businessdetail_form')[0].reset();
         $('#business_detail_id').val('');
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
         $('#businessdetail_message, #businessdetail_error').html('');
     });
 
@@ -469,6 +494,7 @@ $(document).ready(function () {
             }
         });
     }
+
     //Search
     $(document).on('click', '#companyNameSearch', function (e) {
         e.preventDefault();
@@ -482,13 +508,24 @@ $(document).ready(function () {
             }
         })
     });
+
     //modal close
     $('#companyname_close, #companyname-close-btn').on('click', function () {
+        $('#confirm_cancel_modal').show();
+        $('.cancel_sure_btn').attr('id', 'companyname_cancel_confirm');
+        $('.nope_btn').attr('id', 'companyname_nope');
+    });
+
+    $(document).on('click', '#companyname_cancel_confirm', function (){
+        $('#confirm_cancel_modal').hide();
         $('#companyname-modal').hide();
         $('.companyname_form')[0].reset();
         $('#company_name_id').val('');
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
         $('#companyname_message, #companyname_error').html('');
     });
+
     //add
     $(document).on('click', '#companyname_add', function () {
         $('#companyname_save').removeClass('hidden');
@@ -1023,10 +1060,20 @@ $(document).ready(function () {
             }
         });
     });
-        //close
+
+    //close
     $('#hrManager_close, #hrManager-close-btn').on('click', function () {
+        $('#confirm_cancel_modal').show();
+        $('.cancel_sure_btn').attr('id', 'hrManager_cancel_confirm');
+        $('.nope_btn').attr('id', 'hrManager_nope');
+    });
+
+    $(document).on('click', '#hrManager_cancel_confirm', function (){
+        $('#confirm_cancel_modal').hide();
         $('#hrManager-modal').hide();
         $('.hrManager_form')[0].reset();
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
         $('#hrManager_message, #hrManager_error').html('');
     });
 
@@ -1061,12 +1108,23 @@ $(document).ready(function () {
             }
         })
     });
+
     //modal close
     $('#shareholder_close, #shareholder-close-btn').on('click', function () {
+        $('#confirm_cancel_modal').show();
+        $('.cancel_sure_btn').attr('id', 'shareholder_cancel_confirm');
+        $('.nope_btn').attr('id', 'shareholder_nope');
+    });
+
+    $(document).on('click', '#shareholder_cancel_confirm', function (){
+        $('#confirm_cancel_modal').hide();
         $('#shareholder-modal').hide();
         $('.shareholder_form')[0].reset();
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
         $('#shareholder_message, #shareholder_error').html('');
     });
+
     //add
     $(document).on('click', '#shareholder_add', function () {
         $('#shareholder_save').removeClass('hidden');
@@ -1316,8 +1374,17 @@ $(document).ready(function () {
 
     //modal close
     $('#construction_period_close, #construction-close-btn').on('click', function () {
+        $('#confirm_cancel_modal').show();
+        $('.cancel_sure_btn').attr('id', 'construction_cancel_confirm');
+        $('.nope_btn').attr('id', 'construction_nope');
+    });
+
+    $(document).on('click', '#construction_cancel_confirm', function (){
+        $('#confirm_cancel_modal').hide();
         $('#construction_period_modal').hide();
         $('.construction_period_form')[0].reset();
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
         $('#construction_period_message, #construction_period_error').html('');
         $('#constructionId').val('');
     });
@@ -1442,14 +1509,7 @@ $(document).ready(function () {
         $('#construction_period_reject_modal').hide();
     });
 
-    // modal close
-    $('#construction-close-btn, #businessdetail-construction-close-btn-btn').on('click', function () {
-        $('#construction_period_modal').hide();
-        $('.construction_period_form')[0].reset();
-        $('#construction_period_message, #construction_period_error').html('');
-    });
-
-     $('#construction-del-close').click(function () {
+    $('#construction-del-close').click(function () {
         $('#construction-del-msg').slideUp(400);
     });
 
@@ -1501,10 +1561,18 @@ $(document).ready(function () {
 
     // modal close
     $('#investment-close, #investment-close-btn').on('click', function () {
+        $('#confirm_cancel_modal').show();
+        $('.cancel_sure_btn').attr('id', 'investment_cancel_confirm');
+        $('.nope_btn').attr('id', 'investment_nope');
+    });
+    $(document).on('click', '#investment_cancel_confirm', function (){
+        $('#confirm_cancel_modal').hide();
         $('#investment-modal').hide();
         $('.investment-form')[0].reset();
         $('#investment-message, #investment-error').html('');
         $("#remark-div").hide();
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
         $("#local-invest-div, #foreign-invest-div").hide();
     });
 

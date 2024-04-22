@@ -143,8 +143,10 @@ $(document).ready(() => {
     }).trigger('change');
 
     $('#all').prop('checked', true).change();
+
     //modal close
-    $('#issue_close, #issue_close_btn').on('click', function () {
+    function issue_close(){
+        $('#confirm_cancel_modal').hide();
         $('#issue_modal').hide();
         $('.issue_form')[0].reset();
         $('#issue_id').val('');
@@ -153,7 +155,29 @@ $(document).ready(() => {
             $(`${letter}_attach, ${letter}_attach_del`).hide();
         });
         $('.attaches').show();
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
         $('#radio_issue_data').prop('checked', true).change();
+    }
+
+    $('#issue_close, #issue_close_btn').on('click', function () {
+        if ($('#issue_save').hasClass('hidden') && $('#issue_update').hasClass('hidden')) {
+            issue_close();
+        } else {
+            $('#confirm_cancel_modal').show();
+            $('.cancel_sure_btn').attr('id', 'issue_cancel_confirm');
+            $('.nope_btn').attr('id', 'issue_nope');
+        }
+    });
+
+    $(document).on('click', '#issue_cancel_confirm', function (){
+        issue_close();
+    });
+
+    $(document).on('click', '#issue_nope', function (){
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
+        $('#confirm_cancel_modal').hide();
     });
 
     // add

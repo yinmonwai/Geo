@@ -19,7 +19,7 @@
                     <!-- Name -->
                     <div class="mb-4 sm:flex">
                         <div class="mr-1 w-full sm:w-1/2">
-                            <x-input-label for="name" :value="__('companyprofile.i_name')" />
+                            <x-input-label for="name" :value="__('companyprofile.account_user_name')" />
                             <div class="relative">
                                 <x-text-input class="validated_input" id="name" type="text" name="name" :value="old('name')" required />
                                 <x-input-error :messages="$errors->get('name')" class="mt-1" />

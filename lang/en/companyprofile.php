@@ -40,7 +40,6 @@
         'action' => 'Action',
         'edit' => 'Edit',
         'del' => 'Delete',
-        'status' => 'Status',
         'meeting_no' => 'Meeting Number',
         'meeting_date' => 'Meeting Date',
         'c_name_fill_amend_info' => "Fill Company Name's Amend Infomration",
@@ -79,5 +78,6 @@
         'c_email' => 'Company Email',
         'permit_extract' => 'Permit and Decision',
         'c_certificate' => 'Company Certificate and Extract Form',
+        'account_user_name' => "Account's user name",
     ]
 ?>
