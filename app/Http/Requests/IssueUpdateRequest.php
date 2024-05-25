@@ -22,7 +22,7 @@ class IssueUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'subject' => 'required',
+            'subject' => '',
             'issue' => 'required',
             'presented_letter' => '',
             'representative_letter' => '',

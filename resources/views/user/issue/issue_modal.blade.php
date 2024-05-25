@@ -41,11 +41,11 @@
             <div class="m-auto w-3/4">
                 <div class="flex flex-wrap -mx-2 mt-2" id="issue_data">
                     <input type="hidden" name="issue_id" id="issue_id">
-                    <div class="w-full px-2 mt-2">
+                    {{-- <div class="w-full px-2 mt-2">
                         <x-input-label for="subject" :value="__('issue.subject')" />
                         <x-text-input name="subject" type="text" id="issue_subject" class="w-full validated_input" required autofocus />
                         <x-input-error class="mt-2" :messages="$errors->get('subject')" />
-                    </div>
+                    </div> --}}
                     <div class="w-full px-2 mt-2">
                         <x-input-label for="issue" :value="__('issue.issue')" />
                         <textarea name="issue" id="issue" cols="30" rows="10" class="mt-1 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm w-full" required autofocus></textarea>

@@ -5,7 +5,7 @@
                 class="bg-white text-gray-700 font-semibold border-b-2">
                 <tr>
                     <td class="py-3 w-16">{{__('companyprofile.no')}}</td>
-                    <td>{{__('issue.subject')}}</td>
+                    {{-- <td>{{__('issue.subject')}}</td> --}}
                     <td>{{__('companyprofile.status')}}</td>
                     <td>{{__('issue.created_at')}}</td>
                     <td class="w-28">{{__('companyprofile.action')}}</td>
@@ -23,7 +23,7 @@
                     <tr
                         class="border-b h-12 bg-white border-gray-200 hover:bg-gray-100 text-gray-700">
                         <td>{{ $loop->iteration }}</td>
-                        <td>{{ $issue->subject }}</td>
+                        {{-- <td>{{ $issue->subject }}</td> --}}
                         <td>
                             @if ($issue->condition_status->id == 1 || $issue->condition_status->id == 5 || $issue->condition_status->id == 6 || $issue->condition_status->id == 7)
                                 <span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded">In Process</span>

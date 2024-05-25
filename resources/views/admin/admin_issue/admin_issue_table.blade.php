@@ -6,7 +6,7 @@
                 <tr>
                     <td class="py-3 w-16">{{__('companyprofile.no')}}</td>
                     <td>{{__('companyprofile.c_name')}}</td>
-                    <td>{{__('issue.subject')}}</td>
+                    {{-- <td>{{__('issue.subject')}}</td> --}}
                     <td>{{__('companyprofile.status')}}</td>
                     <td>{{__('buttons.assign')}}</td>
                     <td>{{__('issue.created_at')}}</td>
@@ -23,7 +23,7 @@
                                 {{ $issue->profile->company_name }}
                             </a>
                         </td>
-                        <td>{{ $issue->subject }}</td>
+                        {{-- <td>{{ $issue->subject }}</td> --}}
                         <td>
                             @if ($issue->condition_status->id == 1)
                                 <span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded">Applied</span>

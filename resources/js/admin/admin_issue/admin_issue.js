@@ -83,7 +83,7 @@ $(document).ready(function(){
                     `);
                 }
 
-                $('#issue_subject').val(res.issue.subject);
+                // $('#issue_subject').val(res.issue.subject);
                 $('#issue').val(res.issue.issue);
 
                 if (res.issue.presented_letter) {

@@ -320,7 +320,7 @@ $(document).ready(() => {
                     `);
                 }
                 $('#issue_id').val(res.issue.id);
-                $('#issue_subject').val(res.issue.subject);
+                // $('#issue_subject').val(res.issue.subject);
                 $('#issue').val(res.issue.issue);
 
                 if (condition != 3) {
@@ -457,7 +457,7 @@ $(document).ready(() => {
                 </div>
                 `);7
                 $('#issue_error').html('');
-                $('#issue_subject').val(res.issue.subject);
+                // $('#issue_subject').val(res.issue.subject);
                 $('#issue').val(res.issue.issue);
                 if (res.issue.presented_letter) {
                     $('#presented_letter_attach').prop('href', 'storage/' + res.issue.presented_letter);

@@ -12,8 +12,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('issues', function (Blueprint $table) {
-            $table->string('quarterly_report')->nullable();
-            $table->string('annual_report')->nullable();
             $table->unsignedBigInteger('delete_by_id')->nullable();
             $table->foreign('delete_by_id')->references('id')->on('users');
         });
@@ -26,8 +24,6 @@ return new class extends Migration
     {
         Schema::table('issues', function (Blueprint $table) {
             $table->dropColumn('delete_by_id');
-            $table->dropColumn('quarterly_report');
-            $table->dropColumn('annual_report');
         });
     }
 };
