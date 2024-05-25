@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\IssueRemarkUpdateRequest;
 use App\Models\ConditionStatus;
+use App\Models\HardDeleteIssueHistory;
 use App\Models\Issue;
 use App\Models\IssueRemark;
 use App\Models\User;
@@ -452,7 +453,19 @@ class AdminIssueController extends Controller
     public function destroy(Issue $issue){
         $issue->update([
             'condition_status_id' => 4,
+            'delete_by_id' => auth()->user()->id,
         ]);
+        return response()->json(['message' => __('alerts.issue_delete_success')]);
+    }
+
+    public function hard_delete(Issue $issue){
+        $issue->update([
+            'delete_by_id' => auth()->user()->id,
+        ]);
+        $issue_attributes = $issue->toArray();
+        unset($issue_attributes['created_at'], $issue_attributes['updated_at']);
+        HardDeleteIssueHistory::create($issue_attributes);
+        $issue->delete();
         return response()->json(['message' => __('alerts.issue_delete_success')]);
     }
 }

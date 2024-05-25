@@ -145,6 +145,14 @@ $(document).ready(function(){
         })
     });
 
+    $(document).on('click', '.issue_delete', function () {
+        const issue_id = $(this).val();
+        let hard_del = $(this).data('del');
+        $('#issue_reject_modal').show()
+        $('.issue_del_yes').val(issue_id);
+        $('.issue_del_yes').data('del', hard_del);
+    });
+
     //radio tab switch
     $(document).on('change', 'input[name="radio_issue_tab"]', function(){
         if ($(this).attr('id') === 'radio_issue_data') {
@@ -566,10 +574,11 @@ $(document).ready(function(){
     });
 
     //modal close
+
     $('#issue_noIcon, #issue_no').on('click', function () {
         $('#ad_remark').val('');
         $('#co_id').val('');
-        $('#issue_confirm_modal').hide();
+        $('#issue_confirm_modal, #issue_reject_modal').hide();
     });
 
     //assign modal close
@@ -880,11 +889,12 @@ $(document).ready(function(){
         $('#issue_reject_modal').hide();
     });
 
-    $(document).on('click', '.issue_del_yes', () => {
+    $(document).on('click', '.issue_del_yes', function () {
         let issue_id = $('.issue_del_yes').val();
+        let del_state = $(this).data('del');
         $.ajax({
             method: 'DELETE',
-            url: '/issue-destroy/' + issue_id,
+            url: (del_state == false ? '/issue-destroy/' : '/issue-hard-del/') + issue_id,
             success: function (res) {
                 $('#issue_message').html(`
                 <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
@@ -952,5 +962,4 @@ $(document).ready(function(){
             }
         });
     })
-
 });

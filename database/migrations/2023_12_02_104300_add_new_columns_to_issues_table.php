@@ -29,6 +29,7 @@ return new class extends Migration
             $table->dropColumn('cover_letter');
             $table->dropColumn('transfer_share_business');
             $table->dropColumn('other_attachments');
+            $table->dropColumn('case_officer_id');
         });
     }
 };

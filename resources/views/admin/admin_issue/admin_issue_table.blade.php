@@ -47,6 +47,12 @@
                             <button value="{{$issue->id}}" data-condition="{{$issue->condition_status->id}}" data-admin="{{auth()->user()->admin_type_id}}" data-co="{{$issue->case_officer_id}}" data-admin_id="{{auth()->user()->id}}" class="issue_view font-medium text-blue-500 hover:underline">
                                 {{__('buttons.view')}}
                             </button>
+                            @if ($issue->condition_status->id == 4)
+                            |
+                                <button value="{{$issue->id}}" data-del="true" class="issue_delete font-medium text-red-500 hover:underline">
+                                    {{__('buttons.del')}}
+                                </button>
+                            @endif
                         </td>
                     </tr>
                 @endforeach
