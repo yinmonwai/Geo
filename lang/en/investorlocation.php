@@ -38,7 +38,6 @@
         'save' => 'Save',
         'update' => 'Update',
         'cancel' => 'Cancel',
-        'no'=>'No.',
         'name' => 'Name',
         'action' => 'Action',
         'condition' =>  'Condition',
@@ -55,5 +54,7 @@
         'permit_start_date' => 'Permit Start',
         'permit_end_date' => 'Permit End',
         'other_bz' => 'Other',
+        'quarterly_report' => 'Quarterly Report',
+        'annual_report' => 'Annual Report',
     ]
 ?>

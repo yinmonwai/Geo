@@ -90,6 +90,7 @@ class GeolocationController extends Controller
         } else {
             $frontpath = $filterprofile->frontcover;
         }
+
         if ($request->file('insidecover')) {
             $insidepath = Storage::disk('public')->put(('insidecovers'), $request->file('insidecover'));
             if ($insideold = $filterprofile->insidecover) {
@@ -98,6 +99,54 @@ class GeolocationController extends Controller
         } else {
             $insidepath = $filterprofile->insidecover;
         }
+
+        //for other attachments
+        if ($request->file('quarterly_report')) {
+            $quarterly_path = Storage::disk('public')->put(('quarterly_reports'), $request->file('quarterly_report'));
+            if ($quarterly_old = $filterprofile->quarterly_report) {
+                Storage::disk('public')->delete($quarterly_old);
+            }
+        } else {
+            $quarterly_path = $filterprofile->quarterly_report;
+        }
+
+        if ($request->file('annual_report')) {
+            $annual_path = Storage::disk('public')->put(('annual_reports'), $request->file('annual_report'));
+            if ($annual_old = $filterprofile->annual_report) {
+                Storage::disk('public')->delete($annual_old);
+            }
+        } else {
+            $annual_path = $filterprofile->annual_report;
+        }
+
+        if ($request->land_lease_contract_stamp == true) {
+            if ($request->file('land_lease_contract_stamp_attach')) {
+                $land_lease_contract_stamp_path = Storage::disk('public')->put(('land_lease_contract_stamp_attaches'), $request->file('land_lease_contract_stamp_attach'));
+                if ($land_lease_contract_stamp_old = $filterprofile->land_lease_contract_stamp_attach) {
+                    Storage::disk('public')->delete($land_lease_contract_stamp_old);
+                }
+            } else {
+                $land_lease_contract_stamp_path = $filterprofile->land_lease_contract_stamp_attach;
+            }
+        } else {
+            Storage::disk('public')->delete($filterprofile->land_lease_contract_stamp_attach);
+            $land_lease_contract_stamp_path = null;
+        }
+
+        if ($request->land_lease_contract_register == true) {
+            if ($request->file('land_lease_contract_register_attach')) {
+                $land_lease_contract_register_attach_path = Storage::disk('public')->put(('land_lease_contract_register_attaches'), $request->file('land_lease_contract_register_attach'));
+                if ($land_lease_contract_register_attach_old = $filterprofile->land_lease_contract_register_attach) {
+                    Storage::disk('public')->delete($land_lease_contract_register_attach_old);
+                }
+            } else {
+                $land_lease_contract_register_attach_path = $filterprofile->land_lease_contract_register_attach;
+            }
+        } else {
+            Storage::disk('public')->delete($filterprofile->land_lease_contract_register_attach);
+            $land_lease_contract_register_attach_path = null;
+        }
+
         $filterprofile->update(array_merge($request->validated(), [
             'cover' => $coverpath,
             'frontcover' => $frontpath,
@@ -105,6 +154,10 @@ class GeolocationController extends Controller
             'landtype_id' => $landid,
             'geolocation' => $geolocation,
             'village' => $request->village,
+            'quarterly_report' => $quarterly_path,
+            'annual_report' => $annual_path,
+            'land_lease_contract_stamp_attach' => $land_lease_contract_stamp_path,
+            'land_lease_contract_register_attach' => $land_lease_contract_register_attach_path,
         ]));
 
         //for Userdata table

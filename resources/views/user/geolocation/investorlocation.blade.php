@@ -249,20 +249,82 @@
                                 </div>
                                 <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                                     <div class="w-1/2">
-                                        <x-input-label for="land_lease_contract_stamp" :value="__('investorlocation.LLCS')" />
-                                        <select id="land_lease_contract_stamp" name="land_lease_contract_stamp" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
-                                            <option value="0"  @if ($profile->land_lease_contract_stamp == 0) selected @endif>No</option>
-                                            <option value="1"  @if ($profile->land_lease_contract_stamp == 1) selected @endif>Yes</option>
-                                        </select>
-                                        <x-input-error class="mt-1" :messages="$errors->get('land_lease_contract_stamp')" />
+                                        <x-input-label for="quarterly_report" :value="__('investorlocation.quarterly_report')" />
+                                        <div class="flex items-center">
+                                            <input accept=".pdf" id="quarterly_report" name="quarterly_report" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" :value="old('quarterly_report', $profile->quarterly_report)" autofocus autocomplete="quarterly_report"/>
+                                            @if ($profile->quarterly_report)
+                                                <a href="{{asset('/storage/'.$profile->quarterly_report)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out" target="_blank">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                    </svg>
+                                                </a>
+                                            @endif
+                                        </div>
+                                        <x-input-error class="mt-1" :messages="$errors->get('quarterly_report')" />
                                     </div>
                                     <div class="w-1/2">
-                                        <x-input-label for="land_lease_contract_register" :value="__('investorlocation.LLCR')" />
-                                        <select id="land_lease_contract_register" name="land_lease_contract_register" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
-                                            <option value="0"  @if ($profile->land_lease_contract_register == 0) selected @endif>No</option>
-                                            <option value="1"  @if ($profile->land_lease_contract_register == 1) selected @endif>Yes</option>
-                                        </select>
-                                        <x-input-error class="mt-1" :messages="$errors->get('land_lease_contract_register')" />
+                                        <x-input-label for="annual_report" :value="__('investorlocation.annual_report')" />
+                                        <div class="flex items-center">
+                                            <input accept=".pdf" id="annual_report" name="annual_report" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" :value="old('annual_report', $profile->annual_report)" autofocus autocomplete="annual_report"/>
+                                            @if ($profile->annual_report)
+                                                <a href="{{asset('/storage/'.$profile->annual_report)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out" target="_blank">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                    </svg>
+                                                </a>
+                                            @endif
+                                        </div>
+                                        <x-input-error class="mt-1" :messages="$errors->get('annual_report')" />
+                                    </div>
+                                </div>
+                                <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
+                                    <div class="w-1/2 flex flex-row gap-2">
+                                        <div class="w-1/2" id="stamp_select_div">
+                                            <x-input-label for="land_lease_contract_stamp" :value="__('investorlocation.LLCS')" />
+                                            <select id="land_lease_contract_stamp" name="land_lease_contract_stamp" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
+                                                <option value="0"  @if ($profile->land_lease_contract_stamp == 0) selected @endif>No</option>
+                                                <option value="1"  @if ($profile->land_lease_contract_stamp == 1) selected @endif>Yes</option>
+                                            </select>
+                                            <x-input-error class="mt-1" :messages="$errors->get('land_lease_contract_stamp')" />
+                                        </div>
+                                        <div class="w-1/2" id="land_lease_stamp_attach_div">
+                                            <x-input-label for="land_lease_contract_stamp_attach" :value="__('detail.attachment')" />
+                                            <div class="flex items-center">
+                                                <input accept=".pdf" id="land_lease_contract_stamp_attach" name="land_lease_contract_stamp_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" :value="old('land_lease_contract_stamp_attach', $profile->land_lease_contract_stamp_attach)" autofocus autocomplete="land_lease_contract_stamp_attach"/>
+                                                @if ($profile->land_lease_contract_stamp_attach)
+                                                    <a href="{{asset('/storage/'.$profile->land_lease_contract_stamp_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out" target="_blank">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                        </svg>
+                                                    </a>
+                                                @endif
+                                            </div>
+                                            <x-input-error class="mt-1" :messages="$errors->get('land_lease_contract_stamp_attach')" />
+                                        </div>
+                                    </div>
+                                    <div class="w-1/2 flex flex-row gap-2">
+                                        <div class="w-1/2" id="register_select_div">
+                                            <x-input-label for="land_lease_contract_register" :value="__('investorlocation.LLCR')" />
+                                            <select id="land_lease_contract_register" name="land_lease_contract_register" class="w-full text-sm mt-1 p-2 block font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
+                                                <option value="0"  @if ($profile->land_lease_contract_register == 0) selected @endif>No</option>
+                                                <option value="1"  @if ($profile->land_lease_contract_register == 1) selected @endif>Yes</option>
+                                            </select>
+                                            <x-input-error class="mt-1" :messages="$errors->get('land_lease_contract_register')" />
+                                        </div>
+                                        <div class="w-1/2" id="land_lease_register_attach_div">
+                                            <x-input-label for="land_lease_contract_register_attach" :value="__('detail.attachment')" />
+                                            <div class="flex items-center">
+                                                <input accept=".pdf" id="land_lease_contract_register_attach" name="land_lease_contract_register_attach" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none bg-white border-gray-300 placeholder-gray-400 mt-1 font-arial" :value="old('annual_report', $profile->annual_report)" autofocus autocomplete="annual_report"/>
+                                                @if ($profile->land_lease_contract_register_attach)
+                                                    <a href="{{asset('/storage/'.$profile->land_lease_contract_register_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out" target="_blank">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                        </svg>
+                                                    </a>
+                                                @endif
+                                            </div>
+                                            <x-input-error class="mt-1" :messages="$errors->get('land_lease_contract_register_attach')" />
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="flex mt-5">

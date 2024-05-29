@@ -738,14 +738,70 @@
                                 <x-text-input class="mt-1" type="text" :value="$profile->sector?->name" readonly />
                             </div>
                         </div>
+                        <div class="flex flex-row mt-2">
+                            <div class="w-1/2">
+                                <x-input-label for="quarterly_report" :value="__('investorlocation.quarterly_report')" />
+                                <div class="flex items-center">
+                                    @if ($profile->quarterly_report)
+                                        <a href="{{asset('/storage/'.$profile->quarterly_report)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                            </svg>
+                                        </a>
+                                    @else
+                                        <p class="mt-1 font-arial text-red-600 text-sm">{{__('issue.no_attach')}}</p>
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="w-1/2">
+                                <x-input-label for="annual_report" :value="__('investorlocation.annual_report')" />
+                                <div class="flex items-center">
+                                    @if ($profile->annual_report)
+                                        <a href="{{asset('/storage/'.$profile->annual_report)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                            </svg>
+                                        </a>
+                                    @else
+                                        <p class="mt-1 font-arial text-red-600 text-sm">{{__('issue.no_attach')}}</p>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
                         <div class="flex flex-col mt-2 space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="land_lease_contract_stamp" :value="__('investorlocation.LLCS')" />
-                                <x-text-input class="mt-1" type="text" :value="$profile->land_lease_contract_stamp == 0 ? 'No' : 'Yes'" readonly />
+                                <div class="flex items-center gap-2">
+                                    <x-text-input class="mt-1" type="text" :value="$profile->land_lease_contract_stamp == 0 ? 'No' : 'Yes'" readonly />
+                                    <div class="flex items-center">
+                                        @if ($profile->land_lease_contract_stamp_attach)
+                                            <a href="{{asset('/storage/'.$profile->land_lease_contract_stamp_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                </svg>
+                                            </a>
+                                        @else
+                                            <p class="mt-1 font-arial text-red-600 text-sm">{{__('issue.no_attach')}}</p>
+                                        @endif
+                                    </div>
+                                </div>
                             </div>
                             <div class="w-full md:w-1/2">
                                 <x-input-label for="land_lease_contract_register" :value="__('investorlocation.LLCR')" />
-                                <x-text-input class="mt-1" type="text" :value="$profile->land_lease_contract_register == 0 ? 'No' : 'Yes'" readonly />
+                                <div class="flex items-center gap-2">
+                                    <x-text-input class="mt-1" type="text" :value="$profile->land_lease_contract_register == 0 ? 'No' : 'Yes'" readonly />
+                                    <div class="flex items-center">
+                                        @if ($profile->land_lease_contract_register_attach)
+                                            <a href="{{asset('/storage/'.$profile->land_lease_contract_register_attach)}}" class="ml-2 bg-[#2112ff] hover:bg-blue-600 text-white px-3 py-2 rounded-full text-sm transition duration-300 ease-in-out">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                                </svg>
+                                            </a>
+                                        @else
+                                            <p class="mt-1 font-arial text-red-600 text-sm">{{__('issue.no_attach')}}</p>
+                                        @endif
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
