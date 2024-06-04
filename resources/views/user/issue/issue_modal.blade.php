@@ -48,7 +48,7 @@
                     </div> --}}
                     <div class="w-full px-2 mt-2">
                         <x-input-label for="issue" :value="__('issue.issue')" />
-                        <textarea name="issue" id="issue" cols="30" rows="10" class="mt-1 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm w-full" required autofocus></textarea>
+                        <textarea name="issue" id="issue" cols="30" rows="1" class="mt-1 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required autofocus></textarea>
                         <x-input-error class="mt-2" :messages="$errors->get('issue')" />
                     </div>
                     <div class="w-full px-2 mt-2">
