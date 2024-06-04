@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Response;
 class AdminIssueController extends Controller
 {
     public function index(){
-        $issues = Issue::with('condition_status')->orderby('created_at', 'asc')->paginate(5);
+        $issues = Issue::with('condition_status')->orderby('created_at', 'desc')->paginate(20);
         $case_officers = User::where('admin_type_id', 1)->get();
         $condition_status = ConditionStatus::all();
         if (auth()->user()->admin_type_id == 2) {
@@ -59,8 +59,8 @@ class AdminIssueController extends Controller
                         });
                 });
             })
-            ->orderby('created_at', 'asc')
-            ->paginate(5);
+            ->orderby('created_at', 'desc')
+            ->paginate(20);
 
         } else if ($condition == 'sendback') {
 
@@ -75,8 +75,8 @@ class AdminIssueController extends Controller
                         });
                 });
             })
-            ->orderby('created_at', 'asc')
-            ->paginate(5);
+            ->orderby('created_at', 'desc')
+            ->paginate(20);
 
         } else if ($condition == 'inprocess') {
 
@@ -93,8 +93,8 @@ class AdminIssueController extends Controller
                         });
                 });
             })
-            ->orderby('created_at', 'asc')
-            ->paginate(5);
+            ->orderby('created_at', 'desc')
+            ->paginate(20);
 
         } else if ($condition == 'assign') {
 
@@ -111,8 +111,8 @@ class AdminIssueController extends Controller
                         });
                 });
             })
-            ->orderby('created_at', 'asc')
-            ->paginate(5);
+            ->orderby('created_at', 'desc')
+            ->paginate(20);
 
         } else if ($condition == 'approve') {
 
@@ -129,8 +129,8 @@ class AdminIssueController extends Controller
                         });
                 });
             })
-            ->orderby('created_at', 'asc')
-            ->paginate(5);
+            ->orderby('created_at', 'desc')
+            ->paginate(20);
 
         } else if ($condition == 'delete') {
 
@@ -147,8 +147,8 @@ class AdminIssueController extends Controller
                         });
                 });
             })
-            ->orderby('created_at', 'asc')
-            ->paginate(5);
+            ->orderby('created_at', 'desc')
+            ->paginate(20);
 
         } else if ($condition == 'reply') {
 
@@ -166,8 +166,8 @@ class AdminIssueController extends Controller
                         });
                 });
             })
-            ->orderby('created_at', 'asc')
-            ->paginate(5);
+            ->orderby('created_at', 'desc')
+            ->paginate(20);
 
         } else if ($condition == 'all') {
 
@@ -184,8 +184,8 @@ class AdminIssueController extends Controller
                         });
                 });
             })
-            ->orderby('created_at', 'asc')
-            ->paginate(5);
+            ->orderby('created_at', 'desc')
+            ->paginate(20);
         }
 
         return view('admin.admin_issue.admin_issue_table', compact('issues'))->render();
@@ -291,65 +291,65 @@ class AdminIssueController extends Controller
     }
 
     public function fetch_ad_issue(){
-        $issues = Issue::with('condition_status')->orderby('created_at', 'asc')->paginate(5);
+        $issues = Issue::with('condition_status')->orderby('created_at', 'desc')->paginate(20);
         return view('admin.admin_issue.admin_issue_table', compact('issues'))->render();
     }
 
     public function fetch_submit(){
         if (auth()->user()->admin_type_id == 2) {
-            $issues = Issue::where('condition_status_id', 6)->orderby('created_at', 'asc')->with('condition_status')->paginate(5);
+            $issues = Issue::where('condition_status_id', 6)->orderby('created_at', 'desc')->with('condition_status')->paginate(20);
         } else {
-            $issues = Issue::where('condition_status_id', 6)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'asc')->with('condition_status')->paginate(5);
+            $issues = Issue::where('condition_status_id', 6)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'desc')->with('condition_status')->paginate(20);
         }
         return view('admin.admin_issue.admin_issue_table', compact('issues'))->render();
     }
 
     public function fetch_sendback(){
         if (auth()->user()->admin_type_id == 2) {
-            $issues = Issue::where('condition_status_id', 5)->with('condition_status')->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 5)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
         } else {
-            $issues = Issue::where('condition_status_id', 5)->where('case_officer_id', auth()->user()->id)->with('condition_status')->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 5)->where('case_officer_id', auth()->user()->id)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
         }
         return view('admin.admin_issue.admin_issue_table', compact('issues'))->render();
     }
 
     public function fetch_approve(){
         if (auth()->user()->admin_type_id == 2) {
-            $issues = Issue::where('condition_status_id', 2)->with('condition_status')->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 2)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
         } else {
-            $issues = Issue::where('condition_status_id', 2)->where('case_officer_id', auth()->user()->id)->with('condition_status')->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 2)->where('case_officer_id', auth()->user()->id)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
         }
         return view('admin.admin_issue.admin_issue_table', compact('issues'))->render();
     }
 
     public function fetch_inprocess(){
-        $issues = Issue::where('condition_status_id', 1)->with('condition_status')->orderby('created_at', 'asc')->paginate(5);
+        $issues = Issue::where('condition_status_id', 1)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
         return view('admin.admin_issue.admin_issue_table', compact('issues'))->render();
     }
 
     public function fetch_reply(){
         if (auth()->user()->admin_type_id == 2) {
-            $issues = Issue::where('condition_status_id', 3)->with('condition_status')->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 3)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
         } else {
-            $issues = Issue::where('condition_status_id', 3)->where('case_officer_id', auth()->user()->id)->with('condition_status')->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 3)->where('case_officer_id', auth()->user()->id)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
         }
         return view('admin.admin_issue.admin_issue_table', compact('issues'))->render();
     }
 
     public function fetch_delete(){
         if (auth()->user()->admin_type_id == 2) {
-            $issues = Issue::where('condition_status_id', 4)->with('condition_status')->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 4)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
         } else {
-            $issues = Issue::where('condition_status_id', 4)->where('case_officer_id', auth()->user()->id)->with('condition_status')->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 4)->where('case_officer_id', auth()->user()->id)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
         }
         return view('admin.admin_issue.admin_issue_table', compact('issues'))->render();
     }
 
     public function fetch_assign(){
         if (auth()->user()->admin_type_id == 2) {
-            $issues = Issue::where('condition_status_id', 7)->with('condition_status')->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 7)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
         } else {
-            $issues = Issue::where('condition_status_id', 7)->where('case_officer_id', auth()->user()->id)->with('condition_status')->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 7)->where('case_officer_id', auth()->user()->id)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
         }
         return view('admin.admin_issue.admin_issue_table', compact('issues'))->render();
     }
@@ -360,69 +360,69 @@ class AdminIssueController extends Controller
     }
 
     public function fetch_issues_count(){
-        $count = Issue::orderby('created_at', 'asc')->count();
+        $count = Issue::orderby('created_at', 'desc')->count();
         return $count;
     }
 
     public function fetch_submit_count(){
         if (auth()->user()->admin_type_id == 2) {
-            $count = Issue::where('condition_status_id', 6)->orderby('created_at', 'asc')->count();
+            $count = Issue::where('condition_status_id', 6)->orderby('created_at', 'desc')->count();
         } else {
-            $count = Issue::where('condition_status_id', 6)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'asc')->count();
+            $count = Issue::where('condition_status_id', 6)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'desc')->count();
         }
         return $count;
     }
 
     public function fetch_sendback_count(){
         if (auth()->user()->admin_type_id == 2) {
-            $count = Issue::where('condition_status_id', 5)->orderby('created_at', 'asc')->count();
+            $count = Issue::where('condition_status_id', 5)->orderby('created_at', 'desc')->count();
         } else {
-            $count = Issue::where('condition_status_id', 5)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'asc')->count();
+            $count = Issue::where('condition_status_id', 5)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'desc')->count();
         }
         return $count;
     }
 
     public function fetch_inprocess_count(){
         if (auth()->user()->admin_type_id == 2) {
-            $count = Issue::where('condition_status_id', 1)->orderby('created_at', 'asc')->count();
+            $count = Issue::where('condition_status_id', 1)->orderby('created_at', 'desc')->count();
         } else {
-            $count = Issue::where('condition_status_id', 1)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'asc')->count();
+            $count = Issue::where('condition_status_id', 1)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'desc')->count();
         }
         return $count;
     }
 
     public function fetch_approve_count(){
         if (auth()->user()->admin_type_id == 2) {
-            $count = Issue::where('condition_status_id', 2)->orderby('created_at', 'asc')->count();
+            $count = Issue::where('condition_status_id', 2)->orderby('created_at', 'desc')->count();
         } else {
-            $count = Issue::where('condition_status_id', 2)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'asc')->count();
+            $count = Issue::where('condition_status_id', 2)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'desc')->count();
         }
         return $count;
     }
 
     public function fetch_reply_count(){
         if (auth()->user()->admin_type_id == 2) {
-            $count = Issue::where('condition_status_id', 3)->orderby('created_at', 'asc')->count();
+            $count = Issue::where('condition_status_id', 3)->orderby('created_at', 'desc')->count();
         } else {
-            $count = Issue::where('condition_status_id', 3)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'asc')->count();
+            $count = Issue::where('condition_status_id', 3)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'desc')->count();
         }
         return $count;
     }
 
     public function fetch_delete_count(){
         if (auth()->user()->admin_type_id == 2) {
-            $count = Issue::where('condition_status_id', 4)->orderby('created_at', 'asc')->count();
+            $count = Issue::where('condition_status_id', 4)->orderby('created_at', 'desc')->count();
         } else {
-            $count = Issue::where('condition_status_id', 4)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'asc')->count();
+            $count = Issue::where('condition_status_id', 4)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'desc')->count();
         }
         return $count;
     }
 
     public function fetch_assign_count(){
         if (auth()->user()->admin_type_id == 2) {
-            $count = Issue::where('condition_status_id', 7)->orderby('created_at', 'asc')->count();
+            $count = Issue::where('condition_status_id', 7)->orderby('created_at', 'desc')->count();
         } else {
-            $count = Issue::where('condition_status_id', 7)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'asc')->count();
+            $count = Issue::where('condition_status_id', 7)->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'desc')->count();
         }
         return $count;
     }
@@ -431,21 +431,21 @@ class AdminIssueController extends Controller
         $condition = $request->condition;
 
         if ($condition == 'submit') {
-            $issues = Issue::where('condition_status_id', 6)->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 6)->orderby('created_at', 'desc')->paginate(20);
         } else if ($condition == 'sendback') {
-            $issues = Issue::where('condition_status_id', 5)->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 5)->orderby('created_at', 'desc')->paginate(20);
         } else if ($condition == 'inprocess') {
-            $issues = Issue::where('condition_status_id', 1)->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 1)->orderby('created_at', 'desc')->paginate(20);
         } else if ($condition == 'approve') {
-            $issues = Issue::where('condition_status_id', 2)->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 2)->orderby('created_at', 'desc')->paginate(20);
         } else if ($condition == 'delete') {
-            $issues = Issue::where('condition_status_id', 4)->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 4)->orderby('created_at', 'desc')->paginate(20);
         } else if ($condition == 'reply') {
-            $issues = Issue::where('condition_status_id', 3)->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 3)->orderby('created_at', 'desc')->paginate(20);
         } else if ($condition == 'assign') {
-            $issues = Issue::where('condition_status_id', 7)->orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::where('condition_status_id', 7)->orderby('created_at', 'desc')->paginate(20);
         } else if ($condition == 'all') {
-            $issues = Issue::orderby('created_at', 'asc')->paginate(5);
+            $issues = Issue::orderby('created_at', 'desc')->paginate(20);
         }
         return view('admin.admin_issue.admin_issue_table', compact('issues'))->render();
     }
