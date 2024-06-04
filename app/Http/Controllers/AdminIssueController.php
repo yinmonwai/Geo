@@ -24,14 +24,14 @@ class AdminIssueController extends Controller
             $sentback_issues = Issue::where('condition_status_id', 5)->count();
             $reply_issues = Issue::where('condition_status_id', 3)->count();
             $approve_issues = Issue::where('condition_status_id', 2)->count();
-            $delete_issues = Issue::where('condition_status_id', 4)->whereBetween('created_at', [$today, $threeMonthsAgo])->count();
+            $delete_issues = Issue::where('condition_status_id', 4)->whereBetween('created_at', [$threeMonthsAgo, $today])->count();
             $assign_issues = Issue::where('condition_status_id', 7)->count();
         } else {
             $submitted_issues = Issue::where('condition_status_id', 6)->where('case_officer_id', auth()->user()->id)->count();
             $sentback_issues = Issue::where('condition_status_id', 5)->where('case_officer_id', auth()->user()->id)->count();
             $reply_issues = Issue::where('condition_status_id', 3)->where('case_officer_id', auth()->user()->id)->count();
             $approve_issues = Issue::where('condition_status_id', 2)->where('case_officer_id', auth()->user()->id)->count();
-            $delete_issues = Issue::where('condition_status_id', 4)->whereBetween('created_at', [$today, $threeMonthsAgo])->where('case_officer_id', auth()->user()->id)->count();
+            $delete_issues = Issue::where('condition_status_id', 4)->whereBetween('created_at', [$threeMonthsAgo, $today])->where('case_officer_id', auth()->user()->id)->count();
             $assign_issues = Issue::where('condition_status_id', 7)->where('case_officer_id', auth()->user()->id)->count();
         }
         $inprocess_issues = Issue::where('condition_status_id', 1)->count();
@@ -140,7 +140,7 @@ class AdminIssueController extends Controller
             $issues = Issue::query()
             ->with('condition_status')
             ->where('condition_status_id', 4)
-            ->whereBetween('created_at', [$today, $threeMonthsAgo])
+            ->whereBetween('created_at', [$threeMonthsAgo, $today])
             ->when($searchInput, function ($query) use ($searchInput) {
                 $query->where(function ($query) use ($searchInput) {
                     $query->where('subject', 'LIKE', '%' . $searchInput . '%')
@@ -345,9 +345,9 @@ class AdminIssueController extends Controller
         $today = \Carbon\Carbon::now();
         $threeMonthsAgo = \Carbon\Carbon::now()->subMonths(3);
         if (auth()->user()->admin_type_id == 2) {
-            $issues = Issue::where('condition_status_id', 4)->with('condition_status')->whereBetween('created_at', [$today, $threeMonthsAgo])->orderby('created_at', 'desc')->paginate(20);
+            $issues = Issue::where('condition_status_id', 4)->with('condition_status')->whereBetween('created_at', [$threeMonthsAgo, $today])->orderby('created_at', 'desc')->paginate(20);
         } else {
-            $issues = Issue::where('condition_status_id', 4)->whereBetween('created_at', [$today, $threeMonthsAgo])->where('case_officer_id', auth()->user()->id)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
+            $issues = Issue::where('condition_status_id', 4)->whereBetween('created_at', [$threeMonthsAgo, $today])->where('case_officer_id', auth()->user()->id)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
         }
         return view('admin.admin_issue.admin_issue_table', compact('issues'))->render();
     }
@@ -420,9 +420,9 @@ class AdminIssueController extends Controller
         $today = \Carbon\Carbon::now();
         $threeMonthsAgo = \Carbon\Carbon::now()->subMonths(3);
         if (auth()->user()->admin_type_id == 2) {
-            $count = Issue::where('condition_status_id', 4)->whereBetween('created_at', [$today, $threeMonthsAgo])->orderby('created_at', 'desc')->count();
+            $count = Issue::where('condition_status_id', 4)->whereBetween('created_at', [$threeMonthsAgo, $today])->orderby('created_at', 'desc')->count();
         } else {
-            $count = Issue::where('condition_status_id', 4)->whereBetween('created_at', [$today, $threeMonthsAgo])->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'desc')->count();
+            $count = Issue::where('condition_status_id', 4)->whereBetween('created_at', [$threeMonthsAgo, $today])->where('case_officer_id', auth()->user()->id)->orderby('created_at', 'desc')->count();
         }
         return $count;
     }
@@ -450,7 +450,7 @@ class AdminIssueController extends Controller
         } else if ($condition == 'approve') {
             $issues = Issue::where('condition_status_id', 2)->orderby('created_at', 'desc')->paginate(20);
         } else if ($condition == 'delete') {
-            $issues = Issue::where('condition_status_id', 4)->whereBetween('created_at', [$today, $threeMonthsAgo])->orderby('created_at', 'desc')->paginate(20);
+            $issues = Issue::where('condition_status_id', 4)->whereBetween('created_at', [$threeMonthsAgo, $today])->orderby('created_at', 'desc')->paginate(20);
         } else if ($condition == 'reply') {
             $issues = Issue::where('condition_status_id', 3)->orderby('created_at', 'desc')->paginate(20);
         } else if ($condition == 'assign') {
