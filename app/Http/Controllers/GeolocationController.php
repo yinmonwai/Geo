@@ -129,7 +129,7 @@ class GeolocationController extends Controller
                 $land_lease_contract_stamp_path = $filterprofile->land_lease_contract_stamp_attach;
             }
         } else {
-            Storage::disk('public')->delete($filterprofile->land_lease_contract_stamp_attach);
+            $filterprofile->land_lease_contract_stamp_attach ? Storage::disk('public')->delete($filterprofile->land_lease_contract_stamp_attach) : '';
             $land_lease_contract_stamp_path = null;
         }
 
@@ -143,7 +143,7 @@ class GeolocationController extends Controller
                 $land_lease_contract_register_attach_path = $filterprofile->land_lease_contract_register_attach;
             }
         } else {
-            Storage::disk('public')->delete($filterprofile->land_lease_contract_register_attach);
+            $filterprofile->land_lease_contract_register_attach ? Storage::disk('public')->delete($filterprofile->land_lease_contract_register_attach) : '';
             $land_lease_contract_register_attach_path = null;
         }
 
