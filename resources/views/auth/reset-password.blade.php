@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('password.store') }}">
+    <form method="POST" action="{{ route('password.store') }}" class="w-1/2 mt-5 mx-auto">
         @csrf
 
         <!-- Password Reset Token -->
