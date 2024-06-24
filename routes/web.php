@@ -10,6 +10,7 @@ use App\Http\Controllers\CompanydetailController;
 use App\Http\Controllers\ContributionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\deleteaccountController;
+use App\Http\Controllers\ExportDatabaseController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Profile\AvatarController;
 use App\Http\Controllers\UserController;
@@ -364,6 +365,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     // Delete Account
     Route::delete('/delete_account/{user_id}',[deleteaccountController::class, 'delete_user_account']);
+
+    Route::get('/database_download', [ExportDatabaseController::class, 'export'])->name('downloadSql');
 });
 
 //test
