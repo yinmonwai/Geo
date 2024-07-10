@@ -149,6 +149,7 @@ class UserdataController extends Controller
             ->when($request->industrialZone, fn($query, $value) => $query->where('businesszone_id', $value))
             // ->when($request->proposal_local, fn($query, $value) => $query->where('proposal_local', 'LIKE', '%' . $value . '%'))
             // ->when($request->proposal_foreign, fn($query, $value) => $query->where('proposal_foreign', 'LIKE', '%' . $value . '%'))
+            ->when($request->is_no_location, fn($query) => $query->where('geolocation', null))
             ->when(is_numeric($request->terminate), function($query) use($request){
                 $query->where('terminate', 'LIKE', '%' . $request->terminate . '%');
             })
@@ -179,6 +180,7 @@ class UserdataController extends Controller
             ->when($request->industrialZone, fn($query, $value) => $query->where('businesszone_id', $value))
             // ->when($request->proposal_local, fn($query, $value) => $query->where('proposal_local', 'LIKE', '%' . $value . '%'))
             // ->when($request->proposal_foreign, fn($query, $value) => $query->where('proposal_foreign', 'LIKE', '%' . $value . '%'))
+            ->when($request->is_no_location, fn($query) => $query->where('geolocation', null))
             ->when(is_numeric($request->terminate), function($query) use($request){
                 $query->where('terminate', 'LIKE', '%' . $request->terminate . '%');
             });

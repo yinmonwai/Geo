@@ -184,6 +184,10 @@
                                         <input id="received_letter_brandname" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary"
                                                name="received_letter_brandname" type="text" placeholder="Search Brand Name">
                                     </div>
+                                    <div class="w-1/4 mt-4 flex justify-center items-center">
+                                        <input id="is_no_location" type="checkbox" name="is_no_location" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                        <label for="is_no_location" class="text-gray-600 text-sm font-arial font-semibold ms-2">Not has Location?</label>
+                                    </div>
                                 </div>
                             </form>
                         </div>
