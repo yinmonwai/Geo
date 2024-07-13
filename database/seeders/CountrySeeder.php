@@ -14,16 +14,24 @@ class CountrySeeder extends Seeder
      */
     public function run(): void
     {
-        Schema::disableForeignKeyConstraints();
-        Country::truncate();
-        Schema::enableForeignKeyConstraints();
+        // Schema::disableForeignKeyConstraints();
+        // Country::truncate();
+        // Schema::enableForeignKeyConstraints();
 
-        $all = getcsv(__DIR__.'/countries.csv');
-        foreach ($all as [$result]) {
-            Country::firstOrCreate(['name' => $result]);
-        }
+        // $all = getcsv(__DIR__.'/countries.csv');
+        // foreach ($all as [$result]) {
+        //     Country::firstOrCreate(['name' => $result]);
+        // }
+        // Country::create([
+        //     'name' => 'Seychelles',
+        // ]);
+
         Country::create([
-            'name' => 'Seychelles',
+            'name' => 'Hong Kong',
+        ]);
+
+        Country::create([
+            'name' => 'China (Tai Bei)',
         ]);
     }
 }
