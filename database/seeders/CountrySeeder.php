@@ -26,12 +26,12 @@ class CountrySeeder extends Seeder
         //     'name' => 'Seychelles',
         // ]);
 
-        Country::create([
-            'name' => 'Hong Kong',
-        ]);
+        // Country::create([
+        //     'name' => 'Hong Kong',
+        // ]);
 
-        Country::create([
-            'name' => 'China (Tai Bei)',
+        Country::where('id', 197)->update([
+            'name' => 'China (Taipei)',
         ]);
     }
 }
