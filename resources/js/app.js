@@ -2,8 +2,8 @@ import "./bootstrap";
 
 import _ from "lodash";
 
-import jQuery from 'jquery';
-window.$ = jQuery;
+// import jQuery from 'jquery';
+// window.$ = jQuery;
 
 window._ = _;
 

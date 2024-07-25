@@ -15,8 +15,6 @@
             gtag('config', 'G-92GD249HYC');
         </script>
         <title>Geolocation</title>
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
         <!-- Fonts -->
         <!-- leaflet css -->
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI=" crossorigin="" />
@@ -31,6 +29,8 @@
         <link rel="stylesheet" href="{{asset('/lib/jqueryUi/jquery-ui-1.13.2/jquery-ui.css')}}">
         <!-- custom css -->
         <link rel="stylesheet" href="{{asset('/css/geolocation.css')}}">
+        <!-- Scripts -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
         <style>
             #scrollToTopButton {
                 display: none;
@@ -132,6 +132,7 @@
             animation: lights 5s 750ms linear infinite;
         }
         </style>
+        <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
          <!-- leaflet -->
         <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js" integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM=" crossorigin=""></script>
         <script src="https://cdn.jsdelivr.net/npm/leaflet.locatecontrol@0.79.0/dist/L.Control.Locate.min.js" charset="utf-8"></script>
