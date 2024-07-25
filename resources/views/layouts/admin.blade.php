@@ -15,7 +15,8 @@
             gtag('config', 'G-92GD249HYC');
         </script>
         <title>Geolocation</title>
-
+        <!-- Scripts -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
         <!-- Fonts -->
         <!-- leaflet css -->
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI=" crossorigin="" />
@@ -25,13 +26,11 @@
         <link rel="stylesheet" href="{{asset('/lib/Leaflet.markercluster-1.4.1/dist/MarkerCluster.css')}}"/>
         <link rel="stylesheet" href="{{asset('/lib/Leaflet.markercluster-1.4.1/dist/MarkerCluster.Default.css')}}"/>
         <!-- bootstrap css -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+        {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"> --}}
         {{-- jquery ui --}}
         <link rel="stylesheet" href="{{asset('/lib/jqueryUi/jquery-ui-1.13.2/jquery-ui.css')}}">
         <!-- custom css -->
         <link rel="stylesheet" href="{{asset('/css/geolocation.css')}}">
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
         <style>
             #scrollToTopButton {
                 display: none;
@@ -139,7 +138,7 @@
         <script src="https://unpkg.com/geojson-vt@3.2.0/geojson-vt.js"></script>
         <script src="https://unpkg.com/rbush@3.0.1/rbush.js"></script>
         <!-- lib js -->
-        <script src="https://code.jquery.com/jquery-3.6.4.js" integrity="sha256-a9jBBRygX1Bh5lt8GZjXDzyOB+bWve9EiO7tROUtj/E=" crossorigin="anonymous"></script>
+        {{-- <script src="https://code.jquery.com/jquery-3.6.4.js" integrity="sha256-a9jBBRygX1Bh5lt8GZjXDzyOB+bWve9EiO7tROUtj/E=" crossorigin="anonymous"></script> --}}
         <script src="{{asset('/lib/Leaflet.markercluster-1.4.1/dist/leaflet.markercluster-src.js')}}"></script>
         <script src="https://cdn.jsdelivr.net/npm/echarts@5.3.3/dist/echarts.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@turf/turf@latest"></script>

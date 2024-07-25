@@ -1,6 +1,10 @@
 import "./bootstrap";
 
 import _ from "lodash";
+
+import jQuery from 'jquery';
+window.$ = jQuery;
+
 window._ = _;
 
 import Alpine from "alpinejs";
