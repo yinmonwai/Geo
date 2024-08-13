@@ -287,6 +287,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::post('/terminate/{profile}', [InvestorprofileController::class, 'terminate'])->name('terminate');
     Route::get('/terminateCompany/render/{terminateList}', [InvestorprofileController::class, 'terminateList']);
 
+    //reactivate
+    Route::post('/reactivate/{profile}', [InvestorprofileController::class, 'reactivate'])->name('reactivate');
+
     // terminate
     Route::get('/terminateCompany/search', [UserController::class, 'terminateCompanySearch']);
     Route::get('/terminateCompany/pagination', [UserController::class, 'terminateCompanyPagination']);
@@ -349,6 +352,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/fetch_ad_sendback', [AdminIssueController::class, 'fetch_sendback']);
     Route::get('/fetch_ad_approve', [AdminIssueController::class, 'fetch_approve']);
     Route::get('/fetch_ad_reply', [AdminIssueController::class, 'fetch_reply']);
+    Route::get('/fetch_ad_reapply', [AdminIssueController::class, 'fetch_reapply']);
     Route::get('/fetch_ad_delete', [AdminIssueController::class, 'fetch_delete']);
     Route::get('/fetch_ad_inprocess', [AdminIssueController::class, 'fetch_inprocess']);
     Route::get('/fetch_ad_assign', [AdminIssueController::class, 'fetch_assign']);
@@ -359,6 +363,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/fetch_ad_sendback_count', [AdminIssueController::class, 'fetch_sendback_count']);
     Route::get('/fetch_ad_approve_count', [AdminIssueController::class, 'fetch_approve_count']);
     Route::get('/fetch_ad_reply_count', [AdminIssueController::class, 'fetch_reply_count']);
+    Route::get('/fetch_ad_reapply_count', [AdminIssueController::class, 'fetch_reapply_count']);
     Route::get('/fetch_ad_delete_count', [AdminIssueController::class, 'fetch_delete_count']);
     Route::get('/fetch_ad_inprocess_count', [AdminIssueController::class, 'fetch_inprocess_count']);
     Route::get('/fetch_ad_assign_count', [AdminIssueController::class, 'fetch_assign_count']);

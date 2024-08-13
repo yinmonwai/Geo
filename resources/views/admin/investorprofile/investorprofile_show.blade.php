@@ -83,10 +83,11 @@
                                 <button class="text-white font-arial bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 rounded-lg text-sm items-center px-5 py-2.5 text-center mr-2 {{ $profile->terminate == 1 ? 'hidden' : '' }}"
                                         id="terminate_trigger" type="button"
                                         value="{{ $profile->id }}">{{ __('buttons.terminate') }}</button>
+                                <button class="text-white font-arial bg-blue-600 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg text-sm items-center px-5 py-2.5 text-center mr-2 {{ $profile->terminate == 0 ? 'hidden' : '' }}"
+                                    id="reactivate_trigger" type="button" value="{{ $profile->id }}">{{ __('buttons.reactivate') }}</button>
                                 <a class="text-white font-arial bg-greenprimary hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2"
                                    href="javascript:history.back()">{{ __('buttons.back') }}</a>
                             </div>
-
                             @push('adminmodal')
                                 @include('admin.investorprofile.investorprofile_terminatelistmodal')
                                 @include('admin.investorprofile.investorprofile_remark_modal', [
@@ -110,14 +111,14 @@
                                 </div>
                                 <div class="p-2 mx-3 rounded-lg bg-red-600 text-white font-arial text-sm">
                                     <span class="font-bold">Meeting Number</span> -
-                                    <span id="terminate_meeting_number">
+                                    <span id="terminate_meeting_number_span">
                                         {{$terminateList?->terminate_meeting_number}}
                                     </span>
                                 </div>
                                 <div class="p-2 rounded-lg bg-red-600 text-white font-arial text-sm">
                                     <i class="fa-solid fa-calendar-days"></i>
                                     <span class="font-bold"> Meeting Date </span> -
-                                    <span id="terminate_meeting_date">
+                                    <span id="terminate_meeting_date_span">
                                         {{$terminateList?->terminate_meeting_date}}
                                     </span>
                                 </div>
@@ -125,6 +126,10 @@
 
                         </div>
                         <div class="max-w-full mx-auto">
+                            <div class="mt-2 text-red-500" id="reactivate_msg">
+                            </div>
+                            <div class="mt-2" id="reactivate_error">
+                            </div>
                             <div class="flex flex-wrap -mx-2">
                                 <div class="w-full md:w-1/2 px-2 mt-2">
                                     <x-input-label for="company_name" :value="__('companyprofile.c_name')" />

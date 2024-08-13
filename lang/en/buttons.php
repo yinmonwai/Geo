@@ -29,5 +29,6 @@
         'select_status' => 'Select Status',
         'filter' => 'Filter',
         'sendback' => 'Send Back',
+        'reactivate' => 'Reactivate',
         ]
 ?>

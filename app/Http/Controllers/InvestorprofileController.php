@@ -44,7 +44,14 @@ use Illuminate\Support\Facades\Auth;
 class InvestorprofileController extends Controller
 {
     public function index(){
-        $users = User::where('is_admin', false)->where('active', true)->with('profile')->paginate(5);
+        $users = User::where('is_admin', false)
+        ->where('active', true)
+        ->join('profiles', 'users.id', '=', 'profiles.user_id')
+        ->orderBy('profiles.permit_date', 'desc')
+        ->orderByRaw('CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(profiles.permit_no, "-", -1), "/", 1) AS UNSIGNED) DESC')
+        ->select('users.*') // Select users columns only
+        ->with('profile') // Eager load profiles
+        ->paginate(5);
 
         return view('admin.investorprofile.investorprofile', compact('users'));
     }
@@ -63,6 +70,18 @@ class InvestorprofileController extends Controller
         return response()->json(['message' => 'This company has been terminated!', 'terminateList' => $terminateList]);
     }
 
+    public function reactivate(Profile $profile){
+        $terminateList = TerminateList::where('profile_id', $profile->id)->first();
+        $terminateList ? $terminateList->delete() : '';
+
+        $profile->update([
+            'terminate' => 0,
+        ]);
+
+        return response()->json(['message' => 'This company has been reactivated!']);
+    }
+
+
     // terminate list render
     public function terminateList(TerminateList $terminateList) {
         return $terminateList;
@@ -70,7 +89,14 @@ class InvestorprofileController extends Controller
 
     public function paginate(Request $request)
     {
-        $users = User::where('is_admin', false)->where('active', true)->with('profile')->paginate(5);
+        $users = User::where('is_admin', false)
+        ->where('active', true)
+        ->join('profiles', 'users.id', '=', 'profiles.user_id')
+        ->orderBy('profiles.permit_date', 'desc')
+        ->orderByRaw('CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(profiles.permit_no, "-", -1), "/", 1) AS UNSIGNED) DESC')
+        ->select('users.*') // Select users columns only
+        ->with('profile') // Eager load profiles
+        ->paginate(5);
         return view('admin.investorprofile.investorprofile_table', compact('users'))->render();
     }
 

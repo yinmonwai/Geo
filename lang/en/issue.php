@@ -21,6 +21,7 @@
         'sentback' => 'Send Back',
         'Reply' => 'Reply',
         'inprocess' => 'In Process',
+        'Reapply' => 'Reapply',
         'applied' => 'Applied',
         'appr' => 'Accept',
         'del' => 'Delete',

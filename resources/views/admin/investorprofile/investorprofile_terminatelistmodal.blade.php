@@ -78,14 +78,14 @@
             <div class="m-auto w-3/4">
                 <div class="md:w-full flex">
                     <div class="flex flex-wrap  mt-2 w-1/2">
-                        <div id="terminate_meeting_date" class="px-2 mt-2 w-full">
+                        <div id="terminate_meeting_date_el" class="px-2 mt-2 w-full">
                             <x-input-label for="terminate_meeting_date" :value="__('companyprofile.meeting_date')" />
-                                <x-text-input id="terminate_meeting_date" name="terminate_meeting_date" type="date" class="mt-1 validated_input" :value="old('terminate_meeting_date')" required autofocus autocomplete="terminate_meeting_date" />
-                           <x-input-error class="mt-2" :messages="$errors->get('terminate_meeting_date')" />
+                            <x-text-input id="terminate_meeting_date" name="terminate_meeting_date" type="date" class="mt-1 validated_input" :value="old('terminate_meeting_date')" required autofocus autocomplete="terminate_meeting_date" />
+                            <x-input-error class="mt-2" :messages="$errors->get('terminate_meeting_date')" />
                         </div>
                     </div>
                     <div class="flex flex-wrap  mt-2 w-1/2">
-                        <div id="terminate_meeting_number" class="px-2 mt-2 w-full">
+                        <div id="terminate_meeting_number_el" class="px-2 mt-2 w-full">
                             <x-input-label for="terminate_meeting_number" :value="__('companyprofile.meeting_no')" />
                             <x-text-input id="terminate_meeting_number" name="terminate_meeting_number" type="text" class="mt-1 validated_input" :value="old('terminate_meeting_number')" required autofocus autocomplete="terminate_meeting_number" />
                             <x-input-error class="mt-2" :messages="$errors->get('terminate_meeting_number')" />
