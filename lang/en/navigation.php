@@ -7,6 +7,7 @@
         'contribute' => 'Contribution',
         //admin
         'users' => 'Users',
+        'admins' => 'Admins',
         'dash' => 'Dashboard',
         'map' => 'Map',
         'userdata' => 'User Data',

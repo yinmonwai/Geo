@@ -23,6 +23,7 @@ export default defineConfig({
                 'resources/js/profile/avatar.js',
                 'resources/js/profile/profileinfo.js',
                 'resources/js/profile/profilepassword.js',
+                'resources/js/admin/admin_management/admin_management.js',
             ],
             refresh: true,
         }),

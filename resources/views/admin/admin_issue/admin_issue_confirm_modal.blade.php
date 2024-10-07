@@ -11,7 +11,7 @@
                 </svg>
                 <h3 class="text-lg font-arial text-gray-500" id="confirm_msg" data-submit="{{ __('issue.submit') }}" data-sendback="{{ __('issue.sendback') }}" data-approve="{{__('issue.accept')}}" data-reply="{{__('issue.reply')}}" data-assign="{{__('issue.assign')}}"></h3>
                 <div class="flex flex-wrap -mx-2 mb-2">
-                    <div class="w-full px-2 mt-1" class="case_officer_wrapper">
+                            @foreach ($submit_officers as $officer)
                     </div>
                     <div class="w-full px-2 mt-1">
                         <x-input-label for="ad_remark" :value="__('buttons.remark')" />

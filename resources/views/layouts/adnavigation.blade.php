@@ -25,6 +25,11 @@
                         <x-nav-link class="font-semibold font-arial" :href="route('users')" :active="request()->routeIs('users')">
                             {{ __('navigation.users') }}
                         </x-nav-link>
+                        @if (auth()->user()->admin_type_id == 1 || auth()->user()->admin_type_id == 2 || auth()->user()->admin_type_id == 4)
+                            <x-nav-link class="font-semibold font-arial" :href="route('admins')" :active="request()->routeIs('admins')">
+                                {{ __('navigation.admins') }}
+                            </x-nav-link>
+                        @endif
                         <x-nav-link class="font-semibold font-arial" :href="route('admindashboard')" :active="request()->routeIs('admindashboard')">
                             {{ __('navigation.dash') }}
                         </x-nav-link>

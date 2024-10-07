@@ -299,6 +299,6 @@
     @stack('modal')
     @include('confirm_cancel', [
         'message' => "Are you sure you want to leave? Please make sure to save your data before you leave.",
-        ])
+    ])
 </html>
 

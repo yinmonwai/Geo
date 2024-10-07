@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminIssueController;
+use App\Http\Controllers\AdminManagementController;
 use App\Http\Controllers\AuthTrickController;
 use App\Http\Controllers\BudgetPeriodController;
 use App\Http\Controllers\CapitalController;
@@ -223,6 +224,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
     // Admin
     Route::get('/user_remark_show/pagination', [UserRemarkShowController::class, 'index']);
     Route::get('/user_remark/search', [UserRemarkShowController::class, 'search']);
+        //admins
+    Route::get('/admins', [AdminManagementController::class, 'index'])->name('admins');
         //admindashboard
     Route::get('/admindashboard',[AdminDashboardController::class, 'index'])->name('admindashboard');
     Route::post('/admindashboard_filter',[AdminDashboardController::class,'filter'])->name('admindashboard_filter');
