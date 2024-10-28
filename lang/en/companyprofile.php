@@ -51,6 +51,14 @@
         'construction_information' => "Information Of Construction Period",
         'construction_start_date' => "Start Date",
         'construction_end_date' => "End Date",
+        'endorsement_validity' => "Endorsement Validity",
+        'endorsement_info' => "Fill Endorsement Validity information",
+        'endorsement_validity_date_to' => "Endorsement validity Date(To)",
+        'endorsement_validity_date_from' => "Endorsement validity Date(From)",
+        'endorsement_validity_time' => "Endorsement Validity Time",
+        'endorsement_information' => "Information Of Endorsement Validity",
+        'endorsement_start_date' => "Start Date",
+        'endorsement_end_date' => "End Date",
         'year' => "Year",
         'month' => "Month",
         'day' => "Day",
@@ -79,5 +87,7 @@
         'permit_extract' => 'Permit and Decision',
         'c_certificate' => 'Company Certificate and Extract Form',
         'account_user_name' => "Account's user name",
+        'endorsement_validity' => 'Validity of Endorsement',
+        'endorsement_info' => 'Validity of Endorsement Information',
     ]
 ?>

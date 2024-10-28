@@ -360,6 +360,36 @@ $(document).ready(function(){
             }
         })
     });
+    // Endorsement validity
+    $(document).on('click','.adminendorsement_pagination a', function(e){
+        e.preventDefault();
+        let endorsementpage = $(this).attr('href').split('page=')[1]
+        endorsement_record(endorsementpage)
+    });
+    function endorsement_record(endorsementpage){
+        var profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        $.ajax({
+            url: "/adminendorsement-paginate?page=" + endorsementpage + "&id=" + profile_info.id,
+            success:function(res){
+                $('.adminendorsement_table_data').html(res);
+            }
+        });
+    }
+
+    $(document).on('click', '#adminendorsementSearch', function(e){
+        e.preventDefault();
+        let profile_info = JSON.parse(document.getElementById('profile_info').textContent);
+        let profile_id = profile_info.id;
+        let data = $('#adminendorsementInput').val();
+        $.ajax({
+            method: 'GET',
+            url: '/adminendorsement_search',
+            data: {'item': data, 'id':profile_id},
+            success:function(res){
+                $('.adminendorsement_table_data').html(res);
+            }
+        });
+    });
     // Construction Period
     $(document).on('click','.adminconstruction_pagination a', function(e){
         e.preventDefault();

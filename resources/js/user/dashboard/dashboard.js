@@ -1288,6 +1288,267 @@ $(document).ready(function () {
         });
     };
 
+    // endorsement add
+    $(document).on('click', '#endorsement_validity', function () {
+        $("#endorsement_save").removeClass('hidden');
+        $('#endorsement_validity_modal').removeClass('hidden');
+        $('#endorsement_validity_modal').addClass('hidden');
+        $('#endorsement_validity_modal').show();
+        $("#endorsement_update").addClass("hidden");
+    });
+
+    //pagination
+    $(document).on('click', '.endorsement-pagination a', function (e) {
+        e.preventDefault();
+        let paginationPage = $(this).attr('href').split('page=')[1]
+        pagination_record(paginationPage)
+    });
+
+    // pagination
+    function pagination_record(paginationPage) {
+        $.ajax({
+            url: "/endorsement-paginate?page=" + paginationPage,
+            success: function (res) {
+
+                $('.endorsement_table_data').html(res);
+            }
+        });
+    }
+
+    // endorsement render
+    function endorsementRender() {
+        $.ajax({
+            method: 'GET',
+            url: '/fetch-endorsement',
+            success: function (res) {
+                $('.endorsement_table_data').html(res);
+            }
+        });
+    };
+
+    // endorsement save
+    $('#endorsement_save').on('click', function () {
+        var form = document.getElementById('endorsement_validity_form');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/endorsementSave',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                console.log(response);
+                $('#endorsement_validity_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $('#endorsement_validity_error').html('');
+                $('.endorsement_validity_form')[0].reset();
+                endorsementRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#endorsement_validity_message').html('');
+                    $('#endorsement_validity_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+
+    //modal close
+    $('#endorsement_validity_close, #endorsement-close-btn').on('click', function () {
+        $('#confirm_cancel_modal').show();
+        $('.cancel_sure_btn').attr('id', 'endorsement_cancel_confirm');
+        $('.nope_btn').attr('id', 'endorsement_nope');
+    });
+
+    $(document).on('click', '#endorsement_cancel_confirm', function (){
+        $('#confirm_cancel_modal').hide();
+        $('#endorsement_validity_modal').hide();
+        $('.endorsement_validity_form')[0].reset();
+        $('.cancel_sure_btn').removeAttr('id');
+        $('.nope_btn').removeAttr('id');
+        $('#endorsement_validity_message, #endorsement_validity_error').html('');
+        $('#endorsementId').val('');
+    });
+
+    // edit
+    $(document).on('click', '.endorsement_edit', function() {
+        $("#endorsement_update").removeClass("hidden");
+        $("#endorsement_save").addClass('hidden');
+        var endorsement_id = $(this).val();
+
+        $.ajax({
+            type: "GET",
+            url: `/endorsement-edit/${endorsement_id}`,
+            success: function (response) {
+                $("#endorsementId").val(response.id);
+                $("#endorsement_name_status_id").val(response.status_id);
+                $("#endorsement_start").val(response.endorsement_start);
+                $("#endorsement_end").val(response.endorsement_end);
+                $("#endorsement_day").val(response.day);
+                $("#endorsement_month").val(response.month);
+                $("#endorsement_year").val(response.year);
+                $("#meetingNumber").val(response.meeting_number);
+                $("#meetingDate").val(response.meeting_date);
+                $("#endorsement_update").val(response.id);
+                $("#endorsement_validity_modal").show();
+            }
+        });
+    });
+
+    $('#endorsement_update').on('click', function () {
+        var endorsement_id = $(this).val();
+        var form = document.getElementById('endorsement_validity_form');
+        var formData = new FormData(form);
+        $.ajax({
+            method: 'POST',
+            url: '/endorsement-update/' + endorsement_id,
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                $('#endorsement_validity_message').html(`
+                <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
+                    <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span class="sr-only">Info</span>
+                    <div class="ml-3 text-sm font-arial">
+                        ${response.message}
+                    </div>
+                </div>
+                `);
+                $('#endorsement_validity_error').html('');
+                $('#endorsement_name_status_id').val(response.endorsementValidity.status_id);
+                $('#endorsement_start').val(response.endorsementValidity.coonstruction_start);
+                $('#endorsement_end').val(response.endorsementValidity.endorsement_end);
+                $('#endorsement_day').val(response.endorsementValidity.day);
+                $('#endorsement_month').val(response.endorsementValidity.month);
+                $('#endorsement_year').val(response.endorsementValidity.year);
+                $('#meeting_number').val(response.endorsementValidity.meeting_number);
+                $("#meeting_date").val(response.endorsementValidity.meeting_date);
+                endorsementRender();
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    var errorResponse = JSON.parse(jqXHR.responseText);
+                    $('#endorsement_validity_message').html('');
+                    $('#endorsement_validity_error').html(`
+                        <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
+                            <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span class="sr-only">Info</span>
+                            <div class="ml-3 text-sm font-arial">
+                                ${errorResponse.message}
+                            </div>
+                        </div>
+                    `);
+                }
+                else {
+                    console.log('Error occurred:', textStatus, errorThrown);
+                }
+            }
+        });
+    });
+
+    // search
+    $(document).on('click', '#endorsementSearch', function (e) {
+        e.preventDefault();
+        let data = $("#endorsementInput").val();
+        $.ajax({
+            type: "GET",
+            url: "/endorsement_search",
+            data: {'item' : data},
+            success: function (response) {
+                console.log(response);
+                $(".endorsement_table_data").html(response);
+            }
+        });
+    });
+
+    // delete
+    $(document).on('click', '.endorsement_delete', function (e) {
+        const endorsement_id  = $(this).val();
+        e.preventDefault()
+        $('#endorsement_validity_reject_modal').show();
+        $('#endorsement_validity_yes').val(endorsement_id);
+    });
+    $('#endorsement_validity_yes').click(function () {
+        const delete_id = $(this).val();
+        $.ajax({
+            method: 'POST',
+            url: '/endorsement-delete',
+            data: {id : delete_id},
+            success: function (res) {
+                $('#endorsement-del-msg').show();
+                $('.endorsement_del_alert').html(res.message);
+                $('#endorsement_validity_reject_modal').hide();
+                endorsementRender();
+            }
+        });
+    });
+
+    $('#endorsement_no, #endorsement_noIcon').click(function () {
+        $('#endorsement_endorsement_reject_modal').hide();
+    });
+
+    $('#endorsement-del-close').click(function () {
+        $('#endorsement-del-msg').slideUp(400);
+    });
+
+    // calculation date
+    function calculateEndLastDate() {
+        var endorsement_year = parseInt($("#endorsement_year").val()) || 0;
+        var endorsement_month = parseInt($("#endorsement_month").val()) || 0;
+        var endorsement_day = parseInt($("#endorsement_day").val()) || 0;
+
+
+        if (endorsement_year || endorsement_month || endorsement_day) {
+            var noOfmonths = endorsement_year * 12 + endorsement_month;
+            let dt = new Date($("#endorsement_start").val());
+
+            dt.setMonth(dt.getMonth() + noOfmonths);
+            dt.setDate(dt.getDate() + endorsement_day);
+            dt.setDate(dt.getDate() - 1);
+
+            var endorsement_endDate = dt.toISOString().split("T")[0];
+            $("#endorsement_end").val(endorsement_endDate);
+        } else {
+            $("#endorsement_end").val("");
+        }
+    }
+
+    $("#endorsement_start").on('input', function() {
+        calculateEndLastDate();
+    });
+
+    $("#endorsement_year").on('input', function() {
+        calculateEndLastDate();
+    });
+
+    $("#endorsement_month").on('input', function() {
+        calculateEndLastDate();
+    });
+
+    $("#endorsement_day").on('input', function() {
+        calculateEndLastDate();
+    });
+
     // construction add
     $(document).on('click', '#construction_period', function () {
         $("#construction_save").removeClass('hidden');

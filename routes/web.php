@@ -98,6 +98,15 @@ Route::middleware(['auth', 'user'])->group(function () {
     Route::get('/fetch-shareholders',[DashboardController::class, 'shareholder_fetch']);
     Route::delete('/shareholder-delete/{shareholder}',[DashboardController::class, 'shareholder_destroy'])->name('shareholder.destroy');
     Route::get('/shareholder_search',[DashboardController::class, 'share_search']);
+        //endorsement_validity
+    Route::get('/fetch-endorsement', [DashboardController::class, 'fetchEndorsement']);
+    Route::post('/endorsementSave', [DashboardController::class, 'saveEndorsement']);
+    Route::get('/endorsementTable', [DashboardController::class, 'endorsementTable']);
+    Route::get('/endorsement-paginate', [DashboardController::class, 'endorsementPaginate']);
+    Route::get('/endorsement-edit/{endorsement_id}', [DashboardController::class, 'endorsement_edit']);
+    Route::post('/endorsement-update/{endorsementValidity}', [DashboardController::class, 'endorsement_update']);
+    Route::get('/endorsement_search', [DashboardController::class, 'endorsement_search']);
+    Route::post('/endorsement-delete', [DashboardController::class, 'endorsement_delete']);
         // company construction
     Route::get('/fetch-construction', [DashboardController::class, 'fetchConstruction']);
     Route::post('/constructionSave', [DashboardController::class, 'saveContruction']);
@@ -226,6 +235,13 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/user_remark/search', [UserRemarkShowController::class, 'search']);
         //admins
     Route::get('/admins', [AdminManagementController::class, 'index'])->name('admins');
+    Route::get('/admin-paginate',[AdminManagementController::class, 'paginate'])->name('admin.paginate');
+    Route::get('/fetch-admins',[AdminManagementController::class, 'admin_fetch']);
+    Route::delete('/admin-delete/{admin}',[AdminManagementController::class, 'admin_destroy'])->name('admin.destroy');
+    Route::get('/admin_search',[AdminManagementController::class, 'search']);
+    Route::post('/admin-create',[AdminManagementController::class, 'admin_create']);
+    Route::get('/admin/{admin}',[AdminManagementController::class, 'admin_edit']);
+    Route::post('/admin-update/{admin}', [AdminManagementController::class, 'admin_update'])->name('admin.update');
         //admindashboard
     Route::get('/admindashboard',[AdminDashboardController::class, 'index'])->name('admindashboard');
     Route::post('/admindashboard_filter',[AdminDashboardController::class,'filter'])->name('admindashboard_filter');
@@ -246,6 +262,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::get('/adminhrmanager-paginate',[InvestorprofileController::class, 'hrmanagerpaginate']);
     Route::get('/adminhrmanager_search',[InvestorprofileController::class, 'hrmanager_search']);
+
+    Route::get('/adminendorsement-paginate',[InvestorprofileController::class, 'endorsementpaginate']);
+    Route::get('/adminendorsement_search',[InvestorprofileController::class, 'endorsement_search']);
 
     Route::get('/adminconstruction-paginate',[InvestorprofileController::class, 'constructionpaginate']);
     Route::get('/adminconstruction_search',[InvestorprofileController::class, 'construction_search']);

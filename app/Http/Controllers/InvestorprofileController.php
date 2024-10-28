@@ -39,6 +39,7 @@ use App\Models\InvestorInformation;
 use App\Models\Product;
 use App\Models\Raw;
 use App\Models\TerminateList;
+use App\Models\ValidityOfEndorsement;
 use Illuminate\Support\Facades\Auth;
 
 class InvestorprofileController extends Controller
@@ -121,6 +122,10 @@ class InvestorprofileController extends Controller
             ->orderBy('meeting_date', 'asc')
             ->paginate(5);
         $hrmanagers = HrManager::where('profile_id', $profile->id)->paginate(5);
+        $endorsements = ValidityOfEndorsement::where('profile_id', $profile->id)
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
         $constructions = ConstructionPeriod::where('profile_id', $profile->id)
             ->orderBy('status_id', 'asc')
             ->orderBy('meeting_date', 'asc')
@@ -221,7 +226,7 @@ class InvestorprofileController extends Controller
         $capital_attaches = CapitalAttach::where('profile_id', $profile->id)->get();
 
         return view('admin.investorprofile.investorprofile_show', compact(
-            'profile', 'shareholders', 'directors','investornames','businessdetails','companynames','hrmanagers','constructions', 'regions', 'districts', 'townships', 'sectors', 'landTypes', 'businessZones', 'countries', 'currencies', 'investmentForm', 'investmentPlace', 'generalAmend', 'landArea', 'appointedLabour',  'budgetPeriods', 'capitals','capitalTypes', 'terminateList', 'nonCapitals', 'usdProposalTotal', 'mmkProposalTotal', 'totalByPeriod', 'total', 'usdFinalTotal', 'mmkFinalTotal', 'raw_materials', 'products', 'capital_attaches'
+            'profile', 'shareholders', 'directors', 'investornames', 'businessdetails', 'companynames', 'hrmanagers', 'endorsements', 'constructions', 'regions', 'districts', 'townships', 'sectors', 'landTypes', 'businessZones', 'countries', 'currencies', 'investmentForm', 'investmentPlace', 'generalAmend', 'landArea', 'appointedLabour',  'budgetPeriods', 'capitals','capitalTypes', 'terminateList', 'nonCapitals', 'usdProposalTotal', 'mmkProposalTotal', 'totalByPeriod', 'total', 'usdFinalTotal', 'mmkFinalTotal', 'raw_materials', 'products', 'capital_attaches'
         ));
     }
 
@@ -256,6 +261,15 @@ class InvestorprofileController extends Controller
         $id = $request->query('id');
         $hrmanagers = HrManager::where('profile_id', $id)->paginate(5);
         return view('admin.investorprofile.investorprofile_hrmanagertable', compact('hrmanagers'))->render();
+    }
+
+    public function endorsementpaginate(Request $request){
+        $id = $request->query('id');
+        $endorsements = ValidityOfEndorsement::where('profile_id', $id)
+            ->orderBy('status_id', 'asc')
+            ->orderBy('meeting_date', 'asc')
+            ->paginate(5);
+        return view('admin.investorprofile.investorprofile_endorsementtable', compact('endorsements'))->render();
     }
 
     public function constructionpaginate(Request $request){
@@ -394,6 +408,31 @@ class InvestorprofileController extends Controller
 
         return view('admin.investorprofile.investorprofile_hrmanagertable', compact('hrmanagers'))->render();
     }
+
+    public function endorsement_search(Request $request){
+        $searchItem = $request->item;
+        $id = $request->id;
+        $endorsements = ValidityOfEndorsement::query()
+                        ->with('status')->where('profile_id', $id)
+                        ->where(function($query) use ($searchItem) {
+                            $query->where('endorsement_start', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('endorsement_end', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('day', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('month', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('year', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('meeting_number', 'LIKE', '%' . $searchItem . '%')
+                                ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%');
+                        })
+                        ->orWhereHas('status', function ($query) use ($searchItem, $id) {
+                            $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                                ->where('profile_id', $id);
+                        })
+                        ->orderBy('status_id', 'asc')
+                        ->orderBy('meeting_date', 'asc')
+                        ->paginate(5);
+        return view('admin.investorprofile.investorprofile_endorsementtable', compact('endorsements'))->render();
+    }
+
     public function construction_search(Request $request){
         $searchItem = $request->item;
         $id = $request->id;

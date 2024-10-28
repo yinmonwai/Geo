@@ -25,9 +25,11 @@ use App\Http\Requests\CompanyNameUpdateRequest;
 use App\Http\Requests\ShareholderUpdateRequest;
 use App\Http\Requests\BusinessDetailUpdateRequest;
 use App\Http\Requests\ConstructionPeriodUpdateRequest;
+use App\Http\Requests\EndorsementValidityUpdateRequest;
 use App\Http\Requests\InvestmentFormRequest;
 use App\Models\Country;
 use App\Models\InvestmentForm;
+use App\Models\ValidityOfEndorsement;
 use Illuminate\Support\Facades\Storage;
 
 class DashboardController extends Controller
@@ -57,6 +59,10 @@ class DashboardController extends Controller
         ->orderBy('status_id', 'asc')
         ->orderBy('meeting_date', 'asc')
         ->paginate(5);
+        $endorsementData = ValidityOfEndorsement::where('profile_id', $profile->id)
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
         $constructionData = ConstructionPeriod::where('profile_id', $profile->id)
         ->orderBy('status_id', 'asc')
         ->orderBy('meeting_date', 'asc')
@@ -67,7 +73,7 @@ class DashboardController extends Controller
         ->orderBy('meeting_date', 'asc')
         ->paginate(5);
         $countries = Country::all();
-        return view('user.dashboard.dashboard', compact('profile', 'countries', 'permit_types', 'form_of_invests', 'directors', 'shareholders', 'nationalities', 'companynames', 'status_states', 'businessdetails','hrmanagers','investornames', 'constructionData', 'investFormData'));
+        return view('user.dashboard.dashboard', compact('profile', 'countries', 'permit_types', 'form_of_invests', 'directors', 'shareholders', 'nationalities', 'companynames', 'status_states', 'businessdetails','hrmanagers','investornames', 'constructionData', 'investFormData', 'endorsementData'));
     }
 
     /**
@@ -472,6 +478,87 @@ class DashboardController extends Controller
                         ->orderBy('meeting_date', 'asc')
                         ->paginate(5);
         return view('user.dashboard.shareholder_table', compact('shareholders'))->render();
+    }
+
+    // Endorsement Validity save
+    public function saveEndorsement(EndorsementValidityUpdateRequest $request) {
+        $validatedData = $request->validated();
+        $endorsementData = ValidityOfEndorsement::firstOrCreate($validatedData,[
+            'profile_id' => $request->user()->profile->id,
+            'year' => $request->endorsement_year,
+            'month' => $request->endorsement_month,
+            'day' => $request->endorsement_day
+            ]
+        );
+        return response()->json(['message' => __('alerts.endorsement_create_success'), 'endorsementData' => $endorsementData]);
+    }
+
+    public function fetchEndorsement () {
+        $endorsementData = ValidityOfEndorsement::where('profile_id', auth()->user()->profile->id)
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
+        return view('user.dashboard.endorsementValidity_table', compact('endorsementData'))->render();
+    }
+
+    // endorsement paginate
+    public function endorsementPaginate(Request $request){
+        $endorsementData = ValidityOfEndorsement::where('profile_id', auth()->user()->profile->id)
+        ->orderBy('status_id', 'asc')
+        ->orderBy('meeting_date', 'asc')
+        ->paginate(5);
+        return view('user.dashboard.endorsementValidity_table', compact('endorsementData'))->render();
+    }
+
+    // endorsement edit
+    public function endorsement_edit(ValidityOfEndorsement $endorsement_id){
+        return $endorsement_id;
+    }
+
+    // endorsement update
+    public function endorsement_update(EndorsementValidityUpdateRequest $request, $endorsementValidity) {
+        $validatedData = $request->validated();
+        $endorsementValidity = ValidityOfEndorsement::where('id', $endorsementValidity)
+        ->update(array_merge($validatedData,[
+            'profile_id' => $request->user()->profile->id,
+            'year' => $request->endorsement_year,
+            'month' => $request->endorsement_month,
+            'day' => $request->endorsement_day
+        ]));
+        return Response::json(['message'=>__('alerts.endorsement_update_success'), 'endorsementValidity'=>$endorsementValidity]);
+    }
+
+    // endorsement search
+    public function endorsement_search(Request $request) {
+        $searchItem = $request->item;
+        $id = auth()->user()->profile->id;
+
+        $endorsementData = ValidityOfEndorsement::query()
+                            ->with('status')->where('profile_id', $id)
+                            ->where(function ($query) use ($searchItem) {
+                                $query->where('meeting_number', 'LIKE', '%' . $searchItem . '%')
+                                    ->orWhere('meeting_date', 'LIKE', '%' . $searchItem . '%')
+                                    ->orWhere('endorsement_start', 'LIKE', '%' . $searchItem . '%')
+                                    ->orWhere('endorsement_end', 'LIKE', '%' . $searchItem . '%');
+                            })
+                            ->orWhereHas('status', function ($query) use ($searchItem, $id) {
+                                $query->where('name', 'LIKE', '%' . $searchItem . '%')
+                                    ->where('profile_id', $id);
+                            })
+                            ->orderBy('status_id', 'asc')
+                            ->orderBy('meeting_date', 'asc')
+                            ->paginate(5);
+
+
+        return view('user.dashboard.endorsementValidity_table', compact('endorsementData'))->render();
+    }
+
+    // endorsement delete
+    public function endorsement_delete(Request $request)
+    {
+        ValidityOfEndorsement::where('id', $request->id)->delete();
+
+        return response()->json(['message' => __('alerts.endorsement_delete_success')]);
     }
 
     // construction period save
