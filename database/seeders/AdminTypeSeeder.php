@@ -20,9 +20,12 @@ class AdminTypeSeeder extends Seeder
 
         $columns = ['id', 'name'];
         $items = [
-            [1, 'Case Officer'],
+            [1, 'DD'],
             [2, 'Director'],
             [3, 'Guest'],
+            [4, 'AD'],
+            [5, 'SO'],
+            [6, 'DSO'],
         ];
 
         foreach ($items as $item) {
