@@ -25,6 +25,7 @@ class User extends Authenticatable
         'active',
         'is_admin',
         'area_color',
+        'admin_type_id',
     ];
 
     /**
@@ -52,5 +53,9 @@ class User extends Authenticatable
 
     public function landtype(){
         return $this->hasOne(Landtype::class);
+    }
+
+    public function admin_type(){
+        return $this->belongsTo(AdminType::class);
     }
 }
