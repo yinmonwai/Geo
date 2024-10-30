@@ -33,6 +33,18 @@ var industryIcon = L.icon({
     iconUrl: "img/icons/icon1.png",
     iconSize: [50, 50],
 })
+
+// Show loader function
+function showLoader() {
+    document.getElementById('loader').style.display = 'flex'; // Show loader
+}
+
+// Hide loader function
+function hideLoader() {
+    document.getElementById('loader').style.display = 'none'; // Hide loader
+}
+geoajax(); 
+
 //marker example
 // var junctionSquare = L.marker([16.8171,96.1307], {icon: junctionSquareIcon ,draggable: false});
 
@@ -836,11 +848,18 @@ var CustomSearchControl = L.Control.Search.extend({
     onAdd: function (map) {
         // Create the search control but don't add the layer initially
         var searchControl = L.Control.Search.prototype.onAdd.call(this, map);
-        // Remove the layer from the map
+
+        // Add event listener for Enter key
+        // this._input.onkeyup = function(e) {
+        //     if (e.key == 'Enter') { // Check if Enter key is pressed
+               
+        //         geoajax();
+        //     }
+        // }
+    // Remove the layer from the map
         if (clustermarkers.getLayers().length !== 1) {
             map.removeLayer(this.options.layer);
         }
-
         return searchControl;
     }
 });
@@ -858,7 +877,6 @@ var customSearchControl = new CustomSearchControl({
 // Add the custom search control to the map
 map.addControl(customSearchControl);
 
-//remove other layers except the one found from custom search control
 customSearchControl.on('search:locationfound', function(e) {
     clustermarkers.eachLayer(function(layer) {
         if (layer !== e.layer) {
@@ -867,11 +885,11 @@ customSearchControl.on('search:locationfound', function(e) {
     });
 });
 
-//fetch back all layers after the search bar expanded back
-customSearchControl.on('search:expanded', function() {
-    console.log('fetching...');
-    geoajax();
-});
+// Fetch back all layers after the search bar expands back
+// customSearchControl.on('search:expanded', function() {
+//     console.log('fetching...');
+// });
+
 
 //Side Menu
 var slideMenu = L.control.slideMenu('', {
@@ -1169,7 +1187,7 @@ function main(geofactoryjson) {
         }
     });
 }
-geoajax();
+// geoajax();
 
 //ajax for district and townships
 $('#sel3').change(function () {

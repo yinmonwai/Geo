@@ -1,11 +1,14 @@
 // Create the factoryjson object
 function geoajax() {
+    // Show the loader
+    showLoader();
+
     $.ajax({
         url: '/map',
         type: 'GET',
         success: function (res) {
             // Process the data
-           const features = res.map(function (profile) {
+            const features = res.map(function (profile) {
                 console.log('this is profile',profile.geolocation);
                 var coordinates = profile.geolocation;
                 var sectorName = profile.sector.name;
@@ -80,6 +83,10 @@ function geoajax() {
             }
             main(geojson);
             console.log('this is the geojson data for companies',geojson)
+        },
+        complete: function() {
+            // Hide the loader after the AJAX call is complete
+            hideLoader();
         }
     });
 }

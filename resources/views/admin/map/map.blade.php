@@ -198,6 +198,9 @@
                 </div>
             </div>
             @include('admin.map.map_modal')
+            <div id="loader">
+                <div class="loader-spinner"></div>
+            </div>
         </div>
     </div>
     <script src="{{asset('/data/townshiplayer.js')}}"></script>
