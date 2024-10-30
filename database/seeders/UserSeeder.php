@@ -119,14 +119,24 @@ class UserSeeder extends Seeder
         //             'to' => now()->subMonth($v - 1),
         //         ])->toArray());
 
-        User::create([
-            'name' => 'Daw Moe Moe Swe (SO)',
-            'email' => 'so_dmms@gmail.com',
-            'password' => bcrypt('123'),
-            'active' => true,
-            'is_admin' => true,
-            'admin_type_id' => 1,
-        ]);
+        // User::create([
+        //     'name' => 'Daw Moe Moe Swe (SO)',
+        //     'email' => 'so_dmms@gmail.com',
+        //     'password' => bcrypt('123'),
+        //     'active' => true,
+        //     'is_admin' => true,
+        //     'admin_type_id' => 1,
+        // ]);
+
+        User::where('id', 1)->update(['admin_type_id' => 4]);
+        User::where('id', 137)->update(['admin_type_id' => 5]);
+        User::where('id', 138)->update(['admin_type_id' => 5]);
+        User::where('id', 139)->update(['admin_type_id' => 5]);
+        User::where('id', 140)->update(['admin_type_id' => 6]);
+        User::where('id', 141)->update(['admin_type_id' => 6]);
+        User::where('id', 142)->update(['admin_type_id' => 6]);
+        User::where('id', 143)->update(['admin_type_id' => 1]);
+        User::where('id', 385)->update(['admin_type_id' => 5]);
     }
 
 }

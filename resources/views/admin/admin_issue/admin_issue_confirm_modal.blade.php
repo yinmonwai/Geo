@@ -11,7 +11,7 @@
                 </svg>
                 <h3 class="text-lg font-arial text-gray-500" id="confirm_msg" data-submit="{{ __('issue.submit') }}" data-sendback="{{ __('issue.sendback') }}" data-approve="{{__('issue.accept')}}" data-reply="{{__('issue.reply')}}" data-assign="{{__('issue.assign')}}"></h3>
                 <div class="flex flex-wrap -mx-2 mb-2">
-                    {{-- <div class="w-full px-2 mt-1 case_officer_wrapper">
+                    <div class="w-full px-2 mt-1 case_officer_wrapper">
                         <x-input-label for="submit_admin_id" :value="__('buttons.submit')" />
                         <select id="submit_admin_id" name="submit_admin_id" class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                             <option value="">Select a Case Officer</option>
@@ -20,7 +20,7 @@
                             @endforeach
                         </select>
                     </div>
-                    <input type="hidden" id="sentback_admin_id" name="sentback_admin_id" value="{{auth()->user()->id}}"> --}}
+                    <input type="hidden" id="sentback_admin_id" name="sentback_admin_id" value="{{auth()->user()->id}}">
                     <div class="w-full px-2 mt-1">
                         <x-input-label for="ad_remark" :value="__('buttons.remark')" />
                         <textarea name="ad_remark" id="ad_remark" cols="30" rows="10" class="mt-1 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm w-full" required autofocus></textarea>

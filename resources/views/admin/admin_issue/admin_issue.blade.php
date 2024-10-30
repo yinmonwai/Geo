@@ -24,9 +24,28 @@
                         </header>
                         <div class="relative w-full">
                             <form id="admin_issue_filter_form">
+                                <input type="hidden" value="{{auth()->user()->admin_type_id}}" id="admin_type_id" />
                                 <div class="flex flex-row items-center gap-3">
                                     <div class="w-1/4 mb-2">
                                         <input type="search" name="admin_issue_SearchInput" id="admin_issue_SearchInput" class="validated_input block p-2.5 w-full font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary" placeholder="{{__('buttons.search')}}">
+                                    </div>
+                                    <div class="w-1/4 mb-2 hidden" id="assign_choice_div">
+                                        <select id="assign_choice" name="assign_choice" class="w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary">
+                                            <option value="0" selected>Assign By</option>
+                                            <option value="1">Assign To</option>
+                                        </select>
+                                    </div>
+                                    <div class="w-1/4 mb-2 hidden" id="submit_choice_div">
+                                        <select id="submit_choice" name="submit_choice" class="w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary">
+                                            <option value="0" selected>Submit By</option>
+                                            <option value="1">Submit To</option>
+                                        </select>
+                                    </div>
+                                    <div class="w-1/4 mb-2 hidden" id="sentback_choice_div">
+                                        <select id="sentback_choice" name="sentback_choice" class="w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary">
+                                            <option value="0" selected>SendBack By</option>
+                                            <option value="1">SendBack To</option>
+                                        </select>
                                     </div>
                                 </div>
                                 <ul class="items-center w-full text-sm font-arial text-gray-900 bg-white border border-gray-200 rounded-lg sm:flex">
@@ -93,12 +112,21 @@
                                             </label>
                                         </div>
                                     </li>
-                                    <li class="w-full">
+                                    <li class="w-full border-b border-gray-200 sm:border-b-0 sm:border-r">
                                         <div class="flex items-center ps-3">
                                             <input id="reply" type="radio" name="issue_condition" value="reply" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 focus:ring-2">
                                             <label for="reply" class="w-full py-2 ms-2 text-sm font-arial text-gray-900 flex items-center">
                                                 <span>{{__('issue.Reply')}}</span>
                                                 <span id="reply_count" class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-1 rounded-full ml-2">{{$reply_issues}}</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                    <li class="w-full">
+                                        <div class="flex items-center ps-3">
+                                            <input id="reapply" type="radio" name="issue_condition" value="reapply" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 focus:ring-2">
+                                            <label for="reapply" class="w-full py-2 ms-2 text-sm font-arial text-gray-900 flex items-center">
+                                                <span>{{__('issue.Reapply')}}</span>
+                                                <span id="reapply_count" class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-1 rounded-full ml-2">{{$reapply_issues}}</span>
                                             </label>
                                         </div>
                                     </li>

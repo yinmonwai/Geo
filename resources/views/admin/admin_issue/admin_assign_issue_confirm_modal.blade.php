@@ -11,7 +11,7 @@
                 </svg>
                 <h3 class="text-lg font-arial text-gray-500" id="confirm_msg">{{__('issue.assign')}}</h3>
                 <div class="flex flex-wrap -mx-2 mb-2">
-                    <div class="w-full px-2 mt-1" class="case_officer_wrapper">
+                    <div class="w-full px-2 mt-1 assign_officer_wrapper">
                         <x-input-label for="co_id" :value="__('buttons.assign')" />
                         <select id="co_id" name="co_id" class="mt-1 p-2 text-sm block w-full font-arial border-gray-300 bg-white text-gray-700 focus:border-greenprimary focus:ring-lime-600 rounded-md shadow-sm" required>
                             <option value="">Select a Case Officer</option>

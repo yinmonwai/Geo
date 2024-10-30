@@ -27,6 +27,7 @@ class ConditionStatusSeeder extends Seeder
             [5, 'Send Back', 'ပြန်ပို့'],
             [6, 'Submit', 'တင်ပြ'],
             [7, 'Assign', 'တာဝန်ပေး'],
+            [8, 'Reapply', 'ပြန်တင်ပြ']
         ];
 
         foreach ($items as $item){

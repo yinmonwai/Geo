@@ -25,7 +25,7 @@
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $issue->issue }}</td>
                         <td>
-                            @if ($issue->condition_status->id == 1 || $issue->condition_status->id == 5 || $issue->condition_status->id == 6 || $issue->condition_status->id == 7)
+                            @if ($issue->condition_status->id == 1 || $issue->condition_status->id == 5 || $issue->condition_status->id == 6 || $issue->condition_status->id == 7 || $issue->condition_status->id == 8)
                                 <span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded">In Process</span>
                             @elseif ($issue->condition_status->id == 2)
                                 <span class="bg-green-100 text-green-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded">{{ $issue->condition_status->name }}</span>

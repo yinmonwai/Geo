@@ -1,5 +1,6 @@
 $(document).ready(function(){
     $('#radio_issue_data').prop('checked', true).change(); //default radio checked
+    var admin_type_id = $('#admin_type_id').val();
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -12,23 +13,34 @@ $(document).ready(function(){
         let admin_type = $(this).data('admin');
         let case_officer_id = $(this).data('co');
         let admin_id = $(this).data('admin_id');
+        let submitted_admin = $(this).data('submitted_admin');
+        let sentback_admin = $(this).data('sentback_admin');
+        let reapply_admin = $(this).data('reapply_admin');
 
-        if (condition == 1 && admin_type == 2) {
-            $('#issue_assign_btn, #issue_delete_btn, #issue_reply_btn').val(issue_id);
-            $('#issue_assign_btn, #issue_delete_btn, #issue_reply_btn').removeClass('hidden');
-            $('#issue_sendback_btn, #issue_approve_btn, #issue_submit_btn').addClass('hidden');
-        } else if (condition == 6 && admin_type == 2) {
-            $('#issue_sendback_btn, #issue_reply_btn, #issue_delete_btn').val(issue_id);
-            $('#issue_sendback_btn, #issue_reply_btn, #issue_delete_btn').removeClass('hidden');
-            $('#issue_approve_btn, #issue_submit_btn, #issue_assign_btn').addClass('hidden');
-        } else if (condition == 5 && admin_type == 1 && case_officer_id == admin_id) {
-            $('#issue_approve_btn, #issue_reply_btn').val(issue_id);
-            $('#issue_approve_btn, #issue_reply_btn').removeClass('hidden');
-            $('#issue_submit_btn, #issue_sendback_btn, #issue_assign_btn, #issue_delete_btn').addClass('hidden');
-        } else if (condition == 7 && admin_type == 1 && case_officer_id == admin_id) {
-            $('#issue_submit_btn').val(issue_id);
-            $('#issue_submit_btn').removeClass('hidden');
-            $('#issue_sendback_btn, #issue_approve_btn, #issue_reply_btn, #issue_assign_btn, #issue_delete_btn').addClass('hidden');
+        if (condition == 1 && (admin_type == 2 || admin_type == 1 || admin_type == 4)) { //applied & in process
+            $('#issue_assign_btn').val(issue_id);
+            $('#issue_assign_btn').removeClass('hidden');
+            $('#issue_sendback_btn, #issue_approve_btn, #issue_submit_btn, #issue_delete_btn, #issue_reply_btn').addClass('hidden');
+        } else if (condition == 7 && (admin_type == 1 || admin_type == 4 || admin_type == 5 || admin_type == 6)) { //assign
+            if (admin_id == case_officer_id) {
+                $('#issue_submit_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').val(issue_id);
+                $('#issue_submit_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').removeClass('hidden');
+                $('#issue_sendback_btn, #issue_assign_btn').addClass('hidden');
+            } else {
+                $('#issue_sendback_btn, #issue_approve_btn, #issue_submit_btn, #issue_delete_btn, #issue_reply_btn, #issue_assign_btn').addClass('hidden');
+            }
+        } else if (condition == 6 && submitted_admin == admin_id) { //submit
+            $('#issue_approve_btn, #issue_reply_btn, #issue_submit_btn, #issue_delete_btn, #issue_sendback_btn').val(issue_id);
+            $('#issue_approve_btn, #issue_reply_btn, #issue_submit_btn, #issue_delete_btn, #issue_sendback_btn').removeClass('hidden');
+            $('#issue_assign_btn').addClass('hidden');
+        } else if ((condition == 5) && case_officer_id == admin_id) { //sendback
+            $('#issue_submit_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').val(issue_id);
+            $('#issue_submit_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').removeClass('hidden');
+            $('#issue_sendback_btn, #issue_assign_btn').addClass('hidden');
+        } else if((condition == 8) && reapply_admin == admin_id) { //reapply
+            $('#issue_submit_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').val(issue_id);
+            $('#issue_submit_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').removeClass('hidden');
+            $('#issue_sendback_btn, #issue_assign_btn').addClass('hidden');
         } else {
             $('#issue_approve_btn, #issue_reply_btn, #issue_submit_btn, #issue_sendback_btn, #issue_assign_btn, #issue_delete_btn').addClass('hidden');
         }
@@ -185,8 +197,10 @@ $(document).ready(function(){
             }
         });
     });
-
+    //submit
     $(document).on('click', '.issue_submit', function (){
+        $('#submit_admin_id').val('').trigger('change');
+        $('.case_officer_wrapper').show();
         $('#issue_modal').hide();
         $('#issue_yes').data('condition', '');
         $('#issue_yes').val('');
@@ -202,13 +216,19 @@ $(document).ready(function(){
     $(document).on('click', '#issue_yes', function (e){
         e.preventDefault();
         let issue_id = $(this).val();
+        let submitted_admin_id = $('#submit_admin_id').val();
+        let sentback_admin_id = $('#sentback_admin_id').val();
         let admin_remark = $('#ad_remark').val();
         let condition_status = $('#issue_yes').data('condition');
+        $('#assign_choice, #submit_choice, #sentback_choice').trigger('change');
+        let assign_choice = $('#assign_choice').val();
+        let submit_choice = $('#submit_choice').val();
+        let sentback_choice = $('#sentback_choice').val();
         if (condition_status == 6 ) { //submit status = 6
             $.ajax({
                 method: 'POST',
                 url: '/issue-submit/' + issue_id,
-                data: {'remark' : admin_remark},
+                data: {'remark' : admin_remark, 'submitted_admin_id' : submitted_admin_id, 'sentback_admin_id' : sentback_admin_id},
                 success: function (res) {
                     $('#issue_message').html(`
                     <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
@@ -235,20 +255,23 @@ $(document).ready(function(){
                     } else if ($('#delete').is(':checked')) {
                         ad_delete_render();
                     } else if ($('#submit').is(':checked')) {
-                        ad_submit_render();
+                        ad_submit_render(submit_choice);
                     } else if($('#sendback').is(':checked')){
-                        ad_sendback_render();
+                        ad_sendback_render(sentback_choice);
                     } else if($('#assign').is(':checked')){
-                        ad_assign_render();
+                        ad_assign_render(assign_choice);
+                    } else if($('#reapply').is(':checked')){
+                        ad_reapply_render();
                     }
                     ad_issue_count();
                     ad_reply_count();
+                    ad_reapply_count();
                     ad_inprocess_count();
                     ad_approve_count();
                     ad_delete_count();
-                    ad_submit_count();
-                    ad_sendback_count();
-                    ad_assign_count();
+                    ad_submit_count(submit_choice);
+                    ad_sendback_count(sentback_choice);
+                    ad_assign_count(assign_choice);
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
                     if (jqXHR.status == 422) {
@@ -305,20 +328,23 @@ $(document).ready(function(){
                     } else if ($('#delete').is(':checked')) {
                         ad_delete_render();
                     } else if ($('#submit').is(':checked')) {
-                        ad_submit_render();
+                        ad_submit_render(submit_choice);
                     } else if($('#sendback').is(':checked')){
-                        ad_sendback_render();
+                        ad_sendback_render(sentback_choice);
                     } else if($('#assign').is(':checked')){
-                        ad_assign_render();
+                        ad_assign_render(assign_choice);
+                    } else if($('#reapply').is(':checked')){
+                        ad_reapply_render();
                     }
                     ad_issue_count();
                     ad_reply_count();
+                    ad_reapply_count();
                     ad_inprocess_count();
                     ad_approve_count();
                     ad_delete_count();
-                    ad_submit_count();
-                    ad_sendback_count();
-                    ad_assign_count();
+                    ad_submit_count(submit_choice);
+                    ad_sendback_count(sentback_choice);
+                    ad_assign_count(assign_choice);
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
                     if (jqXHR.status == 422) {
@@ -375,20 +401,23 @@ $(document).ready(function(){
                     } else if ($('#delete').is(':checked')) {
                         ad_delete_render();
                     } else if ($('#submit').is(':checked')) {
-                        ad_submit_render();
+                        ad_submit_render(submit_choice);
                     } else if($('#sendback').is(':checked')){
-                        ad_sendback_render();
+                        ad_sendback_render(sentback_choice);
                     } else if($('#assign').is(':checked')){
-                        ad_assign_render();
+                        ad_assign_render(assign_choice);
+                    } else if($('#reapply').is(':checked')){
+                        ad_reapply_render();
                     }
                     ad_issue_count();
                     ad_reply_count();
+                    ad_reapply_count();
                     ad_inprocess_count();
                     ad_approve_count();
                     ad_delete_count();
-                    ad_submit_count();
-                    ad_sendback_count();
-                    ad_assign_count();
+                    ad_submit_count(submit_choice);
+                    ad_sendback_count(sentback_choice);
+                    ad_assign_count(assign_choice);
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
                     if (jqXHR.status == 422) {
@@ -445,20 +474,23 @@ $(document).ready(function(){
                     } else if ($('#delete').is(':checked')) {
                         ad_delete_render();
                     } else if ($('#submit').is(':checked')) {
-                        ad_submit_render();
+                        ad_submit_render(submit_choice);
                     } else if($('#sendback').is(':checked')){
-                        ad_sendback_render();
+                        ad_sendback_render(sentback_choice);
                     } else if($('#assign').is(':checked')){
-                        ad_assign_render();
+                        ad_assign_render(assign_choice);
+                    } else if($('#reapply').is(':checked')){
+                        ad_reapply_render();
                     }
                     ad_issue_count();
                     ad_reply_count();
+                    ad_reapply_count();
                     ad_inprocess_count();
                     ad_approve_count();
                     ad_delete_count();
-                    ad_submit_count();
-                    ad_sendback_count();
-                    ad_assign_count();
+                    ad_submit_count(submit_choice);
+                    ad_sendback_count(sentback_choice);
+                    ad_assign_count(assign_choice);
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
                     if (jqXHR.status == 422) {
@@ -493,6 +525,10 @@ $(document).ready(function(){
         e.preventDefault();
         let co_id = $('#co_id').val();
         let issue_id = $(this).val();
+        $('#assign_choice, #submit_choice, #sentback_choice').trigger('change');
+        let assign_choice = $('#assign_choice').val();
+        let submit_choice = $('#submit_choice').val();
+        let sentback_choice = $('#sentback_choice').val();
         $.ajax({
             method: 'POST',
             url: '/issue-assign/' + issue_id,
@@ -524,20 +560,23 @@ $(document).ready(function(){
                 } else if ($('#delete').is(':checked')) {
                     ad_delete_render();
                 } else if ($('#submit').is(':checked')) {
-                    ad_submit_render();
+                    ad_submit_render(submit_choice);
                 } else if($('#sendback').is(':checked')){
-                    ad_sendback_render();
+                    ad_sendback_render(sentback_choice);
                 } else if($('#assign').is(':checked')){
-                    ad_assign_render();
+                    ad_assign_render(assign_choice);
+                } else if($('#reapply').is(':checked')){
+                    ad_reapply_render();
                 }
                 ad_issue_count();
                 ad_reply_count();
+                ad_reapply_count();
                 ad_inprocess_count();
                 ad_approve_count();
                 ad_delete_count();
-                ad_submit_count();
-                ad_sendback_count();
-                ad_assign_count();
+                ad_submit_count(submit_choice);
+                ad_sendback_count(sentback_choice);
+                ad_assign_count(assign_choice);
             },
             error: function (jqXHR, textStatus, errorThrown) {
                 if (jqXHR.status == 422) {
@@ -598,20 +637,22 @@ $(document).ready(function(){
         });
     };
 
-    function ad_submit_render(){
+    function ad_submit_render(choice){
         $.ajax({
             method: 'GET',
             url: '/fetch_ad_submit',
+            data: {choice: choice},
             success: function(res){
                 $('.issue_table_wrapper').html(res);
             }
         });
     }
 
-    function ad_sendback_render(){
+    function ad_sendback_render(choice){
         $.ajax({
             method: 'GET',
             url: '/fetch_ad_sendback',
+            data: {choice: choice},
             success: function(res){
                 $('.issue_table_wrapper').html(res);
             }
@@ -658,10 +699,21 @@ $(document).ready(function(){
         });
     }
 
-    function ad_assign_render(){
+    function ad_reapply_render(){
+        $.ajax({
+            method: 'GET',
+            url: '/fetch_ad_reapply',
+            success: function(res){
+                $('.issue_table_wrapper').html(res);
+            }
+        });
+    }
+
+    function ad_assign_render(choice){
         $.ajax({
             method: 'GET',
             url: '/fetch_ad_assign',
+            data: {choice: choice},
             success: function(res){
                 $('.issue_table_wrapper').html(res);
             }
@@ -678,20 +730,22 @@ $(document).ready(function(){
         });
     }
 
-    function ad_submit_count(){
+    function ad_submit_count(choice){
         $.ajax({
             method: 'GET',
             url: '/fetch_ad_submit_count',
+            data: {choice: choice},
             success: function(res){
                 $('#submit_count').html(res);
             }
         });
     }
 
-    function ad_sendback_count(){
+    function ad_sendback_count(choice){
         $.ajax({
             method: 'GET',
             url: '/fetch_ad_sendback_count',
+            data: {choice: choice},
             success: function(res){
                 $('#sendback_count').html(res);
             }
@@ -738,10 +792,21 @@ $(document).ready(function(){
         });
     }
 
-    function ad_assign_count(){
+    function ad_reapply_count(){
+        $.ajax({
+            method: 'GET',
+            url: '/fetch_ad_reapply_count',
+            success: function(res){
+                $('#reapply_count').html(res);
+            }
+        });
+    }
+
+    function ad_assign_count(choice){
         $.ajax({
             method: 'GET',
             url: '/fetch_ad_assign_count',
+            data: {choice: choice},
             success: function(res){
                 $('#assign_count').html(res);
             }
@@ -749,38 +814,72 @@ $(document).ready(function(){
     }
 
     //tabs
-    $(document).on('change', 'input[name="issue_condition"]', function (){
-        let all = $('#all').is(':checked');
-        let inprocess = $('#inprocess').is(':checked');
-        let reply = $('#reply').is(':checked');
-        let approve = $('#approve').is(':checked');
-        let del = $('#delete').is(':checked');
-        let submit = $('#submit').is(':checked');
-        let sendback = $('#sendback').is(':checked');
-        let assign = $('#assign').is(':checked');
+    $(document).on('change', 'input[name="issue_condition"]', function () {
+        const conditions = [
+            { key: 'all', selector: '#all', action: ad_issue_Render },
+            { key: 'inprocess', selector: '#inprocess', action: ad_inprocess_render },
+            { key: 'reply', selector: '#reply',  action: ad_reply_render},
+            { key: 'reapply', selector: '#reapply',  action: ad_reapply_render},
+            { key: 'approve', selector: '#approve', action: ad_approve_render },
+            { key: 'delete', selector: '#delete', action: ad_delete_render },
+            { key: 'submit', selector: '#submit', action: function () {
+                if (admin_type_id == 2 || admin_type_id == 6) {
+                    $('#submit_choice_div').addClass('hidden');
+                } else {
+                    $('#submit_choice_div').removeClass('hidden');
+                }
+                $('#submit_choice').trigger('change');
+            }},
+            { key: 'sendback', selector: '#sendback', action: function () {
+                if (admin_type_id == 2 || admin_type_id == 6) {
+                    $('#sentback_choice_div').addClass('hidden');
+                } else {
+                    $('#sentback_choice_div').removeClass('hidden');
+                }
+                $('#sentback_choice').trigger('change');
+            }},
+            { key: 'assign', selector: '#assign', action: function () {
+                if (admin_type_id == 2) {
+                    $('#assign_choice_div').addClass('hidden');
+                } else {
+                    $('#assign_choice_div').removeClass('hidden');
+                }
+                $('#assign_choice').trigger('change');
+            }}
+        ];
 
-        if (all) {
-            ad_issue_Render();
-        } else if (inprocess) {
-            ad_inprocess_render();
-        } else if (reply) {
-            ad_reply_render();
-        } else if (approve) {
-            ad_approve_render();
-        } else if (del) {
-            ad_delete_render();
-        } else if (submit) {
-            ad_submit_render();
-        } else if (sendback) {
-            ad_sendback_render();
-        } else if (assign) {
-            ad_assign_render();
-        }
+        $('#assign_choice_div, #submit_choice_div, #sentback_choice_div').addClass('hidden');
+
+        conditions.forEach(condition => {
+            if ($(condition.selector).is(':checked')) {
+                condition.action();
+            }
+        });
     }).trigger('change');
+
     $('#all').prop('checked', true).change();
+
+    $('#assign_choice').on('change', function(){
+        const assignChoice = $(this).val();
+        ad_assign_render(assignChoice);
+        ad_assign_count(assignChoice);
+    })
+
+    $('#submit_choice').on('change', function(){
+        const submitChoice = $(this).val();
+        ad_submit_render(submitChoice);
+        ad_submit_count(submitChoice);
+    })
+
+    $('#sentback_choice').on('change', function(){
+        const sentbackChoice = $(this).val();
+        ad_sendback_render(sentbackChoice);
+        ad_sendback_count(sentbackChoice);
+    })
 
     //sendback
     $(document).on('click', '.issue_sendback', function(){
+        $('.case_officer_wrapper').hide();
         $('#issue_modal').hide();
         $('#issue_yes').data('condition', '');
         $('#issue_yes').val('');
@@ -804,6 +903,7 @@ $(document).ready(function(){
 
     //approve
     $(document).on('click', '.issue_approve', function(){
+        $('.case_officer_wrapper').hide();
         $('#issue_modal').hide();
         $('#issue_yes').data('condition', '');
         $('#issue_yes').val('');
@@ -818,6 +918,7 @@ $(document).ready(function(){
 
     //reply
     $(document).on('click', '.issue_reply', function(){
+        $('.case_officer_wrapper').hide();
         $('#issue_modal').hide();
         $('#issue_yes').data('condition', '');
         $('#issue_yes').val('');
@@ -836,6 +937,7 @@ $(document).ready(function(){
         const all = $('#all').is(':checked');
         const inprocess = $('#inprocess').is(':checked');
         const reply = $('#reply').is(':checked');
+        const reapply = $('#reapply').is(':checked');
         const approve = $('#approve').is(':checked');
         const del = $('#delete').is(':checked');
         const submit = $('#submit').is(':checked');
@@ -858,6 +960,8 @@ $(document).ready(function(){
             $('.issue_pagination').data('condition', 'sendback');
         } else if (assign) {
             $('.issue_pagination').data('condition', 'assign');
+        } else if (reapply) {
+            $('.issue_pagination').data('condition', 'reapply');
         }
         let issue_condition = $('.issue_pagination').data('condition');
         let issue_page = $(this).attr('href').split('page=')[1]
@@ -865,7 +969,6 @@ $(document).ready(function(){
     });
 
     function issue_record(issue_page, issue_condition) {
-        console.log(issue_condition);
         $.ajax({
             url: "/admin-issue-paginate?page=" + issue_page,
             data: {'condition' : issue_condition},
@@ -892,6 +995,10 @@ $(document).ready(function(){
     $(document).on('click', '.issue_del_yes', function () {
         let issue_id = $('.issue_del_yes').val();
         let del_state = $(this).data('del');
+        $('#assign_choice, #submit_choice, #sentback_choice').trigger('change');
+        let assign_choice = $('#assign_choice').val();
+        let submit_choice = $('#submit_choice').val();
+        let sentback_choice = $('#sentback_choice').val();
         $.ajax({
             method: 'DELETE',
             url: (del_state == false ? '/issue-destroy/' : '/issue-hard-del/') + issue_id,
@@ -922,20 +1029,23 @@ $(document).ready(function(){
                 } else if ($('#delete').is(':checked')) {
                     ad_delete_render();
                 } else if ($('#submit').is(':checked')) {
-                    ad_submit_render();
+                    ad_submit_render(submit_choice);
                 } else if($('#sendback').is(':checked')){
-                    ad_sendback_render();
+                    ad_sendback_render(sentback_choice);
                 } else if($('#assign').is(':checked')){
-                    ad_assign_render();
+                    ad_assign_render(assign_choice);
+                } else if($('#reapply').is(':checked')){
+                    ad_reapply_render();
                 }
                 ad_issue_count();
                 ad_reply_count();
+                ad_reapply_count();
                 ad_inprocess_count();
                 ad_approve_count();
                 ad_delete_count();
-                ad_submit_count();
-                ad_sendback_count();
-                ad_assign_count();
+                ad_submit_count(submit_choice);
+                ad_sendback_count(sentback_choice);
+                ad_assign_count(assign_choice);
             },
             error: function (jqXHR, textStatus, errorThrown) {
                 if (jqXHR.status == 422) {

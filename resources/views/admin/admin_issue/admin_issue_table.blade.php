@@ -39,12 +39,14 @@
                                 <span class="bg-pink-100 text-pink-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded">{{ $issue->condition_status->name }}</span>
                             @elseif ($issue->condition_status->id == 7)
                                 <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded">{{ $issue->condition_status->name }}</span>
+                            @elseif ($issue->condition_status->id == 8)
+                                <span class="bg-yellow-100 text-yellow-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded">{{ $issue->condition_status->name }}</span>
                             @endif
                         </td>
                         <td>{{ $issue->case_officer ? $issue->case_officer->name : '-' }}</td>
                         <td>{{ \Carbon\Carbon::parse($issue->created_at)->format('d-M-Y g:i A') }}</td>
                         <td>
-                            <button value="{{$issue->id}}" data-condition="{{$issue->condition_status->id}}" data-admin="{{auth()->user()->admin_type_id}}" data-co="{{$issue->case_officer_id}}" data-admin_id="{{auth()->user()->id}}" class="issue_view font-medium text-blue-500 hover:underline">
+                            <button value="{{$issue->id}}" data-condition="{{$issue->condition_status->id}}" data-admin="{{auth()->user()->admin_type_id}}" data-co="{{$issue->case_officer_id}}" data-admin_id="{{auth()->user()->id}}" data-submitted_admin="{{$issue->submitted_admin_id}}" data-sentback_admin="{{$issue->sent_back_admin_id}}" data-reapply_admin="{{$issue->reapply_admin_id}}" class="issue_view font-medium text-blue-500 hover:underline">
                                 {{__('buttons.view')}}
                             </button>
                             @if ($issue->condition_status->id == 4)
