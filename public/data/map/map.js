@@ -43,7 +43,7 @@ function showLoader() {
 function hideLoader() {
     document.getElementById('loader').style.display = 'none'; // Hide loader
 }
-geoajax(); 
+geoajax();
 
 //marker example
 // var junctionSquare = L.marker([16.8171,96.1307], {icon: junctionSquareIcon ,draggable: false});
@@ -848,15 +848,7 @@ var CustomSearchControl = L.Control.Search.extend({
     onAdd: function (map) {
         // Create the search control but don't add the layer initially
         var searchControl = L.Control.Search.prototype.onAdd.call(this, map);
-
-        // Add event listener for Enter key
-        // this._input.onkeyup = function(e) {
-        //     if (e.key == 'Enter') { // Check if Enter key is pressed
-               
-        //         geoajax();
-        //     }
-        // }
-    // Remove the layer from the map
+        // Remove the layer from the map
         if (clustermarkers.getLayers().length !== 1) {
             map.removeLayer(this.options.layer);
         }
@@ -865,9 +857,9 @@ var CustomSearchControl = L.Control.Search.extend({
 });
 
 // Create the custom search control instance
-var customSearchControl = new CustomSearchControl({
+var customSearchController = new CustomSearchControl({
     layer: factoryGroup,
-    zoom: '15',
+    zoom: '18',
     propertyName: 'searchFactories',
     autoCollapse: true,
     hideMarkerOnCollapse: true,
@@ -875,15 +867,15 @@ var customSearchControl = new CustomSearchControl({
 });
 
 // Add the custom search control to the map
-map.addControl(customSearchControl);
+map.addControl(customSearchController);
 
-customSearchControl.on('search:locationfound', function(e) {
-    clustermarkers.eachLayer(function(layer) {
-        if (layer !== e.layer) {
-            clustermarkers.removeLayer(layer);
-        }
-    });
-});
+// customSearchController.on('search:locationfound', function(e) {
+//     clustermarkers.eachLayer(function(layer) {
+//         if (layer !== e.layer) {
+//             clustermarkers.removeLayer(layer);
+//         }
+//     });
+// });
 
 // Fetch back all layers after the search bar expands back
 // customSearchControl.on('search:expanded', function() {
