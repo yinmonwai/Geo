@@ -43,10 +43,12 @@ class RegisteredUserController extends Controller
             'contact_person_name' => ['required'],
             'contact_person_phone' => ['required'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'captcha' => ['required', 'captcha'],
-        ], [
-            'captcha.captcha' => 'The captcha verification failed. Please try again.', //if captcha field triggered the validation of captcha, custom msg will show
-        ]);
+            // 'captcha' => ['required', 'captcha'],
+        ],
+        // [
+        //     'captcha.captcha' => 'The captcha verification failed. Please try again.', //if captcha field triggered the validation of captcha, custom msg will show
+        // ]
+        );
 
         $user = User::create([
             'name' => $request->name,
