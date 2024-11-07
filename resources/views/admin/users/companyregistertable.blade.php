@@ -21,10 +21,10 @@
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $user->profile->company_name ?? '-' }}</td>
                         <td>{{ $user->profile->company_reg_no ?? '-' }}</td>
-                        <td>{{ $user->profile->permit_no }}</td>
-                        <td>{{ $user->profile->permit_date }}</td>
-                        <td>{{ $user->profile->contact_person_name}}</td>
-                        <td>{{ $user->profile->contact_person_phone }}</td>
+                        <td>{{ $user->profile?->permit_no }}</td>
+                        <td>{{ $user->profile?->permit_date }}</td>
+                        <td>{{ $user->profile?->contact_person_name}}</td>
+                        <td>{{ $user->profile?->contact_person_phone }}</td>
                         <td>
                             <div class="inline-flex gap-2">
                                 <form method="post" id="approve_mail_{{$user->id}}"
