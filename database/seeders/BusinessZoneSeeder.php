@@ -13,11 +13,12 @@ class BusinessZoneSeeder extends Seeder
      */
     public function run(): void
     {
-        // Businesszone::create([
-        //     'name' => 'Other Zone',
-        //     'name_mm' => 'အခြား စက်မှုဇုန်',
-        //     'region_id' => 13,
-        // ]);
+        Businesszone::create([
+            'name' => 'Other Zone',
+            'name_mm' => 'အခြား စက်မှုဇုန်',
+            'region_id' => 13,
+        ]);
+
         Businesszone::where('id', 64)->update(['name_mm' => 'ရန်ကုန်စက်မှုဇုန်',]);
     }
 }

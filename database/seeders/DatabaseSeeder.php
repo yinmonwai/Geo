@@ -33,6 +33,7 @@ class DatabaseSeeder extends Seeder
             LabourTypeSeeder::class,
             HonorificSeeder::class,
             ConditionStatusSeeder::class,
+            BusinessZoneSeeder::class,
         ]);
     }
 }
