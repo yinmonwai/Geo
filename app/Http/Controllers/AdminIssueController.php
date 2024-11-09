@@ -55,7 +55,11 @@ class AdminIssueController extends Controller
         $inprocess_issues = Issue::where('condition_status_id', 1)->count();
         $all_issues = Issue::whereNot('condition_status_id', 4)->count();
         $reply_issues = Issue::where('condition_status_id', 3)->where('case_officer_id', auth()->user()->id)->count();
-        $reapply_issues = Issue::where('condition_status_id', 8)->where('reapply_admin_id', auth()->user()->id)->count();
+        if (auth()->user()->admin_type_id == 2) {
+            $reapply_issues = Issue::where('condition_status_id', 8)->count();
+        } else {
+            $reapply_issues = Issue::where('condition_status_id', 8)->where('reapply_admin_id', auth()->user()->id)->count();
+        }
 
         return view('admin.admin_issue.admin_issue', compact('issues', 'condition_status', 'reapply_issues', 'submitted_issues', 'sentback_issues', 'reply_issues', 'inprocess_issues', 'approve_issues', 'delete_issues', 'assign_issues', 'all_issues', 'case_officers', 'submit_officers'));
     }
@@ -368,7 +372,11 @@ class AdminIssueController extends Controller
     }
 
     public function fetch_reapply(){
-        $issues = Issue::where('condition_status_id', 8)->where('reapply_admin_id', auth()->user()->id)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
+        if (auth()->user()->admin_type_id == 2) {
+            $issues = Issue::where('condition_status_id', 8)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
+        } else {
+            $issues = Issue::where('condition_status_id', 8)->where('reapply_admin_id', auth()->user()->id)->with('condition_status')->orderby('created_at', 'desc')->paginate(20);
+        }
         return view('admin.admin_issue.admin_issue_table', compact('issues'))->render();
     }
 
@@ -460,6 +468,11 @@ class AdminIssueController extends Controller
     }
 
     public function fetch_reapply_count(){
+        if (auth()->user()->admin_type_id == 2) {
+            $count = Issue::where('condition_status_id', 8)->orderby('created_at', 'desc')->count();
+        } else {
+            $count = Issue::where('condition_status_id', 8)->where('reapply_admin_id', auth()->user()->id)->orderby('created_at', 'desc')->count();
+        }
         $count = Issue::where('condition_status_id', 8)->where('reapply_admin_id', auth()->user()->id)->orderby('created_at', 'desc')->count();
         return $count;
     }
