@@ -30,9 +30,15 @@ $(document).ready(function(){
                 $('#issue_sendback_btn, #issue_approve_btn, #issue_submit_btn, #issue_delete_btn, #issue_reply_btn, #issue_assign_btn').addClass('hidden');
             }
         } else if (condition == 6 && submitted_admin == admin_id) { //submit
-            $('#issue_approve_btn, #issue_reply_btn, #issue_submit_btn, #issue_delete_btn, #issue_sendback_btn').val(issue_id);
-            $('#issue_approve_btn, #issue_reply_btn, #issue_submit_btn, #issue_delete_btn, #issue_sendback_btn').removeClass('hidden');
-            $('#issue_assign_btn').addClass('hidden');
+            if (admin_type == 2) {
+                $('#issue_approve_btn, #issue_reply_btn, #issue_delete_btn, #issue_sendback_btn').val(issue_id);
+                $('#issue_approve_btn, #issue_reply_btn, #issue_delete_btn, #issue_sendback_btn').removeClass('hidden');
+                $('#issue_submit_btn, #issue_assign_btn').addClass('hidden');
+            } else {
+                $('#issue_approve_btn, #issue_reply_btn, #issue_submit_btn, #issue_delete_btn, #issue_sendback_btn').val(issue_id);
+                $('#issue_approve_btn, #issue_reply_btn, #issue_submit_btn, #issue_delete_btn, #issue_sendback_btn').removeClass('hidden');
+                $('#issue_assign_btn').addClass('hidden');
+            }
         } else if ((condition == 5) && case_officer_id == admin_id) { //sendback
             $('#issue_submit_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').val(issue_id);
             $('#issue_submit_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').removeClass('hidden');
@@ -839,7 +845,7 @@ $(document).ready(function(){
                 $('#sentback_choice').trigger('change');
             }},
             { key: 'assign', selector: '#assign', action: function () {
-                if (admin_type_id == 2) {
+                if (admin_type_id == 2 || admin_type_id == 6) {
                     $('#assign_choice_div').addClass('hidden');
                 } else {
                     $('#assign_choice_div').removeClass('hidden');

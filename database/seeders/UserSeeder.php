@@ -128,15 +128,15 @@ class UserSeeder extends Seeder
         //     'admin_type_id' => 1,
         // ]);
 
-        User::where('id', 1)->update(['admin_type_id' => 4]);
-        User::where('id', 137)->update(['admin_type_id' => 5]);
-        User::where('id', 138)->update(['admin_type_id' => 5]);
-        User::where('id', 139)->update(['admin_type_id' => 5]);
-        User::where('id', 140)->update(['admin_type_id' => 6]);
-        User::where('id', 141)->update(['admin_type_id' => 6]);
-        User::where('id', 142)->update(['admin_type_id' => 6]);
-        User::where('id', 143)->update(['admin_type_id' => 1]);
-        User::where('id', 385)->update(['admin_type_id' => 5]);
+        User::where('email', 'so_dpps@gmail.com')->update(['admin_type_id' => 5]);
+        User::where('email', 'so_utn@gmail.com')->update(['admin_type_id' => 5]);
+        User::where('email', 'dso_dmta@gmail.com')->update(['admin_type_id' => 6]);
+        User::where('email', 'dso_ust@gmail.com')->update(['admin_type_id' => 6]);
+        User::where('email', 'dso_utza@gmail.com')->update(['admin_type_id' => 6]);
+        User::where('email', 'ad_dtdw@gmail.com')->update(['admin_type_id' => 4]);
+        User::where('email', 'dd_dssw@gmail.com')->update(['admin_type_id' => 1]);
+        User::where('email', 'director@gmail.com')->update(['admin_type_id' => 2]);
+        User::where('email', 'so_dmms@gmail.com')->update(['admin_type_id' => 5]);
     }
 
 }

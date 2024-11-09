@@ -385,8 +385,10 @@ class AdminIssueController extends Controller
         $assign_choice = $request->choice;
         $query = Issue::where('condition_status_id', 7)->with('condition_status')->orderby('created_at', 'desc');
 
-        if ($admin_type != 2) {
+        if ($admin_type != 2 && $admin_type != 6) {
             $query = $assign_choice == 0 ? $query->where('case_officer_id', auth()->user()->id) : $query->where('assign_by_id', auth()->user()->id);
+        } else if($admin_type == 6){
+            $query->where('case_officer_id', auth()->user()->id);
         }
 
         $issues = $query->paginate(20);
