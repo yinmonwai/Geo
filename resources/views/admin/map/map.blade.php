@@ -4,6 +4,7 @@
         <div class="leaflet-control coordinate font-arial text-red-600"></div>
         <input type="hidden" value='@json($user)' id="user_info">
         <input type="hidden" value="{{ $townships->toJson() }}" id="township_info">
+        <input type="hidden" value="{{ json_encode($selected_profile_geo) }}" id="selected_profile_geo">
         <div class="h-screen flex flex-col justify-between items-center p-2">
             <div class="leaflet-control p-20 bg-white shadow sm:rounded-lg border-2 border-neutral-300 multisearch w-11/12 mx-auto hidden flex justify-center items-start">
                 <div class="selectContainer absolute w-4/5 grid grid-cols-3 justify-center transform -translate-x-1/2" style="left: 46%; top: 22%;">

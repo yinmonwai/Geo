@@ -30,5 +30,6 @@
         'filter' => 'Filter',
         'sendback' => 'Send Back',
         'reactivate' => 'Reactivate',
+        'map' => 'Map',
         ]
 ?>

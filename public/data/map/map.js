@@ -843,6 +843,14 @@ L.control.locate().addTo(map);
 map.attributionControl.setPrefix(false);
 
 //Search
+let selected_profile_geo = JSON.parse($('#selected_profile_geo').val());
+
+if (selected_profile_geo) {
+    let selected_profile_lat = selected_profile_geo[1];
+    let selected_profile_lng = selected_profile_geo[0];
+    map.setView([selected_profile_lat, selected_profile_lng], 18);
+}
+
 // Custom Search control
 var CustomSearchControl = L.Control.Search.extend({
     onAdd: function (map) {

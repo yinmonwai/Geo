@@ -18,13 +18,20 @@ class MapController extends Controller
             $profiles = Profile::with('sector', 'townships', 'districts', 'country', 'region', 'landtype', 'businesszone', 'commercial_country', 'currency', 'permit_type', 'form_of_invest', 'capitals')->whereNotNull('geolocation')->get();
             return $profiles;
         }
+
+        $from_profile = $request->from_profile ?: 0;
+        $selected_profile_geo = null;
+        if ($from_profile == 1) {
+           $selected_profile_geo = $request->geo;
+        }
+
         $user = User::where('id', auth()->id())->where('is_admin', true)->first();
         $sectors = Sector::all();
         $districts = District::where('region_id', 13)->orderby('name')->get();
         $townships = Township::whereIn('district_id', [80,81,82,83,84,85,86,87,88,89,90,91,92,93])->orderby('name')->get();
         $formOfInvests = FormOfInvest::whereIn('id', [1,2,4])->get();
         $businesszones = Businesszone::where('region_id', 13)->get();
-        return view('admin.map.map', compact('districts', 'townships', 'sectors', 'formOfInvests', 'businesszones', 'user'));
+        return view('admin.map.map', compact('districts', 'townships', 'sectors', 'formOfInvests', 'businesszones', 'user', 'selected_profile_geo', 'from_profile'));
     }
 
     public function township(Request $request){

@@ -39,12 +39,15 @@
                         <td>{{ $user->profile->terminate == 1 ? 'Yes' : 'No'}}</td>
                         <td>
                             <div class="inline-flex gap-2">
+                                    @if ($user->profile->geolocation)
+                                        <a href="{{ route('map', ['geo' => $user->profile->geolocation, 'from_profile' => 1]) }}" class="font-medium text-blue-500 hover:underline">
+                                            {{__('buttons.map')}}
+                                        </a>
+                                        <p>|</p>
+                                    @endif
                                     <a href="{{route('investorprofile.show',$user->profile->id)}}" class="font-medium text-blue-500 hover:underline">
                                         {{__('buttons.view')}}
                                     </a>
-                                    {{-- <a href="{{ url('/delete_account/' . $user->id) }}" class="font-medium text-blue-500 hover:underline">
-                                        {{__('buttons.del')}}
-                                    </a> --}}
                                     <p>|</p>
                                     <a href="{{route('investorprofile.edit',$user->id)}}" class="font-medium text-blue-500 hover:underline i_profile_edit">
                                         {{__('buttons.edit')}}
