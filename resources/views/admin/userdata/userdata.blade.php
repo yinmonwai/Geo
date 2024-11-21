@@ -189,6 +189,18 @@
                                         <label for="is_no_location" class="text-gray-600 text-sm font-arial font-semibold ms-2">Not has Location?</label>
                                     </div>
                                 </div>
+                                <div class="flex">
+                                    <div class="w-1/4 mt-4 flex justify-center">
+                                        <select id="investor_country" class="validated_input w-11/12 block p-2 font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary"
+                                                name="investor_country">
+                                            <option value="">Choose Investor country</option>
+                                            @foreach ($countries as $country)
+                                                <option value="{{ $country->id }}">{{ $country->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
                             </form>
                         </div>
                         @include('admin.userdata.reporttable')

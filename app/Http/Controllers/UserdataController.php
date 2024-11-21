@@ -37,8 +37,9 @@ class UserdataController extends Controller
             $businessZones = Businesszone::where('region_id', 13)->get();
             $permitTypes = PermitType::whereIn('id', [1,2,16])->get();
             $investmentForm = FormOfInvest::get();
+            $countries = Country::get();
 
-            return view('admin.userdata.userdata', compact('userdatas', 'profiles', 'region', 'districts', 'townships', 'businessZones', 'permitTypes', 'investmentForm'));
+            return view('admin.userdata.userdata', compact('userdatas', 'profiles', 'region', 'districts', 'townships', 'businessZones', 'permitTypes', 'investmentForm', 'countries'));
         }
         // $userdatas = Userdata::orwhere('investor_name', 'LIKE', '%'.$search.'%')
         //     ->orwhere('company_name', 'LIKE', '%'.$search.'%')
@@ -147,6 +148,7 @@ class UserdataController extends Controller
             ->when($request->township, fn ($query, $value) => $query->where('township_id', $value))
             ->when($request->village, fn($query, $value) => $query->where('village', 'LIKE' , '%' . $value . '%'))
             ->when($request->industrialZone, fn($query, $value) => $query->where('businesszone_id', $value))
+            ->when($request->investor_country, fn($query, $value) => $query->where('country_id', $value))
             // ->when($request->proposal_local, fn($query, $value) => $query->where('proposal_local', 'LIKE', '%' . $value . '%'))
             // ->when($request->proposal_foreign, fn($query, $value) => $query->where('proposal_foreign', 'LIKE', '%' . $value . '%'))
             ->when($request->is_no_location, fn($query) => $query->where('geolocation', null))
@@ -178,6 +180,7 @@ class UserdataController extends Controller
             ->when($request->township, fn ($query, $value) => $query->where('township_id', $value))
             ->when($request->village, fn($query, $value) => $query->where('village', 'LIKE' , '%' . $value . '%'))
             ->when($request->industrialZone, fn($query, $value) => $query->where('businesszone_id', $value))
+            ->when($request->investor_country, fn($query, $value) => $query->where('country_id', $value))
             // ->when($request->proposal_local, fn($query, $value) => $query->where('proposal_local', 'LIKE', '%' . $value . '%'))
             // ->when($request->proposal_foreign, fn($query, $value) => $query->where('proposal_foreign', 'LIKE', '%' . $value . '%'))
             ->when($request->is_no_location, fn($query) => $query->where('geolocation', null))

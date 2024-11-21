@@ -29,7 +29,7 @@ class CompanyReport implements FromCollection, WithHeadings, WithMapping, WithSt
 
     public function headings(): array
     {
-        return ['ID', 'Company Name', 'Form Of Investment', 'Permit No', 'Permit Date', 'Permit Type', 'Company Registration No', 'Location', 'Type Of Business', 'Proposal Employee(Local)', 'Proposal Employee(Foreign)', 'Brand Name'];
+        return ['ID', 'Company Name', 'Form Of Investment', 'Permit No', 'Permit Date', 'Permit Type', 'Company Registration No', 'Investor Country', 'Location', 'Latitude', 'Longitude', 'Type Of Business', 'Proposal Employee(Local)', 'Proposal Employee(Foreign)', 'Brand Name', 'Proposal MMK(In Million)', 'Proposal USD(In Million)'];
     }
 
     public function styles(Worksheet $sheet)
@@ -53,6 +53,23 @@ class CompanyReport implements FromCollection, WithHeadings, WithMapping, WithSt
             $investmentForm = null;
         }
 
+        if ($profile->country_id != null ) {
+            $investorCountry = $profile->country->name;
+        } else {
+            $investorCountry = null;
+        }
+
+        $longitude = $profile->geolocation ? $profile->geolocation[0] : '-';
+        $latitude = $profile->geolocation ? $profile->geolocation[1] : '-';
+
+        $proposal_mmk = $profile->capitals && $profile->capitals->isNotEmpty()
+        ? $profile->capitals->where('is_proposal', 1)->sum('amount_mmk')
+        : '-';
+
+        $proposal_usd = $profile->capitals && $profile->capitals->isNotEmpty()
+            ? $profile->capitals->where('is_proposal', 1)->sum('amount')
+            : '-';
+
         return [
             $profile->id,
             $profile->company_name,
@@ -61,11 +78,16 @@ class CompanyReport implements FromCollection, WithHeadings, WithMapping, WithSt
             $profile->permit_date,
             $profile->permit_type?->name,
             $profile->company_reg_no,
+            $investorCountry,
             $location,
+            $longitude,
+            $latitude,
             $profile->type_of_business,
             $profile->proposal_local,
             $profile->proposal_foreign,
             $profile->received_letter_brandname,
+            $proposal_mmk,
+            $proposal_usd,
         ];
     }
 }

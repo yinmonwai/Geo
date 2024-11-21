@@ -17,5 +17,7 @@
         'con_attach' => 'Proof Attachments for Actual Contributions',
         'bank_statement' => 'Bank Statement',
         'import_declaration' => 'Import Declaration',
+        'proposal_mmk' => 'Proposal MMK(Million)',
+        'proposal_usd' => 'Proposal USD(Million)',
     ]
 ?>

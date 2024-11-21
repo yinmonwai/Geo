@@ -11,5 +11,7 @@
         'edit_com_data' => 'Edit Company Data',
         'fill_info' => 'Fill the information',
         'filter_info' => 'Filter & Export Report',
+        'lati' => 'Latitude',
+        'longi' => 'Longitude',
     ]
 ?>
