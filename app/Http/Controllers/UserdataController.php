@@ -30,7 +30,7 @@ class UserdataController extends Controller
             return view('admin.userdata.companydatatable', compact('userdatas'))->render();
         } else {
             $userdatas = Userdata::paginate(5);
-            $profiles = Profile::paginate(20);
+            $profiles = Profile::whereHas('user', fn($q) => $q->where('active', true))->paginate(20);
             $region = Region::where('id', 13)->first();
             $districts = District::get();
             $townships = Township::get();
@@ -126,7 +126,7 @@ class UserdataController extends Controller
 
     // get All Data
     public function getAllData() {
-        $profiles = Profile::paginate(20);
+        $profiles = Profile::whereHas('user', fn($q) => $q->where('active', true))->paginate(20);
 
         return view('admin.userdata.reporttable', compact('profiles'))->render();
     }
@@ -134,6 +134,7 @@ class UserdataController extends Controller
     // excel export
     public function excelExport(Request $request) {
         $filterResult = Profile::query()
+            ->whereHas('user', fn($q) => $q->where('active', true))
             ->when($request->companyName, fn($query, $value) => $query->where('company_name', 'LIKE' , '%' . $value . '%'))
             ->when($request->received_letter_brandname, fn($query, $value) => $query->where('received_letter_brandname', 'LIKE' , '%' . $value . '%'))
             ->when($request->investmentForm, fn($query, $value) => $query->where('form_of_invest_id',$value))
@@ -165,7 +166,7 @@ class UserdataController extends Controller
     public function filterReportSearch(Request $request) {
         // dd($request->permitType);
         // dd($request->terminate);
-        $profiles = Profile::query();
+        $profiles = Profile::whereHas('user', fn($q) => $q->where('active', true))->query();
         $profiles->when($request->companyName, fn($query, $value) => $query->where('company_name', 'LIKE' , '%' . $value . '%'))
             ->when($request->investmentForm, fn($query, $value) => $query->where('form_of_invest_id',$value))
             ->when($request->received_letter_brandname, fn($query, $value) => $query->where('received_letter_brandname', 'LIKE' , '%' . $value . '%'))
@@ -208,7 +209,7 @@ class UserdataController extends Controller
 
     // report pagination
     public function reportPagination() {
-        $profiles = Profile::paginate(20);
+        $profiles = Profile::whereHas('user', fn($q) => $q->where('active', true))->paginate(20);
         return view('admin.userdata.reporttable', compact('profiles'))->render();
     }
 }
