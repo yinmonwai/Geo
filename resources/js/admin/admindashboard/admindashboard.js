@@ -340,15 +340,13 @@ CountryOption = {
     yAxis: {
         type: 'category',
         axisLabel: {
-            interval: 0,
             textStyle: {
-                fontFamily: 'Arial'
-            }
+                fontFamily: 'Arial',
+                fontSize: 9
+            },
+            rotate: 50
         },
         name: 'Country',
-        nameTextStyle: {
-            fontFamily: 'Arial'
-        }
     },
     xAxis: {
         name: 'Companies',

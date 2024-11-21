@@ -13,9 +13,10 @@ class NationalitySeeder extends Seeder
      */
     public function run(): void
     {
-        $all = getcsv(__DIR__.'/nationalities.csv');
-        foreach ($all as [$result]) {
-            Nationality::firstOrCreate(['name' => $result]);
-        }
+        // $all = getcsv(__DIR__.'/nationalities.csv');
+        // foreach ($all as [$result]) {
+        //     Nationality::firstOrCreate(['name' => $result]);
+        // }
+        Nationality::where('name', 'Burmese')->update(['name' => 'Myanmar']);
     }
 }
