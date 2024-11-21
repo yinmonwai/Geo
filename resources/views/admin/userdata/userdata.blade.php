@@ -200,6 +200,10 @@
                                             @endforeach
                                         </select>
                                     </div>
+                                    <div class="w-1/4 mt-4 flex justify-center items-center">
+                                        <input id="is_no_form_of_invest" type="checkbox" name="is_no_form_of_invest" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                        <label for="is_no_form_of_invest" class="text-gray-600 text-sm font-arial font-semibold ms-2">Not has Investment Form?</label>
+                                    </div>
                                 </div>
                             </form>
                         </div>
