@@ -36,7 +36,7 @@ class UserdataController extends Controller
             $townships = Township::get();
             $businessZones = Businesszone::where('region_id', 13)->get();
             $permitTypes = PermitType::whereIn('id', [1,2,16])->get();
-            $investmentForm = FormOfInvest::get();
+            $investmentForm = FormOfInvest::whereIn('id', [1,2,4])->get();
             $countries = Country::get();
 
             return view('admin.userdata.userdata', compact('userdatas', 'profiles', 'region', 'districts', 'townships', 'businessZones', 'permitTypes', 'investmentForm', 'countries'));
@@ -166,8 +166,9 @@ class UserdataController extends Controller
     public function filterReportSearch(Request $request) {
         // dd($request->permitType);
         // dd($request->terminate);
-        $profiles = Profile::whereHas('user', fn($q) => $q->where('active', true))->query();
-        $profiles->when($request->companyName, fn($query, $value) => $query->where('company_name', 'LIKE' , '%' . $value . '%'))
+        $profiles = Profile::query();
+        $profiles->whereHas('user', fn($q) => $q->where('active', true))
+        ->when($request->companyName, fn($query, $value) => $query->where('company_name', 'LIKE' , '%' . $value . '%'))
             ->when($request->investmentForm, fn($query, $value) => $query->where('form_of_invest_id',$value))
             ->when($request->received_letter_brandname, fn($query, $value) => $query->where('received_letter_brandname', 'LIKE' , '%' . $value . '%'))
             ->when($request->permitNo, fn($query, $value) => $query->where('permit_no', 'LIKE' , '%' . $value . '%'))
