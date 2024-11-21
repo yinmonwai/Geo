@@ -446,8 +446,9 @@ $('#Country').on('click', function (event) {
             <b>Local: </b>${localCount}<br>
             <b>Foreign: </b>${foreignCount}<br>
             <b>Joint Venture: </b>${jointVentureCount}<br>
-            <b>Investment (In Million): </b>${contribution_mmk} MMK<br>
-            <b>Investment (In Million): </b>${contribution_usd} USD<br>`
+            `
+            // <b>Investment (In Million): </b>${contribution_mmk} MMK<br>
+            // <b>Investment (In Million): </b>${contribution_usd} USD<br>
         }else{
             popupContent += `No factories found in this district`;
         }
@@ -496,8 +497,8 @@ $('#District').on('click', function (event) {
             popupContent += `<b>Local:</b> ${localCount}<br>`;
             popupContent += `<b>Foreign:</b> ${foreignCount}<br>`;
             popupContent += `<b>Joint Venture:</b> ${jointVentureCount}<br>`;
-            popupContent += `<b>Investment (In Million): </b>${contribution_mmk} MMK<br>`;
-            popupContent += `<b>Investment (In Million): </b>${contribution_usd} USD<br>`;
+            // popupContent += `<b>Investment (In Million): </b>${contribution_mmk} MMK<br>`;
+            // popupContent += `<b>Investment (In Million): </b>${contribution_usd} USD<br>`;
         } else {
             popupContent += `No factories found in this district`;
         }
@@ -545,8 +546,9 @@ $('#State').on('click', function (event) {
             <b>Local: </b>${localCount}<br>
             <b>Foreign: </b>${foreignCount}<br>
             <b>Joint Venture: </b>${jointVentureCount}<br>
-            <b>Investment (In Million): </b>${contribution_mmk} MMK<br>
-            <b>Investment (In Million): </b>${contribution_usd} USD<br>`
+            `
+            // <b>Investment (In Million): </b>${contribution_mmk} MMK<br>
+            // <b>Investment (In Million): </b>${contribution_usd} USD<br>
         }else{
             popupContent += `No factories found in this district`;
         }
@@ -593,8 +595,9 @@ $('#Township').on('click', function (event) {
             <b>Local: </b>${localCount}<br>
             <b>Foreign: </b>${foreignCount}<br>
             <b>Joint Venture: </b>${jointVentureCount}<br>
-            <b>Investment (In Million): </b>${contribution_mmk} MMK<br>
-            <b>Investment (In Million): </b>${contribution_usd} USD<br>`
+            `
+            // <b>Investment (In Million): </b>${contribution_mmk} MMK<br>
+            // <b>Investment (In Million): </b>${contribution_usd} USD<br>
         }else{
             popupContent += `No factories found in this township`;
         }

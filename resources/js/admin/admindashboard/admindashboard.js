@@ -342,7 +342,7 @@ CountryOption = {
         axisLabel: {
             textStyle: {
                 fontFamily: 'Arial',
-                fontSize: 9
+                fontSize: 8
             },
             rotate: 50
         },
