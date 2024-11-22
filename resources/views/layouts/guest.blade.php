@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-92GD249HYC"></script>
+        {{-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-92GD249HYC"></script>
         <script>
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -12,7 +12,7 @@
 
             gtag('config', 'G-92GD249HYC');
         </script>
-        <meta name="google-site-verification" content="RTCd7fixfpzcJBIGqRA3C43IRtdwf7VkOfr4vB4blJQ" />
+        <meta name="google-site-verification" content="RTCd7fixfpzcJBIGqRA3C43IRtdwf7VkOfr4vB4blJQ" /> --}}
         <title>Geolocation</title>
 
         <!-- Fonts -->
