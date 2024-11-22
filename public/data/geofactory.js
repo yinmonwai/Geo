@@ -1,34 +1,27 @@
 // Create the factoryjson object
 function geoajax() {
-    // Show the loader
     showLoader();
-
     $.ajax({
         url: '/map',
         type: 'GET',
         success: function (res) {
             // Process the data
             const features = res.map(function (profile) {
-                // console.log('this is profile',profile.geolocation);
                 var coordinates = profile.geolocation;
                 var sectorName = profile.sector.name;
-                var selectedSize;
-                $('input[name="size"]').on('change', function() {
-                    selectedSize = $('input[name="size"]:checked').val();
-                }).trigger('change');
                 var sectorIcon = L.icon({
-                    iconSize: JSON.parse(selectedSize),
+                    iconSize: [50, 50],
                     iconUrl: '/storage/' + profile.sector.icon,
                     iconAnchor: [25, 25],
                 });
                 var totalAmountUSD = 0;
                 var totalAmountMMK = 0;
-                profile.capitals.forEach(item => {
-                    if (item.is_proposal == 1) {
-                        totalAmountUSD += item.amount;
-                        totalAmountMMK += item.amount_mmk;
-                    }
-                });
+                // profile.capitals.forEach(item => {
+                //     if (item.is_proposal == 1) {
+                //         totalAmountUSD += item.amount;
+                //         totalAmountMMK += item.amount_mmk;
+                //     }
+                // });
                 return {
                     "type": "Feature",
                     "properties": {
@@ -82,10 +75,8 @@ function geoajax() {
                 features
             }
             main(geojson);
-            // console.log('this is the geojson data for companies',geojson)
         },
         complete: function() {
-            // Hide the loader after the AJAX call is complete
             hideLoader();
         }
     });

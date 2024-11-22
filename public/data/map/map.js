@@ -43,7 +43,6 @@ function showLoader() {
 function hideLoader() {
     document.getElementById('loader').style.display = 'none'; // Hide loader
 }
-geoajax();
 
 //marker example
 // var junctionSquare = L.marker([16.8171,96.1307], {icon: junctionSquareIcon ,draggable: false});
@@ -1178,19 +1177,20 @@ function main(geofactoryjson) {
     // if (clustermarkers.getLayers().length !== 1) {
     map.addLayer(clustermarkers);
     // }
-
-    $(document).on('change', '#cluster-checkbox', function (){
-        let isChecked = $(this).is(':checked');
-        if (isChecked) {
-            map.removeLayer(factoryGroup);
-            map.addLayer(clustermarkers);
-        } else {
-            map.addLayer(factoryGroup);
-            map.removeLayer(clustermarkers);
-        }
-    });
 }
-// geoajax();
+
+$(document).on('change', '#cluster-checkbox', function (){
+    let isChecked = $(this).is(':checked');
+    if (isChecked) {
+        map.removeLayer(factoryGroup);
+        map.addLayer(clustermarkers);
+    } else {
+        map.addLayer(factoryGroup);
+        map.removeLayer(clustermarkers);
+    }
+});
+
+geoajax();
 
 //ajax for district and townships
 $('#sel3').change(function () {
