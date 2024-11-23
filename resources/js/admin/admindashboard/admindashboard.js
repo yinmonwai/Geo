@@ -57,11 +57,9 @@ option = {
             },
             label: {
                 show: true,
-                textStyle: {
-                    fontStyle: 'italic',
-                    fontFamily: 'Arial',
-                    fontWeight: 'bold',
-                }
+                fontStyle: 'italic',
+                fontFamily: 'Arial',
+                fontWeight: 'bold',
             }
         }
     ],
@@ -175,9 +173,7 @@ sectorOption = {
             formatter: function (value) {
                 return value.length > 13 ? value.substring(0, 13) + '...' : value;
             },
-            textStyle: {
-                fontFamily: 'Arial'
-            }
+            fontFamily: 'Arial',
         },
         name: 'Sector',
         nameTextStyle: {
@@ -190,9 +186,7 @@ sectorOption = {
             fontFamily: 'Arial'
         },
         axisLabel: {
-            textStyle: {
-                fontFamily: 'Arial'
-            }
+            fontFamily: 'Arial'
         },
         minInterval: 1,
         max: Math.max(...sectorInfo.map((v) => v[1] + 1)),
@@ -340,10 +334,8 @@ CountryOption = {
     yAxis: {
         type: 'category',
         axisLabel: {
-            textStyle: {
-                fontFamily: 'Arial',
-                fontSize: 8
-            },
+            fontFamily: 'Arial',
+            fontSize: 8,
             rotate: 50
         },
         name: 'Country',
@@ -354,9 +346,7 @@ CountryOption = {
             fontFamily: 'Arial'
         },
         axisLabel: {
-            textStyle: {
-                fontFamily: 'Arial'
-            }
+            fontFamily: 'Arial'
         }
     },
     tooltip: {

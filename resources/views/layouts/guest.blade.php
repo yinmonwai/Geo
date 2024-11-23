@@ -4,16 +4,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        {{-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-92GD249HYC"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-92GD249HYC');
-        </script>
-        <meta name="google-site-verification" content="RTCd7fixfpzcJBIGqRA3C43IRtdwf7VkOfr4vB4blJQ" /> --}}
         <title>Geolocation</title>
+        <!-- Scripts -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         <!-- Fonts -->
         <style>
@@ -100,42 +93,6 @@
                 }
             }
         </style>
-        {{-- <script src="https://unpkg.com/imask"></script> --}}
-        {{-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> --}}
-        <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
-        <script>
-            $(document).ready(function() {
-                const  placeholder = 'ဥပမာ - ရကတ - ၀၀၀၁/၂၀၁၇';
-                const inputElement = $("#permit_no");
-                const marqueePlaceholder = $(".marquee-placeholder");
-                marqueePlaceholder.attr("data-placeholder", placeholder);
-                inputElement.on("input", function() {
-                    inputElement.val() ? marqueePlaceholder.removeAttr("data-placeholder") : marqueePlaceholder.attr("data-placeholder", placeholder);
-                }).trigger('input');
-
-                $('#reload').click(function () {
-                    $.ajax({
-                        type: 'GET',
-                        url: 'reload-captcha',
-                        success: function (data) {
-                            $(".captcha span").html(data.captcha);
-                        }
-                    });
-                });
-            });
-        </script>
-        {{-- <script>
-           $(document).ready(function() {
-            var inputElements = document.getElementsByClassName('validated_input');
-                Array.from(inputElements).forEach(function(inputElement) {
-                    var digitsMask = IMask(inputElement, {
-                        mask: /^[ -~]*$/
-                    });
-                });
-            });
-        </script> --}}
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>
         {{ $slot }}

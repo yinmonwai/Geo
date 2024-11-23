@@ -4,24 +4,14 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        {{-- <meta name="google-site-verification" content="RTCd7fixfpzcJBIGqRA3C43IRtdwf7VkOfr4vB4blJQ" />
-
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-92GD249HYC"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-92GD249HYC');
-        </script> --}}
         <title>Geolocation</title>
+        <!-- Scripts -->
+        @vite(['resources/js/app.js', 'resources/css/app.css'])
 
         <!-- Fonts -->
-        {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"> --}}
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+        {{-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"> --}}
+        <link rel="stylesheet" href="{{ asset('css/fontawesome/css/all.min.css') }}">
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
         <style>
             #scrollToTopButton {
                 display: none;
@@ -116,147 +106,43 @@
 
             }
 
-        .textanime {
-            margin: auto;
-            font-size: 3.5rem;
-            font-weight: 300;
-            animation: lights 5s 750ms linear infinite;
-        }
-        /* marquee effect placeholder  */
-        .marquee-placeholder, .marquee-placeholder-latitude, .marquee-placeholder-longitude {
-            position: relative;
-            display: flex;
-            text-align: center;
-            align-items: center;
-            overflow: hidden;
-        }
-        .marquee-placeholder::before, .marquee-placeholder-latitude::before, .marquee-placeholder-longitude::before {
-            content: attr(data-placeholder);
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center; /* Center vertically */
-            animation: marquee 15s linear infinite;
-            white-space: nowrap;
-            pointer-events: none;
-        }
-        @keyframes marquee {
-            from {
-                transform: translateX(100%);
+            .textanime {
+                margin: auto;
+                font-size: 3.5rem;
+                font-weight: 300;
+                animation: lights 5s 750ms linear infinite;
             }
-            to {
-                transform: translateX(-100%);
+            /* marquee effect placeholder  */
+            .marquee-placeholder, .marquee-placeholder-latitude, .marquee-placeholder-longitude {
+                position: relative;
+                display: flex;
+                text-align: center;
+                align-items: center;
+                overflow: hidden;
             }
-        }
+            .marquee-placeholder::before, .marquee-placeholder-latitude::before, .marquee-placeholder-longitude::before {
+                content: attr(data-placeholder);
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                display: flex;
+                align-items: center; /* Center vertically */
+                animation: marquee 15s linear infinite;
+                white-space: nowrap;
+                pointer-events: none;
+            }
+            @keyframes marquee {
+                from {
+                    transform: translateX(100%);
+                }
+                to {
+                    transform: translateX(-100%);
+                }
+            }
         </style>
-        {{-- <script src="https://unpkg.com/imask"></script> --}}
-        <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
-        {{-- <script src="https://code.jquery.com/jquery-3.6.4.js" integrity="sha256-a9jBBRygX1Bh5lt8GZjXDzyOB+bWve9EiO7tROUtj/E=" crossorigin="anonymous"></script> --}}
-        <script>
-            $(document).ready(function() {
-                $.ajaxSetup({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    }
-                });
-                //navigation remark
-                $(document).on('click', '#remark_btn', () => {
-                    $('#remarkinfo_modal').show();
-                });
-
-                $('#remarkinfo_no_btn, #remarkinfo_no_icon').on('click', () => {
-                    $('#remarkinfo_modal').hide();
-                });
-
-                $('#remarkinfo_submit_btn').on('click', () => {
-                    var select = $('#remark_status').val();
-                    $.ajax({
-                        method : 'POST',
-                        url : '/remarkStatus',
-                        data : {'select': select},
-                        success : function(res){
-                            $('#remark_message').html(`
-                            <div class="flex p-4 rounded-lg bg-green-50 text-green-800" role="alert">
-                                <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
-                                <span class="sr-only">Info</span>
-                                <div class="ml-3 text-sm font-arial">
-                                    ${res.message}
-                                </div>
-                            </div>
-                            `);
-                            $('#remark_error').html('');
-                        },
-                        error: function (jqXHR, textStatus, errorThrown) {
-                            if (jqXHR.status == 422) {
-                                var errorResponse = JSON.parse(jqXHR.responseText);
-                                console.log(errorResponse.message);
-                                $('#remark_message').html('');
-                                $('#remark_error').html(`
-                                    <div class="flex p-4 rounded-lg bg-red-50 text-red-800" role="alert">
-                                        <svg aria-hidden="true" class="flex-shrink-0 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
-                                        <span class="sr-only">Info</span>
-                                        <div class="ml-3 text-sm font-arial">
-                                            ${errorResponse.message}
-                                        </div>
-                                    </div>
-                                `);
-                            }
-                            else {
-                                console.log('Error occurred:', textStatus, errorThrown);
-                            }
-                        }
-                    });
-                });
-
-                //scroll button
-                $(window).scroll(function() {
-                    if ($(this).scrollTop() > 200) {
-                       $('#scrollToTopButton').fadeIn();
-                    } else {
-                        $('#scrollToTopButton').fadeOut();
-                    }
-                });
-
-                $('#scrollToTopButton').click(function() {
-                    $('html, body').animate({ scrollTop: 0 }, 'slow');
-                });
-
-                const placeholder = 'ဥပမာ - ရကတ - ၀၀၀၁/၂၀၁၇';
-                const inputElement = $("#permit_no");
-                const marqueePlaceholder = $(".marquee-placeholder");
-                marqueePlaceholder.attr("data-placeholder", placeholder);
-                inputElement.on("input", function() {
-                    inputElement.val() ? marqueePlaceholder.removeAttr("data-placeholder") : marqueePlaceholder.attr("data-placeholder", placeholder);
-                }).trigger('input');
-
-                const latitude_placeholder = 'Example Format - 16.806082002226475';
-                const latitudeInput = $('#latitude');
-                const latitudeMarqueePlaceholder = $('.marquee-placeholder-latitude');
-                latitudeMarqueePlaceholder.attr("data-placeholder", latitude_placeholder);
-                latitudeInput.on('input', function() {
-                    latitudeInput.val() ? latitudeMarqueePlaceholder.removeAttr("data-placeholder") : latitudeMarqueePlaceholder.attr('data-placeholder', latitude_placeholder);
-                }).trigger('input');
-
-                const longitude_placeholder = 'Example Format - 96.15280422424587';
-                const longitudeInput = $('#longitude');
-                const longitudeMarqueePlaceholder = $('.marquee-placeholder-longitude');
-                longitudeMarqueePlaceholder.attr("data-placeholder", longitude_placeholder);
-                longitudeInput.on('input', function() {
-                    longitudeInput.val() ? longitudeMarqueePlaceholder.removeAttr("data-placeholder") : longitudeMarqueePlaceholder.attr('data-placeholder', longitude_placeholder);
-                }).trigger('input');
-
-                //for inputs prevent
-                // var inputElements = document.getElementsByClassName('validated_input');
-                // Array.from(inputElements).forEach(function(inputElement) {
-                //     var digitsMask = IMask(inputElement, {
-                //         mask: /^[ -~]*$/
-                //     });
-                // });
-            });
-            </script>
+        {{-- <script src="https://unpkg.com/imask"></script> to santitize input --}}
     </head>
     <body class="font-sans antialiased">
         {{-- <div class="main"></div> --}}

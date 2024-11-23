@@ -204,7 +204,7 @@
             </div>
         </div>
     </div>
-    <script src="{{asset('/data/townshiplayer.js')}}"></script>
-    <script src="{{ asset('data/geofactory.js') }}"></script>
-    <script src="{{ asset('/data/map/map.js') }}"></script>
+    <script src="{{ asset('/data/townshiplayer.js') }}"></script>
+    <script src="{{ asset('data/geofactory.js') }}" defer></script>
+    <script src="{{ asset('/data/map/map.js') }}" defer></script>
 </x-app-layout>

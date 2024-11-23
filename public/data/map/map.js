@@ -839,7 +839,7 @@ $(document).on('click', '.back', function () {
 L.control.browserPrint().addTo(map);
 
 //currentUser
-L.control.locate().addTo(map);
+new LocateControl().addTo(map);
 
 //attribute
 map.attributionControl.setPrefix(false);
@@ -1132,6 +1132,7 @@ $('#area_checkbox').change(function () {
       map.removeLayer(selectedTSLayer);
     }
 });
+
 $(".remove").click(function () {
     $('#sel1, #sel2, #sel3, #sel4, #sel5').val('');
     // $('#sel4').empty();
@@ -1139,11 +1140,12 @@ $(".remove").click(function () {
     $('.multiselect-dropdown span.optext').html('').css('background-color', 'transparent');
     $('.multiselect-dropdown-all-selector, .multiselect-dropdown-list input, #area_checkbox').prop('checked', false);
     $(".multisearch").addClass('hidden');
-    map.removeLayer(selectedDTLayer);
-    map.removeLayer(selectedTSLayer);
+    selectedDTLayer ? map.removeLayer(selectedDTLayer) : '';
+    selectedTSLayer ? map.removeLayer(selectedTSLayer) : '';
     selectedDTLayer = '';
     selectedTSLayer = '';
 });
+
 $(".navbtn").click(function (event) {
     event.stopPropagation();
     map.doubleClickZoom.disable();
