@@ -10,6 +10,7 @@ import geojsonvt from 'geojson-vt';
 import RBush from 'rbush';
 import * as turf from '@turf/turf';
 import * as echarts from 'echarts';
+import 'leaflet.vectorgrid/dist/leaflet.vectorgrid.js';
 
 //import L from leaflet
 window.geojsonvt = geojsonvt;
@@ -99,16 +100,15 @@ $(document).ready(function() {
         inputElement.val() ? marqueePlaceholder.removeAttr("data-placeholder") : marqueePlaceholder.attr("data-placeholder", placeholder);
     }).trigger('input');
 
-    //     $('#reload').click(function () {
-    //         $.ajax({
-    //             type: 'GET',
-    //             url: 'reload-captcha',
-    //             success: function (data) {
-    //                 $(".captcha span").html(data.captcha);
-    //             }
-    //         });
-    //     });
-    // });
+    $('#reload').click(function () {
+        $.ajax({
+            type: 'GET',
+            url: 'reload-captcha',
+            success: function (data) {
+                $(".captcha span").html(data.captcha);
+            }
+        });
+    });
 
     const latitude_placeholder = 'Example Format - 16.806082002226475';
     const latitudeInput = $('#latitude');

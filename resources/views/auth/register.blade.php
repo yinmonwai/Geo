@@ -119,7 +119,7 @@
                             </div>
                         </div>
                     </div>
-                    {{-- <div class="mt-4 w-full mb-4">
+                    <div class="mt-4 w-full mb-4">
                         <div class="flex items-center captcha">
                             <div class="mr-2">
                                 <span>{!! captcha_img() !!}</span>
@@ -135,7 +135,7 @@
                     <div class="mb-4">
                         <x-text-input id="captcha" type="text" placeholder="Enter Captcha" name="captcha" required />
                         <x-input-error :messages="$errors->get('captcha')" class="mt-1" />
-                    </div> --}}
+                    </div>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center mt-4">
                         <a class="underline text-sm text-gray-700 hover:text-blue-600 dark:hover:text-blue-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800"

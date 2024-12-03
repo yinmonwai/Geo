@@ -11,14 +11,139 @@ var googleStreets = L.tileLayer('http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={
 var googleHybrid = L.tileLayer('http://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
     subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
 }).addTo(map);
+
 var googleSat = L.tileLayer('http://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
     subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
 });
+
 var googleTerrain = L.tileLayer('http://{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}', {
     subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
 });
 var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 });
+
+// var offline = L.vectorGrid.protobuf('http://localhost:8080/api/tiles/maptiler-osm/{z}/{x}/{y}', {
+//     rendererFactory: L.canvas.tile,
+//     crossOrigin: true,
+//     vectorTileLayerStyles: {
+//         water: {
+//             color: "#a2d5f2",
+//             weight: 1,
+//             opacity: 0.8,
+//         },
+//         waterway: {
+//             color: "#89bde6",
+//             weight: 1,
+//             dashArray: "4 2",
+//             opacity: 0.7,
+//         },
+//         water_name: {
+//             color: "#467ebc",
+//             fontSize: 12,
+//             fontWeight: "bold",
+//             opacity: 0.9,
+//         },
+//         boundary: {
+//             color: "#d987d7",
+//             weight: 2,
+//             dashArray: "6 3",
+//             opacity: 0.8,
+//         },
+//         transportation: {
+//             color: "#f3c678",
+//             weight: 1.5,
+//             opacity: 0.9,
+//         },
+//         transportation_name: {
+//             color: "#8fbc8b",
+//             fontSize: 10,
+//             fontWeight: "bold",
+//             opacity: 0.8,
+//         },
+//         place: function (properties, zoom) {
+//             return {
+//                 radius: Math.max(1, 5 - (20 - zoom) / 2), // Adjust size dynamically
+//                 weight: 0,
+//                 color: "#e94e77",
+//                 fill: true,
+//                 fillColor: "#e94e77",
+//                 fillOpacity: 0.9,
+//             };
+//         },
+//         poi: function (properties, zoom) {
+//             return {
+//                 radius: Math.max(1, 5 - (20 - zoom) / 2),
+//                 weight: 0,
+//                 color: "#4caf50",
+//                 fill: true,
+//                 fillColor: "#4caf50",
+//                 fillOpacity: 0.9,
+//             };
+//         },
+//         housenumber: function (properties, zoom) {
+//             return {
+//                 radius: Math.max(1, 4 - (20 - zoom) / 2),
+//                 weight: 0,
+//                 color: "#ff69b4",
+//                 fill: true,
+//                 fillColor: "#ff69b4",
+//                 fillOpacity: 0.9,
+//             };
+//         },
+//         landcover: {
+//             color: "#a8e6a3",
+//             opacity: 0.6,
+//         },
+//         landuse: {
+//             color: "#f5d8a2",
+//             weight: 0.5,
+//             opacity: 0.5,
+//         },
+//         park: {
+//             color: "#86c991",
+//             weight: 1,
+//             opacity: 0.7,
+//         },
+//         aeroway: {
+//             color: "#c0d8e2",
+//             weight: 1,
+//             dashArray: "3 3",
+//             opacity: 0.6,
+//         },
+//         aerodrome_label: function (properties, zoom) {
+//             return {
+//                 radius: Math.max(1, 4 - (20 - zoom) / 2),
+//                 weight: 0,
+//                 color: "#3065c0",
+//                 fill: true,
+//                 fillColor: "#3065c0",
+//                 fillOpacity: 0.9,
+//             };
+//         },
+//         mountain_peak: function (properties, zoom){
+//             return {
+//                 radius: Math.max(1, 4 - (20 - zoom) / 2),
+//                 weight: 0,
+//                 color: "#81efe7",
+//                 fill: true,
+//                 fillColor: "#81efe7",
+//                 fillOpacity: 0.9,
+//             }
+//         },
+//         building: {
+//             color: "#b8a089",
+//             weight: 1,
+//             opacity: 0.8,
+//         },
+//     },
+//     maxZoom: 14,
+//     minZoom: 0,
+//     interactive: false,
+// }).addTo(map);
+
+// var localTiles = L.tileLayer('http://localhost:8080/api/tiles/maptiler-satellite/{z}/{x}/{y}', {
+//     crossOrigin: true,
+// }).addTo(map);
 
 // icons
 var agricultureIcon = L.icon({
@@ -869,7 +994,7 @@ var CustomSearchControl = L.Control.Search.extend({
 // Create the custom search control instance
 var customSearchController = new CustomSearchControl({
     layer: factoryGroup,
-    zoom: '18',
+    zoom: '16',
     propertyName: 'searchFactories',
     autoCollapse: true,
     hideMarkerOnCollapse: true,
