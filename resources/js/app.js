@@ -10,7 +10,7 @@ import geojsonvt from 'geojson-vt';
 import RBush from 'rbush';
 import * as turf from '@turf/turf';
 import * as echarts from 'echarts';
-import 'leaflet.vectorgrid/dist/leaflet.vectorgrid.js';
+// import 'leaflet.vectorgrid/dist/leaflet.vectorgrid.js';
 
 //import L from leaflet
 window.geojsonvt = geojsonvt;
