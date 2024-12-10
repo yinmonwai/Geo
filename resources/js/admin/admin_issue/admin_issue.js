@@ -69,7 +69,7 @@ $(document).ready(function(){
                             <div class="bg-white shadow-md rounded-lg p-6 w-full mt-2">
                                 <div class="mb-6">
                                     <label class="text-gray-600 text-sm font-arial" for="name">${nameLabel}</label>
-                                    <p class="text-lg font-semibold font-arial user_name">${remark.user.name}</p>
+                                    <p class="text-lg font-semibold font-arial user_name">${remark.user ? remark.user.name : '-'}</p>
                                 </div>
                                 <div class="mb-6">
                                     <label class="text-gray-600 text-sm font-arial" for="status">${statusLabel}</label>
