@@ -44,9 +44,15 @@ $(document).ready(function(){
             $('#issue_submit_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').removeClass('hidden');
             $('#issue_sendback_btn, #issue_assign_btn').addClass('hidden');
         } else if((condition == 8) && reapply_admin == admin_id) { //reapply
-            $('#issue_submit_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').val(issue_id);
-            $('#issue_submit_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').removeClass('hidden');
-            $('#issue_sendback_btn, #issue_assign_btn').addClass('hidden');
+            if (admin_type == 2) {
+                $('#issue_sendback_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').val(issue_id);
+                $('#issue_sendback_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').removeClass('hidden');
+                $('#issue_submit_btn, #issue_assign_btn').addClass('hidden');
+            } else {
+                $('#issue_submit_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').val(issue_id);
+                $('#issue_submit_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').removeClass('hidden');
+                $('#issue_sendback_btn, #issue_assign_btn').addClass('hidden');
+            }
         } else {
             $('#issue_approve_btn, #issue_reply_btn, #issue_submit_btn, #issue_sendback_btn, #issue_assign_btn, #issue_delete_btn').addClass('hidden');
         }
@@ -845,7 +851,7 @@ $(document).ready(function(){
                 $('#sentback_choice').trigger('change');
             }},
             { key: 'assign', selector: '#assign', action: function () {
-                if (admin_type_id == 2 || admin_type_id == 6) {
+                if (admin_type_id == 2 || admin_type_id == 6 || admin_type_id == 5) {
                     $('#assign_choice_div').addClass('hidden');
                 } else {
                     $('#assign_choice_div').removeClass('hidden');
