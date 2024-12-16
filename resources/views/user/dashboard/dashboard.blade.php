@@ -479,7 +479,7 @@
                             {{ __('companyprofile.endorsement_info') }}
                         </p>
                     </header>
-                    <div class="relative w-72">
+                    {{-- <div class="relative w-72">
                         <form>
                             <input type="search" name="endorsementSearch" id="endorsementInput" class="validated_input block p-2.5 w-full font-arial z-20 text-sm rounded-lg border bg-white border-gray-300 placeholder-gray-900 text-gray-700 focus:border-greenprimary" placeholder="{{__('buttons.search')}}">
                             <button type="submit" id="endorsementSearch" class="absolute top-0 right-0 p-2.5 text-sm font-medium rounded-r-lg border focus:ring-1 focus:outline-none bg-greenprimary hover:bg-green-700 focus:ring-green-700">
@@ -487,7 +487,7 @@
                                 <span class="sr-only">Search</span>
                             </button>
                         </form>
-                    </div>
+                    </div> --}}
                     @include('user.dashboard.endorsementValidity_table')
                     @push('modal')
                         @include('user.dashboard.endorsementValidity_modal')
