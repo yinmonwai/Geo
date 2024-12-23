@@ -3,7 +3,7 @@
         'c_info' => 'Company Information',
         'fill_info' => 'Fill your information',
         'c_name' => 'Company Name',
-        'c_reg_no' => 'Company Registration No.',
+        'c_reg_no' => 'Registration No.',
         'c_reg_date' => 'Company Registration Date',
         'p_no' => 'Permit No',
         'p_date' => 'Permit Date',
