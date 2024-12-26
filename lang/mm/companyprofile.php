@@ -38,8 +38,8 @@
         'meeting_date' => 'အစည်းအဝေးရက်စွဲ',
         'c_name_fill_amend_info' => 'ကုမ္ပဏီအမည်၏ ပြင်ဆင်ချက် အချက်အလက်ကို ဖြည့်စွက်ပါ။',
         'business_detail_fill_amend_info' => "လုပ်ငန်းအသေးစိတ်၏ ပြင်ဆင်ချက် အချက်အလက်ကို ဖြည့်စွက်ပါ။",
-        'construction_period' => 'တည်ဆောက်ရေးကာလ',
-        'construction_info' => "တည်ဆောက်ရေးကာလကို ဖြည့်စွက်ပါ။",
+        'Construction Period' => 'တည်ဆောက်ရေးကာလ',
+        'Fill construction period information' => "တည်ဆောက်ရေးကာလကို ဖြည့်စွက်ပါ။",
         'construction_period_date_to' => "တည်ဆောက်ရေးကာလ(မှ)",
         'construction_period_date_from' => "တည်ဆောက်ရေးကာလ(သို့)",
         'construction_period_time' => "စုစုပေါင်းကာလ",
@@ -72,7 +72,7 @@
         'permit_extract' => 'ထုတ်ယူခွင့်ပုံစံ နှင့် ဆုံးဖြတ်ချက်',
         'c_certificate' => 'ကုမ္ပဏီလက်မှတ် နှင့် ထုတ်ယူမှုပုံစံ',
         'account_user_name' => "အကောင့်၏အသုံးပြုသူအမည်",
-        'endorsement_validity' => 'ထောက်ခံချက် တရားဝင်မှု',
-        'endorsement_info' => 'ထောက်ခံချက် အချက်အလက်များ၏ တရားဝင်မှု',
+        'Validity of Endorsement' => 'ထောက်ခံချက် တရားဝင်မှု',
+        'Validity of Endorsement Information' => 'ထောက်ခံချက် အချက်အလက်များ၏ တရားဝင်မှု',
     ]
 ?>
