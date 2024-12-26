@@ -64,7 +64,7 @@ class UserController extends Controller
         return view('admin.users.companyregistertable', compact('users'))->render();
     }
 
-    public function destroy(User $user)
+    public function destroy(User $user, Request $request)
     {
         ApproveRejectHistory::create([
             'name' => $user->name,
@@ -80,7 +80,7 @@ class UserController extends Controller
             'is_admin' => $user->is_admin,
         ]);
         $user->delete();
-        // Mail::to($user->email)->send(new UserRejected($user));
+        Mail::to($user->email)->send(new UserRejected($user, $request->reject_msg));
         return back()->with('error', __('alerts.reject_success'));
     }
 

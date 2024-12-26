@@ -75,6 +75,9 @@ $(document).ready(function(){
     $('#users_yes').click(function(){
         var userId = $(this).val();
         var formId = '#reject_mail_' + userId;
+        let rejectMsg = $('#user_reject_msg').val();
+        $(formId).append('<input type="hidden" name="reject_msg" />');
+        $(formId).find('input[name="reject_msg"]').val(rejectMsg);
         $(formId).submit();
         $('#users_reject_modal').hide();
     });

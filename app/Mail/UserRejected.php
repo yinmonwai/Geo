@@ -12,14 +12,15 @@ use Illuminate\Queue\SerializesModels;
 class UserRejected extends Mailable
 {
     use Queueable, SerializesModels;
-    public $user;
+    public $user, $message;
 
     /**
      * Create a new message instance.
      */
-    public function __construct($user)
+    public function __construct($user, $message)
     {
         $this->user = $user;
+        $this->message = $message;
     }
 
     /**
@@ -37,6 +38,6 @@ class UserRejected extends Mailable
         return $this->from('tbeatz.feb@gmail.com', 'DICA')
                     ->subject('User Rejected')
                     ->markdown('emails.user-rejected')
-                    ->with('user', $this->user);
+                    ->with(['user' => $this->user, 'message' => $this->message]);
     }
 }
