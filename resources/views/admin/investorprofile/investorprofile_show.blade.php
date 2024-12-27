@@ -529,10 +529,10 @@
                     <section>
                         <header>
                             <h2 class="text-lg font-semibold font-arial text-gray-700 mb-1">
-                                {{ __('companyprofile.endorsement_validity') }}
+                                {{ __('Validity of Endorsement') }}
                             </h2>
                             <p class="mb-4 font-arial font-semibold text-sm text-greenprimary">
-                                {{ __('investorprofile.endorsement_detail') }}
+                                {{ __('Validity of Endorsement Information') }}
                             </p>
                         </header>
                         <div class="relative w-72">
@@ -564,10 +564,10 @@
                     <section>
                         <header>
                             <h2 class="text-lg font-semibold font-arial text-gray-700 mb-1">
-                                {{ __('companyprofile.construction_period') }}
+                                {{ __('Construction Period') }}
                             </h2>
                             <p class="mb-4 font-arial font-semibold text-sm text-greenprimary">
-                                {{ __('investorprofile.construction_detail') }}
+                                {{ __('Detail Information of Construction Period') }}
                             </p>
                         </header>
                         <div class="relative w-72">
