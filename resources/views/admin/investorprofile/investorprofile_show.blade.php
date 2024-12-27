@@ -1070,7 +1070,7 @@
                             </div>
 
                             <div class="w-full md:w-1/2 px-2 mt-2">
-                                <x-input-label for="construct_bcc" :value="__('detail.cons_permit')" />
+                                <x-input-label for="construct_bcc" :value="__('detail.cons_bcc')" />
                                 <x-text-input class="mt-1" type="text" :value="$profile->construct_BCC == 0 ? 'No' : 'Yes'" readonly />
                             </div>
 
