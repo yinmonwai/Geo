@@ -663,11 +663,11 @@ $(document).ready(function () {
     $('#land_lease_contract_stamp').change(function (e) {
         if (e.target.value == 1) {
             $('#land_lease_stamp_attach_div').removeClass('hidden');
-            $('#land_lease_contract_stamp_attach').prop('required', true);
+            // $('#land_lease_contract_stamp_attach').prop('required', true);
             $('#stamp_select_div').addClass('w-1/2').removeClass('w-full');
         } else {
             $('#land_lease_stamp_attach_div').addClass('hidden');
-            $('#land_lease_contract_stamp_attach').prop('required', false);
+            // $('#land_lease_contract_stamp_attach').prop('required', false);
             $('#stamp_select_div').removeClass('w-1/2').addClass('w-full');
         }
     }).trigger('change');
@@ -675,11 +675,11 @@ $(document).ready(function () {
     $('#land_lease_contract_register').change(function (e) {
         if (e.target.value == 1) {
             $('#land_lease_register_attach_div').removeClass('hidden');
-            $('#land_lease_contract_register_attach').prop('required', true);
+            // $('#land_lease_contract_register_attach').prop('required', true);
             $('#register_select_div').addClass('w-1/2').removeClass('w-full');
         } else {
             $('#land_lease_register_attach_div').addClass('hidden');
-            $('#land_lease_contract_register_attach').prop('required', false);
+            // $('#land_lease_contract_register_attach').prop('required', false);
             $('#register_select_div').removeClass('w-1/2').addClass('w-full');
         }
     }).trigger('change');
