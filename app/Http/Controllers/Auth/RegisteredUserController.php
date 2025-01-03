@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\PermitType;
+use App\Models\Profile;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Auth\Events\Registered;
@@ -11,6 +12,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 
@@ -32,12 +34,15 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        $formatted_permit_no = $request->permit_short_type
+        ? "{$request->permit_short_type} - {$request->permit_no}/{$request->permit_year}"
+        : "{$request->permit_no}/{$request->permit_year}";
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:'.User::class],
             'company_name' => ['required', 'string'],
             'company_reg_no' => ['required'],
-            'permit_no' => ['required', 'unique:profiles,permit_no'],
             'permit_date' => ['required'],
             'permit_type_id' => ['required'],
             'contact_person_name' => ['required'],
@@ -47,8 +52,11 @@ class RegisteredUserController extends Controller
         ],
         [
             'captcha.captcha' => 'The captcha verification failed. Please try again.', //if captcha field triggered the validation of captcha, custom msg will show
-        ]
-        );
+        ]);
+
+        if (Profile::where('permit_no', $formatted_permit_no)->exists()) {
+            return back()->withErrors(['permit_no' => 'Permit No must be unique.'])->withInput();
+        }
 
         $user = User::create([
             'name' => $request->name,
@@ -58,7 +66,7 @@ class RegisteredUserController extends Controller
         $user->profile()->create([
             'company_name' => $request->company_name,
             'company_reg_no' => $request->company_reg_no,
-            'permit_no' => $request->permit_no,
+            'permit_no' => $formatted_permit_no,
             'permit_date' => $request->permit_date,
             'permit_type_id' => $request->permit_type_id,
             'contact_person_name' => $request->contact_person_name,
@@ -75,5 +83,12 @@ class RegisteredUserController extends Controller
     public function reloadCaptcha()
     {
         return response()->json(['captcha'=> captcha_img()]);
+    }
+
+    public function fetch_permit_short($id){
+        $permitType = PermitType::find($id);
+        return response()->json([
+            'permitType' => $permitType,
+        ]);
     }
 }

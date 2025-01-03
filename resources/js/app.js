@@ -91,13 +91,24 @@ $(document).ready(function() {
     $('#scrollToTopButton').click(function() {
         $('html, body').animate({ scrollTop: 0 }, 'slow');
     });
+
     //guest.blade.php
-    const placeholder = 'ဥပမာ - ရကတ - ၀၀၀၁/၂၀၁၇';
+    const placeholder = 'ဥပမာ - ၀၀၀၁';
+    const permit_year_placeholder = 'ဥပမာ - ၂၀၁၇';
+    // const placeholder = 'ဥပမာ - ရကတ - ၀၀၀၁/၂၀၁၇';
     const inputElement = $("#permit_no");
+    const permitYearElement = $('#permit_year');
     const marqueePlaceholder = $(".marquee-placeholder");
+    const marquee_permit_year = $('.marquee_permit_year');
     marqueePlaceholder.attr("data-placeholder", placeholder);
+    marquee_permit_year.attr('data-placeholder', permit_year_placeholder);
+
     inputElement.on("input", function() {
         inputElement.val() ? marqueePlaceholder.removeAttr("data-placeholder") : marqueePlaceholder.attr("data-placeholder", placeholder);
+    }).trigger('input');
+
+    permitYearElement.on("input", function() {
+        permitYearElement.val() ? marquee_permit_year.removeAttr("data-placeholder") : marquee_permit_year.attr("data-placeholder", permit_year_placeholder);
     }).trigger('input');
 
     $('#reload').click(function () {
@@ -125,6 +136,19 @@ $(document).ready(function() {
     longitudeInput.on('input', function() {
         longitudeInput.val() ? longitudeMarqueePlaceholder.removeAttr("data-placeholder") : longitudeMarqueePlaceholder.attr('data-placeholder', longitude_placeholder);
     }).trigger('input');
+
+    $('#permit_type_id').on('change', function(){
+        const permit_type_id = $(this).val();
+
+        $.ajax({
+            type: "GET",
+            url: `permit_short_type/${permit_type_id}`,
+            success: function (res)
+            {
+                $('#permit_short_type').val(res.permitType.short_type)
+            }
+        });
+    })
     //admin.blade.php
     $(window).scroll(function() {
         if ($(this).scrollTop() > 200) {

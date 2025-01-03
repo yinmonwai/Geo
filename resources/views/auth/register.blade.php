@@ -83,34 +83,50 @@
                     </div>
 
                     <div class="mb-4 sm:flex">
-                        <div class="mr-1 w-full sm:w-1/2">
+                        <div class="w-full sm:w-1/3">
                             <x-input-label for="permit_no" :value="__('companyprofile.p_no')" />
                             <span class="text-red-600 text-xs">({{ __('investorlocation.fill_myanmar') }})</span>
                             <div class="relative">
-                                <div class="marquee-placeholder text-yellow-600 text-xs">
-                                    <x-text-input class="validated_input" id="permit_no" type="text" name="permit_no" :value="old('permit_no')" required />
+                                <div class="text-yellow-600 text-xs">
+                                    <x-text-input readonly class="validated_input" id="permit_short_type" type="text" name="permit_short_type" :value="old('permit_short_type')" placeholder="Permit (Auto Fill)" />
                                 </div>
                                 <x-input-error :messages="$errors->get('permit_no')" class="mt-1" />
                             </div>
                         </div>
-                        <div class="mt-4 sm:mt-0 sm:ml-2 w-full sm:w-1/2">
+                        <div class="mx-1 w-full sm:w-1/3">
+                            <br>
+                            <div class="relative">
+                                <div class="marquee-placeholder text-yellow-600 text-xs">
+                                    <x-text-input class="validated_input" id="permit_no" type="text" name="permit_no" :value="old('permit_no')" required />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full sm:w-1/3">
+                            <br>
+                            <div class="relative">
+                                <div class="marquee_permit_year text-yellow-600 text-xs">
+                                    <x-text-input class="validated_input" id="permit_year" type="text" name="permit_year" :value="old('permit_year')" required />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4 sm:flex">
+                        <div class="w-full sm:w-1/3">
                             <x-input-label for="permit_date" :value="__('companyprofile.p_date')" />
                             <div class="relative">
                                 <x-text-input id="permit_date" type="date" name="permit_date" :value="old('permit_date')" required/>
                                 <x-input-error :messages="$errors->get('permit_date')" class="mt-1" />
                             </div>
                         </div>
-                    </div>
-                    <!-- Password -->
-                    <div class="mb-4 sm:flex">
-                        <div class="mr-1 w-full sm:w-1/2">
+                        <!-- Password -->
+                        <div class="mx-1 w-full sm:w-1/3">
                             <x-input-label for="password" :value="__('register.pwd')" />
                             <div class="relative">
                                 <x-text-input class="validated_input" id="password" type="password" name="password" required/>
                                 <x-input-error :messages="$errors->get('password')" class="mt-1" />
                             </div>
                         </div>
-                        <div class="mt-4 sm:mt-0 sm:ml-2 w-full sm:w-1/2">
+                        <div class="mt-4 sm:mt-0 w-full sm:w-1/3">
                             <!-- Confirm Password -->
                             <x-input-label for="password_confirmation" :value="__('register.c_pwd')" />
                             <div class="relative">

@@ -15,6 +15,8 @@ Route::middleware('guest')->group(function () {
     Route::get('register', [RegisteredUserController::class, 'create'])
                 ->name('register');
 
+    Route::get('permit_short_type/{id}', [RegisteredUserController::class, 'fetch_permit_short'])->name('permit_short_type');
+
     Route::post('register', [RegisteredUserController::class, 'store']);
     Route::get('reload-captcha', [RegisteredUserController::class, 'reloadCaptcha']);
 

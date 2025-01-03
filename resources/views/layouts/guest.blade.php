@@ -40,6 +40,11 @@
                 }
             }
 
+            #permit_short_type {
+                pointer-events: none;
+                cursor: not-allowed;
+            }
+
             .animated-border {
                 animation: borderAnimation 5s infinite;
                 border-style: solid;
@@ -62,7 +67,7 @@
             }
 
             /* marquee effect placeholder  */
-            .marquee-placeholder {
+            .marquee-placeholder, .marquee_permit_year {
                 position: relative;
                 display: flex;
                 text-align: center;
@@ -70,7 +75,7 @@
                 overflow: hidden;
             }
 
-            .marquee-placeholder::before {
+            .marquee-placeholder::before, .marquee_permit_year::before {
                 content: attr(data-placeholder);
                 position: absolute;
                 top: 0;
