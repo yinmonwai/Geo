@@ -5,7 +5,7 @@
         <!-- Modal header -->
         <div class="flex items-start justify-between p-4 border-b rounded-t border-gray-200">
             <h3 class="text-xl font-semibold text-gray-700 font-arial">
-                {{__('companyprofile.construction_period')}}
+                {{__('Construction Period')}}
             </h3>
             <button type="button" id="construction_period_close"
                 class="bg-transparent rounded-lg text-sm p-1.5 ml-auto inline-flex items-center hover:bg-gray-300 hover:text-white">
@@ -66,16 +66,16 @@
                     </div>
 
                     <div class="w-full md:w-1/2 px-2 mt-2">
-                        <x-input-label for="meetingNumber" :value="__('companyprofile.meeting_no')" />
+                        <x-input-label for="constructMeetingNumber" :value="__('companyprofile.meeting_no')" />
                         <span class="text-red-600 text-xs">({{ __('alerts.eg') }})</span>
-                        <x-text-input id="meetingNumber" name="meeting_number" type="text" class="w-full validated_input" required autofocus autocomplete="meetingNumber" />
-                        <x-input-error class="mt-2" :messages="$errors->get('meetingNumber')" />
+                        <x-text-input id="constructMeetingNumber" name="meeting_number" type="text" class="w-full validated_input" required autofocus />
+                        <x-input-error class="mt-2" :messages="$errors->get('meeting_number')" />
                     </div>
 
                     <div class="w-full md:w-1/2 px-2 mt-2">
-                        <x-input-label for="meetingDate" :value="__('companyprofile.meeting_date')" />
-                        <x-text-input id="meetingDate" name="meeting_date" type="date" class="w-full validated_input" required autofocus autocomplete="meetingDate" />
-                        <x-input-error class="mt-2" :messages="$errors->get('meetingDate')" />
+                        <x-input-label for="constructMeetingDate" :value="__('companyprofile.meeting_date')" />
+                        <x-text-input id="constructMeetingDate" name="meeting_date" type="date" class="w-full validated_input" required autofocus />
+                        <x-input-error class="mt-2" :messages="$errors->get('meeting_date')" />
                     </div>
                 </div>
             </div>

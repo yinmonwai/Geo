@@ -62,15 +62,15 @@
                     </div>
 
                     <div class="w-full md:w-1/2 px-2 mt-2">
-                        <x-input-label for="meeting_number" :value="__('companyprofile.meeting_no')" />
+                        <x-input-label for="foi_meeting_number" :value="__('companyprofile.meeting_no')" />
                         <span class="text-red-600 text-xs">({{ __('alerts.eg') }})</span>
-                        <x-text-input id="meeting_number" name="meeting_number" type="text" class="w-full validated_input" required autofocus autocomplete="meeting_number" />
+                        <x-text-input id="foi_meeting_number" name="meeting_number" type="text" class="w-full validated_input" required autofocus autocomplete="foi_meeting_number" />
                         <x-input-error class="mt-2" :messages="$errors->get('meeting_number')" />
                     </div>
 
                     <div class="w-full md:w-1/2 px-2 mt-2">
-                        <x-input-label for="meeting_date" :value="__('companyprofile.meeting_date')" />
-                        <x-text-input id="meeting_date" name="meeting_date" type="date" class="w-full validated_input" required autofocus autocomplete="meeting_date" />
+                        <x-input-label for="foi_meeting_date" :value="__('companyprofile.meeting_date')" />
+                        <x-text-input id="foi_meeting_date" name="meeting_date" type="date" class="w-full validated_input" required autofocus autocomplete="foi_meeting_date" />
                         <x-input-error class="mt-2" :messages="$errors->get('meeting_date')" />
                     </div>
 

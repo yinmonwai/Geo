@@ -994,11 +994,21 @@ var CustomSearchControl = L.Control.Search.extend({
 // Create the custom search control instance
 var customSearchController = new CustomSearchControl({
     layer: factoryGroup,
-    zoom: '16',
+    zoom: '18',
     propertyName: 'searchFactories',
-    autoCollapse: true,
+    autoCollapse: false,
     hideMarkerOnCollapse: true,
     initial: false,
+    marker: {
+        icon: false, // Disable the default icon
+        circle: {
+            radius: 25, // Set the radius of the circle
+            color: '#ff7800', // Border color
+            weight: 3, // Border thickness
+            fillColor: '#ff7800', // Fill color
+            fillOpacity: 0.5, // Fill opacity
+        },
+    },
 });
 
 // Add the custom search control to the map

@@ -79,13 +79,13 @@
                     </div> --}}
 
                     <div class="w-full md:w-1/3 px-2 mt-2">
-                        <x-input-label for="meeting_number" :value="__('companyprofile.meeting_no')" />
-                        <x-text-input id="meeting_number" name="meeting_number" type="text" class="w-full" readonly/>
+                        <x-input-label for="ivplace_meeting_number" :value="__('companyprofile.meeting_no')" />
+                        <x-text-input id="ivplace_meeting_number" name="meeting_number" type="text" class="w-full" readonly/>
                     </div>
 
                     <div class="w-full md:w-1/3 px-2 mt-2">
-                        <x-input-label for="meeting_date" :value="__('companyprofile.meeting_date')" />
-                        <x-text-input id="meeting_date" name="meeting_date" type="date" class="w-full" readonly/>
+                        <x-input-label for="ivplace_meeting_date" :value="__('companyprofile.meeting_date')" />
+                        <x-text-input id="ivplace_meeting_date" name="meeting_date" type="date" class="w-full" readonly/>
                     </div>
                 </div>
             </div>

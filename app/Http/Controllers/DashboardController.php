@@ -483,13 +483,12 @@ class DashboardController extends Controller
     // Endorsement Validity save
     public function saveEndorsement(EndorsementValidityUpdateRequest $request) {
         $validatedData = $request->validated();
-        $endorsementData = ValidityOfEndorsement::firstOrCreate($validatedData,[
+        $endorsementData = ValidityOfEndorsement::create(array_merge($validatedData, [
             'profile_id' => $request->user()->profile->id,
             'year' => $request->endorsement_year,
             'month' => $request->endorsement_month,
             'day' => $request->endorsement_day
-            ]
-        );
+        ]));
         return response()->json(['message' => __('alerts.endorsement_create_success'), 'endorsementData' => $endorsementData]);
     }
 
@@ -564,13 +563,12 @@ class DashboardController extends Controller
     // construction period save
     public function saveContruction(ConstructionPeriodUpdateRequest $request) {
         $validatedData = $request->validated();
-        $constructionData = ConstructionPeriod::firstOrCreate($validatedData,[
+        $constructionData = ConstructionPeriod::create(array_merge($validatedData,[
             'profile_id' => $request->user()->profile->id,
             'year' => $request->year,
             'month' => $request->month,
             'day' => $request->day
-            ]
-        );
+        ]));
         return response()->json(['message' => __('alerts.construction_create_success'), 'constructionData' => $constructionData]);
     }
 

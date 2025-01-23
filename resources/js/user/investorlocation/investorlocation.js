@@ -555,8 +555,8 @@ $(document).ready(function () {
                 $('#industrialZonId').trigger('change');
                 $("#investment_street_no").val(response.investment_street_no);
                 $("#investment_street_name").val(response.investment_street_name);
-                $("#meeting_number").val(response.meeting_number);
-                $("#meeting_date").val(response.meeting_date);
+                $("#ivplace_meeting_number").val(response.meeting_number);
+                $("#ivplace_meeting_date").val(response.meeting_date);
                 $("#investment_location_update").val(response.id);
 
             }
@@ -598,8 +598,8 @@ $(document).ready(function () {
                 $('#other_zone').val(response.placeOfInvestmentData.other_zone);
                 $("#investment_street_no").val(response.placeOfInvestmentData.investment_street_no);
                 $("#investment_street_name").val(response.placeOfInvestmentData.investment_street_name);
-                $("#meeting_number").val(response.placeOfInvestmentData.meeting_number);
-                $("#meeting_date").val(response.placeOfInvestmentData.meeting_date);
+                $("#ivplace_meeting_number").val(response.placeOfInvestmentData.meeting_number);
+                $("#ivplace_meeting_date").val(response.placeOfInvestmentData.meeting_date);
                 $("#investment_location_update").val(response.placeOfInvestmentData.id);
                 placeOfInvestmentRender();
             },

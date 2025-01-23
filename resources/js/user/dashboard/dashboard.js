@@ -1441,8 +1441,8 @@ $(document).ready(function () {
                 $('#endorsement_day').val(response.endorsementValidity.day);
                 $('#endorsement_month').val(response.endorsementValidity.month);
                 $('#endorsement_year').val(response.endorsementValidity.year);
-                $('#meeting_number').val(response.endorsementValidity.meeting_number);
-                $("#meeting_date").val(response.endorsementValidity.meeting_date);
+                $('#meetingNumber').val(response.endorsementValidity.meeting_number);
+                $("#meetingDate").val(response.endorsementValidity.meeting_date);
                 endorsementRender();
             },
             error: function (jqXHR, textStatus, errorThrown) {
@@ -1656,7 +1656,6 @@ $(document).ready(function () {
         $("#construction_save").addClass('hidden');
         var construction_id = $(this).val();
 
-
         $.ajax({
             type: "GET",
             url: `/construction-edit/${construction_id}`,
@@ -1668,8 +1667,8 @@ $(document).ready(function () {
                 $("#day").val(response.day);
                 $("#month").val(response.month);
                 $("#year").val(response.year);
-                $("#meetingNumber").val(response.meeting_number);
-                $("#meetingDate").val(response.meeting_date);
+                $("#constructMeetingNumber").val(response.meeting_number);
+                $("#constructMeetingDate").val(response.meeting_date);
                 $("#construction_update").val(response.id);
                 $("#construction_period_modal").show();
             }
@@ -1699,13 +1698,13 @@ $(document).ready(function () {
                 `);
                 $('#construction_period_error').html('');
                 $('#construction_name_status_id').val(response.constructionPeriod.status_id);
-                $('#construction_start').val(response.constructionPeriod.coonstruction_start);
-                $('#construction_end').val(response.constructionPeriod.construction_end);
+                $('#start').val(response.constructionPeriod.coonstruction_start);
+                $('#end').val(response.constructionPeriod.construction_end);
                 $('#day').val(response.constructionPeriod.day);
                 $('#month').val(response.constructionPeriod.month);
                 $('#year').val(response.constructionPeriod.year);
-                $('#meeting_number').val(response.constructionPeriod.meeting_number);
-                $("#meeting_date").val(response.constructionPeriod.meeting_date);
+                $('#constructMeetingNumber').val(response.constructionPeriod.meeting_number);
+                $("#constructMeetingDate").val(response.constructionPeriod.meeting_date);
                 constructionRender();
             },
             error: function (jqXHR, textStatus, errorThrown) {
@@ -1945,8 +1944,8 @@ $(document).ready(function () {
                 $("#foreign_investment").val(response.foreign_investment);
                 $("#investment_id").val(response.investment_id);
                 $("#status_id").val(response.status_id);
-                $("#meeting_date").val(response.meeting_date);
-                $("#meeting_number").val(response.meeting_number);
+                $("#foi_meeting_date").val(response.meeting_date);
+                $("#foi_meeting_number").val(response.meeting_number);
                 $("#remark").val(response.remark);
 
                 if (response.investment_id != 4) {

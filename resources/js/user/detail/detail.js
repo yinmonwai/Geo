@@ -551,8 +551,8 @@ $(document).ready(function(){
                 $("#general_amend_id").val(response.id);
                 $("#status_id").val(response.status_id);
                 $("#general_amend_information").val(response.general_amend_information);
-                $("#meeting_number").val(response.meeting_number);
-                $("#meeting_date").val(response.meeting_date);
+                $("#general_meeting_number").val(response.meeting_number);
+                $("#general_meeting_date").val(response.meeting_date);
             }
        });
     });
@@ -582,8 +582,8 @@ $(document).ready(function(){
                 $("#general_amend_id").val(response.generalAmendData.id);
                 $("#status_id").val(response.generalAmendData.status_id);
                 $("#general_amend_information").val(response.generalAmendData.general_amend_information);
-                $("#meeting_number").val(response.generalAmendData.meeting_number);
-                $("#meeting_date").val(response.generalAmendData.meeting_date);
+                $("#general_meeting_number").val(response.generalAmendData.meeting_number);
+                $("#general_meeting_date").val(response.generalAmendData.meeting_date);
                 $('#general_amend_error').html('');
                 generalAmendRender();
             },
