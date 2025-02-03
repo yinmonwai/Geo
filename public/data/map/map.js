@@ -748,7 +748,12 @@ $('#Reset').on('click', function(event) {
     map.setView([16.8409, 96.1735], 11);
     geoajax();
 
-    $('#sel1, #sel2, #sel3, #sel4, #sel5').val('');
+    $('#sel1').val(null);
+    $('#sel2').val(null);
+    $('#sel3').val(null);
+    $('#sel4').val(null);
+    $('#sel5').val(null);
+    $('#sel6').val(null);
     // $('#sel4').empty();
     // sel4.loadOptions();
     $('.multiselect-dropdown span.optext').html('').css('background-color', 'transparent');
@@ -1041,11 +1046,12 @@ $('.multisearch').on('click', function (event) {
 var selectedDTLayer;
 var selectedTSLayer;
 $(".searchBtn").click(function () {
-    var fformOfInvest = $('#sel1').val()
-    var fsector = $('#sel2').val()
-    var fdistrict = $('#sel3').val()
-    var ftownship = $('#sel4').val()
-    var fbusinesszone = $('#sel5').val()
+    var fformOfInvest = $('#sel1').val();
+    var fsector = $('#sel2').val();
+    var fdistrict = $('#sel3').val();
+    var ftownship = $('#sel4').val();
+    var fbusinesszone = $('#sel5').val();
+    var fpermit_type = $('#sel6').val();
     var fpermit_start = $('#permitStartDate').val();
     var fpermit_end = $('#permitEndDate').val();
     var data = [];
@@ -1060,7 +1066,7 @@ $(".searchBtn").click(function () {
     $.ajax({
         url: '/filter',
         method: 'GET',
-        data: {"formOfInvest":fformOfInvest, "sector":fsector, "district":fdistrict, "township":ftownship, 'businesszone':fbusinesszone, 'permit_start':fpermit_start, 'permit_end':fpermit_end},
+        data: {"formOfInvest":fformOfInvest, "sector":fsector, "district":fdistrict, "township":ftownship, 'businesszone':fbusinesszone, 'permit_type':fpermit_type, 'permit_start':fpermit_start, 'permit_end':fpermit_end},
         success: function (res) {
             // Process the data
             if(selectedDTLayer){
@@ -1269,7 +1275,12 @@ $('#area_checkbox').change(function () {
 });
 
 $(".remove").click(function () {
-    $('#sel1, #sel2, #sel3, #sel4, #sel5').val('');
+    $('#sel1').val(null);
+    $('#sel2').val(null);
+    $('#sel3').val(null);
+    $('#sel4').val(null);
+    $('#sel5').val(null);
+    $('#sel6').val(null);
     // $('#sel4').empty();
     // sel4.loadOptions();
     $('.multiselect-dropdown span.optext').html('').css('background-color', 'transparent');

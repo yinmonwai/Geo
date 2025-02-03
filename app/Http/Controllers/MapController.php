@@ -8,6 +8,7 @@ use App\Models\Profile;
 use App\Models\Sector;
 use App\Models\Township;
 use App\Models\FormOfInvest;
+use App\Models\PermitType;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -26,12 +27,13 @@ class MapController extends Controller
         }
 
         $user = User::where('id', auth()->id())->where('is_admin', true)->first();
-        $sectors = Sector::all();
+        $sectors = Sector::whereIn('id', [4, 5, 2, 9, 12])->get();
+        $permit_types = PermitType::whereIn('id', [1, 2, 16])->get();
         $districts = District::where('region_id', 13)->orderby('name')->get();
         $townships = Township::whereIn('district_id', [80,81,82,83,84,85,86,87,88,89,90,91,92,93])->orderby('name')->get();
         $formOfInvests = FormOfInvest::whereIn('id', [1,2,4])->get();
         $businesszones = Businesszone::where('region_id', 13)->get();
-        return view('admin.map.map', compact('districts', 'townships', 'sectors', 'formOfInvests', 'businesszones', 'user', 'selected_profile_geo', 'from_profile'));
+        return view('admin.map.map', compact('districts', 'townships', 'sectors', 'formOfInvests', 'businesszones', 'user', 'selected_profile_geo', 'from_profile', 'permit_types'));
     }
 
     public function township(Request $request){
@@ -52,6 +54,7 @@ class MapController extends Controller
         ->when($request->permit_start, fn($query, $value) => $query->where('permit_date', '>=', $value))
         ->when($request->permit_end, fn($query, $value) => $query->where('permit_date', '<=', $value))
         ->when($request->businesszone, fn($query, $value) => $query->whereIn('businesszone_id', $value))->with('sector', 'townships', 'districts', 'country', 'region', 'landtype', 'businesszone', 'commercial_country', 'currency', 'permit_type', 'form_of_invest', 'capitals')
+        ->when($request->permit_type, fn($query, $value) => $query->whereIn('permit_type_id', $value))
         ->whereNotNull('geolocation')
         ->get();
     }

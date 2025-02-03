@@ -68,6 +68,18 @@
                             @endforeach
                         </select>
                     </div>
+                    <div class="mt-1 grid grid-cols-3">
+                        <label class="mx-1 font-semibold text-sm font-arial text-gray-700 col-span-1" for="">{{__('companyprofile.p_type')}}</label>
+                        <select class="multiSelect" id="sel6" multiple
+                            multiselect-search="true"
+                            multiselect-select-all="true"
+                            multiselect-max-items="1"
+                        >
+                            @foreach ($permit_types as $permit_type)
+                                <option value="{{$permit_type->id}}">{{$permit_type->name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
                     <div class="grid grid-cols-3 mt-1">
                         <label class="mx-1 font-semibold text-sm font-arial text-gray-700 col-span-1" for="">{{__('investorlocation.permit_start_date')}}</label>
                         <input id="permitStartDate" class="p-1 font-arial text-sm rounded-md border border-gray-300 placeholder-gray-400 text-gray-700 focus:border-greenprimary col-span-2" name="permitStartDate" type="date">
