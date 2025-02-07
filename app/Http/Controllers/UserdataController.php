@@ -16,6 +16,7 @@ use App\Models\Township;
 use App\Models\Userdata;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\DB;
 
 class UserdataController extends Controller
 {
@@ -24,13 +25,20 @@ class UserdataController extends Controller
      */
     public function index(Request $request)
     {
+
         // $search = $request->searchInput;
         if ($request->ajax()) {
+
             $userdatas = Userdata::paginate(5);
             return view('admin.userdata.companydatatable', compact('userdatas'))->render();
         } else {
             $userdatas = Userdata::paginate(5);
-            $profiles = Profile::whereHas('user', fn($q) => $q->where('active', true))->paginate(20);
+            $profiles = Profile::whereHas('user', fn($q) => $q->where('active', true))
+            ->orderBy('permit_date')
+
+            ->orderBy(DB::raw("REPLACE(permit_no, ' ', '')"))
+
+            ->paginate(20);
             $region = Region::where('id', 13)->first();
             $districts = District::get();
             $townships = Township::get();
@@ -212,7 +220,11 @@ class UserdataController extends Controller
 
     // report pagination
     public function reportPagination() {
-        $profiles = Profile::whereHas('user', fn($q) => $q->where('active', true))->paginate(20);
+        $profiles = Profile::whereHas('user', fn($q) => $q->where('active', true))
+        ->orderBy('permit_date')
+
+            ->orderBy(DB::raw("REPLACE(permit_no, ' ', '')"))
+        ->paginate(20);
         return view('admin.userdata.reporttable', compact('profiles'))->render();
     }
 }
