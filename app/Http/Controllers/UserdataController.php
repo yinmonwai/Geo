@@ -33,12 +33,7 @@ class UserdataController extends Controller
             return view('admin.userdata.companydatatable', compact('userdatas'))->render();
         } else {
             $userdatas = Userdata::paginate(5);
-            $profiles = Profile::whereHas('user', fn($q) => $q->where('active', true))
-            ->orderBy('permit_date')
-
-            ->orderBy(DB::raw("REPLACE(permit_no, ' ', '')"))
-
-            ->paginate(20);
+            $profiles = Profile::whereHas('user', fn($q) => $q->where('active', true))->orderBy('permit_date')->orderBy(DB::raw("REPLACE(permit_no, ' ', '')"))->paginate(20);
             $region = Region::where('id', 13)->first();
             $districts = District::get();
             $townships = Township::get();
@@ -49,10 +44,6 @@ class UserdataController extends Controller
 
             return view('admin.userdata.userdata', compact('userdatas', 'profiles', 'region', 'districts', 'townships', 'businessZones', 'permitTypes', 'investmentForm', 'countries'));
         }
-        // $userdatas = Userdata::orwhere('investor_name', 'LIKE', '%'.$search.'%')
-        //     ->orwhere('company_name', 'LIKE', '%'.$search.'%')
-        //     ->orwhere('company_reg_no', 'LIKE', '%'.$search.'%')
-        //     ->orwhere('permit_no', 'LIKE', '%'.$search.'%')->get();
     }
     /**
      * Show the form for creating a new resource.
@@ -222,8 +213,7 @@ class UserdataController extends Controller
     public function reportPagination() {
         $profiles = Profile::whereHas('user', fn($q) => $q->where('active', true))
         ->orderBy('permit_date')
-
-            ->orderBy(DB::raw("REPLACE(permit_no, ' ', '')"))
+        ->orderBy(DB::raw("REPLACE(permit_no, ' ', '')"))
         ->paginate(20);
         return view('admin.userdata.reporttable', compact('profiles'))->render();
     }
