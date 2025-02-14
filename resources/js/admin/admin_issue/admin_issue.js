@@ -1,4 +1,5 @@
 $(document).ready(function(){
+    $('#error_message_subit_admin_id').html('');
     $('#radio_issue_data').prop('checked', true).change(); //default radio checked
     var admin_type_id = $('#admin_type_id').val();
     $.ajaxSetup({
@@ -8,6 +9,8 @@ $(document).ready(function(){
     });
 
     $(document).on('click', '.issue_view', function () {
+        $('#error_message_subit_admin_id').html('');
+
         var issue_id = $(this).val();
         let condition = $(this).data('condition');
         let admin_type = $(this).data('admin');
@@ -236,6 +239,12 @@ $(document).ready(function(){
         let assign_choice = $('#assign_choice').val();
         let submit_choice = $('#submit_choice').val();
         let sentback_choice = $('#sentback_choice').val();
+        if(submitted_admin_id == ''){
+        console.log(submitted_admin_id)
+         $('#error_message_subit_admin_id').html('Select a Case Officer')
+        return
+
+        }
         if (condition_status == 6 ) { //submit status = 6
             $.ajax({
                 method: 'POST',
