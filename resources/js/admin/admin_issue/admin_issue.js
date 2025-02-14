@@ -239,13 +239,13 @@ $(document).ready(function(){
         let assign_choice = $('#assign_choice').val();
         let submit_choice = $('#submit_choice').val();
         let sentback_choice = $('#sentback_choice').val();
-        if(submitted_admin_id == ''){
-        console.log(submitted_admin_id)
-         $('#error_message_subit_admin_id').html('Select a Case Officer')
-        return
-
-        }
+        
         if (condition_status == 6 ) { //submit status = 6
+            if(submitted_admin_id == ''){
+                $('#error_message_subit_admin_id').html('Select a Case Officer')
+               return
+       
+               }
             $.ajax({
                 method: 'POST',
                 url: '/issue-submit/' + issue_id,
