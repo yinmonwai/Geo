@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
             PermitTypeSeeder::class,
             RegionSeeder::class,
             SectorSeeder::class,
-            // UserdataSeeder::class,
+            UserdataSeeder::class,
             AdminTypeSeeder::class,
             UserSeeder::class,
             NationalitySeeder::class,

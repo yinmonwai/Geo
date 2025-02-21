@@ -49,10 +49,6 @@ class UserdataController extends Controller
 
             return view('admin.userdata.userdata', compact('userdatas', 'profiles', 'region', 'districts', 'townships', 'businessZones', 'permitTypes', 'investmentForm', 'countries'));
         }
-        // $userdatas = Userdata::orwhere('investor_name', 'LIKE', '%'.$search.'%')
-        //     ->orwhere('company_name', 'LIKE', '%'.$search.'%')
-        //     ->orwhere('company_reg_no', 'LIKE', '%'.$search.'%')
-        //     ->orwhere('permit_no', 'LIKE', '%'.$search.'%')->get();
     }
     /**
      * Show the form for creating a new resource.

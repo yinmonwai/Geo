@@ -19,6 +19,7 @@
                                 <option value="{{$officer->id}}">{{$officer->name}}</option>
                             @endforeach
                         </select>
+                        <p class="text-red-600 m-3" id="error_message_subit_admin_id"></p>
                     </div>
                     <input type="hidden" id="sentback_admin_id" name="sentback_admin_id" value="{{auth()->user()->id}}">
                     <div class="w-full px-2 mt-1">

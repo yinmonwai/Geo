@@ -202,6 +202,7 @@ class IssueController extends Controller
 
     public function issue_update(IssueUpdateRequest $request, Issue $issue)
     {
+
         if ($request->file('presented_letter')) {
             $presented_letter = Storage::disk('public')->put(('presented_letter'), $request->file('presented_letter'));
             if ($old_presented_letter = $issue->presented_letter) {

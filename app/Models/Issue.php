@@ -34,4 +34,8 @@ class Issue extends Model
     public function sent_back_admin() {
         return $this->belongsTo(User::class, 'sent_back_admin_id', 'id');
     }
+
+    public function reapply_admin () {
+        return $this->belongsTo(User::class, 'reapply_admin_id', 'id');
+    }
 }
