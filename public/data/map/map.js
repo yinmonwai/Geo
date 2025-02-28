@@ -209,14 +209,15 @@ var factoryGroup = L.geoJSON({
             permanent: true,
             direction: 'top',
             offset: L.point(0, -15),
+            className: 'custom-tooltip', 
             style: {
-                color: "#19fadc",
+                color: "#009900",
                 fillColor: "#19fadc",
                 background: "transparent",
                 fillOpacity: 0.1,
             }
-        })
-
+        })  
+       
         $(document).on('change', '#tooltip-checkbox', function () {
             let isChecked = $(this).is(':checked');
             if (isChecked) {

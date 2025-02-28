@@ -27,6 +27,18 @@
 /* .tooltip-style .leaflet-tooltip {
     background-color: transparent !important;
 } */
+ .custom-tooltip{
+    /* background-color: transparent !important; */
+    border: none !important;
+    box-shadow: none !important;
+    color: black !important;
+    font-family: arial !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+    text-align: center !important;
+    padding: 5px !important;
+    margin: 0px !important;
+ }
 .search-input{
     float: right !important;
     border: 1px solid transparent !important;
