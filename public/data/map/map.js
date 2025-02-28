@@ -183,7 +183,7 @@ var factoryGroup = L.geoJSON({
         });
     },
     onEachFeature: function (feature, layer) {
-        // console.log(feature);
+        // console.log(layer);
         const { lat, lng } = layer.getLatLng();
         layer.bindPopup(`
         <div class="containerstyle w-48">
@@ -213,7 +213,7 @@ var factoryGroup = L.geoJSON({
                 color: "#19fadc",
                 fillColor: "#19fadc",
                 background: "transparent",
-                fillOpacity: 0.1
+                fillOpacity: 0.1,
             }
         })
 

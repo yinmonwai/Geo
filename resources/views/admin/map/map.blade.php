@@ -153,7 +153,7 @@
                 </div>
                 <label for="iconSize" class="block text-white text-sm font-semibold font-arail">{{__('map.icon_size')}}</label>
                 <div class="flex items-center icon_size">
-                    <input type="radio" id="small" name="size" value="[40, 40]" class="sr-only">
+                    <input type="radio" id="small" name="size" value="[30, 30]" class="sr-only">
                     <label for="small" class="inline-flex items-center justify-center w-8 h-8 border rounded-full border-greenprimary cursor-pointer hover:bg-green-400 hover:border-green-400 transition duration-300">
                         <span class="text-white text-sm">S</span>
                     </label>

@@ -20,10 +20,13 @@ $(document).ready(function(){
         let sentback_admin = $(this).data('sentback_admin');
         let reapply_admin = $(this).data('reapply_admin');
 
+
         if (condition == 1 && (admin_type == 2 || admin_type == 1 || admin_type == 4)) { //applied & in process
-            $('#issue_assign_btn').val(issue_id);
+            $('#issue_assign_btn , #issue_delete_btn').val(issue_id);
             $('#issue_assign_btn').removeClass('hidden');
-            $('#issue_sendback_btn, #issue_approve_btn, #issue_submit_btn, #issue_delete_btn, #issue_reply_btn').addClass('hidden');
+            $('#issue_delete_btn').removeClass('hidden');
+
+            $('#issue_sendback_btn, #issue_approve_btn, #issue_submit_btn, #issue_reply_btn').addClass('hidden');
         } else if (condition == 7 && (admin_type == 1 || admin_type == 4 || admin_type == 5 || admin_type == 6)) { //assign
             if (admin_id == case_officer_id) {
                 $('#issue_submit_btn, #issue_approve_btn, #issue_delete_btn, #issue_reply_btn').val(issue_id);
