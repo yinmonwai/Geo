@@ -209,15 +209,15 @@ var factoryGroup = L.geoJSON({
             permanent: true,
             direction: 'top',
             offset: L.point(0, -15),
-            className: 'custom-tooltip', 
+            className: 'custom-tooltip',
             style: {
                 color: "#009900",
                 fillColor: "#19fadc",
                 background: "transparent",
                 fillOpacity: 0.1,
             }
-        })  
-       
+        })
+
         $(document).on('change', '#tooltip-checkbox', function () {
             let isChecked = $(this).is(':checked');
             if (isChecked) {
@@ -236,18 +236,18 @@ var factoryGroup = L.geoJSON({
                 layer.unbindTooltip();
             }
         });
-        feature.properties.searchFactories = feature.properties.company_name + ', ' + feature.properties.sector  + ', ' + feature.properties.company_reg_no;
+        feature.properties.searchFactories = feature.properties.company_name + ', ' + feature.properties.sector + ', ' + feature.properties.company_reg_no;
     }
 });
 map.addLayer(factoryGroup);
 var selectedSize;
-$('#iconSize').on('click', function(e){
+$('#iconSize').on('click', function (e) {
     e.stopPropagation();
     map.doubleClickZoom.disable();
 })
-$('input[name="size"]').on('change', function(e) {
+$('input[name="size"]').on('change', function (e) {
     selectedSize = $('input[name="size"]:checked').val();
-    $('input[name="size"]').each(function() {
+    $('input[name="size"]').each(function () {
         var label = $(this).next('label');
         if ($(this).is(':checked')) {
             label.addClass('bg-greenprimary');
@@ -255,7 +255,7 @@ $('input[name="size"]').on('change', function(e) {
             label.removeClass('bg-greenprimary');
         }
     });
-    factoryGroup.eachLayer(function(layer) {
+    factoryGroup.eachLayer(function (layer) {
         var newIcon = L.icon({
             iconUrl: '/storage/' + layer.feature.properties.icon_url,
             iconSize: JSON.parse(selectedSize),
@@ -290,13 +290,13 @@ factoryGroup
                     <div class="slider overflow-hidden">
                         <div class="slider-inner flex transition-transform duration-500 ease-in-out">
                             ${images
-                            .map(
-                                (image, index) => `
+                    .map(
+                        (image, index) => `
                                     <div class="cursor-pointer w-full" style="height: 20rem;" onclick="openFullScreen(this)">
                                         <img class="w-full" style="height: 20rem;" src="${image}">
                                     </div>
                                 `
-                            ).join('')}
+                    ).join('')}
                         </div>
                         <div class="image-count absolute bottom-0 left-0 text-white text-sm font-arial font-bold border border-white bg-gray-900 rounded px-2 py-1 ml-2 mb-2">
                         </div>
@@ -364,64 +364,64 @@ factoryGroup
                     </div>
                     <button type="button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-3 mt-4 rounded show_all_details" value=${e.layer.feature.properties.id}>Show All Details</button>
                 </div>`)
-                function updateImageCount() {
-                    $('.image-count').text(`${currentIndex + 1} of ${images.length}`);
-                    if (e.layer.feature.properties.image == '' && e.layer.feature.properties.frontimage == '' && e.layer.feature.properties.insideimage == '') {
-                        $('.slider-back, .slider-next, .image-count, .slider').hide();
-                    } else {
-                        $('.slider-back, .slider-next, .image-count, .slider').show();
-                    }
+            function updateImageCount() {
+                $('.image-count').text(`${currentIndex + 1} of ${images.length}`);
+                if (e.layer.feature.properties.image == '' && e.layer.feature.properties.frontimage == '' && e.layer.feature.properties.insideimage == '') {
+                    $('.slider-back, .slider-next, .image-count, .slider').hide();
+                } else {
+                    $('.slider-back, .slider-next, .image-count, .slider').show();
                 }
+            }
 
-                // Function to display the current image
-                function displayImage() {
-                    console.log('click');
-                    const currentImage = images[currentIndex];
-                    $('.slider-inner').html(`
+            // Function to display the current image
+            function displayImage() {
+                console.log('click');
+                const currentImage = images[currentIndex];
+                $('.slider-inner').html(`
                         <div class="cursor-pointer w-full" style="height: 20rem;" onclick="openFullScreen(this)">
                             <img class="w-full" style="height: 20rem;" src="${currentImage}">
                         </div>
                     `);
-                    updateImageCount();
-                }
+                updateImageCount();
+            }
 
-                // Function to go to the next image
-                function slideNext() {
-                    currentIndex = (currentIndex + 1) % images.length;
-                    displayImage();
-                }
-
-                // Function to go back to the previous image
-                function slideBack() {
-                    currentIndex = (currentIndex - 1 + images.length) % images.length;
-                    displayImage();
-                }
-
-                // Initial display
+            // Function to go to the next image
+            function slideNext() {
+                currentIndex = (currentIndex + 1) % images.length;
                 displayImage();
+            }
 
-                // Attach click events to Next and Back buttons
-                $('.slider-next').click(slideNext);
-                $('.slider-back').click(slideBack);
-                slideMenu.show();
-            });
+            // Function to go back to the previous image
+            function slideBack() {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                displayImage();
+            }
+
+            // Initial display
+            displayImage();
+
+            // Attach click events to Next and Back buttons
+            $('.slider-next').click(slideNext);
+            $('.slider-back').click(slideBack);
+            slideMenu.show();
         });
-        function openFullScreen(element) {
-            const imageSrc = $(element).find('img').attr('src');
+    });
+function openFullScreen(element) {
+    const imageSrc = $(element).find('img').attr('src');
 
-            const fullscreenContainer = $('<div class="fixed top-0 left-0 right-0 bottom-0 flex items-center justify-center bg-white" style="z-index: 9999;"></div>');
-            const fullscreenImage = $('<img class="max-w-full max-h-full">');
+    const fullscreenContainer = $('<div class="fixed top-0 left-0 right-0 bottom-0 flex items-center justify-center bg-white" style="z-index: 9999;"></div>');
+    const fullscreenImage = $('<img class="max-w-full max-h-full">');
 
-            fullscreenImage.attr('src', imageSrc);
+    fullscreenImage.attr('src', imageSrc);
 
-            fullscreenContainer.click(function (e) {
-                e.stopPropagation();
-                fullscreenContainer.remove();
-            });
+    fullscreenContainer.click(function (e) {
+        e.stopPropagation();
+        fullscreenContainer.remove();
+    });
 
-            fullscreenContainer.append(fullscreenImage);
-            $('#map').append(fullscreenContainer);
-        }
+    fullscreenContainer.append(fullscreenImage);
+    $('#map').append(fullscreenContainer);
+}
 //layerController
 var layers = {
     "Hybrid View": googleHybrid,
@@ -444,7 +444,7 @@ map.on('mousemove', function (e) {
     coordinate[0].innerHTML = '<strong>' + 'Lattitude: ' + e.latlng.lat + ', ' + 'Longitude: ' + e.latlng.lng + '</strong>';
 });
 var selectedColor;
-$('#colorDiv').on('click', function(e){
+$('#colorDiv').on('click', function (e) {
     e.stopPropagation();
     map.doubleClickZoom.disable();
 });
@@ -453,7 +453,7 @@ $.ajaxSetup({
         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
     }
 });
-$(document).on('input', '#area_color', function(event) {
+$(document).on('input', '#area_color', function (event) {
     event.stopPropagation();
     map.doubleClickZoom.disable();
     selectedColor = $(this).val();
@@ -477,9 +477,9 @@ $(document).on('input', '#area_color', function(event) {
     $.ajax({
         method: 'POST',
         url: '/area_color',
-        data: {'color': selectedColor},
-        success:function(res){
-            console.log('color is updated successfully' , res);
+        data: { 'color': selectedColor },
+        success: function (res) {
+            console.log('color is updated successfully', res);
         }
     })
 });
@@ -540,7 +540,7 @@ var clustermarkers = L.markerClusterGroup({
 
 $('#Country').on('click', function (event) {
     country.addTo(map);
-    country.eachLayer(function(layer){
+    country.eachLayer(function (layer) {
         let countrypolygon = layer.toGeoJSON();
         let factoryCount = 0;
         let localCount = 0;
@@ -548,16 +548,16 @@ $('#Country').on('click', function (event) {
         let jointVentureCount = 0;
         let contribution_mmk = 0;
         let contribution_usd = 0;
-        factoryGroup.eachLayer(function(factoryLayer){
+        factoryGroup.eachLayer(function (factoryLayer) {
             factorymarkers = factoryLayer.toGeoJSON();
-            if(turf.booleanPointInPolygon(factorymarkers,countrypolygon)){
+            if (turf.booleanPointInPolygon(factorymarkers, countrypolygon)) {
                 factoryCount++
                 let property = factoryLayer.feature.properties;
-                if(property.formOfInvest == 1){
+                if (property.formOfInvest == 1) {
                     localCount++
-                }else if(property.formOfInvest == 2){
+                } else if (property.formOfInvest == 2) {
                     foreignCount++
-                }else if(property.formOfInvest == 4){
+                } else if (property.formOfInvest == 4) {
                     jointVentureCount++
                 }
                 contribution_mmk += property.contribution_mmk;
@@ -565,7 +565,7 @@ $('#Country').on('click', function (event) {
             }
         });
         let popupContent = `<div class="font-arial"><b>${layer.feature.properties.Name}</b><br>`
-        if(factoryCount>0){
+        if (factoryCount > 0) {
             popupContent += `
             <b>Factories: </b>${factoryCount}<br>
             <b>Local: </b>${localCount}<br>
@@ -574,7 +574,7 @@ $('#Country').on('click', function (event) {
             `
             // <b>Investment (In Million): </b>${contribution_mmk} MMK<br>
             // <b>Investment (In Million): </b>${contribution_usd} USD<br>
-        }else{
+        } else {
             popupContent += `No factories found in this district`;
         }
         popupContent += `</div>`;
@@ -640,7 +640,7 @@ $('#District').on('click', function (event) {
 
 $('#State').on('click', function (event) {
     stateandregion.addTo(map);
-    stateandregion.eachLayer(function(layer){
+    stateandregion.eachLayer(function (layer) {
         let stateandregionpolygon = layer.toGeoJSON();
         let factoryCount = 0;
         let localCount = 0;
@@ -648,16 +648,16 @@ $('#State').on('click', function (event) {
         let jointVentureCount = 0;
         let contribution_mmk = 0;
         let contribution_usd = 0;
-        factoryGroup.eachLayer(function(factoryLayer){
+        factoryGroup.eachLayer(function (factoryLayer) {
             factorymarkers = factoryLayer.toGeoJSON();
-            if(turf.booleanPointInPolygon(factorymarkers,stateandregionpolygon)){
+            if (turf.booleanPointInPolygon(factorymarkers, stateandregionpolygon)) {
                 factoryCount++
                 let property = factoryLayer.feature.properties;
-                if(property.formOfInvest == 1){
+                if (property.formOfInvest == 1) {
                     localCount++
-                }else if(property.formOfInvest == 2){
+                } else if (property.formOfInvest == 2) {
                     foreignCount++
-                }else if(property.formOfInvest == 4){
+                } else if (property.formOfInvest == 4) {
                     jointVentureCount++
                 }
                 contribution_mmk += property.contribution_mmk;
@@ -665,7 +665,7 @@ $('#State').on('click', function (event) {
             }
         });
         let popupContent = `<div class="font-arial"><b>${layer.feature.properties.ST}</b><br>`
-        if(factoryCount>0){
+        if (factoryCount > 0) {
             popupContent += `
             <b>Factories: </b>${factoryCount}<br>
             <b>Local: </b>${localCount}<br>
@@ -674,7 +674,7 @@ $('#State').on('click', function (event) {
             `
             // <b>Investment (In Million): </b>${contribution_mmk} MMK<br>
             // <b>Investment (In Million): </b>${contribution_usd} USD<br>
-        }else{
+        } else {
             popupContent += `No factories found in this district`;
         }
         popupContent += `</div>`;
@@ -689,7 +689,7 @@ $('#State').on('click', function (event) {
 
 $('#Township').on('click', function (event) {
     township.addTo(map);
-    township.eachLayer(function(layer){
+    township.eachLayer(function (layer) {
         let townshippolygon = layer.toGeoJSON();
         let factoryCount = 0;
         let localCount = 0;
@@ -697,16 +697,16 @@ $('#Township').on('click', function (event) {
         let jointVentureCount = 0;
         let contribution_mmk = 0;
         let contribution_usd = 0;
-        factoryGroup.eachLayer(function(factoryLayer){
+        factoryGroup.eachLayer(function (factoryLayer) {
             factorymarkers = factoryLayer.toGeoJSON();
-            if(turf.booleanPointInPolygon(factorymarkers,townshippolygon)){
+            if (turf.booleanPointInPolygon(factorymarkers, townshippolygon)) {
                 factoryCount++
                 let property = factoryLayer.feature.properties;
-                if(property.formOfInvest == 1){
+                if (property.formOfInvest == 1) {
                     localCount++
-                }else if(property.formOfInvest == 2){
+                } else if (property.formOfInvest == 2) {
                     foreignCount++
-                }else if(property.formOfInvest == 4){
+                } else if (property.formOfInvest == 4) {
                     jointVentureCount++
                 }
                 contribution_mmk += property.contribution_mmk;
@@ -714,7 +714,7 @@ $('#Township').on('click', function (event) {
             }
         });
         let popupContent = `<div class="font-arial"><b>${layer.feature.properties.TS}</b><br>`
-        if(factoryCount>0){
+        if (factoryCount > 0) {
             popupContent += `
             <b>Factories: </b>${factoryCount}<br>
             <b>Local: </b>${localCount}<br>
@@ -723,7 +723,7 @@ $('#Township').on('click', function (event) {
             `
             // <b>Investment (In Million): </b>${contribution_mmk} MMK<br>
             // <b>Investment (In Million): </b>${contribution_usd} USD<br>
-        }else{
+        } else {
             popupContent += `No factories found in this township`;
         }
         popupContent += `</div>`;
@@ -745,7 +745,7 @@ $('#Clear').on('click', function (event) {
     map.doubleClickZoom.disable();
 });
 
-$('#Reset').on('click', function(event) {
+$('#Reset').on('click', function (event) {
     map.setView([16.8409, 96.1735], 11);
     geoajax();
 
@@ -782,7 +782,7 @@ var myClick;
 map.on('click', function (e) {
     if (e.originalEvent.ctrlKey) {
         return;
-    }else if (e.originalEvent.altKey){
+    } else if (e.originalEvent.altKey) {
         myClick && map.removeLayer(myClick);
         myClick = L.marker([e.latlng.lat, e.latlng.lng], { draggable: true });
         myClick.bindPopup('<strong>Location: </strong>' + myClick.getLatLng()).addTo(map);
@@ -845,13 +845,13 @@ $(document).on('click', '.specificDetail', function () {
                     <div class="slider overflow-hidden">
                         <div class="slider-inner flex transition-transform duration-500 ease-in-out">
                             ${images
-                            .map(
-                                (image, index) => `
+            .map(
+                (image, index) => `
                                     <div class="cursor-pointer w-full" style="height: 20rem;" onclick="openFullScreen(this)">
                                         <img class="w-full" style="height: 20rem;" src="${image}">
                                     </div>
                                 `
-                            ).join('')}
+            ).join('')}
                         </div>
                         <div class="image-count absolute bottom-0 left-0 text-white text-sm font-arial font-bold border border-white bg-gray-900 rounded px-2 py-1 ml-2 mb-2">
                         </div>
@@ -921,44 +921,44 @@ $(document).on('click', '.specificDetail', function () {
                     <button type="button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-3 mt-1 rounded back">Back</button>
                 </div>
         `);
-        function updateImageCount() {
-            $('.image-count').text(`${currentIndex + 1} of ${images.length}`);
-            if (matchedMarker.feature.properties.image == '' && matchedMarker.feature.properties.frontimage == '' && matchedMarker.feature.properties.insideimage == '') {
-                $('.slider-back, .slider-next, .image-count, .slider').hide();
-            } else {
-                $('.slider-back, .slider-next, .image-count, .slider').show();
-            }
+    function updateImageCount() {
+        $('.image-count').text(`${currentIndex + 1} of ${images.length}`);
+        if (matchedMarker.feature.properties.image == '' && matchedMarker.feature.properties.frontimage == '' && matchedMarker.feature.properties.insideimage == '') {
+            $('.slider-back, .slider-next, .image-count, .slider').hide();
+        } else {
+            $('.slider-back, .slider-next, .image-count, .slider').show();
         }
-        // Function to display the current image
-        function displayImage() {
-            console.log('click');
-            const currentImage = images[currentIndex];
-            $('.slider-inner').html(`
+    }
+    // Function to display the current image
+    function displayImage() {
+        console.log('click');
+        const currentImage = images[currentIndex];
+        $('.slider-inner').html(`
                 <div class="cursor-pointer w-full" style="height: 20rem;" onclick="openFullScreen(this)">
                     <img class="w-full" style="height: 20rem;" src="${currentImage}">
                 </div>
             `);
-            updateImageCount();
-        }
+        updateImageCount();
+    }
 
-        // Function to go to the next image
-        function slideNext() {
-            currentIndex = (currentIndex + 1) % images.length;
-            displayImage();
-        }
-
-        // Function to go back to the previous image
-        function slideBack() {
-            currentIndex = (currentIndex - 1 + images.length) % images.length;
-            displayImage();
-        }
-
-        // Initial display
+    // Function to go to the next image
+    function slideNext() {
+        currentIndex = (currentIndex + 1) % images.length;
         displayImage();
+    }
 
-        // Attach click events to Next and Back buttons
-        $('.slider-next').click(slideNext);
-        $('.slider-back').click(slideBack);
+    // Function to go back to the previous image
+    function slideBack() {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        displayImage();
+    }
+
+    // Initial display
+    displayImage();
+
+    // Attach click events to Next and Back buttons
+    $('.slider-next').click(slideNext);
+    $('.slider-back').click(slideBack);
 });
 
 $(document).on('click', '.back', function () {
@@ -1044,9 +1044,15 @@ $('.multisearch').on('click', function (event) {
     // event.stopPropagation();
     map.doubleClickZoom.disable();
 });
+
+
+
+
+
 var selectedDTLayer;
 var selectedTSLayer;
 $(".searchBtn").click(function () {
+
     var fformOfInvest = $('#sel1').val();
     var fsector = $('#sel2').val();
     var fdistrict = $('#sel3').val();
@@ -1056,25 +1062,32 @@ $(".searchBtn").click(function () {
     var fpermit_start = $('#permitStartDate').val();
     var fpermit_end = $('#permitEndDate').val();
     var data = [];
+
+    // Show loader function
+    showLoader();
+
     $.each($(".multiSelect option:selected"), function () {
         data.push($(this).val());
     });
     console.log('search array', data);
     if (data.length === 0 && !fpermit_start && !fpermit_end) {
         alert('You need to choose at least 1 data to filter.');
+        // Hide loader function
+        hideLoader()
+
         return;
     }
     $.ajax({
         url: '/filter',
         method: 'GET',
-        data: {"formOfInvest":fformOfInvest, "sector":fsector, "district":fdistrict, "township":ftownship, 'businesszone':fbusinesszone, 'permit_type':fpermit_type, 'permit_start':fpermit_start, 'permit_end':fpermit_end},
+        data: { "formOfInvest": fformOfInvest, "sector": fsector, "district": fdistrict, "township": ftownship, 'businesszone': fbusinesszone, 'permit_type': fpermit_type, 'permit_start': fpermit_start, 'permit_end': fpermit_end },
         success: function (res) {
             // Process the data
-            if(selectedDTLayer){
+            if (selectedDTLayer) {
                 map.removeLayer(selectedDTLayer);
             }
             var filteredDT = L.geoJSON(districtlayer, {
-                filter: function(feature){
+                filter: function (feature) {
                     return fdistrict.includes(feature.properties.ID.toString());
                 },
                 style: {
@@ -1130,7 +1143,7 @@ $(".searchBtn").click(function () {
                 map.removeLayer(selectedTSLayer);
             }
             var filteredTS = L.geoJSON(townshiplayer, {
-                filter: function(feature){
+                filter: function (feature) {
                     return ftownship.includes(feature.properties.ID.toString());
                 },
                 style: {
@@ -1141,7 +1154,7 @@ $(".searchBtn").click(function () {
             });
 
             selectedTSLayer = filteredTS;
-            selectedTSLayer.eachLayer(function(layer){
+            selectedTSLayer.eachLayer(function (layer) {
                 let townshippolygon = layer.toGeoJSON();
                 let factoryCount = 0;
                 let localCount = 0;
@@ -1149,16 +1162,16 @@ $(".searchBtn").click(function () {
                 let jointVentureCount = 0;
                 let contribution_mmk = 0;
                 let contribution_usd = 0;
-                factoryGroup.eachLayer(function(factoryLayer){
+                factoryGroup.eachLayer(function (factoryLayer) {
                     factorymarkers = factoryLayer.toGeoJSON();
-                    if(turf.booleanPointInPolygon(factorymarkers,townshippolygon)){
+                    if (turf.booleanPointInPolygon(factorymarkers, townshippolygon)) {
                         factoryCount++
                         let property = factoryLayer.feature.properties;
-                        if(property.formOfInvest == 1){
+                        if (property.formOfInvest == 1) {
                             localCount++
-                        }else if(property.formOfInvest == 2){
+                        } else if (property.formOfInvest == 2) {
                             foreignCount++
-                        }else if(property.formOfInvest == 4){
+                        } else if (property.formOfInvest == 4) {
                             jointVentureCount++
                         }
                         contribution_mmk += property.contribution_mmk;
@@ -1166,7 +1179,7 @@ $(".searchBtn").click(function () {
                     }
                 });
                 let popupContent = `<div class="font-arial"><b>${layer.feature.properties.TS}</b><br>`
-                if(factoryCount>0){
+                if (factoryCount > 0) {
                     popupContent += `
                     <b>Factories: </b>${factoryCount}<br>
                     <b>Local: </b>${localCount}<br>
@@ -1174,7 +1187,7 @@ $(".searchBtn").click(function () {
                     <b>Joint Venture: </b>${jointVentureCount}<br>
                     <b>Investment (In Million): </b>${contribution_mmk} MMK<br>
                     <b>Investment (In Million): </b>${contribution_usd} USD<br>`
-                }else{
+                } else {
                     popupContent += `No factories found in this township`;
                 }
                 popupContent += `</div>`;
@@ -1185,7 +1198,7 @@ $(".searchBtn").click(function () {
                 var coordinates = profile.geolocation;
                 var sectorName = profile.sector.name;
                 var selectedSize1;
-                $('input[name="size"]').on('change', function() {
+                $('input[name="size"]').on('change', function () {
                     selectedSize1 = $('input[name="size"]:checked').val();
                 }).trigger('change');
                 var sectorIcon = L.icon({
@@ -1205,30 +1218,30 @@ $(".searchBtn").click(function () {
                     "type": "Feature",
                     "properties": {
                         "id": profile.id,
-                        "company_name": profile.company_name ? profile.company_name : '' ,
-                        "company_reg_no": profile.company_reg_no ? profile.company_reg_no : '' ,
-                        'company_reg_date': profile.company_reg_date ? profile.company_reg_date : '' ,
-                        'commercial_date': profile.commercial_date ? profile.commercial_date : '' ,
-                        'permit_no': profile.permit_no ? profile.permit_no : '' ,
-                        'permit_date': profile.permit_date ? profile.permit_date : '' ,
-                        'permit_type': profile.permit_type ? profile.permit_type.name : '' ,
-                        'formOfInvest': profile.form_of_invest_id ? profile.form_of_invest_id : '' ,
-                        'form_of_invest': profile.form_of_invest ? profile.form_of_invest.name : '' ,
-                        'investor_name': profile.investor_name ? profile.investor_name : '' ,
-                        'contact_name' : profile.contact_person_name ? profile.contact_person_name : '' ,
-                        'contact_email' : profile.contact_person_email ? profile.contact_person_email : '' ,
-                        'contact_phone' : profile.contact_person_phone ? profile.contact_person_phone : '' ,
-                        "businesstype": profile.type_of_business ? profile.type_of_business : '' ,
+                        "company_name": profile.company_name ? profile.company_name : '',
+                        "company_reg_no": profile.company_reg_no ? profile.company_reg_no : '',
+                        'company_reg_date': profile.company_reg_date ? profile.company_reg_date : '',
+                        'commercial_date': profile.commercial_date ? profile.commercial_date : '',
+                        'permit_no': profile.permit_no ? profile.permit_no : '',
+                        'permit_date': profile.permit_date ? profile.permit_date : '',
+                        'permit_type': profile.permit_type ? profile.permit_type.name : '',
+                        'formOfInvest': profile.form_of_invest_id ? profile.form_of_invest_id : '',
+                        'form_of_invest': profile.form_of_invest ? profile.form_of_invest.name : '',
+                        'investor_name': profile.investor_name ? profile.investor_name : '',
+                        'contact_name': profile.contact_person_name ? profile.contact_person_name : '',
+                        'contact_email': profile.contact_person_email ? profile.contact_person_email : '',
+                        'contact_phone': profile.contact_person_phone ? profile.contact_person_phone : '',
+                        "businesstype": profile.type_of_business ? profile.type_of_business : '',
                         "sector": sectorName ? sectorName : '',
                         "icon": sectorIcon ? sectorIcon : '',
-                        "icon_url": profile.sector ? profile.sector.icon : '' ,
-                        'country': profile.country ? profile.country.name : '' ,
-                        'region': profile.region ? profile.region.name : '' ,
+                        "icon_url": profile.sector ? profile.sector.icon : '',
+                        'country': profile.country ? profile.country.name : '',
+                        'region': profile.region ? profile.region.name : '',
                         'district': profile.districts ? profile.districts.name : '',
                         'township': profile.townships ? profile.townships.name : '',
                         "TS": profile.townships ? profile.townships.id : '',
                         "DT": profile.districts ? profile.districts.id : '',
-                        "RG": profile.region_id ? profile.region_id : '' ,
+                        "RG": profile.region_id ? profile.region_id : '',
                         "zone": profile.businesszone ? profile.businesszone.name : '',
                         'land_area': profile.land_area ? profile.land_area : '',
                         'land_plot_no': profile.land_plot_no ? profile.land_plot_no : '',
@@ -1249,29 +1262,32 @@ $(".searchBtn").click(function () {
                     }
                 };
             });
-            const geojson =  {
+            const geojson = {
                 "type": "FeatureCollection",
                 features
             }
-            console.log(geojson);
+            // console.log(geojson);
             $('#area_checkbox').change();
             factoryGroup.clearLayers();
             clustermarkers.clearLayers();
             factoryGroup.addData(geojson);
             clustermarkers.addLayer(factoryGroup);
             map.addLayer(clustermarkers);
+
+            // Hide loader function
+            hideLoader()
         }
     })
 });
 $('#area_checkbox').change(function () {
     if ($(this).is(":checked")) {
-      // Show layers
-      map.addLayer(selectedDTLayer);
-      map.addLayer(selectedTSLayer);
+        // Show layers
+        map.addLayer(selectedDTLayer);
+        map.addLayer(selectedTSLayer);
     } else {
-      // Hide layers
-      map.removeLayer(selectedDTLayer);
-      map.removeLayer(selectedTSLayer);
+        // Hide layers
+        map.removeLayer(selectedDTLayer);
+        map.removeLayer(selectedTSLayer);
     }
 });
 
@@ -1328,7 +1344,7 @@ function main(geofactoryjson) {
     // }
 }
 
-$(document).on('change', '#cluster-checkbox', function (){
+$(document).on('change', '#cluster-checkbox', function () {
     let isChecked = $(this).is(':checked');
     if (isChecked) {
         map.removeLayer(factoryGroup);
@@ -1347,7 +1363,7 @@ $('#sel3').change(function () {
     $.ajax({
         url: "/tsp",
         type: "GET",
-        data: {"district":dt},
+        data: { "district": dt },
         success: function (data) {
             $('#sel4').empty();
             $.each(data, function (index, value) {
@@ -1360,25 +1376,25 @@ $('#sel3').change(function () {
 });
 
 //detail modal for factories
-$(document).on('click', '.show_all_details', function(e) {
+$(document).on('click', '.show_all_details', function (e) {
     e.stopPropagation();
     map.dragging.disable();
     const detail_factoryid = $(this).val();
     let detail_factory;
-    factoryGroup.eachLayer(function(layer) {
+    factoryGroup.eachLayer(function (layer) {
         if (layer.feature.properties.id == detail_factoryid) {
             detail_factory = layer;
         }
     });
     if (detail_factory) {
         map.doubleClickZoom.disable();
-        $('#map-modal').on('click',function(e){
+        $('#map-modal').on('click', function (e) {
             e.stopPropagation();
         })
         //open modal
         $('#map-modal').show();
         //close modal
-        $('#map_close, #map-close-btn').on('click', function(e){
+        $('#map_close, #map-close-btn').on('click', function (e) {
             e.stopPropagation();
             map.dragging.enable();
             $('#map-modal').hide();
